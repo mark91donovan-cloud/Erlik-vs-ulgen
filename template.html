@@ -861,6 +861,12 @@ body.fs-large #log{font-size:16px}body.fs-large #info{font-size:19px}body.fs-lar
 .mkp{width:104px;height:124px;border-radius:10px;background-size:cover;background-position:center 15%;border:2px solid #c0402a}.mkp.blue{border-color:#3a78d0}.mkc:not(.own) .mkp{filter:saturate(.55) brightness(.75)}
 .mkown{font-size:14px;color:#9fe39a;padding:4px 0}.btn.buy.no{filter:saturate(.35) brightness(.75)}.oxl b{color:#9fe39a}.twpot b{color:#ffd56a}.twpot svg,.twgot svg,.vbtns .btn svg{vertical-align:middle}.twgot{font-size:20px;color:#ffe7a0;background:rgba(60,40,10,.6);border:1px solid #c99a45;border-radius:12px;padding:8px 20px}.mkneed{color:#ffc58a;max-width:460px;font-size:.9em;line-height:1.4}
 .mkheroes{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap}.mkhp{width:58px;height:58px;border-radius:50%;background-size:cover;background-position:center 20%;border:3px solid #6a5232;opacity:.6;cursor:pointer}.mkhp.on{opacity:1;border-color:#ffd56a;box-shadow:0 0 14px rgba(255,213,106,.6)}
+.mkp:has(.prc){filter:none!important;background-image:none!important;position:relative}.prc{position:absolute;inset:0;border-radius:8px;overflow:hidden}.prc u{position:absolute;width:50%;height:50%;background-size:200% 200%;filter:grayscale(.75) brightness(.42)}.prc.z u{filter:saturate(.55) brightness(.62)}
+.prc .q0{left:0;top:0;background-position:0 0}.prc .q1{left:50%;top:0;background-position:100% 0}.prc .q2{left:0;top:50%;background-position:0 100%}.prc .q3{left:50%;top:50%;background-position:100% 100%}.prc u.on{filter:brightness(1.12);box-shadow:inset 0 0 0 2px #ffd56a,0 0 12px #ffc23a;z-index:1}.mkc>.prn{opacity:1;color:#ffd98a}
+.mkgrid.k-mc{grid-template-columns:repeat(3,1fr)}.mkx{display:flex;gap:14px;padding:12px;border-radius:12px;background:rgba(0,0,0,.35);border:1px solid #6a5232}.mkxc{flex:none;cursor:pointer;width:126px}.mkxc .card{zoom:1.4}.mkxt{flex:1;min-width:0}.mkxt>b{font-size:20px;color:#ffe7a0}.mkxt em{font-style:normal;font-size:13px;opacity:.7;margin-left:8px}.mkxt p{margin:5px 0 9px;font-size:15px;line-height:1.3}
+.mkxv{display:grid;grid-template-columns:1fr 1fr;gap:7px}.mkxv>div{display:flex;align-items:center;gap:7px}.mkxv i{font:900 21px Georgia,serif;color:#ffd56a;width:16px}.mkxv .btn.buy{flex:1;padding:6px 4px}.mkxv .mkown{flex:1;text-align:center}
+.mksd{display:inline-flex;gap:6px;margin:0 10px}.mksd button,.mkzv button{font:inherit;font-size:15px;color:#f3e2bb;background:rgba(0,0,0,.4);border:2px solid #6a5232;border-radius:8px;padding:4px 12px;cursor:pointer}.mksd button.on,.mkzv button.on{border-color:#ffd56a;background:rgba(255,200,90,.22)}.mkzv{display:flex;gap:10px;margin:12px 0}.mkzv button{font-size:22px;padding:6px 20px}
+.mob .mkgrid.k-mc{grid-template-columns:1fr 1fr}.mob .mkxc{width:170px}.mob .mkxc .card{zoom:1.9}.mob .mkxt>b{font-size:29px}.mob .mkxt em{font-size:20px}.mob .mkxt p{font-size:22px}.mob .mkxv i{font-size:29px;width:22px}.mob .mksd button{font-size:22px;padding:8px 18px}.mob .mkzv button{font-size:32px;padding:10px 28px}.mob .mkc>.prn{font-size:19px}
 .mkc:not(.own) .bkf img{filter:brightness(.8)}.mob .bkf.mk{width:150px}
 .mksoon{grid-column:1/-1;display:flex;flex-direction:column;align-items:center;gap:12px;padding:120px 0;font-size:20px;opacity:.85}.mksoon svg{width:70px;height:70px}.mksoon span{opacity:.7}
 .mob .mkgrid{width:calc(var(--stw) - 240px);height:640px;grid-template-columns:repeat(6,1fr);gap:18px}.mob .mkgrid.k-gc{grid-template-columns:repeat(5,1fr)}.mob .mkgrid.k-ab{grid-template-columns:1fr 1fr}.mob .mkgrid.k-bk{grid-template-columns:repeat(6,1fr)}
@@ -1731,6 +1737,8 @@ lv-f::before,lv-f::after{content:"";position:absolute;inset:0;border-radius:inhe
 lv-f::before{mix-blend-mode:color-dodge;opacity:.42;background-image:repeating-linear-gradient(115deg,#ff2d6f55 0 5%,#ffd23f66 9%,#3fffb455 14%,#3fb4ff66 19%,#b43fff55 24%,#ff2d6f55 28%)}
 lv-f::after{mix-blend-mode:screen;background-image:linear-gradient(112deg,transparent 38%,#fff6 47%,#fffb 50%,#fff5 53%,transparent 62%)}
 .ci.tman lv-f,.ci.fsh lv-f,#cmod lv-f,#shz lv-f,.spmodal lv-f,#dzm lv-f{display:block}.ci.tman{will-change:transform}.ci.tman lv-f{--fx:inherit}
+.pk{position:absolute;inset:0;width:100%;height:100%;border-radius:inherit;opacity:0;pointer-events:none}.pk.on{opacity:1}
+.pk.on~lv-f::before{opacity:.13!important}.pk.on~lv-f::after{opacity:.28}lv-f.pl::before{opacity:0}.ci.fsh lv-f.pl{display:none}.ci lv-f.pl::after{animation:none!important;opacity:0}.ci.tman lv-f.pl::after{opacity:.8}
 .ci.fsh lv-f::before,.ci.fsh lv-f::after{animation:fxsw .95s ease-in-out}@keyframes fxsw{from{background-position:100% 0}to{background-position:0 0}}
 #cmod .card.uq .ci:not(.tman),#shz .card.uq .ci:not(.tman),.spmodal .card.uq .ci:not(.tman){animation:tsway 5.5s ease-in-out infinite}
 #cmod .ci:not(.tman) lv-f::before,#cmod .ci:not(.tman) lv-f::after,#shz .ci:not(.tman) lv-f::before,#shz .ci:not(.tman) lv-f::after,.spmodal .ci:not(.tman) lv-f::before,.spmodal .ci:not(.tman) lv-f::after{animation:fxsy 5.5s ease-in-out infinite}
@@ -1974,6 +1982,25 @@ const UNQ={
  agir:{god:'matir',name:'Ağır Balta',type:'sword',vals:[3,4,8,9],desc:'Her zaman en son çözülür. Rakibin kalkanı 5 veya daha düşükse kalkanla karşılanamaz.'},
  asker:{god:'karas',name:'Kara Asker',type:'sword',vals:[4,5,6,7],desc:'Aynı gün oynadığın her başka kılıç için +1 hasar verir.'},
 };
+// Market'e özel kartlar: iki taraf da alabilir, değer değer satılır. Yalnız çevrimiçi destede. Özel kart sayılır.
+// UNQ içinde numaralandırılmazlar: Object.entries(UNQ) yalnız tanrı kartlarını verir, UNQ[k] ikisini de bulur.
+const MUQ={
+ kurt:{name:'Kurt Dişi',type:'sword',vals:[2,3,5,6],pr:400,ic:'🐺',desc:'Sağlığın rakibinkinden azsa +3 hasar verir.'},
+ turna:{name:'Turna Tüyü',type:'heal',vals:[1,2,3,4],pr:400,ic:'🪶',desc:'İyileştirir ve sana 1 kart çektirir.'},
+ bengu:{name:'Bengü Taş',type:'shield',vals:[2,3,5,6],pr:450,ic:'🗿',desc:'Günü kırılmadan bitirirse ertesi gün değeri 1 artar (en fazla +3).'},
+ ayna:{name:'Ayna Kalkan',type:'shield',vals:[3,4,6,7],pr:500,ic:'🪞',desc:'Karşıladığı ilk kılıç, sahibine 1 hasar yansıtır.'},
+ yada:{name:'Yada Taşı',type:'sword',vals:[1,3,5,7],pr:550,ic:'⛈',desc:'Oynandığı gün rakibin sağlık kartları yarı etkili olur.'},
+ kunay:{name:'Kün-Ay Kılıcı',type:'sword',vals:[3,4,6,8],pr:600,ic:'🌗',desc:'Tek günlerde hızlı saldırı, çift günlerde tekrar saldırı yapar.'},
+};
+for(const [k,v] of Object.entries(MUQ)){v.mk=1;Object.defineProperty(UNQ,k,{value:v,enumerable:false})}
+const MUQ_EMB={kurt:'<path d="M14 12 L34 30 Q50 22 66 30 L86 12 L82 52 Q74 78 50 92 Q26 78 18 52 Z M32 46 L44 54 L34 58 Z M68 46 L56 54 L66 58 Z M42 72 L50 80 L58 72 Z" fill-rule="evenodd" stroke="none"/>',
+ turna:'<path d="M22 90 Q26 54 48 32 Q64 14 84 10 Q84 36 66 56 Q50 72 34 76 L28 92 Z M34 70 Q50 52 70 26 Q48 44 34 70 Z" fill-rule="evenodd" stroke="none"/>',
+ bengu:'<path d="M32 92 L26 30 Q50 -4 74 30 L68 92 Z M40 36 h20 v7 h-20 Z M40 52 h20 v7 h-20 Z M40 68 h20 v7 h-20 Z" fill-rule="evenodd" stroke="none"/>',
+ ayna:'<path d="M50 6 L86 18 Q88 66 50 94 Q12 66 14 18 Z M50 18 L25 27 Q26 60 50 79 Q74 60 75 27 Z M36 34 L52 28 L38 58 Z" fill-rule="evenodd" stroke="none"/>',
+ yada:'<path d="M58 4 L20 56 H44 L34 96 L80 40 H54 Z" stroke="none"/>',
+ kunay:'<path d="M50 14 A36 36 0 1 0 50 86 Z M56 14 A36 36 0 0 1 56 86 Q74 66 74 50 Q74 34 56 14 Z M4 47 h7 v6 h-7 Z" fill-rule="evenodd" stroke="none"/>'};
+const uqEmb=k=>UNQ[k].mk?MUQ_EMB[k]:EMB[CHARS[UNQ[k].god].emb];
+const mcOwn=(k,v)=>(tmgGet().mc||[]).includes(k+v),mcPrice=(k,v)=>UNQ[k].pr+100*UNQ[k].vals.indexOf(v);
 const TUNE={kayanDraw:2,korMin:2};
 const GODAB={};
 setTimeout(()=>{for(const [k,v] of Object.entries(GAB)){const e=EMB[CHARS[v[0]].emb];const second=GODAB[v[0]][1]===k;
@@ -2347,6 +2374,8 @@ const owner=c=>G.players[c.side==='red'?0:1];
 const cv=c=>c.v+(c.dv||0);
 const shieldRaw=p=>p.shield?p.shield.cards.reduce((s,c)=>s+cv(c),0):0;
 const SP=s=>G&&G.nosp&&G.nosp[s.side==='red'?0:1]?null:s.sp;
+// Kün-Ay Kılıcı: tek gün hızlı, çift gün tekrar (her gün başında bütün bölgelerde güncellenir)
+function kunaySync(){for(const p of G.players)for(const z of [p.hand,p.reserve,p.played,p.deck,p.discard,p.out,p.shield?p.shield.swords:[]])for(const c of z)if(c.u==='kunay')c.sp=G.turn%2?'fast':'repeat'}
 const UQ=s=>G&&G.nosp&&G.nosp[s.side==='red'?0:1]?null:s.u;
 const isFast=s=>SP(s)==='fast'||!!s.tFast;
 const REP_DMG=2; // tekrar saldırı: kılıç doğrudan sağlığa isabet ederse ek hasar
@@ -2354,7 +2383,7 @@ const isRep=s=>SP(s)==='repeat'||UQ(s)==='balta';
 const hasU=(p,k)=>!!(p.shield&&p.shield.cards.some(c=>c.u===k));
 const fl=p=>p.fl||(p.fl={});
 function canShieldS(def,s){return !!def.shield&&(!isFast(s)||hasU(def,'ruzgar'))&&!(UQ(s)==='agir'&&shieldVal(def)<=5)}
-function swordBonus(att,s){const b=M(att,'swordBonus')+(SP(s)==='fast'?M(att,'fastBonus'):0)+(att.tBonus||0)+(s.tb||0);return b+(att.mod.redBone&&att.hp<10&&s.v+b<10?1:0)}
+function swordBonus(att,s){const b=M(att,'swordBonus')+(SP(s)==='fast'?M(att,'fastBonus'):0)+(att.tBonus||0)+(s.tb||0)+(UQ(s)==='kurt'&&att.hp<other(att).hp?3:0);return b+(att.mod.redBone&&att.hp<10&&s.v+b<10?1:0)}
 function effSv(def,s,sv){if(sv==null)sv=shieldVal(def);if(UQ(s)==='delici')sv=Math.floor(sv/2);if(fl(owner(s)).karaalev)sv=Math.floor(sv/2);return sv}
 const canComb2=(a,b)=>a.u!=='kaya'&&b.u!=='kaya'&&(a.plus||b.plus);
 const shieldVal=p=>p.shield?shieldRaw(p)+M(p,'shieldBonus'):0;
@@ -2373,10 +2402,10 @@ function cardHTML(c,{face=true,size='hand',cls='',tags=''}={}){
  if(c.u)cls+=' rare';else if(c.sp)cls+=' sg-'+c.sp; // tanrı kartı: parlama + soluk alan altın çerçeve; özellikli kart: renkli sabit çerçeve ışığı
  const sp=c.sp?`<div class="spb">${SP_SVG[c.sp]}</div>`:'';
  const pl=c.plus?`<div class="spb">${SP_SVG.plus}</div>`:'';
- const F=c.fac||c.side,ak=c.u&&ART['uq_'+c.u]?'uq_'+c.u:c.sp&&ART['sp_'+c.sp+'_'+F]?'sp_'+c.sp+'_'+F:F+'_'+(c.type==='heal'?'heart':c.type);
-  const ub=c.u?`<div class="ub"><svg viewBox="0 0 100 100" fill="#3a2208" stroke="#3a2208">${EMB[CHARS[UNQ[c.u].god].emb]}</svg></div>`:'';if(c.u)cls+=' uq';
- return `<div class="card s-${size} ${c.fac||c.side} ${cls}" data-cid="${c.id}" data-face="1"><div class="ci"><img decoding="sync" class="art" src="${ART[ak]}">
- <div class="val">${c.v}</div>${ICON[c.type]}${sp}${pl}${ub}${c.u?'<lv-f></lv-f>':''}</div>${tags}</div>`;
+ const F=c.fac||c.side,mk=c.u&&UNQ[c.u].mk,ak=mk?'uq_'+c.u+'_'+F:c.u&&ART['uq_'+c.u]?'uq_'+c.u:c.sp&&ART['sp_'+c.sp+'_'+F]?'sp_'+c.sp+'_'+F:F+'_'+(c.type==='heal'?'heart':c.type);
+  const ub=c.u?`<div class="ub"><svg viewBox="0 0 100 100" fill="#3a2208" stroke="#3a2208">${uqEmb(c.u)}</svg></div>`:'';if(c.u)cls+=' uq';
+ return `<div class="card s-${size} ${c.fac||c.side} ${cls}" data-cid="${c.id}" data-face="1"><div class="ci"><img decoding="sync" class="art" src="${ART[ak]}">${mk?pkHTML(c.u+'_'+F):''}
+ <div class="val">${c.v}</div>${ICON[c.type]}${sp}${pl}${ub}<lv-f${c.u?'':' class="pl"'}></lv-f></div>${tags}</div>`;
 }
 const isViewer=p=>G.viewer===p.idx;
 function render(){setTimeout(lowCheck,0);if(MOBIL)setTimeout(defZoomSync,0);
@@ -3077,7 +3106,7 @@ async function loop(){
   if(G.cut&&G.turn>=G.cut){G.result='cut';return}
   checkpoint();
   (G.hist=G.hist||[]).push([G.players[0].hp,G.players[1].hp]);
-  dayPhase('safak');G.turn++; G.revealed=false; G.ev=null; G.whisp=null;G.hs=G.players.map(q=>q.hand.length+q.reserve.length);
+  dayPhase('safak');G.turn++;kunaySync(); G.revealed=false; G.ev=null; G.whisp=null;G.hs=G.players.map(q=>q.hand.length+q.reserve.length);
   log(`<span style="color:#ffd56a">— Gün ${G.turn} —</span>`);
   if(G.cfg.events&&G.turn%3===0){const pool=Array.isArray(G.cfg.events)?EVENTS.filter(e=>G.cfg.events.includes(e.key)):EVENTS;const sq=G.cfg.evSeq;if(sq&&sq.length)await startEvent(EVENTS.find(e=>e.key===sq[(G.turn/3-1)%sq.length]));else if(pool.length)await startEvent(pool[Math.random()*pool.length|0])}
   for(const p of G.players) if(p.mod.regen&&p.hp<(p.mod.regenMax||p.maxHp)){const b=p.hp;p.hp=Math.min(p.maxHp,p.hp+p.mod.regen);G.st.healed[p.idx]+=p.hp-b;log(`${pname(p)} ${p.hp-b} sağlık yeniledi (kat kuralı).`);if(!FAST){render();floatText(hpEl(p),'+'+(p.hp-b),'heal')}}
@@ -3246,7 +3275,7 @@ async function humanPlay(p){
  for(const id of sel){const c=p.hand.find(x=>x.id===id);removeFrom(p.hand,c);p.played.push(c)}
  if(!TUT&&!FAST){if(!sel.length)G.st.zeroPlay[p.idx]=true;
   if(p.played.filter(c=>c.fromRes===G.turn).length>=3)grant('res3');
-  for(const c of p.played)if(c.u&&statAdd('unqPlayed',c.u)>=Object.keys(UNQ).length)grant('allunq')}
+  for(const c of p.played)if(c.u&&!UNQ[c.u].mk&&statAdd('unqPlayed',c.u)>=Object.keys(UNQ).length)grant('allunq')}
  log(`${pname(p)} ${sel.length} kartı kapalı olarak oynadı.`);
  if(TUT) showGuide(null);
  sfx.card(); await update(420);
@@ -3657,7 +3686,7 @@ async function onlineHiccup(){if(G.dcTurn==null)G.dcTurn=Math.random()<.05?2+(Ma
 async function resolveTurn(){
  if(G.mode==='hot'){G.viewer=null}
  setPanel('Kartlar Açılıyor!','Her iki tarafın kartları aynı anda açılıyor…');setTint(null);thinkRingsOff();dayPhase('aksam');
- G.revealed=true; sfx.reveal(); await update(700);recFrame('reveal');if(!FAST&&foilShow())await sleep(850);
+ G.revealed=true; for(const p of G.players)if(p.played.some(c=>UQ(c)==='yada')){fl(other(p)).yada=true;log(`⛈ Yada Taşı: ${pname(other(p))} bugün yarı iyileşir.`)} sfx.reveal(); await update(700);recFrame('reveal');if(!FAST&&foilShow())await sleep(850);
  if(G.turn===1&&!G.emoHi){G.emoHi=true;if(Math.random()<.5)emoAI('bolsans',900)}
  for(const p of G.players)if(p.played.some(c=>c.u&&UNQ[c.u]&&UNQ[c.u].god===p.charId)){quip(p,'oz');break}
  await sleep(400);
@@ -3699,13 +3728,14 @@ async function resolveTurn(){
   log(`${pname(p)} Ruh Hasadı ile ${p.hp-b} sağlık kazandı.`);
   if(!FAST){sfx.heal();render();floatText(hpEl(p),'+'+(p.hp-b),'heal');ringFx(portraitEl(p));await sleep(700)}
  }
+ for(const p of G.players)if(p.shield)for(const c of p.shield.cards)if(c.u==='bengu'&&(c.gr||0)<3&&shieldRaw(p)<SHIELD_MAX){c.gr=(c.gr||0)+1;c.dv=(c.dv||0)+1;log(`🗿 Bengü Taş güçlendi: ${ek(pname(p),'in')} kalkanı ${shieldVal(p)}.`)}
  G.lastDmg=[...G.tdmg];G.tdmg.forEach((d,i)=>G.st.maxTurn[i]=Math.max(G.st.maxTurn[i],d));
  G.players.forEach(p=>{p.armed=null;p.fl={};p.tBonus=0;p.extraPlay=0;p.redLeft=0});G.nosp=[false,false];
  G.revealed=false; if(G.mode!=='hot') G.viewer=G.me; UI={}; render();
 }
 async function resolveShield(p,c){
  removeFrom(p.played,c);
- c.dv=0;if(fl(p).ugur){c.dv=-Math.min(2,c.v-1);log(`👁 Uğursuzluk: ${ek(pname(p),'in')} kalkanı ${cv(c)} değerle giriyor.`)}
+ c.dv=0;c.gr=0;c.refl=false;if(fl(p).ugur){c.dv=-Math.min(2,c.v-1);log(`👁 Uğursuzluk: ${ek(pname(p),'in')} kalkanı ${cv(c)} değerle giriyor.`)}
  if(!p.shield){p.shield={cards:[c],swords:[]};log(`${pname(p)} ${c.v} değerinde kalkan kurdu.`);sfx.shieldUp();await update(500);burst(shieldEl(p));return}
  const sv=shieldVal(p);
  const canComb=p.shield.cards.length===1&&canComb2(c,p.shield.cards[0])&&shieldRaw(p)+cv(c)<=SHIELD_MAX;
@@ -3738,13 +3768,14 @@ function sendAway(s,hammered){ // kılıcı sahibine geri gönder
 }
 async function resolveHeal(p,c){
  removeFrom(p.played,c);p.out.push(c);
- const hm=fl(p).noHeal?0:fl(p).halfHeal?.5:1;
+ const hm=fl(p).noHeal?0:fl(p).yada?.5:fl(p).halfHeal?.5:1;
  const before=p.hp;p.hp=Math.min(p.maxHp,p.hp+Math.ceil(c.v*M(p,'healMult')*hm));const g=p.hp-before;
  if(hm<1) log(`${ek(pname(p),'in')} sağlık kartı ${hm?'yarı etkili':'etkisiz'} kaldı.`);
  if(c.u==='aysuyu'){const t=topSword(p);if(t){p.shield.swords.pop();sendAway(t,false);log(`🌙 Ay Suyu ${ek(pname(p),'in')} kalkanından ${t.v} kılıcını kaldırdı.`)}}
  G.st.healed[p.idx]+=g;
  log(`${pname(p)} ${g} sağlık kazandı (${before} → ${p.hp}).`);
  sfx.heal();await update(450);floatText(hpEl(p),'+'+g,'heal');ringFx(portraitEl(p));
+ if(c.u==='turna'){const n=p.hand.length;await drawOne(p);if(p.hand.length>n)log(`🪶 Turna Tüyü: ${pname(p)} 1 kart çekti.`)}
 }
 async function resolveHammer(p,c){
  removeFrom(p.played,c);p.out.push(c);
@@ -3828,6 +3859,7 @@ async function applyHit(def,att,s,mode){
   G.tdmg[att.idx]+=dS;trackHit(att,def,s,dS);
   if(dS===0) G.st.zeroBlocks[def.idx]++;
   if(dS>0){sfx.hit();if(dS>=8&&!pv.brk)quip(att,'v');damage(def,dS)}else{sfx.block();floatText(sh,'ENGELLENDİ','info');burst(sh,'spark',12)}
+  {const ay=def.shield.cards.find(c=>c.u==='ayna'&&!c.refl);if(ay){ay.refl=true;log(`🪞 Ayna Kalkan ${pname(att)} üzerine 1 hasar yansıttı.`);damage(att,1);G.st.taken[att.idx]+=1;G.st.dealt[def.idx]+=1}}
   if(UQ(s)==='mizrak'&&shieldRaw(def)>1){const c0=def.shield.cards[0];c0.dv=(c0.dv||0)-1;log(`☀ Güneş Mızrağı kalkanı aşındırdı → ${shieldVal(def)}.`)}
   if(pv.ob&&!pv.brk&&def.shield&&!fl(def).dag&&hasU(def,'kaya')&&UQ(s)!=='parca'){const k=def.shield.cards.find(c=>c.u==='kaya');k.dv=(k.dv||0)-3;log(`⛰ Kaya Kalkanı kırılmadı ama aşındı → ${shieldVal(def)}.`)}
   else if(pv.ob&&fl(def).dag) log(`⛰ Dağ Gibi: kalkan kırılmadı.`);
@@ -4011,7 +4043,7 @@ function tipHTML(c){
  let h=`<div class="th">${ICON[c.type].replace('class="ti"','')}<span class="gold">${TNAME[c.type]} ${c.v}</span></div><div class="d">${TDESC[c.type]}</div>`;
  if(c.sp) h+=`<div class="spx"><div class="spbig">${SP_SVG[c.sp]}</div><div><b>${SPNAME[c.sp]}</b><div class="d">${SPDESC[c.sp]}</div></div></div>`;
  if(c.plus) h+=`<div class="spx"><div class="spbig">${SP_SVG.plus}</div><div><b>Birleşebilir kalkan</b><div class="d">${SPDESC.plus}</div></div></div>`;
- if(c.u){const U=UNQ[c.u];h+=`<div class="spx"><div class="spbig" style="background:radial-gradient(circle at 40% 35%,#fff1b8,#d9a440 60%,#8a5a14)"><svg viewBox="0 0 100 100" fill="#3a2208" stroke="#3a2208">${EMB[CHARS[U.god].emb]}</svg></div><div><b>${U.name}</b> <span style="opacity:.7">(${CHARS[U.god].name} kartı)</span><div class="d">${U.desc}</div>${c.dv?`<div class="d" style="color:#ffb070">Şu anki değeri: ${cv(c)}</div>`:''}</div></div>`}
+ if(c.u){const U=UNQ[c.u];h+=`<div class="spx"><div class="spbig" style="background:radial-gradient(circle at 40% 35%,#fff1b8,#d9a440 60%,#8a5a14)"><svg viewBox="0 0 100 100" fill="#3a2208" stroke="#3a2208">${uqEmb(c.u)}</svg></div><div><b>${U.name}</b> <span style="opacity:.7">(${U.mk?'Market':CHARS[U.god].name} kartı)</span><div class="d">${U.desc}</div>${c.dv?`<div class="d" style="color:#ffb070">Şu anki değeri: ${cv(c)}</div>`:''}</div></div>`}
  return h}
 function showTip(c,el){
  const t=$('#tip');t.innerHTML=tipHTML(c);
@@ -4230,13 +4262,16 @@ const saveAll=()=>{lsSet('evu_menu',MS);lsSet('evu_prog',PROG);lsSet('evu_stats'
 const ALLUNLOCK=/*UNLOCK*/false;
 /* ---------- Tamga ve Market ---------- */
 // gc: kartı satın alınan tanrılar, ch: satın alınan karakterler, ab: karakter → çevrimiçi maçta 1 kullanımlık ek yetenekler, bk: kart arkaları, selR/selB: kullanılan kart arkaları
-const tmgGet=()=>Object.assign({n:0,ch:[],gc:[],ab:{},bk:[],selR:null,selB:null},lsGet('evu_tamga',{}));
+const tmgGet=()=>Object.assign({n:0,ch:[],gc:[],mc:[],pr:{},ab:{},bk:[],selR:null,selB:null},lsGet('evu_tamga',{}));
 const tmgAdd=n=>{const t=tmgGet();t.n+=n;lsSet('evu_tamga',t)};
 const tmgIc=(sz=18)=>`<svg class="tmgi" width="${sz}" height="${sz}" viewBox="0 0 32 32"><path d="M16 1.5 28.5 8.7v14.6L16 30.5 3.5 23.3V8.7z" fill="#12665f" stroke="#7ff0dc" stroke-width="1.6" stroke-linejoin="round"/><path d="M16 4.6 25.8 10.3 16 16z" fill="#2fae9f" opacity=".55"/><path d="M16 4.6 6.2 10.3 16 16z" fill="#1d8b80" opacity=".6"/><path d="M10 11.5a6 6 0 0 0 12 0M16 8v16M11.5 24h9" fill="none" stroke="#e9fff9" stroke-width="2.3" stroke-linecap="round"/></svg>`;
 // fiyatlar: açmanın zorluğuna göre (kurtarılma sırası ilerledikçe pahalı)
 const godRank=g=>{for(const k of ['sky','under']){const i=RESCUE[k].indexOf(g);if(i>=0)return i}return 8};
 // kart seti = karakter fiyatı - iki yeteneğinin toplamı + kat x 5
-const MKT={ch:g=>CHARS[g].master?6000:600+godRank(g)*300,gc:g=>MKT.ch(g)-ABALL.filter(a=>a.god===g).reduce((n,a)=>n+MKT.ab(a),0)+(godRank(g)+1)*5,ab:a=>a.god?100+godRank(a.god)*25:250,bk:()=>500};
+// karakter parçaları: açılanlar parlak, kalanlar soluk (t.pr[tanrı]=[0..3])
+const prcHTML=g=>{const L=tmgGet().pr[g]||[];return CHARS[g].master?'':`<i class="prc ${L.length?'':'z'}">${[0,1,2,3].map(i=>`<u class="q${i} ${L.includes(i)?'on':''}" style="background-image:url(&quot;${charPic(g)}&quot;)"></u>`).join('')}</i>`};
+const mkZoom=()=>{const k=MS.mkZ,u=UNQ[k],v=MS.mkV&&MS.mkV[k]||u.vals[3],c={id:'mkz',side:MS.mkSd||'red',type:u.type,v,sp:null,u:k};return `<div class="spmodal" data-act="m-mk-zx"><div class="spw" data-act="m-noop"><div class="spl"><div class="spcard">${cardHTML(c,{size:'hand'})}</div><div class="spx">Kartı parmağınla sağa sola yatır</div></div><div class="sppick panelbox mdz">${tipHTML(c)}<div class="mkzv">${u.vals.map(x=>`<button class="${x===v?'on':''}" data-act="m-mk-zv-${x}">${x}</button>`).join('')}</div><div class="spr"><button class="btn ghost" data-act="m-mk-zx">Kapat</button></div></div></div></div>`};
+const MKT={ch:g=>CHARS[g].master?6000:600+godRank(g)*300,gc:g=>MKT.ch(g)-ABALL.filter(a=>a.god===g).reduce((n,a)=>n+MKT.ab(a),0)+(godRank(g)+1)*5,ab:a=>a.god?100+godRank(a.god)*25:250,bk:()=>500,mc:id=>mcPrice(id.slice(0,-1),+id.slice(-1))};
 const godCardOwn=g=>rescuedChars().includes(g)||tmgGet().ch.includes(g)||tmgGet().gc.includes(g);
 // kart arkaları: art/arka_<ad>_<red|blue>.jpg; aylar sezon ödülü (Market'te de satılır), platin/elmas/efsanevi yalnızca derece ödülü
 const BK_M=['ocak','subat','mart','nisan','mayis','haziran','temmuz','agustos','eylul','ekim','kasim','aralik'],BK_T=[null,null,null,'platin','elmas','efsanevi'];
@@ -4472,19 +4507,20 @@ const MENU={
  market:()=>{oxRefund();const t=tmgGet(),tab=MS.mkTab||'ch',heroes=['red','blue'];
   const buy=(kind,id,pr,own,lbl='Açık')=>own?`<div class="mkown">✓ ${lbl}</div>`:`<button class="btn buy ${t.n>=pr?'':'no'}" data-act="m-mk-ask-${kind}-${id}">${tmgIc(20)} ${pr}</button>`;
   let body='';
-  if(tab==='ch')body=heroes.map(sd=>{const L=[...RESCUE[sd==='red'?'sky':'under'],EFENDI_OF[sd==='red'?'sky':'under']];return `<div class="mkh ${sd}">${sd==='red'?'Yeraltı':'Gök'} tanrıları</div>`+L.map(g=>{const own=isUnlocked(g);return `<div class="mkc ${own?'own':''}" data-chtip="${g}"><div class="mkp ${sd}" style="background-image:url(&quot;${charPic(g)}&quot;)"></div><b>${CHARS[g].name}</b>${buy('ch',g,MKT.ch(g),own)}</div>`}).join('')}).join('');
+  if(tab==='ch')body=heroes.map(sd=>{const L=[...RESCUE[sd==='red'?'sky':'under'],EFENDI_OF[sd==='red'?'sky':'under']];return `<div class="mkh ${sd}">${sd==='red'?'Yeraltı':'Gök'} tanrıları</div>`+L.map(g=>{const own=isUnlocked(g);return `<div class="mkc ${own?'own':''}" data-chtip="${g}"><div class="mkp ${sd}" style="background-image:url(&quot;${charPic(g)}&quot;)">${own?'':prcHTML(g)}</div><b>${CHARS[g].name}</b>${own||CHARS[g].master?'':`<span class="prn">${(t.pr[g]||[]).length} / 4 parça</span>`}${buy('ch',g,MKT.ch(g),own)}</div>`}).join('')}).join('');
   if(tab==='gc'){DKV={};body=heroes.map(sd=>`<div class="mkh ${sd}">${sd==='red'?'Yeraltı':'Gök'} kartları <small>Aldığın kartın dört değeri de çevrimiçi destende kullanılabilir.</small></div>`+RESCUE[sd==='red'?'sky':'under'].map(g=>{const uk=GODUQ[g],u=UNQ[uk],id='mg'+uk,c={id,side:sd,type:u.type,v:u.vals[3],sp:u.sp||null,u:uk};DKV[id]=c;return `<div class="mkc ${godCardOwn(g)?'own':''}">${cardHTML(c,{size:'small'})}<b>${u.name}</b><span>${CHARS[g].name} · ${u.vals.join(' · ')}</span>${buy('gc',g,MKT.gc(g),godCardOwn(g))}</div>`}).join('')).join('')}
+  if(tab==='mc'){DKV={};const sd=MS.mkSd=MS.mkSd||'red';body=`<div class="mkh ${sd}">Market'e özel kartlar <span class="mksd">${['red','blue'].map(s=>`<button class="${s} ${s===sd?'on':''}" data-act="m-mk-sd-${s}">${s==='red'?'Yeraltı':'Gök'} yüzü</button>`).join('')}</span><small>Aldığın değer iki tarafın da çevrimiçi destesinde kullanılır. Özel kart sayılır.</small></div>`+Object.entries(MUQ).map(([k,u])=>{const v=MS.mkV&&MS.mkV[k]||u.vals[3],c={id:'mk'+k,side:sd,type:u.type,v,sp:null,u:k};DKV[c.id]=c;return `<div class="mkx"><div class="mkxc" data-act="m-mk-z-${k}">${cardHTML(c,{size:'small'})}</div><div class="mkxt"><b>${u.name}</b><em>${TNAME[u.type]}</em><p>${u.desc}</p><div class="mkxv">${u.vals.map(v=>`<div><i>${v}</i>${buy('mc',k+v,mcPrice(k,v),t.mc.includes(k+v),'Var')}</div>`).join('')}</div></div></div>`}).join('')}
   if(tab==='ab'){const HL=heroList();if(!HL.includes(MS.mkHero))MS.mkHero=HL.includes(MS.onChar)?MS.onChar:HL[0];const h=MS.mkHero,sd=CHARS[h].side,own=t.ab[h]||[];
    body=`<div class="mkheroes">${HL.map(g=>`<div class="mkhp ${CHARS[g].side} ${g===h?'on':''}" data-act="m-mk-h-${g}" title="${CHARS[g].name}" style="background-image:url(&quot;${charPic(g)}&quot;)"></div>`).join('')}</div><div class="mkh ${sd}">${CHARS[h].name} <small>Çevrimiçi maçlarda ${CHARS[h].name} ile hazır olur; maç öncesi seçersin (en fazla 5 yetenek). Maçta kullanınca biter, kullanmazsan sana kalır.</small></div>`+abPool(sd).map(a=>`<div class="sab"><div class="ab ${sd}" style="width:46px;height:46px;flex:none" data-ab="${sd}:${a.key}">${AB_SVG[a.key]}</div><div class="t"><b>${a.name}</b> <span class="o">${a.god?CHARS[a.god].name:(sd==='red'?'Erlik':'Ülgen')} · ${a.kind==='instant'?'Anlık':'Gizli'}</span><div>${a.desc}</div></div>${abKeys(h).includes(a.key)?'<div class="mkown">Kendi yeteneği</div>':buy('ab',a.key,MKT.ab(a),own.includes(a.key),'Hazır')}</div>`).join('')}
   if(tab==='bk')body=heroes.map(sd=>`<div class="mkh ${sd}">${sd==='red'?'Yeraltı':'Gök'} kart arkaları <small>Ortadaki simge, oynadığın tanrıya göre değişir. Çevrimiçi › Profil'den de seçebilirsin.</small></div>`+[null,...BK_M.map(m=>bkKey(m,sd))].map(k=>{const own=!k||t.bk.includes(k),on=backSel(sd)===k;
    return `<div class="mkc ${own?'own':''}">${bkFace(sd,k,null,'mk')}<b>${bkName(k)}</b><span>${k?bkSub(k)+' sezonu':'&nbsp;'}</span>${!own?buy('bk',k,MKT.bk(),false):on?'<div class="mkown">✓ Kullanılıyor</div>':`<button class="btn buy" data-act="m-mk-use-${sd}-${k||0}">Kullan</button>`}</div>`}).join('')).join('');
   const T=(k,l)=>`<button class="${tab===k?'on':''}" data-act="m-mk-tab-${k}">${l}</button>`;
   const A=MS.mkAsk;let ask='';
-  if(A){const nm=A.kind==='ch'?CHARS[A.id].name:A.kind==='gc'?UNQ[GODUQ[A.id]].name:A.kind==='ab'?ABALL.find(z=>z.key===A.id).name:bkName(A.id),ok=t.n>=A.pr;
+  if(A){const nm=A.kind==='ch'?CHARS[A.id].name:A.kind==='gc'?UNQ[GODUQ[A.id]].name:A.kind==='mc'?UNQ[A.id.slice(0,-1)].name+' '+A.id.slice(-1):A.kind==='ab'?ABALL.find(z=>z.key===A.id).name:bkName(A.id),ok=t.n>=A.pr;
    ask=`<div class="spmodal" data-act="m-mk-no"><div class="sppick panelbox" data-act="m-noop"><b style="font-size:1.25em">${nm}</b>${A.kind==='ab'?`<span class="o">${CHARS[MS.mkHero].name} ile 1 çevrimiçi maç · o maçta ${ABALL.find(z=>z.key===A.id).uses} kez kullanılır</span>`:''}<div>Fiyatı ${tmgIc(24)} <b>${A.pr}</b> · Sende ${tmgIc(24)} <b>${t.n}</b></div>${ok?'':`<div class="mkneed">${A.pr-t.n} Tamga daha gerekiyor. Günlük Kısmet'ten her gün Tamga kazanırsın.</div>`}<div class="spr">${ok?'<button class="btn red" data-act="m-mk-ok">Satın al</button>':''}<button class="btn ghost" data-act="m-mk-no">${ok?'Vazgeç':'Tamam'}</button></div></div></div>`}
   return `<div class="scr" style="gap:10px"><div class="shophead">${MKT_SVG.replace('<svg','<svg class="shopico"')}<div><h2 class="gold" style="margin:0">Market</h2><div class="o">${tab==='ab'?'Tamga ile çevrimiçi maçlara güç al':'Tamga ile kalıcı olarak aç'}</div></div><div class="wallet tmgw">${tmgIc(32)} <b>${t.n}</b> Tamga<button class="btn buy" disabled title="Yakında">+ Yakında</button></div></div>
-   <div class="seg">${T('ch','Karakterler')}${T('gc','Tanrı kartları')}${T('ab','Yetenekler')}${T('bk','Kart arkaları')}</div>
-   <div class="mkgrid k-${tab}">${body}</div><div class="vbtns" style="width:240px"><button class="btn ghost" data-act="m-back">Geri</button></div></div>${ask}`},
+   <div class="seg">${T('ch','Karakterler')}${T('gc','Tanrı kartları')}${T('mc','Market kartları')}${T('ab','Yetenekler')}${T('bk','Kart arkaları')}</div>
+   <div class="mkgrid k-${tab}">${body}</div><div class="vbtns" style="width:240px"><button class="btn ghost" data-act="m-back">Geri</button></div></div>${ask}${MS.mkZ&&tab==='mc'?mkZoom():''}`},
  newgame:()=>`<div class="scr"><h2 class="gold">Yeni Oyun</h2>
   <div class="pcards">
    <div class="pcard" data-act="m-1p"><div class="pi">${MI.one}</div><b>Tek Oyuncu</b><span>Bilgisayara karşı oyna ya da Senaryo Modu'nda dokuz kata yolculuğa çık.</span></div>
@@ -4579,8 +4615,8 @@ const MENU={
   const note=sw?`<div class="mdn swp"><div><b>${seen}</b> ${sw.from==='deck'?'yerine koyabileceğin kartlar aşağıda.':'için desteden çıkarabileceğin kartlar sağda.'}</div>${btn('swx','Vazgeç')}</div>`
    :`<div class="mdn ${ok?'ok':''}">${ok?'<div><b>Deste hazır.</b> Kaydedebilirsin.</div>':`<ul>${I.map(i=>`<li ${i[2]?`data-act="m-mdk-${i[2]}"`:''}>${i[1]}</li>`).join('')}</ul>`}</div>`;
   let zoom='';
-  if(U.z){const [w,q]=U.z,e=w==='p'?A[q]:P[q],i=w==='p'?ix[key(e)]:q,lock=i==null,g=e[3]&&UNQ[e[3]].god,c=mdCard(e,'mz');
-   zoom=`<div class="spmodal" data-act="m-mdk-zx"><div class="spw" data-act="m-noop"><div class="spl"><div class="spcard ${lock?'lockd':''}">${cardHTML(c,{size:'hand'})}</div><div class="spx">Kapatmak için boşluğa dokun</div></div><div class="sppick panelbox mdz">${tipHTML(c)}<div class="o">${lock?`${CHARS[g].name} kurtarılınca ya da Market'ten alınca açılır.`:`Destede ${MDK[i]} tane var · en fazla ${mdCap(e)}`}</div>
+  if(U.z){const [w,q]=U.z,e=w==='p'?A[q]:P[q],i=w==='p'?ix[key(e)]:q,lock=i==null,mk=e[3]&&UNQ[e[3]].mk,g=mk?'mc':e[3]&&UNQ[e[3]].god,c=mdCard(e,'mz');
+   zoom=`<div class="spmodal" data-act="m-mdk-zx"><div class="spw" data-act="m-noop"><div class="spl"><div class="spcard ${lock?'lockd':''}">${cardHTML(c,{size:'hand'})}</div><div class="spx">Kapatmak için boşluğa dokun</div></div><div class="sppick panelbox mdz">${tipHTML(c)}<div class="o">${lock?mk?`Market'ten ${mcPrice(e[3],e[1])} Tamga'ya alınca açılır.`:`${CHARS[g].name} kurtarılınca ya da Market'ten alınca açılır.`:`Destede ${MDK[i]} tane var · en fazla ${mdCap(e)}`}</div>
     <div class="spr">${lock?`<button class="btn" data-act="m-mdk-mk-${g}">${tmgIc(24)} Market'te gör</button>`:w==='p'?`<button class="btn" data-act="m-mdk-inc-${i}" ${MDK[i]>=mdCap(e)?'disabled':''}>Ekle</button><button class="btn ghost" data-act="m-mdk-sw-p-${i}" ${MDK[i]>=mdCap(e)?'disabled':''}>Değiştir</button>`:`<button class="btn red" data-act="m-mdk-dec-${i}">Çıkar</button><button class="btn" data-act="m-mdk-sw-d-${i}">Değiştir</button>`}</div></div></div></div>`}
   return `<div class="scr mdscr"><div class="mdl"><div class="mdt"><h2 class="gold">Tüm Kartlar</h2></div>${fil}${note}<div class="mdk pool">${pool||`<div class="ge">${sw?`Bu kartın yerine koyabileceğin başka kart yok: aynı değerdeki öbür kartların türü destede en fazla sayısına ulaşmış.<br>Önce o türden bir kart çıkarırsan seçenekler açılır.`:'Bu süzgeçte kart yok.'}</div>`}</div></div>
    <div class="mdr"><div class="mdp ${sd}"><div class="pp" style="background-image:url(&quot;${charPic(god,true)}&quot;)"></div><div class="pi"><h2 class="gold">${CHARS[god].name}</h2><div class="pt ${tot===rq?'ok':'bad'}"><b>${tot}</b> / ${rq} kart</div>
@@ -4820,6 +4856,9 @@ function menuAct(act){
   if(p.startsWith('use-')){const m=/^use-(red|blue)-(.+)$/.exec(p);if(m)backUse(m[1],m[2]);sfx.flip();return re()}
   if(p.startsWith('ask-')){const m=/^ask-([a-z]+)-(.+)$/.exec(p),kind=m[1],id=m[2];MS.mkAsk={kind,id,pr:kind==='ab'?MKT.ab(ABALL.find(z=>z.key===id)):MKT[kind](id)};sfx.click();return re()}
   if(p==='no'){MS.mkAsk=null;return re()}
+  if(p.startsWith('sd-')){MS.mkSd=p.slice(3);sfx.flip();return re()}
+  if(p.startsWith('z-')){MS.mkZ=p.slice(2);sfx.flip();return re()}if(p==='zx'){MS.mkZ=null;return re()}
+  if(p.startsWith('zv-')){(MS.mkV=MS.mkV||{})[MS.mkZ]=+p.slice(3);sfx.click();return re()}
   if(p==='ok'){const A=MS.mkAsk,t=tmgGet();MS.mkAsk=null;if(!A||t.n<A.pr)return re();
    if(A.kind==='ab'){const h=MS.mkHero,L=t.ab[h]=t.ab[h]||[];if(L.includes(A.id))return re();L.push(A.id)}
    else{const L=t[A.kind];if(L.includes(A.id)||A.kind==='bk'&&!BK_M.includes(bkM(A.id)))return re();L.push(A.id)}
@@ -4860,7 +4899,7 @@ function menuAct(act){
   if(op==='sw'){U.sw={from:ix==='d'?'deck':'pool',i:+iy};U.z=null;U.v=0;U.t=U.s='all';top=true;sfx.flip()}
   if(op==='swx'){U.sw=null;top=true}
   if(op==='do'&&U.sw){const out=U.sw.from==='deck'?U.sw.i:+ix,inn=U.sw.from==='deck'?+ix:U.sw.i;if(mdSwapOk(out,inn)){MDK[out]--;MDK[inn]++;sfx.card()}U.sw=null;top=true}
-  if(op==='mk'){MS.mkTab='gc';MS.mkAsk=null;U.z=null;U.keep=mdkDeck();return showMenu('market')}
+  if(op==='mk'){MS.mkTab=ix==='mc'?'mc':'gc';MS.mkAsk=null;U.z=null;U.keep=mdkDeck();return showMenu('market')}
   if(op==='std')MDK=specToCounts(sd,DECK);if(op==='asym')MDK=specToCounts(sd,MS.mdGod?godDeck(sd,MS.mdGod):DECK_ASYM[sd]);
   if(op==='std'||op==='asym')U.sw=null;
   if(op==='save'&&mdkOk()){const d=P.map((e,i)=>[e[0],e[1],e[2],MDK[i],e[3]]).filter(e=>e[3]>0);if(MS.mdGod){MS.odeck=MS.odeck||{};MS.odeck[MS.mdGod]=d}else MS.mdeck[sd]=d;saveAll();return menuBack()}
@@ -4970,6 +5009,7 @@ function masterPool(side,allow=MDALLOW){const seen={},out=[];
  const add=e=>{const k=e[0]+e[1]+e[2]+(e[4]||'');if(!seen[k]){seen[k]=1;out.push([e[0],e[1],e[2],e[4]||null])}};
  [...DECK,...DECK_ASYM[side]].forEach(add);
  for(const [k,u] of Object.entries(UNQ)) if(CHARS[u.god].side===side&&(!allow||allow.has(u.god))) u.vals.forEach(v=>add([u.type,v,u.sp||null,0,k]));
+ if(allow?allow.mc:MDALLOW&&MDALLOW.mc)for(const [k,u] of Object.entries(MUQ))u.vals.forEach(v=>{if(!allow||mcOwn(k,v))add([u.type,v,null,0,k])});
  const ord={sword:0,shield:1,heal:2,hammer:3};return out.sort((a,b)=>a[1]-b[1]||ord[a[0]]-ord[b[0]]||(a[3]?1:0)-(b[3]?1:0)||String(a[2]).localeCompare(String(b[2]))||String(a[3]).localeCompare(String(b[3])))}
 // standart destede her değerden kaç kart varsa özel destede de o kadar olmalı
 const VREQ0=(()=>{const r={};DECK.forEach(e=>r[e[1]]=(r[e[1]]||0)+e[3]);return r})();
@@ -4987,7 +5027,7 @@ const typesOk=t=>t.shield<=TLIM.shield&&t.heal<=TLIM.heal&&t.hammer<=TLIM.hammer
 const sameE=(x,e)=>x[0]===e[0]&&x[1]===e[1]&&x[2]===e[2]&&(x[4]||null)===(e[3]||null);
 function deckValid(d){if(!d)return false;const c={};for(const e of d){if(e[3]>capOf(e[0],e[1],e[2],e[4]))return false;c[e[1]]=(c[e[1]]||0)+e[3]}
  return Object.keys({...c,...VREQ}).every(v=>(c[v]||0)===(VREQ[v]||0))&&typesOk(deckTypes(d))}
-function masterDeck(side){const d=MS.mdeck&&MS.mdeck[side];return deckValid(d)&&d.every(e=>!e[4]||CHARS[UNQ[e[4]].god].side===side)?d:DECK}
+function masterDeck(side){const d=MS.mdeck&&MS.mdeck[side];return deckValid(d)&&d.every(e=>!e[4]||!UNQ[e[4]].mk&&CHARS[UNQ[e[4]].god].side===side)?d:DECK}
 function masterTotal(side){return masterDeck(side).reduce((a,e)=>a+e[3],0)}
 function specToCounts(side,spec,allow=MDALLOW){return masterPool(side,allow).map(e=>{const f=spec.find(x=>sameE(x,e));return f?Math.min(capOf(e[0],e[1],e[2],e[3]),f[3]):0})}
 const mdkVal=v=>masterPool(MS.mdSide).reduce((a,e,i)=>a+(e[1]===v?MDK[i]:0),0);
@@ -4997,8 +5037,8 @@ const mdkOk=()=>Object.keys(VREQ).every(v=>mdkVal(+v)===VREQ[v])&&masterPool(MS.
 let MDU=null;
 const mdNew=()=>({v:0,t:'all',s:'all',z:null,sw:null,base:JSON.stringify(MDK)});
 const MD_T=[['all','Hepsi'],['sword','Kılıç'],['shield','Kalkan'],['heal','Sağlık'],['hammer','Çekiç']];
-const MD_S=[['all','Hepsi'],['none','Özelliksiz'],['fast','Hızlı'],['pierce','Kalkan delen'],['repeat','Tekrar'],['lethal','Ölümcül'],['plus','Birleşebilir'],['god','Tanrı kartı']];
-const mdSp=e=>e[3]?'god':e[2]||'none';
+const MD_S=[['all','Hepsi'],['none','Özelliksiz'],['fast','Hızlı'],['pierce','Kalkan delen'],['repeat','Tekrar'],['lethal','Ölümcül'],['plus','Birleşebilir'],['god','Tanrı kartı'],['mkt','Market kartı']];
+const mdSp=e=>e[3]?(UNQ[e[3]].mk?'mkt':'god'):e[2]||'none';
 const mdSpS=e=>isSpS([e[0],e[1],e[2],1,e[3]]);
 // destedeki bölümler
 const MD_G=[['ps','Özelliksiz kılıç',e=>e[0]==='sword'&&!mdSpS(e)],['ss','Özellikli kılıç',mdSpS],['sh','Kalkan',e=>e[0]==='shield'],['he','Sağlık',e=>e[0]==='heal'],['ha','Çekiç',e=>e[0]==='hammer']];
@@ -5028,8 +5068,8 @@ function aiMasterDeck(side,diff){if(diff==='legend'||diff==='myth')diff='hard';i
  return DECK.map(e=>[...e]);
 }
 // ---- Çevrimiçi deste: oyuncu kendi tanrısının ve kurtardığı tanrıların kartlarını ekleyebilir ----
-function onAllow(id){const sd=CHARS[id].side,path=sd==='red'?'sky':'under';return new Set([id,...RESCUE[path].filter(g=>CHARS[g].side===sd&&godCardOwn(g))])}
-function onDeck(id){const d=MS.odeck&&MS.odeck[id],A=onAllow(id),sd=CHARS[id].side;return d&&deckValidRef(d,godDeck(sd,id))&&d.every(e=>!e[4]||(UNQ[e[4]]&&A.has(UNQ[e[4]].god)&&CHARS[UNQ[e[4]].god].side===sd))?d:null}
+function onAllow(id){const sd=CHARS[id].side,path=sd==='red'?'sky':'under',S=new Set([id,...RESCUE[path].filter(g=>CHARS[g].side===sd&&godCardOwn(g))]);S.mc=true;return S}
+function onDeck(id){const d=MS.odeck&&MS.odeck[id],A=onAllow(id),sd=CHARS[id].side;return d&&deckValidRef(d,godDeck(sd,id))&&d.every(e=>!e[4]||(UNQ[e[4]]&&(UNQ[e[4]].mk?mcOwn(e[4],e[1]):A.has(UNQ[e[4]].god)&&CHARS[UNQ[e[4]].god].side===sd)))?d:null}
 // rakip: yalnızca kendisinin ve sıralamada (foeOrder) altındaki tanrıların kartları; her değerde 0–2 kart değiştirir
 function aiOnlineDeck(side,id){const L=foeOrder(side),ix=L.indexOf(id);if(ix<0)return null;const A=new Set(L.slice(0,ix+1).filter(g=>!CHARS[g].master));const s0=REFD;setRef(godDeck(side,id));try{
  const P=masterPool(side,A),C=specToCounts(side,godDeck(side,id),A);
@@ -7009,12 +7049,65 @@ function abFx(p,key){const F=ABFX[key];if(FAST||!F||OPT.vfx===false)return;const
    put(x,X,Y,s,rot,al,sc)}
   if(mv==='sok'||mv==='at')for(let i=0;i<3;i++){const q=cl(t,(mv==='at'?.46:.20)+i*.09,(mv==='at'?.86:.70)+i*.09);if(q>0&&q<1){x.save();x.globalCompositeOperation='lighter';x.translate(zx,zy);x.scale(1,.34);x.globalAlpha=(1-q)*.9;x.lineWidth=16*(1-q)+2;x.strokeStyle=i%2?c2:c1;x.beginPath();x.arc(0,0,60+ez(q)*Z.w*.42,0,7);x.stroke();x.restore()}}
  })}
-/* ---- eğilen, parlayan tanrı kartı ---- */
+/* ---- Market kartlarında derinlik: eşya önde sabit, arka plan canlı, kart eğilince katmanlar kayar (tek WebGL tuvali bütün kartlara çizer) ---- */
+const PK_FS=`precision highp float;varying vec2 u;uniform sampler2D O,B,M;uniform vec2 D;uniform float T,K,S,Z;
+float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1.,0.)),f.x),mix(h(i+vec2(0.,1.)),h(i+vec2(1.)),f.x),f.y);}
+float fb(vec2 p){return n(p)*.55+n(p*2.1+7.)*.28+n(p*4.3+3.)*.17;}
+float toz(vec2 p,float s,vec2 v,float r){p=p*s+v*T;vec2 i=floor(p),f=fract(p)-.5;float a=h(i);f-=vec2(h(i+3.1),h(i+9.7))*.7-.35;return smoothstep(r,0.,length(f))*step(.62,a)*(.5+.5*sin(T*(1.5+3.*a)+a*40.));}
+float yag(vec2 p,float s){p.x+=p.y*.22;p*=vec2(s,s*.16);p.y-=T*2.2;vec2 i=floor(p);p.y+=h(vec2(i.x,1.))*5.;i=floor(p);vec2 f=fract(p);return smoothstep(.10,0.,abs(f.x-.5))*smoothstep(0.,.5,f.y)*smoothstep(1.,.7,f.y)*step(.72,h(i));}
+float sim(vec2 p,float t,float x0){float y=p.y,x=x0+(fb(vec2(y*5.,t))-.5)*.42+(n(vec2(y*22.,t*3.))-.5)*.05;float d=abs(p.x-x);return .0035/(d+.004)+.02/(d*6.+.12)*.25;}
+vec3 zem(vec2 p){return texture2D(B,clamp(p,.01,.99)).rgb;}
+void main(){vec2 p=u;vec2 q=vec2(p.x,p.y*1.5);
+ vec2 bp=(p-.5)*.93+.5-D*vec2(.040,.028);
+ vec2 fl=vec2(fb(q*3.+vec2(T*.16,0.)),fb(q*3.+vec2(5.,-T*.14)))-.5;
+ vec3 C=S>.5?vec3(.35,.75,1.):vec3(1.,.34,.14);vec3 b;
+ if(K<.5){ // Kün-Ay: solda güneş ışınları, sağda yıldızlar
+  b=zem(bp+fl*vec2(.018,.022));vec2 g=q-D*vec2(.03,.02)-vec2(.44,.55);float a=atan(g.y,g.x),d=length(g);float r=smoothstep(.45,.9,n(vec2(a*4.+T*.18,1.))*.6+n(vec2(a*9.-T*.25,4.))*.4);
+  float L=smoothstep(.56,.40,p.x);b+=mix(vec3(1.,.35,.08),vec3(1.,.82,.45),S)*L*(r*.42*exp(-d*1.5)+.22*exp(-d*3.)*(1.+.25*sin(T*2.)));b+=vec3(.85,.92,1.)*(1.-L)*(toz(bp,17.,vec2(.05,.03),.16)+toz(bp+.3,29.,vec2(.03,0.),.2)*.7);
+  b+=vec3(1.,.5,.12)*L*toz(q,15.,vec2(-.2,-1.5),.13)*.9;}
+ else if(K<1.5){ // Kurt: soluk alan kurt, parlayan gözler, kar / kor
+  float br=1.+.012*sin(T*1.5);b=zem((bp-vec2(.5,.5))/br+.5+fl*.010*smoothstep(.5,.9,p.y));float ey=exp(-90.*dot(vec2(abs(bp.x-.5)-.095,(bp.y-.49)*1.5),vec2(abs(bp.x-.5)-.095,(bp.y-.49)*1.5)));b*=1.+ey*(.5+.6*sin(T*2.3));b+=C*ey*.16*(1.+sin(T*2.3));
+  b+=(S>.5?vec3(.9,.97,1.):C)*(toz(q,13.,vec2(.25,S>.5?1.:-1.2),.14)+toz(q+4.,22.,vec2(-.2,S>.5?1.5:-1.6),.17)*.7);b+=C*.10*fb(q*3.+vec2(T*.3,-T*.2))*smoothstep(.3,1.,p.y);}
+ else if(K<2.5){ // Yada: akan bulut, yağmur, şimşek
+  b=zem(bp+fl*vec2(.055,.032)+vec2(sin(T*.25)*.012,0.));float c=floor(T*.72),e=fract(T*.72),k=h(vec2(c,3.)),f=k>.35?exp(-e*7.)*(.65+.35*step(.5,fract(e*13.))):0.;b*=1.+f*1.1;b+=C*f*.9*sim(q,c*3.7,.18+.66*h(vec2(c,8.)));b+=mix(vec3(1.,.72,.66),vec3(.8,.92,1.),S)*(yag(q,22.)*.30+yag(q+2.3,34.)*.18);}
+ else if(K<3.5){ // Ayna: dönen ışık hüzmeleri, uçuşan kırıklar
+  b=zem(bp+fl*.014);vec2 g=q-vec2(.5,.72)-D*.02;float a=atan(g.y,g.x);b+=C*smoothstep(.62,.95,n(vec2(a*3.+T*.22,2.))*.6+n(vec2(a*7.-T*.3,6.))*.4)*.55*exp(-length(g)*.7);b+=mix(vec3(1.,.7,.6),vec3(.9,.98,1.),S)*(toz(q,11.,vec2(.16,-.22),.12)*1.2+toz(q+7.,19.,vec2(-.12,-.3),.13));}
+ else if(K<4.5){ // Bengü: damar gibi atan ışık, yükselen taş tozu
+  b=zem(bp+fl*vec2(.03,.02));float d=length((q-vec2(.5,.72))*vec2(1.,.8));b+=C*(.22+.20*sin(T*1.8))*exp(-pow((d-.40)*5.,2.))*(.4+fb(q*4.-T*.3));b+=C*smoothstep(.5,.95,fb(vec2(q.x*3.+T*.12,q.y*1.2-T*.05)))*.25*smoothstep(.75,.1,p.y);b+=mix(vec3(1.,.55,.25),vec3(.7,.95,1.),S)*toz(q,14.,vec2(.05,.9),.14);}
+ else{b=zem(bp+fl*.03);float d=length(q-vec2(.5,.74));b+=C*(.16+.12*sin(T*2.))*exp(-d*3.)*(.5+fb(q*4.-vec2(0.,T*.5)));b+=mix(vec3(1.,.6,.25),vec3(.8,.98,1.),S)*(toz(q,13.,vec2(.1,.8),.13)*1.3+toz(q+3.,23.,vec2(-.1,1.1),.15));}
+ vec4 m=texture2D(M,u);vec2 i=D*vec2(.020,.015),e=u+i+vec2(0.,sin(T*1.3)*.0035);float it=texture2D(M,e).r;
+ float sh=0.;for(int k=0;k<4;k++){float a=float(k)*1.57;sh+=texture2D(M,e+vec2(.022,-.018)+D*.022+vec2(cos(a),sin(a))*.011).r;}sh*=.25;
+ vec3 F=texture2D(O,u).rgb;b*=1.-.35*smoothstep(0.,1.,texture2D(M,u+vec2(.012,-.012)).g);
+ vec3 c=mix(b,F,m.g*(1.-m.r));c*=1.-.60*sh*(1.-it);
+ vec2 px=vec2(1.6/400.,1.6/600.);vec3 I=texture2D(O,e).rgb;vec3 w=vec3(.33);float gx=dot(texture2D(O,e+vec2(px.x,0.)).rgb-texture2D(O,e-vec2(px.x,0.)).rgb,w),gy=dot(texture2D(O,e+vec2(0.,px.y)).rgb-texture2D(O,e-vec2(0.,px.y)).rgb,w);
+ vec3 N=normalize(vec3(-gx*2.2,gy*2.2,1.)),L=normalize(vec3(D.x*1.1+.25*sin(T*.7),-D.y*1.1+.55,.85));float sp=pow(max(dot(N,normalize(L+vec3(0.,0.,1.))),0.),26.);
+ float bnt=exp(-pow((e.x+e.y*.45-.72-D.x*.75-sin(T*.55)*.75)*9.,2.));I=I*(1.+.10*D.x*(e.x-.5)*4.)+vec3(1.,.95,.85)*(sp*.16+bnt*.26*(.25+dot(I,w)));
+ c=mix(c,I,it);c+=vec3(1.,.9,.7)*bnt*.10*m.g*(1.-it);gl_FragColor=vec4(c,1.);}`;
+let PKE=null,PKR=0;const PKI={kunay:0,kurt:1,yada:2,ayna:3,bengu:4,turna:5};
+function pkHTML(k){if(FAST||!OPT.bgAnim)return'';pkGo();return `<canvas class="pk" data-pk="${k}"></canvas>`}
+function pkInit(){if(PKE!==null)return PKE;PKE=false;try{const c=document.createElement('canvas');c.width=240;c.height=360;const g=c.getContext('webgl',{alpha:false,antialias:false,depth:false,preserveDrawingBuffer:true});if(!g)return PKE;const p=g.createProgram();
+  for(const [t,s] of [[g.VERTEX_SHADER,'attribute vec2 a;varying vec2 u;void main(){u=vec2(a.x*.5+.5,.5-a.y*.5);gl_Position=vec4(a,0.,1.);}'],[g.FRAGMENT_SHADER,PK_FS]]){const h=g.createShader(t);g.shaderSource(h,s);g.compileShader(h);if(!g.getShaderParameter(h,g.COMPILE_STATUS)){console.warn('pk',g.getShaderInfoLog(h));return PKE}g.attachShader(p,h)}
+  g.linkProgram(p);if(!g.getProgramParameter(p,g.LINK_STATUS))return PKE;g.useProgram(p);g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);const a=g.getAttribLocation(p,'a');g.enableVertexAttribArray(a);g.vertexAttribPointer(a,2,g.FLOAT,false,0,0);
+  const L={};for(const k of 'OBMDTKSZ')L[k]=g.getUniformLocation(p,k);g.uniform1i(L.O,0);g.uniform1i(L.B,1);g.uniform1i(L.M,2);c.addEventListener('webglcontextlost',()=>{PKE=false;document.querySelectorAll('canvas.pk').forEach(e=>e.classList.remove('on'))});PKE={c,g,L,X:{},gap:MOBIL?48:33}}catch(e){PKE=false}return PKE}
+// üç doku: kartın kendisi, eşyasız arka plan, maske (kırmızı=eşya, yeşil=çerçeve)
+function pkTex(k){const E=PKE,g=E.g;if(E.X[k])return E.X[k].n===3?E.X[k]:null;const s=E.X[k]={n:0,t:[]};['uq_'+k,'pk_'+k+'_bg','pk_'+k+'_mk'].forEach((n,i)=>{const im=new Image();im.onload=()=>{if(PKE!==E)return;const t=s.t[i]=g.createTexture();g.activeTexture(g.TEXTURE0+i);g.bindTexture(g.TEXTURE_2D,t);try{g.texImage2D(g.TEXTURE_2D,0,g.RGB,g.RGB,g.UNSIGNED_BYTE,im)}catch(e){PKE=false;return}for(const [a,b] of [[g.TEXTURE_MIN_FILTER,g.LINEAR],[g.TEXTURE_MAG_FILTER,g.LINEAR],[g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE],[g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE]])g.texParameteri(g.TEXTURE_2D,a,b);s.n++};im.src=ART[n]});return null}
+function pkGo(){if(PKR||FAST)return;PKR=1;let last=0,L=[],tq=0,bos=0;
+ const f=now=>{if(!OPT.bgAnim){PKR=0;document.querySelectorAll('canvas.pk').forEach(e=>e.remove());return}requestAnimationFrame(f);const E=pkInit();if(!E||document.hidden||now-last<E.gap-4)return;const dt=now-last;last=now;
+  if(now>tq){tq=now+300;L=[...document.querySelectorAll('canvas.pk')].filter(e=>{const r=e.getBoundingClientRect();e._w=r.width;return r.width>8&&r.bottom>0&&r.top<innerHeight&&r.right>0&&r.left<innerWidth}).sort((a,b)=>b._w-a._w).slice(0,MOBIL?9:14)}
+  if(L.length)E.gap=Math.max(MOBIL?48:33,Math.min(90,dt>E.gap*1.7?E.gap*1.12:E.gap*.985));const g=E.g,T=(now/1000)%997;
+  for(const e of L){if(!e.isConnected)continue;const X=pkTex(e.dataset.pk);if(!X)continue;const big=e._w*(devicePixelRatio||1)>190,w=big?Math.min(480,Math.round(e._w*(devicePixelRatio||1)/40)*40):200,h=w*1.5;if(e.width!==w){e.width=w;e.height=h}if(E.c.width<w){E.c.width=w;E.c.height=h}
+   const ci=e.parentElement,k=e.dataset.pk.split('_'),m=ci._tl,tx=m?m[0]:Math.sin(T*.9+e._w)*(big?.55:.3),ty=m?m[1]:Math.cos(T*.7)*(big?.4:.2);const v=e._v=e._v||[0,0];v[0]+=(tx-v[0])*.2;v[1]+=(ty-v[1])*.2;
+   for(let i=0;i<3;i++){g.activeTexture(g.TEXTURE0+i);g.bindTexture(g.TEXTURE_2D,X.t[i])}g.viewport(0,0,w,h);g.uniform2f(E.L.D,v[0],v[1]);g.uniform1f(E.L.T,T);g.uniform1f(E.L.K,PKI[k[0]]);g.uniform1f(E.L.S,k[1]==='blue'?1:0);g.drawArrays(g.TRIANGLES,0,3);
+   const q=e.getContext('2d');q.drawImage(E.c,0,E.c.height-h,w,h,0,0,w,h);if(!e._on){e._on=1;e.classList.add('on')}}};
+ requestAnimationFrame(f)}
+
+/* ---- eğilen, parlayan kart ---- */
 const TILTZ='#cmod,#shz,.spmodal,#dzm';
 function tiltSet(ci,e){const r=ci.parentElement.getBoundingClientRect(),X=Math.max(-1,Math.min(1,(e.clientX-r.left)/r.width*2-1)),Y=Math.max(-1,Math.min(1,(e.clientY-r.top)/r.height*2-1));
- ci.classList.add('tman');ci.style.transform=`perspective(520px) rotateY(${(X*22).toFixed(1)}deg) rotateX(${(-Y*16).toFixed(1)}deg)`;ci.style.setProperty('--fx',(50-X*45).toFixed(0)+'%')}
-let TILTC=null;const tiltOff=()=>{if(TILTC){TILTC.classList.remove('tman');TILTC.style.transform='';TILTC=null}};
-document.addEventListener('pointermove',e=>{if(!e.target.closest)return;const z=e.target.closest(TILTZ);let c=z?z.querySelector('.card.uq'):MOBIL?null:e.target.closest('#stage .card.uq');
+ ci._tl=[X,Y];ci.classList.add('tman');ci.style.transform=`perspective(520px) rotateY(${(X*22).toFixed(1)}deg) rotateX(${(-Y*16).toFixed(1)}deg)`;ci.style.setProperty('--fx',(50-X*45).toFixed(0)+'%')}
+let TILTC=null;const tiltOff=()=>{if(TILTC){TILTC._tl=null;TILTC.classList.remove('tman');TILTC.style.transform='';TILTC=null}};
+document.addEventListener('pointermove',e=>{if(!e.target.closest)return;const z=e.target.closest(TILTZ);let c=z?(e.target.closest('.card')||z.querySelector('.card')):MOBIL?null:e.target.closest('#stage .card.uq');
  if(!c||DRAG&&DRAG.on){tiltOff();return}const ci=c.querySelector('.ci');if(!ci)return;if(TILTC!==ci){tiltOff();TILTC=ci}tiltSet(ci,e)},{passive:true});
 document.addEventListener('pointerup',()=>{if(MOBIL)tiltOff()},{passive:true});
 function foilShow(){const L=[...document.querySelectorAll('#rtop .playzone .card.uq,#rbot .playzone .card.uq')];
