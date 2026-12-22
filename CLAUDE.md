@@ -79,6 +79,10 @@ python3 build.py --apk      # Erlik vs Ulgen.apk  (Java + Android SDK /opt/asdk)
 - **3B parçalar**: `kutuphane/boyut.js` (build.py `/*BOYUT*/` olarak gömer), `b3Ok()` ile yüklenir → `B3` (`yetenek, kilic, kur, sifa, cekic, kalkan` (kırılma)`, kupa, sandik, vitrin, harita`; kart efektleri `flySword` ve `kartFx`). FAST'ta, `OPT.vfx===false`
   iken ya da WebGL yoksa `false` döner ve eski düz efektler çalışır. Yeni yetenek eklenince `boyut.js` içindeki `TB`/`Y3` tablosuna da satır eklenir. three paketi `kutuphane/three_giris.js` ile esbuild'den çıkar (0.170);
   yeni bir three sınıfı gerekirse oraya eklenip yeniden paketlenir.
+- **Kart nesneleri**: `kutuphane/kartlar.js` (boyut.js içine `/*KARTLAR*/`), kartın kendi resminden kesilen 3B parça. Dış hatlar `kutuphane/kontur.json` (anahtar = resim adı), kart başına efekt `ET`, arka katman `AR` + `art/kat_*.jpg`,
+  halka harfleri `art/gokturk.webp`. Resim anahtarı tek yerden: `kartAd(c)`. Dış hattı olmayan yeni kart eski düz nesneyle oynar. (+) birleşmesi `zincirle`. Saydam tuvalde toplamalı karışım için `ADD` kullanılır (AdditiveBlending siyah kare bırakır).
+- **Çağ dünyaları**: `kutuphane/caglar.js` (`/*CAGLAR*/`), `B3.cag(tuval,çağ)`; template'te `cagBuild/cagGo/cagKapat`. `G.cfg.age` doluysa savaş alanının yerine geçer; 3B yoksa `art/cag_<çağ>.jpg` görünür (Çağlar Seferi kartlarında da bu resim).
+- **Gün olayı simgeleri**: `evIc(e)`; `art/olay_<anahtar>.webp` konunca kendiliğinden kullanılır, yoksa yıldız.
 - **Maç tekrarı**: `render()` her tahta değişiminde `recFrame()` ile kare saklar (`G.rec`, kayda yazılmaz); `rpRun` bunları `update` kaydırmasıyla, efektsiz oynatır. `RP` doluyken efekt çağıran yeni kod çalışmamalı.
 - **Ödül sandıkları**: günün ilk 3 dereceli galibiyeti (`tmg.sd`), oranlar `SND_*`, ödül `sandikIci` anında verilir, `sandikAc` yalnız gösterir. Ekonomi denemesi `node araclar/ekonomi/osim.js`
   (oranlar orada `oran.js` içinde ayrı durur; değişirse ikisi birlikte değişir). Karakter parçası: `tmg.pr`, 4 parça = karakter.
