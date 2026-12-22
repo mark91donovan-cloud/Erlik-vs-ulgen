@@ -68,10 +68,14 @@ python3 build.py --apk      # Erlik vs Ulgen.apk  (Java + Android SDK /opt/asdk)
   `RANK_DIFF` (dereceli lig başına zorluk dağılımı).
 - Oyunda "tur" yerine **"gün"** denir (seslendirmeler "tur" der, bu kabul edildi).
 - **Tamga** (premium para, `evu_tamga`: `tmgGet/tmgAdd`): Günlük Kısmet'ten gelir, Market'te (`MENU.market`, fiyatlar `MKT`) harcanır.
-  Gerçek parayla satış henüz yok (sunucu ve ödeme gerekir). Kart arkası eklemek: `art/arka_<ad>.jpg` + istenirse `BACKN` adı; Market'te kendiliğinden görünür.
+  Gerçek parayla satış henüz yok (sunucu ve ödeme gerekir). Market yetenekleri yalnız **çevrimiçi** maçta, alındığı karakterle 1 kullanımlık (`oxApply`, `abSpend`).
+- **Kart arkaları**: `art/arka_<ay|platin|elmas|efsanevi>_<red|blue>.jpg` (400×600), adlar `BKN`, simge boyu `BKSZ`; standart `red_back`/`blue_back`.
+  Sezon bitince ayın arkası verilir (o tarafla ≥1 çevrimiçi galibiyet, `R.bw`, `seasonCheck`); derece arkaları yalnız sezon ödülü, satılmaz.
+  Seçim Çevrimiçi › Profil'de, taraf başına ayrı (`backSel(side)`). Botlarınki `aiProf(...).bk`.
+- Yarmak ödülleri (kahramanın senaryo kesesine): Ak Kayın `twPay/twPot` (yalnız "Tırmanışı bırak" ile), Boy Savaşı `CUP_PAY`.
 - Çevrimiçi deste ekranı: `MENU.mdeck`, durum `MDU`, hata açıklamaları `mdIssues()`, değiştirme kuralı `mdSwapOk()`.
 - Ak Kayın 3B ağaç: `tw3Start` (three.js `kutuphane/three.min.js`, build.py gömer); WebGL yoksa eski düz görünüm. Orada "kat" değil **"dal"** denir.
-- Beklenen sesler: `voice/ses_kese.mp3` (ödül), `mobil_apk/res/raw/bildirim.mp3` (bildirim). Dosya yoksa yedek ses çalar.
+- Sesler: `voice/ses_kese.mp3` (ödül), `mobil_apk/res/raw/bildirim.mp3` (bildirim).
 - Hata bildirim formu Web3Forms'a gider (anahtar template'te `BUG_KEY`).
 
 ## Bekleyen işler
