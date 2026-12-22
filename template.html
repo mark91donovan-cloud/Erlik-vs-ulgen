@@ -1120,7 +1120,7 @@ html,body,*{-webkit-tap-highlight-color:transparent}
 .card.pickable{box-shadow:0 0 0 3px #ffd56a,0 0 20px rgba(255,213,106,.8);animation:pickPulse 1.2s infinite}.card.dim{opacity:.35}
 @keyframes pickPulse{50%{box-shadow:0 0 0 3px #ffd56a,0 0 34px rgba(255,213,106,1)}}
 .whispop{position:absolute;inset:0;z-index:2400;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;background:radial-gradient(ellipse at 50% 50%,rgba(60,20,80,.75),rgba(0,0,0,.8));animation:rfIn .3s}
-.whispop .wh{font-size:24px;color:#e8d0ff}.whispop .wcs{display:flex;gap:40px}
+.whispop .wh{font-size:24px;color:#e8d0ff;margin-bottom:62px}.whispop .wcs{display:flex;gap:40px}
 .whispop .wc{transform:scale(1.7);margin:0 50px;opacity:0;animation:whIn .55s cubic-bezier(.2,1.4,.4,1) forwards}
 .whispop .wc .card{box-shadow:0 0 0 2px #b07ad0,0 0 30px rgba(176,122,208,.9)}
 .whispop .btn{width:200px;margin-top:70px}
@@ -1743,7 +1743,7 @@ lv-f::after{mix-blend-mode:screen;background-image:linear-gradient(112deg,transp
 .sng{display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:left;margin:12px 0}.snr{display:flex;gap:14px;align-items:center;padding:10px 14px;border:2px solid var(--g);border-radius:12px;background:rgba(0,0,0,.35)}.snr img{width:110px;flex:none}.snr b{display:block;font-size:1.15em;color:var(--g)}.snr em{font-style:normal;color:#fff}.snr span{display:block;font-size:.92em;line-height:1.35}
 .mk3{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}.mk3c{width:520px;height:520px;cursor:grab;display:flex;align-items:center;justify-content:center}.mk3c canvas{width:100%;height:100%}.mk3c img{height:90%;border-radius:14px}.mk3>b{font-size:34px;color:#ffe7a0}.mk3>span{font-size:20px}.mk3>em{font-style:normal;font-size:18px;opacity:.65}.mk3 .btn{width:220px;margin-top:8px}.mob .mk3>em{font-size:24px}.k-bk .bkf,.wallet.tmgw svg{cursor:pointer}
 /* kart açılırken havada kalınlığıyla döner */
-.card .ci.flp{overflow:visible;transform-style:preserve-3d;backface-visibility:visible;animation:none}.ci.flp>*{backface-visibility:hidden}.ci.flp>img,.ci.flp>.fe,.ci.flp>.fg,.ci.flp>canvas{border-radius:8px}.ci.flp>.fe{backface-visibility:visible;position:absolute;inset:0;background:linear-gradient(#ffe39a,#a8701c)}.ci.flp>.fb{position:absolute;inset:0;width:100%;height:100%;transform:translateZ(-6px) rotateY(180deg)}.ci.flp>.fg{position:absolute;inset:0;transform:translateZ(.6px);background:linear-gradient(105deg,transparent 38%,rgba(255,250,225,.85) 50%,transparent 62%) no-repeat;background-size:260% 100%}
+.card .ci.flp{overflow:visible;transform-style:preserve-3d;backface-visibility:visible;animation:none}.card .ci.flp:after,.card .ci.flp lv-f{display:none}.ci.flp>*{backface-visibility:hidden}.ci.flp>img,.ci.flp>.fe,.ci.flp>.fg,.ci.flp>canvas{border-radius:8px}.ci.flp>.fe{backface-visibility:visible;position:absolute;inset:0;background:linear-gradient(#ffe39a,#a8701c)}.ci.flp>.fb{position:absolute;inset:0;width:100%;height:100%;transform:translateZ(-6px) rotateY(180deg)}.ci.flp>.fg{position:absolute;inset:0;transform:translateZ(.6px);background:linear-gradient(105deg,transparent 38%,rgba(255,250,225,.85) 50%,transparent 62%) no-repeat;background-size:260% 100%}
 .pk{position:absolute;inset:0;width:100%;height:100%;border-radius:inherit;opacity:0;pointer-events:none}.pk.on{opacity:1}
 .pk.on~lv-f::before{opacity:.13!important}.pk.on~lv-f::after{opacity:.28}lv-f.pl::before{opacity:0}.ci.fsh lv-f.pl{display:none}.ci lv-f.pl::after{animation:none!important;opacity:0}.ci.tman lv-f.pl::after{opacity:.8}
 .ci.fsh lv-f::before,.ci.fsh lv-f::after{animation:fxsw .95s ease-in-out}@keyframes fxsw{from{background-position:100% 0}to{background-position:0 0}}
@@ -2201,7 +2201,7 @@ const ICON={
  hammer:'<svg class="ti" viewBox="0 0 24 24"><path d="M3 6l6-4 4 4-2 2 9 9-3 3-9-9-2 2-4-4z"/></svg>'};
 
 /* ---------------- ses ---------------- */
-const VERSION='1.16.0-beta';
+const VERSION='1.16.1-beta';
 const OPT_DEF={music:.3,sfx:.8,speed:'normal',bgAnim:true,hand:'row',fsStart:true,talk:true,voice:.9,fit:'contain',tab:'genel',defDiff:'ask',defEv:'ask',evFix:null,confirmPlay:false,autoDef:'ask',vol:1,vfx:true,fsz:'normal',logShow:true,shake:true,vib:true,graph:true,subs:true,lang:'tr'};
 let OPT=Object.assign(JSON.parse(JSON.stringify(OPT_DEF)),(()=>{try{return JSON.parse(localStorage.getItem('evu_opt')||'{}')}catch(e){return{}}})());
 if(OPT.defDiff==='easy')OPT.defDiff='normal';
@@ -2585,7 +2585,7 @@ document.addEventListener('click',e=>{
   if(act==='rs-no'){resetBack();return}
   if(act==='welcome-tut'){$('#welcome').classList.add('hidden');startGame('tut');return}
   if(act==='welcome-skip'){$('#welcome').classList.add('hidden');setTutDone();return}
-  if(act==='menu'){sfx.click();if(RUNNING&&G&&!TUT&&$('#end').classList.contains('hidden')){showExit();return}toMenu();return}
+  if(act==='menu'){if(RP)return rpClose();sfx.click();if(RUNNING&&G&&!TUT&&$('#end').classList.contains('hidden')){showExit();return}toMenu();return}
   if(act==='again'||act==='e-menu'){sfx.click();toMenu();return}
   if(act==='e-replay'){sfx.click();startGame(LASTCFG);return}
   if(act==='e-rematch'){rematchAsk();return}
@@ -3159,8 +3159,10 @@ async function startEvent(e){
  G.ev=e;if(!FAST&&CAG&&(!OPT.bgAnim||CAG.still))cagGo();
  log(`🌀 Gün olayı: <b>${e.name}</b> — ${e.desc}`);
  if(e.now==='rain') for(const p of G.players){const b=p.hp;p.hp=Math.min(p.maxHp,p.hp+3);G.st.healed[p.idx]+=p.hp-b}
- if(e.now==='albasti'){G.whisp=[];for(const p of G.players){const H=shuffle([...p.hand]).slice(0,2);G.whisp.push(...H.map(c=>c.id));if(H.length)log(`👁 Albastı fısıldıyor: ${pname(p)} elindeki ${H.map(c=>cdesc(c)).join(' ve ')} rakibe göründü.`)}
-  if(!FAST&&G.mode!=='hot'&&G.players.some(x=>x.ctrl==='human'))await whisperShow(other(G.players[G.me]))}
+ // Albastı: önce olay duyurulur, kartlar ondan sonra görünür
+ const albasti=async()=>{G.whisp=[];for(const p of G.players){const H=shuffle([...p.hand]).slice(0,2);G.whisp.push(...H.map(c=>c.id));if(H.length)log(`👁 Albastı fısıldıyor: ${pname(p)} elindeki ${H.map(c=>cdesc(c)).join(' ve ')} rakibe göründü.`)}
+  if(!FAST&&G.mode!=='hot'&&G.players.some(x=>x.ctrl==='human'))await whisperShow(other(G.players[G.me]))};
+ if(FAST&&e.now==='albasti')await albasti();
  if(e.now==='quake') for(const p of G.players){const t=topSword(p);if(t){p.shield.swords.pop();sendAway(t,true)}}
  if(FAST) return;
  setPanel('Gün Olayı',`<b>${e.name}</b>: ${e.desc}`);
@@ -3169,7 +3171,7 @@ async function startEvent(e){
  const bx=$('#banner .bx');bx.animate([{transform:'scale(.6)',opacity:0},{transform:'scale(1.05)',opacity:1,offset:.6},{transform:'scale(1)',opacity:1}],{duration:450,easing:'ease-out'});
  await sleep(1800);
  await bx.animate([{opacity:1},{opacity:0}],{duration:300,fill:'forwards'}).finished.catch(()=>{});
- $('#banner').innerHTML='';await update(300);
+ $('#banner').innerHTML='';if(e.now==='albasti')await albasti();await update(300);
 }
 /* ---- insan ---- */
 // öğretici izin denetimi: izin yoksa false döner ve uyarır
@@ -3652,7 +3654,7 @@ async function abConfirm(p,a){if(p.ctrl!=='human'||FAST)return true;
 async function chooseHand(p,cards,title,msg,aiPick){if(!cards.length)return null;if(p.ctrl!=='human'||FAST)return aiPick(cards);
  const prev=UI;UI={mode:'pickhand',ids:cards.map(c=>c.id),player:p};setPanel(title,msg);render();
  try{while(true){const r=await waitAct();if(r.cid&&UI.ids.includes(r.cid))return cards.find(c=>c.id===r.cid)}}finally{UI=prev.mode==='play'?prev:{};UI=prev;render()}}
-async function whisperShow(opp){const ids=(G.whisp||[]).filter(id=>opp.hand.some(c=>c.id===id));if(!ids.length)return;
+async function whisperShow(opp){const ids=(G.whisp||[]).filter(id=>opp.hand.some(c=>c.id===id));if(!ids.length)return;if(PHFX){PHFX.remove();PHFX=null} // büyük başlık kartların ardında kalmasın
  const cs=ids.map(id=>opp.hand.find(c=>c.id===id));const d=document.createElement('div');d.className='whispop';
  d.innerHTML=`<div class="wh">Albastı fısıldıyor: <b>${opp.name}</b> elinde bunları tutuyor</div><div class="wcs">${cs.map((c,i)=>`<div class="wc" style="animation-delay:${i*.18}s">${cardHTML(c,{face:true})}</div>`).join('')}</div><button class="btn" data-act="whisp-ok">Tamam</button>`;
  $('#stage').appendChild(d);
@@ -4490,7 +4492,7 @@ let CUR_SCR='',BIT_LAST=null;
 function syncVer(){const sp=$('#splash');const onMain=!$('#menu').classList.contains('hidden')&&CUR_SCR==='main'&&(!sp||sp.classList.contains('out'));$('#ver').style.display=onMain?'':'none'}
 function menuBack(){MSTACK.pop();const s=MSTACK[MSTACK.length-1]||'main';MSTACK.pop();showMenu(s);sfx.click()}
 function hideMenus(){['#menu','#end','#pass','#rules','#welcome'].forEach(x=>$(x).classList.add('hidden'));stopEmbers();syncVer();if(TW3)tw3Stop()}
-function toMenu(scr='main'){talkClear();{const e=$('#clocks');if(e)e.remove()}
+function toMenu(scr='main'){if(RP)rpClose();talkClear();{const e=$('#clocks');if(e)e.remove()}
  MAINANIM=true;
  if(RUNNING){ABORT=true;wake()}
  TUT=null;coachOff();hideTip();$('#banner').innerHTML='';$('#banner').style.top='';stopBoardFx();
@@ -6169,7 +6171,8 @@ function kismetAuto(){if(!PROFS||!tutDone())return;const st=kState();if(st.done)
 /* ================= YENİ SÜRÜM PENCERESİ VE DEĞİŞİKLİK GÜNLÜĞÜ ================= */
 // En yeni sürüm en üstte. Her güncellemede buraya yeni sürümün maddeleri eklenir; oyun açılışta bu sürümün maddelerini bir kez gösterir.
 const CHANGELOG=[
- ['1.16.0-beta',['Yedi yeni üç boyutlu dünya geldi. Gök: karlı dağlar, ırmak ve koşan atlar. Yeraltı: lav nehri ve püsküren yanardağ. Tengri\'nin Günü, Yalın Kılıç, Kurultay, Ak Kayın ve Boy Savaşı da artık kendi dünyasında oynanıyor.','Senaryoda göğün bütün katları dağlarda ve ovada, yeraltının bütün katları lavların arasında geçiyor. Standart ve asimetrik maçlarda bu iki dünyadan biri rastgele geliyor.','Bütün dünyalarda gün dönüyor: şafak, öğle, akşam ve gece. Işık, gökyüzü ve gölgeler buna göre değişiyor.','Gün Olayları artık havayı değiştiriyor: Boran\'da kar savruluyor, Bereket Yağmuru\'nda yağmur yağıyor, Yer Sarsıntısı\'nda yer titreyip taş düşüyor, Kan Ayı\'nda her yer kızarıyor. 12 olayın hepsinin kendi havası var.','12 Gün Olayı\'nın yeni simgeleri geldi.','Açık renkli arka planlar kısıldı ve kenarları karartıldı; gözü daha az yoruyor.']],
+ ['1.16.1-beta',['Albastının Fısıltısı\'nda artık önce olay duyuruluyor, rakibin kartları ondan sonra görünüyor.','Maçı izlerken geri tuşu ana menüye atmıyor, zafer ekranına dönüyor. Maçı istediğin kadar yeniden izleyebilirsin.','Tanrı kartları açılırken altın renkli düz zemin yerine kart arkası görünüyor.','Gök dünyasındaki koşan atlar kaldırıldı.']],
+ ['1.16.0-beta',['Yedi yeni üç boyutlu dünya geldi. Gök: karlı dağlar, ırmak ve kartallar. Yeraltı: lav nehri ve püsküren yanardağ. Tengri\'nin Günü, Yalın Kılıç, Kurultay, Ak Kayın ve Boy Savaşı da artık kendi dünyasında oynanıyor.','Senaryoda göğün bütün katları dağlarda ve ovada, yeraltının bütün katları lavların arasında geçiyor. Standart ve asimetrik maçlarda bu iki dünyadan biri rastgele geliyor.','Bütün dünyalarda gün dönüyor: şafak, öğle, akşam ve gece. Işık, gökyüzü ve gölgeler buna göre değişiyor.','Gün Olayları artık havayı değiştiriyor: Boran\'da kar savruluyor, Bereket Yağmuru\'nda yağmur yağıyor, Yer Sarsıntısı\'nda yer titreyip taş düşüyor, Kan Ayı\'nda her yer kızarıyor. 12 olayın hepsinin kendi havası var.','12 Gün Olayı\'nın yeni simgeleri geldi.','Açık renkli arka planlar kısıldı ve kenarları karartıldı; gözü daha az yoruyor.']],
  ['1.15.0-beta',['Her çağın artık kendi üç boyutlu dünyası var. Kara Çağ: tutulan güneşin önünde Erlik\'in kalesi, mor yarıklar ve şimşek. Demir Çağı: lav ırmağı, tüten ocaklar ve dev bir çekiç. Ak Çağ: altın yapraklı Ak Kayın, ırmak ve yüzen adalar. Göç Çağı: kar altında çadırlar, tuğlar ve yürüyen göç kervanı. Gün Olayları\'nda çağ seçince ya da Çağlar Seferi\'nde görünür.','Kılıç, kalkan, çekiç ve şifa artık kartın üstündeki çizimin kendisi: silah karttan üç boyutlu çıkar, çevresinde Göktürk harfli halka döner.','Özellikli kartların, tanrı kartlarının ve market kartlarının hepsinin kendi efekti var: Zehirli Diş zehir saçar, Kor Kılıcı yanar, Yada Taşı şimşek çakar…','(+) kalkanlar birleşirken araya altın zincirler fırlar, iki kalkanı çekip kenetler.','(+) kalkan kartları artık kendi zincirli resmiyle görünür.','Düzeltme: Oynamak için seçtiğin kartı Kartal Gözü ile ıskartaya atınca oyun artık takılmıyor.']],
  ['1.14.0-beta',['Dereceli lig rozetleri yenilendi: Bronz kurt, Gümüş geyik, Altın kartal, Platin pars, Elmas ejder ve taçlı Efsanevi. Derece atlayınca yeni rozetin üç boyutlu madalyonu dönerek geliyor, kaçıncı seviyede olduğun alttaki levhada yazıyor.','Bütün tanrıların zafer videosu geldi: maçı kim kazanırsa onun sahnesi oynuyor.','Efendi Erlik ve Efendi Ülgen ile savaşmadan önce tahtlarından kalkıp sana meydan okuyorlar.']],
  ['1.13.0-beta',['Kalkan, şifa ve çekiç de artık üç boyutlu: kalkan karttan çıkıp yerine oturuyor, kalp atarak portrene akıyor, çekiç kalkanına inip saplı kılıçları havaya savuruyor.','Maç tekrarı baştan yapıldı: kareler yerine maçın gerçek akışını izliyorsun, kartlar çekilip oynanıyor ve sağlık düşüyor. Efektler kapalı, hız 1x, 2x ya da 4x. Oklar önceki ve sonraki güne götürür.','Tekrar düğmeleri sağ panele taşındı; elini ve sağlığını artık örtmüyor.','Büyütülen kart eğilince arkasında kalan boş gölge kaldırıldı; parıltı artık kartla birlikte dönüyor.','Mağlubiyet ekranında da kazananın zafer videosu oynuyor.','Dolunay\'ın parlaklığı ve kül göktaşlarının görünümü düzeltildi.']],
@@ -7651,6 +7654,7 @@ document.addEventListener('keydown',e=>{
   if(vis('#rules')&&$('#rulesbody').classList.contains('optmodal')){e.preventDefault();optAct('o-cancel');return}
   if(vis('#rules')){e.preventDefault();$('#rules').classList.add('hidden');$('#rulesbody').classList.remove('rbook');return}
   if(vis('#menu')&&CUR_SCR==='settings'){e.preventDefault();optAct('o-cancel');return}
+  if(RP){e.preventDefault();rpClose();return}
   if(!vis('#menu')&&G){e.preventDefault();const b=document.querySelector('[data-act=menu]');if(b)b.click();return}
   if(vis('#menu')){const b=document.querySelector('#mscreen [data-act=m-back]');if(b){e.preventDefault();b.click()}}return}
  if(vis('#menu')||vis('#rules')||vis('#welcome'))return;
