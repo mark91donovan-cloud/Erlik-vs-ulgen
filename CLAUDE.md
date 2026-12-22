@@ -91,6 +91,9 @@ python3 build.py --apk      # Erlik vs Ulgen.apk  (Java + Android SDK /opt/asdk)
   (oranlar orada `oran.js` içinde ayrı durur; değişirse ikisi birlikte değişir). Karakter parçası: `tmg.pr`, 4 parça = karakter.
 - **Market kartları** (`MUQ`): 6 kart, değer başına ayrı satılır (`tmg.mc`), **özel kart sayılır ve özel kart limitine dahildir**, tek kopya kuralı yok. Resimler iki katman + derinlik, paralaks `pkHTML/PK_FS`.
   Denge: `node araclar/sim/mkt.js 100 hard turna`. Turna Tüyü yalnız sağlığın rakibinden azsa kart çektirir (yoksa Gök %64 kazanıyordu).
+- **Animasyon hızı** `OPT.speed`: `normal|fast|off`. `ANK()` = Kapalı; yeni efekt yazan her işlev başta `ANK()` ise dönmeli. Gömülü resimler açılışta blob adresine çevrilir (`artBlob`), yoksa her `render` 1,4 MB metin işler.
+- **Kurultay**: `kurKar(order)` kartları ortada karar, `ac(c)` sıradakini açar; `G.kgz` = hâlâ destede olan kart kimlikleri (yerinde görünmez, `kgiz`).
+- **Yetenekte kart nesnesi**: `boyut.js` `kartG(ad,s)` kartın kendi 3B parçasını verir (Kalkan Duvarı, Karanlık Ordu). Zafer videosunu sola kaydırma: `VZKAY` (yüzde). `#endbtns`, `#endv` silinmeden önce `#end .box` içine geri taşınır.
 - **Senaryo haritası**: `B3.harita` (gök = dağ, yeraltı = kule); `map3Kur` HTML simgelerini sahneye izdüşürür. WebGL yoksa eski merdiven.
 - Tanrı kart seti fiyatı = karakter fiyatı − iki yeteneğinin fiyatı + kat×5 (`MKT.gc`).
 - Yetenek efektleri: `ABFX` tablosu (şekil, hareket, renkler, hedef), şekiller `ABSH`, çizim `abFx`; `banner()` çağırır. Yeni yetenek eklenince `ABFX`'e satırı da eklenir.

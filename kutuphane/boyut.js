@@ -285,13 +285,16 @@ function cekicli(E,Z,n){const c=N3.cekic(E),or=N3.ors(E),X=E.X,p=mrk(E,Z,40,.62)
  return t=>{const g=clp(t/.25),o=clp((2.25-t)*3);or.position.copy(p);or.position.y-=(1-back1(t/.3))*200;or.scale.setScalar(62);or.rotation.set(.22,-.35,0);kz.position.copy(or.position).add(new X.Vector3(0,54,8));kz.scale.setScalar(70);kz.rotation.set(.22,-.35,0);let a=1,v=0;for(const t0 of T){if(t<t0){const q=clp((t0-t)/.34);a=q<.35?Math.pow(q/.35,1.5):1;break}else{const q=t-t0;v=Math.exp(-q*7);a=clp(q/.16)*(T.some(x=>x>t0)?1:.8)}}
   c.scale.setScalar(68*g);c.position.set(p.x+88,p.y+72+a*26,70);c.rotation.set(0,.25,Math.PI*.5-.02-a*1.15);c.rotation.z=1.57-a*1.2;E.L.position.set(p.x,p.y+60,150);E.L.intensity=.16*(8e5*v);kz.material.emissiveIntensity=1.6+3*v;for(const e of[c,or])solMat(e,o);kz.material.opacity=o;kv.forEach(e=>e.t(t));du.t(t);z.t(t-HT)}}
 /* tablo: genel hareketi kullananlar */
+// yetenek efektinde kartın kendi nesnesi: resim adı, boy, ters (kılıç ucu yukarı)
+const KRS={};for(const a of ['blue_shield','uq_asker'])if(ART[a]){const i=new Image();i.src=ART[a];KRS[a]=i}
+const kartG=(ad,s,ters)=>{const K=kartN.kur(ad,KRS[ad],{sade:1});if(!K)return null;const g=new THREE.Group();if(ters)K.G.rotation.z=Math.PI;g.add(K.G);return{g,s}};
 const TB={harvest:(E,A,Z,B)=>Y4.ic(E,A,Z,B,{g:N3.damla(E,'#c2182b'),n:TN(E,20),s:20,c1:'#c2182b',c2:'#ffa0a0'}),kanemme:(E,A,Z,B)=>Y4.ic(E,A,Z,B,{g:N3.damla(E,'#7a0814'),n:TN(E,34),s:15,c1:'#a3101f',c2:'#ff7680'}),
  pact:(E,A,Z,B)=>Y4.yuk(E,A,Z,B,{g:N3.kart(E,'','','red'),n:5,s:66,c1:'#ff4a18',c2:'#ffc27a',toz:['#ffb060','#a02810','#200604'],tis:.6,catlak:.6}),
  yolu:(E,A,Z,B)=>Y4.yag(E,A,Z,B,{g:N3.yildiz(E,'#5a8cff','#fff6cf'),n:TN(E,20),s:22,c1:'#5a8cff',c2:'#fff6cf',eg:260}),
  sadak:(E,A,Z,B)=>Y4.yag(E,A,Z,B,{g:kilicN(E,{tip:'mizrak',c:'#cfe4ff'}),n:TN(E,13),s:33,c1:'#5ab0ff',c2:'#fff3cf',sap:1,eg:70,F:.34,catlak:.5}),
- duvar:(E,A,Z,B)=>Y4.yuk(E,A,Z,B,{g:N3.kalkan(E,'#2f62c0'),n:6,s:74,c1:'#4d86e0',c2:'#ffe7a0'}),deri:(E,A,Z,B)=>Y4.yuk(E,A,Z,B,{g:N3.pul(E,'#3a8a24','#d8f090'),n:33,sira:3,s:45,c1:'#6cab3c',c2:'#e4ffb0',ters:1}),
+ duvar:(E,A,Z,B)=>Y4.yuk(E,A,Z,B,{...kartG('blue_shield',50)||{g:N3.kalkan(E,'#2f62c0'),s:74},n:6,c1:'#4d86e0',c2:'#ffe7a0'}),deri:(E,A,Z,B)=>Y4.yuk(E,A,Z,B,{g:N3.pul(E,'#3a8a24','#d8f090'),n:33,sira:3,s:45,c1:'#6cab3c',c2:'#e4ffb0',ters:1}),
  zehir:(E,A,Z,B)=>{const X=E.X,g=new X.Group();OB(E,new X.SphereGeometry(1,24,16),balon(E,'#5fd030'),[0,0,0],[0,0,0],g);return Y4.at(E,A,Z,B,{g,n:TN(E,20),s:20,c1:'#4aa828',c2:'#dcff9e'})},
- kzirh:(E,A,Z,B)=>Y4.yuk(E,A,Z,B,{g:N3.kemik(E,'#c9b48a','#fff0d2'),n:26,sira:2,s:58,c1:'#c9b48a',c2:'#fff6dc',yat:1}),ordu:(E,A,Z,B)=>Y4.yuk(E,A,Z,B,{g:kilicN(E,{tas:'#d02030',c:'#d8dde6'}),n:9,s:50,c1:'#a01828',c2:'#ffb9a8',catlak:1})};
+ kzirh:(E,A,Z,B)=>Y4.yuk(E,A,Z,B,{g:N3.kemik(E,'#c9b48a','#fff0d2'),n:26,sira:2,s:58,c1:'#c9b48a',c2:'#fff6dc',yat:1}),ordu:(E,A,Z,B)=>Y4.yuk(E,A,Z,B,{...kartG('uq_asker',42,1)||{g:kilicN(E,{tas:'#d02030',c:'#d8dde6'}),s:50},n:9,c1:'#a01828',c2:'#ffb9a8',catlak:1})};
 const yetK=(ad,A,Z,B)=>E=>(Y3[ad]||TB[ad])(E,A,Z,B);
 /* ---------- kalkan kırılması: kart görüntüsü metal kalınlığıyla parçalara ayrılır ---------- */
 function parcala(w,h,n){const S=[...Array(n)].map((_,i)=>{const a=i*2.4,r=Math.sqrt((i+.4)/n)*.62;return[w*(.5+Math.cos(a)*r+(R1()-.5)*.10),h*(.5+Math.sin(a)*r+(R1()-.5)*.10)]}).filter(p=>p[0]>0&&p[0]<w&&p[1]>0&&p[1]<h);

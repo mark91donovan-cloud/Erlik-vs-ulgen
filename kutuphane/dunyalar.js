@@ -111,17 +111,11 @@ function dunKur(key,Q){const{X,R,V,C,U,M4,bir,koy,cub,mat,pm,sis,tane,yapK,kus,T
   tane(az?60:110,'#ffd860',{v:[-.9,-.8,.1],b:20,yaprak:1,c2:'#fff0c0',tu:1.2});tane(az?50:100,'#ffe9a0',{v:[.1,.25,0],b:10,ek:1,tu:1});kus(6,{c:'#fffaf2',x:8,y:5,dy:5,r:13,z:-28,dz:16,s:1.2,yon:-1})}
  if(key==='cup'){
   const TR=['#a8281e','#2a5aa8','#c8921e','#2e7a46','#6a3488','#c8641e','#1e7a86','#8a2450'],G=[],zM=-20;
-  // tribün basamakları (yarım çember) ve seyirci
-  const SY=[[],[],[]];for(let k=0;k<5;k++){const r=25+k*2.1,y=1.0+k*1.45,n=26;for(let i=0;i<n;i++){const a=PI*(1.03+i/(n-1)*.94),x=Math.cos(a)*r,z=zM+Math.sin(a)*r*.92,w=PI*.94*r/(n-1)*1.02;G.push([kut(w,1.55+k*.1,2.2),(k+i)%2?'#8a5e38':'#7a5230',0,M4([x,y-.4,z],[0,-a-PI/2,0])]);if(k===0&&i%2)G.push([kut(w*.9,.9,.12),TR[(i>>1)%8],.03,M4([Math.cos(a)*23.8,.75,zM+Math.sin(a)*23.8*.92],[0,-a-PI/2,0])]);
-    for(let j=0;j<(az?2:3);j++){const b=a+(j-1+R()*.5)*PI*.94/(n-1)/3,X1=Math.cos(b)*(r-.1),Z1=zM+Math.sin(b)*(r-.1)*.92,S=SY[R()*3|0],c=TR[R()*8|0],s=.92+R()*.25;S.push([kon(.42*s,1.25*s,6),c,0,M4([X1,y+.95,Z1])],[kur(.23*s,6,5),'#c89a72',0,M4([X1,y+1.68*s,Z1])]);if(R()<.55)S.push([kon(.27*s,.42*s,6),['#e8dcc4','#5a3a26','#a8281e'][R()*3|0],0,M4([X1,y+2.0*s,Z1])]);else if(R()<.4)S.push([cyl(.05,.05,.9,4),'#c89a72',0,M4([X1+.3,y+1.9,Z1],[0,0,-.3])])}}}
-  koy(G);SY.map(s=>koy(s)).forEach((m,i)=>TK.push(t=>{m.position.y=Math.pow(Math.abs(Math.sin(t*2.6+i*1.1)),2)*.32}));
+  // tribün basamakları (yarım çember), boş
+  for(let k=0;k<5;k++){const r=25+k*2.1,y=1.0+k*1.45,n=26;for(let i=0;i<n;i++){const a=PI*(1.03+i/(n-1)*.94),x=Math.cos(a)*r,z=zM+Math.sin(a)*r*.92,w=PI*.94*r/(n-1)*1.02;G.push([kut(w,1.55+k*.1,2.2),(k+i)%2?'#8a5e38':'#7a5230',0,M4([x,y-.4,z],[0,-a-PI/2,0])]);if(k===0&&i%2)G.push([kut(w*.9,.9,.12),TR[(i>>1)%8],.03,M4([Math.cos(a)*23.8,.75,zM+Math.sin(a)*23.8*.92],[0,-a-PI/2,0])]);}}
+  koy(G);
   // sekiz boyun sancağı
   for(let i=0;i<8;i++){const a=PI*(1.05+i/7*.90);sancak(Math.cos(a)*22.6,zM+Math.sin(a)*20.6,8.6,TR[i],1.35)}
-  // kupa kürsüsü
-  const zK=-27,K=[[cyl(4.6,5.0,.7,8),'#8a7a66',0,M4([0,.35,0])],[cyl(3.5,3.8,.7,8),'#a89680',0,M4([0,1.05,0])],[cyl(1.5,2.0,2.2,8),'#c4b498',0,M4([0,2.5,0])],[sim(1.62,.14,8),ALT,.1,M4([0,3.55,0],[PI/2,0,PI/8])],[sim(3.6,.10,24),ALT,.1,M4([0,1.4,0],[PI/2,0,0])]];koy(K,[0,Hn(0,zK)-.1,zK]);
-  const KP=new X.Group(),pr=[[0,0],[1.15,0],[1.2,.2],[.75,.42],[.32,.8],[.26,1.35],[.5,1.6],[1.25,1.95],[1.7,2.7],[1.78,3.6],[1.95,3.75],[1.86,3.85],[1.6,3.7],[1.45,2.8],[0,2.2]].map(p=>new X.Vector2(...p)),lg=new X.LatheGeometry(pr,28);
-  koy([[lg,'#ffc840',.34],...[-1,1].map(s=>[new X.TubeGeometry(new X.CatmullRomCurve3([V(s*1.5,2.2,0),V(s*2.6,2.3,0),V(s*2.9,3.2,0),V(s*2.2,3.9,0),V(s*1.75,3.4,0)]),16,.15,7,false),'#f0b430',.28]),...Array.from({length:8},(_,i)=>[new X.OctahedronGeometry(.20,0),TR[i],.6,M4([Math.cos(i/8*6.283)*1.72,3.05,Math.sin(i/8*6.283)*1.72])])],[0,0,0],KP);KP.position.set(0,Hn(0,zK)+3.6,zK);KP.scale.setScalar(1.25);sc.add(KP);TK.push(t=>{KP.rotation.y=t*.35;KP.position.y=Hn(0,zK)+3.95+Math.sin(t*.9)*.18});
-  {const m=duz(new X.PlaneGeometry(17,17),'','vec2 q=u*2.-1.;float r=length(q),a=atan(q.y,q.x);float k=pow(f4(vec2(a*3.+T*.12,1.)),2.)*.8+pow(abs(cos(a*6.+T*.08)),14.)*.35;gl_FragColor=vec4(vec3(1.,.78,.34)*(k*smoothstep(1.,.15,r)*.55+exp(-r*4.5)*.35)*(.55+.45*NG+.2*(1.-NG)),1.);',{ro:2,m:{blending:X.AdditiveBlending}});m.position.set(0,Hn(0,zK)+6.6,zK-1.4)}
   const ms=[[-7,-22],[7,-22],[-13,-31],[13,-31],[-17,-14],[17,-14]];koy(ms.flatMap(([x,z])=>[[cyl(.13,.2,3.4,6),'#4a3020',0,M4([x,Hn(x,z)+1.7,z])],[cyl(.62,.28,.6,8),'#4a4048',0,M4([x,Hn(x,z)+3.5,z])]]));alev(ms.map(([x,z])=>[x,Hn(x,z)+3.6,z,2.1,3.1]));
   U.LC.value.copy(C('#ff9a44'));U.LP.value.set(0,6,-24,0);TK.push(t=>{U.LP.value.w=(.1+1.5*Math.pow(U.LV.value/1.35,3))*(.94+.06*Math.sin(t*8))});
   sis([[-10,.2,-14,34,2.2,.30],[12,.3,-20,36,2.4,.32],[0,9,-66,100,9,.65]],'#fff4e0',{alt:'#d0b490',hiz:.12});
