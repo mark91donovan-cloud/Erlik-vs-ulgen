@@ -2201,7 +2201,7 @@ const ICON={
  hammer:'<svg class="ti" viewBox="0 0 24 24"><path d="M3 6l6-4 4 4-2 2 9 9-3 3-9-9-2 2-4-4z"/></svg>'};
 
 /* ---------------- ses ---------------- */
-const VERSION='1.15.0-beta';
+const VERSION='1.16.0-beta';
 const OPT_DEF={music:.3,sfx:.8,speed:'normal',bgAnim:true,hand:'row',fsStart:true,talk:true,voice:.9,fit:'contain',tab:'genel',defDiff:'ask',defEv:'ask',evFix:null,confirmPlay:false,autoDef:'ask',vol:1,vfx:true,fsz:'normal',logShow:true,shake:true,vib:true,graph:true,subs:true,lang:'tr'};
 let OPT=Object.assign(JSON.parse(JSON.stringify(OPT_DEF)),(()=>{try{return JSON.parse(localStorage.getItem('evu_opt')||'{}')}catch(e){return{}}})());
 if(OPT.defDiff==='easy')OPT.defDiff='normal';
@@ -3075,7 +3075,7 @@ async function runGame(cfg){
  }
  const tut=cfg==='tut';
  if(tut) cfg={kind:'tut',mode:'std',events:false,chars:{red:'erlik',blue:'ulgen'},human:'red',diff:{blue:'normal'}};
- LASTCFG=cfg;
+ delete cfg.dunya;LASTCFG=cfg;
  if(cfg.seed){const R0=Math.random;Math.random=rng32(cfg.seed);try{newG(cfg)}finally{Math.random=R0}}else newG(cfg);
  UI={}; TUT=tut?{target:null}:null; coachOff();G.rec=tut?null:[];
  if(tut) tutRig();
@@ -3156,7 +3156,7 @@ async function loop(){
 }
 
 async function startEvent(e){
- G.ev=e;
+ G.ev=e;if(!FAST&&CAG&&(!OPT.bgAnim||CAG.still))cagGo();
  log(`🌀 Gün olayı: <b>${e.name}</b> — ${e.desc}`);
  if(e.now==='rain') for(const p of G.players){const b=p.hp;p.hp=Math.min(p.maxHp,p.hp+3);G.st.healed[p.idx]+=p.hp-b}
  if(e.now==='albasti'){G.whisp=[];for(const p of G.players){const H=shuffle([...p.hand]).slice(0,2);G.whisp.push(...H.map(c=>c.id));if(H.length)log(`👁 Albastı fısıldıyor: ${pname(p)} elindeki ${H.map(c=>cdesc(c)).join(' ve ')} rakibe göründü.`)}
@@ -6169,6 +6169,7 @@ function kismetAuto(){if(!PROFS||!tutDone())return;const st=kState();if(st.done)
 /* ================= YENİ SÜRÜM PENCERESİ VE DEĞİŞİKLİK GÜNLÜĞÜ ================= */
 // En yeni sürüm en üstte. Her güncellemede buraya yeni sürümün maddeleri eklenir; oyun açılışta bu sürümün maddelerini bir kez gösterir.
 const CHANGELOG=[
+ ['1.16.0-beta',['Yedi yeni üç boyutlu dünya geldi. Gök: karlı dağlar, ırmak ve koşan atlar. Yeraltı: lav nehri ve püsküren yanardağ. Tengri\'nin Günü, Yalın Kılıç, Kurultay, Ak Kayın ve Boy Savaşı da artık kendi dünyasında oynanıyor.','Senaryoda göğün bütün katları dağlarda ve ovada, yeraltının bütün katları lavların arasında geçiyor. Standart ve asimetrik maçlarda bu iki dünyadan biri rastgele geliyor.','Bütün dünyalarda gün dönüyor: şafak, öğle, akşam ve gece. Işık, gökyüzü ve gölgeler buna göre değişiyor.','Gün Olayları artık havayı değiştiriyor: Boran\'da kar savruluyor, Bereket Yağmuru\'nda yağmur yağıyor, Yer Sarsıntısı\'nda yer titreyip taş düşüyor, Kan Ayı\'nda her yer kızarıyor. 12 olayın hepsinin kendi havası var.','12 Gün Olayı\'nın yeni simgeleri geldi.','Açık renkli arka planlar kısıldı ve kenarları karartıldı; gözü daha az yoruyor.']],
  ['1.15.0-beta',['Her çağın artık kendi üç boyutlu dünyası var. Kara Çağ: tutulan güneşin önünde Erlik\'in kalesi, mor yarıklar ve şimşek. Demir Çağı: lav ırmağı, tüten ocaklar ve dev bir çekiç. Ak Çağ: altın yapraklı Ak Kayın, ırmak ve yüzen adalar. Göç Çağı: kar altında çadırlar, tuğlar ve yürüyen göç kervanı. Gün Olayları\'nda çağ seçince ya da Çağlar Seferi\'nde görünür.','Kılıç, kalkan, çekiç ve şifa artık kartın üstündeki çizimin kendisi: silah karttan üç boyutlu çıkar, çevresinde Göktürk harfli halka döner.','Özellikli kartların, tanrı kartlarının ve market kartlarının hepsinin kendi efekti var: Zehirli Diş zehir saçar, Kor Kılıcı yanar, Yada Taşı şimşek çakar…','(+) kalkanlar birleşirken araya altın zincirler fırlar, iki kalkanı çekip kenetler.','(+) kalkan kartları artık kendi zincirli resmiyle görünür.','Düzeltme: Oynamak için seçtiğin kartı Kartal Gözü ile ıskartaya atınca oyun artık takılmıyor.']],
  ['1.14.0-beta',['Dereceli lig rozetleri yenilendi: Bronz kurt, Gümüş geyik, Altın kartal, Platin pars, Elmas ejder ve taçlı Efsanevi. Derece atlayınca yeni rozetin üç boyutlu madalyonu dönerek geliyor, kaçıncı seviyede olduğun alttaki levhada yazıyor.','Bütün tanrıların zafer videosu geldi: maçı kim kazanırsa onun sahnesi oynuyor.','Efendi Erlik ve Efendi Ülgen ile savaşmadan önce tahtlarından kalkıp sana meydan okuyorlar.']],
  ['1.13.0-beta',['Kalkan, şifa ve çekiç de artık üç boyutlu: kalkan karttan çıkıp yerine oturuyor, kalp atarak portrene akıyor, çekiç kalkanına inip saplı kılıçları havaya savuruyor.','Maç tekrarı baştan yapıldı: kareler yerine maçın gerçek akışını izliyorsun, kartlar çekilip oynanıyor ve sağlık düşüyor. Efektler kapalı, hız 1x, 2x ya da 4x. Oklar önceki ve sonraki güne götürür.','Tekrar düğmeleri sağ panele taşındı; elini ve sağlığını artık örtmüyor.','Büyütülen kart eğilince arkasında kalan boş gölge kaldırıldı; parıltı artık kartla birlikte dönüyor.','Mağlubiyet ekranında da kazananın zafer videosu oynuyor.','Dolunay\'ın parlaklığı ve kül göktaşlarının görünümü düzeltildi.']],
@@ -7000,6 +7001,8 @@ function fglGo(){const F=FGL;if(!F)return;cancelAnimationFrame(F.raf);F.last=0;c
 /* ---- çağ dünyaları (kutuphane/caglar.js): çağ seçilen maçta savaş alanının yerini alır; 3B yoksa durağan resmi görünür ---- */
 let CAG=null;
 function cagKapat(){if(!CAG)return;const c=CAG;CAG=null;cancelAnimationFrame(c.raf);c.c.remove();try{c.Q.coz()}catch(e){}}
+// maçın dünyası: çağ > özel mod > senaryo yolu; düz maçta gök ya da yeraltı (%50), maç boyunca değişmez (cfg'ye yazılır, kayıtta kalır)
+function dunyaKey(){if(!G)return null;const c=G.cfg;if(c.age)return c.age;if(c.xm&&ART['cag_'+c.xm])return c.xm;if(c.scn)return c.scn.path==='sky'?'gok':'alt';return c.dunya||(c.dunya=Math.random()<.5?'gok':'alt')}
 function cagBuild(bg,k){bg.querySelectorAll('.half').forEach(h=>h.innerHTML='');if(CAG&&CAG.k!==k)cagKapat();
  if(!CAG&&b3Ok())try{const c=document.createElement('canvas');c.className='cagc';const F={k,c,q:MOBIL?.55:.8,t:20,d:FGLP[DAYP],n:0,slow:0,last:0,raf:0,mx:0,my:0,px:0,py:0};F.Q=B3.cag(c,k,{az:MOBIL});F.Q.boy(STW,F.q,fieldSplit());c.addEventListener('webglcontextlost',()=>{if(CAG===F){CAG=null;cancelAnimationFrame(F.raf);c.remove();if(G)cagRes(bg,k)}});CAG=F}catch(e){console.warn('cag',e);CAG=null}
  if(!CAG){cagRes(bg,k);dayPhase(DAYP);return}
@@ -7007,14 +7010,14 @@ function cagBuild(bg,k){bg.querySelectorAll('.half').forEach(h=>h.innerHTML='');
 const cagRes=(bg,k)=>{const d=document.createElement('div');d.className='cagr';d.style.backgroundImage=`url("${ART['cag_'+k]}")`;bg.prepend(d)};
 function cagGo(){const F=CAG;if(!F)return;cancelAnimationFrame(F.raf);F.last=0;const gap=MOBIL?38:24;
  const f=now=>{if(CAG!==F||!F.c.isConnected)return;const to=FGLP[DAYP];let far=((to-F.d)%4+4)%4;if(far<.002||far>3.998){far=0;F.d=to}
-  if(!OPT.bgAnim||F.still){F.d=to;F.Q.ciz(F.t,F.d);return}
+  if(!OPT.bgAnim||F.still){F.d=to;F.Q.olay(G&&G.ev?G.ev.key:null,true);F.Q.ciz(F.t,F.d);return}F.Q.olay(G&&G.ev?G.ev.key:null);
   F.raf=requestAnimationFrame(f);if(document.hidden||!$('#end').classList.contains('hidden'))return void(F.last=0);
   const dt=F.last?now-F.last:gap;if(F.last&&dt<gap-4)return;F.last=now;const s=Math.min(.1,dt/1000);F.t+=s;F.px+=(F.mx-F.px)*Math.min(1,s*2.5);F.py+=(F.my-F.py)*Math.min(1,s*2.5);if(far)F.d+=Math.min(far,Math.max(.06,Math.min(.55,far*.9))*s);F.Q.ciz(F.t,F.d,F.px,F.py);
   F.n++;if(dt>gap*1.9)F.slow++;F.bad=dt>170?(F.bad||0)+1:0;if(F.n>=45||F.bad>=5){if(F.bad>=5){F.slow=99;F.bad=0}if(F.slow>22){if(F.q>.36){F.q=Math.max(.34,F.q*.75);F.Q.boy(STW,F.q,fieldSplit())}else{F.still=true;F.Q.boy(STW,MOBIL?.7:.9,fieldSplit())}}F.n=F.slow=0}};
  F.raf=requestAnimationFrame(f)}
 if(typeof addEventListener==='function'&&!MOBIL)addEventListener('pointermove',e=>{if(CAG){CAG.mx=(e.clientX/innerWidth-.5)*.05;CAG.my=(e.clientY/innerHeight-.5)*.03}},{passive:true});
 function fieldBuild(bg,kinds){const W=STW,sp=fieldSplit();$('#stage').classList.add('fld');
- if(G&&G.cfg.age&&ART['cag_'+G.cfg.age]){cagBuild(bg,G.cfg.age);return}cagKapat();
+ const dk=dunyaKey();if(dk&&ART['cag_'+dk]){cagBuild(bg,dk);return}cagKapat();
  if(fglInit()){bg.querySelectorAll('.half').forEach(h=>h.innerHTML='');FGL.k=kinds[0]==='blue'?1:0;bg.prepend(FGL.c);FGL.d=FGLP[DAYP];dayPhase(DAYP);fglGo();return}
  kinds.forEach((k,i)=>{const h=bg.querySelectorAll('.half')[i],H=i?900-sp:sp;h.style.top=i?sp+'px':0;h.style.height=H+'px';const f=document.createElement('div');f.className='fldl';
   if(k==='blue')for(const t of DAYS){const c=document.createElement('canvas');c.className='sky '+t;skyDraw(c,W,H,t,!!i);f.appendChild(c)}
