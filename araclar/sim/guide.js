@@ -15,7 +15,7 @@ function shop(h){const r=A.runOf(h);let g=0;
   // 4) Efendi öncesi yetenek hakkı ve tanrı kartı
   if(r.floor===8){const ab=A.shopAbs(h).filter(x=>A.runAbl(h).keys.includes(x.key)).sort((a,b)=>a.price-b.price)[0];if(ab&&r.pts>=ab.price&&A.shopBuy(h,'ab',ab)){ok=true;continue}}
   // 2) 6-9 değerli kılıçlara +1
-  {const k=bestSword(r,e=>e[1]>=6&&e[1]<=9&&A.canUpValX(e));if(k>=0&&A.shopBuy(h,'upval',{k})){ok=true;continue}}
+  {const k=bestSword(r,e=>e[1]>=6&&e[1]<=9&&A.canUpVal(e));if(k>=0&&A.shopBuy(h,'upval',{k})){ok=true;continue}}
   // 3) özelliksiz kılıca özellik: küçüğe kalkan delen, büyüğe hızlı
   {let k=-1;r.deck.forEach((e,i)=>{if(k<0&&e[0]==='sword'&&A.canAddSp(e))k=i});if(k>=0){const e=r.deck[k],ch=A.spChoices(e),sp=e[1]<=5?(ch.includes('pierce')?'pierce':ch[0]):(ch.includes('fast')?'fast':ch[0]);if(A.shopBuy(h,'upsp',{k,sp})){ok=true;continue}}}
   if(r.floor===8){const gc=A.shopGods(h).filter(c=>c.t==='sword').sort((a,b)=>b.v-a.v).find(c=>r.pts>=c.price);if(gc&&A.shopBuy(h,'card',gc)){ok=true;continue}}
@@ -57,4 +57,5 @@ async function one(){let totT=0,done=0,first=0;const hist=[],deathF=Array(9).fil
  hist.sort((a,b)=>a-b);
  const o={hero,done,runs:RUNS,avg:+(totT/Math.max(1,done)).toFixed(1),med:hist[hist.length>>1],first,p90:hist[Math.floor(hist.length*.9)],deathF};
  console.log(JSON.stringify(o));}
-(async()=>{for(const h of process.argv[2].split(',')){hero=h;try{await one()}catch(e){console.log(hero,'HATA',e.stack.split('\n').slice(0,3).join(' | '))}}process.exit(0)})();
+module.exports={A,shop,autoEv,TPRI,setHero:h=>{hero=h}};
+if(require.main===module)(async()=>{for(const h of process.argv[2].split(',')){hero=h;try{await one()}catch(e){console.log(hero,'HATA',e.stack.split('\n').slice(0,3).join(' | '))}}process.exit(0)})();
