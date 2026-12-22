@@ -76,6 +76,15 @@ python3 build.py --apk      # Erlik vs Ulgen.apk  (Java + Android SDK /opt/asdk)
 - **Canlı görseller** (`CANLI GÖRSELLER` bölümü): savaş alanı `fieldBuild` (WebGL gölgelendirici `FGL_FS`, döngü `fglGo`, tek kare `fglDraw`; yavaş aygıtta çözünürlük kendiliğinden düşer, WebGL yoksa eski düz çizim), gün dönümü `dayPhase` (şafak=el düzenleme, öğle=oynama, akşam=açılma, gece=kılıçlar),
   vuruş `hitFx`, kart izi `trailFx` (ortak çizim `fxAdd`), eğilen tanrı kartı `lv-f`/`foilShow`, canlı kart arkası `lvHTML`/`LVB`.
   Hepsi FAST'ta (simülasyon) kapalı; sürekli hareketler `OPT.bgAnim` ile kapanır.
+- **3B parçalar**: `kutuphane/boyut.js` (build.py `/*BOYUT*/` olarak gömer), `b3Ok()` ile yüklenir → `B3` (`yetenek, kilic, kalkan, kupa, sandik, vitrin, harita`). FAST'ta, `OPT.vfx===false`
+  iken ya da WebGL yoksa `false` döner ve eski düz efektler çalışır. Yeni yetenek eklenince `boyut.js` içindeki `TB`/`Y3` tablosuna da satır eklenir. three paketi `kutuphane/three_giris.js` ile esbuild'den çıkar (0.170);
+  yeni bir three sınıfı gerekirse oraya eklenip yeniden paketlenir.
+- **Ödül sandıkları**: günün ilk 3 dereceli galibiyeti (`tmg.sd`), oranlar `SND_*`, ödül `sandikIci` anında verilir, `sandikAc` yalnız gösterir. Ekonomi denemesi `node araclar/ekonomi/osim.js`
+  (oranlar orada `oran.js` içinde ayrı durur; değişirse ikisi birlikte değişir). Karakter parçası: `tmg.pr`, 4 parça = karakter.
+- **Market kartları** (`MUQ`): 6 kart, değer başına ayrı satılır (`tmg.mc`), **özel kart sayılır ve özel kart limitine dahildir**, tek kopya kuralı yok. Resimler iki katman + derinlik, paralaks `pkHTML/PK_FS`.
+  Denge: `node araclar/sim/mkt.js 100 hard turna`. Turna Tüyü yalnız sağlığın rakibinden azsa kart çektirir (yoksa Gök %64 kazanıyordu).
+- **Senaryo haritası**: `B3.harita` (gök = dağ, yeraltı = kule); `map3Kur` HTML simgelerini sahneye izdüşürür. WebGL yoksa eski merdiven.
+- Tanrı kart seti fiyatı = karakter fiyatı − iki yeteneğinin fiyatı + kat×5 (`MKT.gc`).
 - Yetenek efektleri: `ABFX` tablosu (şekil, hareket, renkler, hedef), şekiller `ABSH`, çizim `abFx`; `banner()` çağırır. Yeni yetenek eklenince `ABFX`'e satırı da eklenir.
 - Zafer videosu: `video/zafer_<tanrı>.mp4` (16:9, tanrı solda, sessiz döngü) varsa maç sonunda resmin yerine oynar (yalnız exe/APK, `vidOK`).
 - Maç sonu: `endHero` (büyük ekran, `#endv`) ve `endView(true|false)` (sonuç / Detay). `#endbtns` iki görünüm arasında taşınır, kopyalanmaz.
@@ -86,14 +95,7 @@ python3 build.py --apk      # Erlik vs Ulgen.apk  (Java + Android SDK /opt/asdk)
 - Hata bildirim formu Web3Forms'a gider (anahtar template'te `BUG_KEY`).
 
 ## Bekleyen işler
-- **Ödül sandıkları (taslak, onay bekliyor, oyunda değil)**: `araclar/taslak_sandik/` — `sandik.js` 3B sandık, `oran.js` oranlar, `osim.js` ekonomi denemesi (`node osim.js`),
-  `yetenek3b.js` yeni 3B yetenek efektleri (6 örnek; kalan 30 onaydan sonra), `three_giris.js` genişletilmiş three.js paketinin esbuild girişi (three 0.170).
-  Kural: günün ilk 3 dereceli galibiyetinde birer sandık (1/3, 2/3, 3/3).
-- Sonraki sürüme girecek (derlenmedi): tanrı kart seti fiyatı = karakter fiyatı − iki yeteneğinin fiyatı + kat×5 (405–2190, `MKT.gc`). Sürüm yükseltme ve
-  derleme, zafer videoları (`zafer_<tanrı>.mp4`) ile market kartı resimleri gelince topluca yapılacak; `CHANGELOG`'a fiyat değişikliği de yazılır.
-- Market'e özel 6 kart (Kurt Dişi, Turna Tüyü, Bengü Taş, Yada Taşı, Ayna Kalkan, Kün-Ay Kılıcı): resimleri bekliyor (`uq_<kurt|turna|bengu|yada|ayna|kunay>_<red|blue>.jpg`).
-  Bunlar **özel kart sayılır ve özel kart limitine dahildir**; "destede tek çeşit" gibi ek kural yok. Tamga fiyatı kart değeri arttıkça artar.
-  Kün-Ay Kılıcı tek günlerde hızlı, çift günlerde tekrar saldırı.
+- 1.12.0 yalnız web'de hazır; **exe/APK derlenmedi**. 18 zafer videosu (`video/zafer_<tanrı>.mp4`, 8 sn döngü) gelince hepsi topluca derlenecek.
 - 1.8.0'da rakip sağlıkları yeni zorluklara göre `araclar/sim/denge.js` ile ayarlandı (`KAHRAMAN=hard node araclar/sim/denge.js erlik 7 40 0`).
   Yalnız birkaç kahraman ölçüldü; `SCN_HERO_HP` bütün kahramanlar için yeniden ölçülmeli.
 - Zor-Zor maçlarında Yeraltı %58 kazanıyor; istenirse `ASYM_HP` yüksek zorluklar için ayrıca dengelenebilir.

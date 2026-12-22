@@ -538,6 +538,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0d0a12;font-family:
 #mcam{position:absolute;left:0;top:0;height:900px;width:var(--mcw,100%);overflow:hidden;touch-action:none;cursor:grab;
  -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 90px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 90px),transparent)}
 #mcam.drag{cursor:grabbing}
+#map3{position:absolute;left:0;top:0;width:var(--stw,1600px);height:900px}#scnmap.u3 #mapfx,#scnmap.u3 #mcin>svg{display:none}#scnmap.u3 #mcin{transform:none!important}#scnmap.u3 .fl,#scnmap.u3 .evmark,#scnmap.u3 .htok{left:0!important;top:0!important;transition:none!important;will-change:transform}#scnmap.u3 .fl .fn,#scnmap.u3 .fl .fk{text-shadow:0 0 4px #000,0 2px 5px #000,0 0 12px #000}
 #mcin{position:absolute;left:0;top:0;width:var(--stw,1600px);height:900px;transform-origin:0 0;will-change:transform}
 #mapfx{will-change:transform}
 .etcoin{display:inline-flex;vertical-align:-6px;margin-left:8px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.6))}.etcoin svg,.etcoin img{width:1em;height:1em}
@@ -1752,7 +1753,7 @@ lv-f::after{mix-blend-mode:screen;background-image:linear-gradient(112deg,transp
 @container (max-aspect-ratio:1/1){.s-fin b{font-size:17px}.s-fin span{font-size:14px;display:block}}
 .snd:has(.s-pr.on) .s-ip{top:auto;bottom:19cqh}
 #sandik{position:absolute;inset:0;z-index:2800}#sandik.duz{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;cursor:default}#sandik.duz>img{height:300px}#sandik.duz>b{font:800 44px Alegreya,Georgia,serif;color:var(--g)}#sandik.duz>i{font-style:normal;font-size:26px}#sandik.duz>div{display:flex;gap:50px;margin:16px}#sandik.duz p{margin:0;text-align:center}#sandik.duz p b{display:block;font-size:30px;color:#fff3d2}#sandik.duz p span{font-size:20px;opacity:.8}
-.sndk{display:flex!important;align-items:center;justify-content:center;gap:4px;opacity:1!important;margin-top:4px}.sndk i{position:relative;width:46px;height:38px}.sndk img{width:100%;height:100%;object-fit:contain;filter:grayscale(1) brightness(.6)}.sndk i.var img{filter:none}.sndk u{position:absolute;right:0;bottom:-2px;text-decoration:none;color:#8dff9a;font-weight:900;text-shadow:0 1px 3px #000}.sndk em{font-style:normal;color:#ffd98a;margin-left:6px;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.sndk{display:flex!important;align-items:center;justify-content:center;gap:4px;opacity:1!important;margin-top:4px}.sndk i{position:relative;width:40px;height:38px}.sndk img{width:100%;height:100%;object-fit:contain;filter:grayscale(1) brightness(.6)}.sndk i.var img{filter:none}.sndk u{position:absolute;right:0;bottom:-2px;text-decoration:none;color:#8dff9a;font-weight:900;text-shadow:0 1px 3px #000}.sndk em{font-style:normal;color:#ffd98a;margin-left:6px;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
 .sng{display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:left;margin:12px 0}.snr{display:flex;gap:14px;align-items:center;padding:10px 14px;border:2px solid var(--g);border-radius:12px;background:rgba(0,0,0,.35)}.snr img{width:110px;flex:none}.snr b{display:block;font-size:1.15em;color:var(--g)}.snr em{font-style:normal;color:#fff}.snr span{display:block;font-size:.92em;line-height:1.35}
 .mk3{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}.mk3c{width:520px;height:520px;cursor:grab;display:flex;align-items:center;justify-content:center}.mk3c canvas{width:100%;height:100%}.mk3c img{height:90%;border-radius:14px}.mk3>b{font-size:34px;color:#ffe7a0}.mk3>span{font-size:20px}.mk3>em{font-style:normal;font-size:18px;opacity:.65}.mk3 .btn{width:220px;margin-top:8px}.mob .mk3>em{font-size:24px}.k-bk .bkf,.wallet.tmgw svg{cursor:pointer}
 /* kart açılırken havada kalınlığıyla döner */
@@ -2007,7 +2008,7 @@ const UNQ={
 // UNQ içinde numaralandırılmazlar: Object.entries(UNQ) yalnız tanrı kartlarını verir, UNQ[k] ikisini de bulur.
 const MUQ={
  kurt:{name:'Kurt Dişi',type:'sword',vals:[2,3,5,6],pr:400,ic:'🐺',desc:'Sağlığın rakibinkinden azsa +3 hasar verir.'},
- turna:{name:'Turna Tüyü',type:'heal',vals:[1,2,3,4],pr:400,ic:'🪶',desc:'İyileştirir ve sana 1 kart çektirir.'},
+ turna:{name:'Turna Tüyü',type:'heal',vals:[1,2,3,4],pr:400,ic:'🪶',desc:'İyileştirir. Sağlığın rakibinden azsa sana 1 kart çektirir.'},
  bengu:{name:'Bengü Taş',type:'shield',vals:[2,3,5,6],pr:450,ic:'🗿',desc:'Günü kırılmadan bitirirse ertesi gün değeri 1 artar (en fazla +3).'},
  ayna:{name:'Ayna Kalkan',type:'shield',vals:[3,4,6,7],pr:500,ic:'🪞',desc:'Karşıladığı ilk kılıç, sahibine 1 hasar yansıtır.'},
  yada:{name:'Yada Taşı',type:'sword',vals:[1,3,5,7],pr:550,ic:'⛈',desc:'Oynandığı gün rakibin sağlık kartları yarı etkili olur.'},
@@ -2212,7 +2213,7 @@ const ICON={
  hammer:'<svg class="ti" viewBox="0 0 24 24"><path d="M3 6l6-4 4 4-2 2 9 9-3 3-9-9-2 2-4-4z"/></svg>'};
 
 /* ---------------- ses ---------------- */
-const VERSION='1.11.0-beta';
+const VERSION='1.12.0-beta';
 const OPT_DEF={music:.3,sfx:.8,speed:'normal',bgAnim:true,hand:'row',fsStart:true,talk:true,voice:.9,fit:'contain',tab:'genel',defDiff:'ask',defEv:'ask',evFix:null,confirmPlay:false,autoDef:'ask',vol:1,vfx:true,fsz:'normal',logShow:true,shake:true,vib:true,graph:true,subs:true,lang:'tr'};
 let OPT=Object.assign(JSON.parse(JSON.stringify(OPT_DEF)),(()=>{try{return JSON.parse(localStorage.getItem('evu_opt')||'{}')}catch(e){return{}}})());
 if(OPT.defDiff==='easy')OPT.defDiff='normal';
@@ -3801,7 +3802,7 @@ async function resolveHeal(p,c){
  G.st.healed[p.idx]+=g;
  log(`${pname(p)} ${g} sağlık kazandı (${before} → ${p.hp}).`);
  sfx.heal();await update(450);floatText(hpEl(p),'+'+g,'heal');ringFx(portraitEl(p));
- if(c.u==='turna'){const n=p.hand.length;await drawOne(p);if(p.hand.length>n)log(`🪶 Turna Tüyü: ${pname(p)} 1 kart çekti.`)}
+ if(c.u==='turna'&&p.hp<G.players[1-p.idx].hp){const n=p.hand.length;await drawOne(p);if(p.hand.length>n)log(`🪶 Turna Tüyü: ${pname(p)} 1 kart çekti.`)}
 }
 async function resolveHammer(p,c){
  removeFrom(p.played,c);p.out.push(c);
@@ -4798,7 +4799,7 @@ const MENU={
    return `<div class="fl ${st}" data-fi="${i}" ${st==='cur'?'data-act="m-flask"':''} style="left:${a.x}px;top:${a.y}px;--b:${Math.max(.18,.7-d*.1)};--bl:${Math.min(3,d*.4)}px"><div class="fp" style="background-image:url(&quot;${embPic(f)}&quot;)"></div><div class="fbust" style="background-image:url(&quot;${charPic(f)}&quot;)"><i></i></div><div class="fn">${CHARS[f].name}</div><div class="fk">${KAT(path,i)} KAT</div></div>`}).join('');
   const mpos=JSON.stringify(Array.from({length:9},(_,i)=>{const a=pos(i);return [a.x,a.y]}));
   const f=pr.floor,foe=P.foes[f],F=FLOORS[path][f];
-  return `<div id="scnmap"><div id="mapfx"></div><div id="mcam"><div id="mcin" data-pos='${mpos}'><svg style="position:absolute;left:0;top:0" width="${STW}" height="900">${stairs}</svg>${evm}${nodes}${tok}</div></div>
+  return `<div id="scnmap" class="${b3Ok()?'u3':''}"><div id="mapfx"></div>${b3Ok()?'<canvas id="map3"></canvas>':''}<div id="mcam"><div id="mcin" data-pos='${mpos}'><svg style="position:absolute;left:0;top:0" width="${STW}" height="900">${stairs}</svg>${evm}${nodes}${tok}</div></div>
    ${(()=>{const bd=`<div class="mapbadges"><div class="mbadge" data-act="m-shopgo-gods" title="${SHOP}: Tanrı kartları">${coin(28)} <b>${R.pts}</b> ${CUR}</div><div class="mbadge" data-act="m-shopgo-deck" title="${SHOP}: Destem">${DECK_SVG} <b>${runDeckSize(R)}</b> kart</div></div>`;
     return `<div style="position:absolute;left:${MOBIL&&sky?122:40}px;${sky?'top:30px':'bottom:24px'}">${sky?'':bd}<div class="maptitle"><h2 class="gold" style="font-size:44px">${P.name}</h2></div><div class="mapsub">${ek(CHARS[hero].name,'in')} ${P.verb}i · ${R.tries}. deneme · Yol tamamlama: ${pr.done}</div>${sky?bd:''}</div>`})()}
    <div class="scnside"><div style="letter-spacing:2px;font-size:13px;opacity:.8">SIRADAKİ RAKİP · ${KAT(path,f)} KAT</div>
@@ -5883,6 +5884,15 @@ if(MOBIL){let HS=null;
 // APK: senaryo haritasındaki "sıradaki rakip" çerçevesi oranı korunarak büyür; üst ve alt boşluk eşit, haritaya değmez
 /* ---- 1.3.0: senaryo haritasında kamera (yalnızca merdiven katmanı hareket eder) ---- */
 let MCAM=null;
+// üç boyutlu harita: dağ/kule WebGL'de çizilir; kat, olay ve kahraman simgeleri sahnedeki yerlerine izdüşürülür
+function map3Kur(C,from,FL,inn,tk){const cv=$('#map3');if(!cv||!b3Ok())return null;const Z=C.z;let M;try{M=B3.harita(cv,{path:MS.path,floor:runOf(MS.scnHero).floor,pr:Math.min(MOBIL?1.1:1.5,Math.max(.6,(devicePixelRatio||1)*stageScale()))})}catch(e){console.warn('harita',e);cv.remove();$('#scnmap').classList.remove('u3');tw3Ok.v=false;return null}
+ const EV=[...inn.querySelectorAll('.evmark')],T={u:from,a:from,b:from,t0:0},t0=performance.now();let son=0;
+ const koy=(e,p,s,o)=>{e.style.opacity=o;e.style.visibility=o<.03?'hidden':'visible';e.style.transform=`translate(${p[0].toFixed(1)}px,${p[1].toFixed(1)}px) translate(-50%,-50%) scale(${s.toFixed(3)})`},gor=d=>Math.max(0,Math.min(1,(2.75-Math.abs(d))/.7));
+ const git=()=>{const z=C.z/Z;M.gen(C.W);M.kur(C.u,z);FL.forEach(n=>{const i=+n.dataset.fi,d=i-C.u,s=(.98+.72*Math.exp(-d*d*1.1))*z*(1-.10*Math.min(3,Math.abs(d)));koy(n,M.yer(i,0,.86,0),s,gor(d));n.style.zIndex=String(20-Math.min(9,Math.round(Math.abs(d)*2)))});
+  EV.forEach((e,k)=>{const u=EV_FLOORS[k]+.5,d=u-C.u;koy(e,M.yer(u,.1,.42,0),1.45*z*(1-.12*Math.abs(d)),gor(d));e.style.zIndex='12'});
+  if(tk){const h=T.t0?Math.abs(Math.sin(T.u*Math.PI*3))*.28:0,d=T.u-C.u;koy(tk,M.yer(T.u,.35,.34+h,-.20),1.35*z,gor(d));tk.style.zIndex='30'}};
+ const lp=n=>{if(!cv.isConnected||MCAM!==C){M.kapat();return}requestAnimationFrame(lp);if(document.hidden||n-son<(MOBIL?30:15))return;son=n;if(T.t0){const k=Math.min(1,(n-T.t0)/1750),q=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;T.u=T.a+(T.b-T.a)*q;if(k>=1)T.t0=0;git()}M.ciz((n-t0)/1000)};requestAnimationFrame(lp);
+ return{git,yuru:b=>{T.a=T.u;T.b=b;T.t0=performance.now()}}}
 function mapCamInit(from,to,tk){const cam=$('#mcam'),inn=$('#mcin');if(!cam||!inn)return;
  const side=document.querySelector('#scnmap .scnside');
  const fit=()=>{const S=stageScale(),sr=$('#stage').getBoundingClientRect();let w=STW;if(side){const r=side.getBoundingClientRect();w=Math.max(500,(r.left-sr.left)/S-14)}cam.style.setProperty('--mcw',w+'px');return w};
@@ -5891,7 +5901,8 @@ function mapCamInit(from,to,tk){const cam=$('#mcam'),inn=$('#mcin');if(!cam||!in
  // u: merdiven üzerindeki konum (0–8, ara değer alabilir)
  const at=u=>{const k=Math.max(0,Math.min(8,u)),a=Math.floor(Math.min(k,7.999)),f=k-a,A=P[a],B=P[Math.min(8,a+1)];return [A[0]+(B[0]-A[0])*f,A[1]+(B[1]-A[1])*f]};
  const ax=[P[8][0]-P[0][0],P[8][1]-P[0][1]],al=Math.hypot(ax[0],ax[1]),av=[ax[0]/al,ax[1]/al],step=al/8;
- const apply=(u,z)=>{C.u=Math.max(0,Math.min(8,u));C.z=z;const q=at(C.u),x=C.W/2-q[0]*z,y=470-q[1]*z;
+ const G3=map3Kur(C,from,FL,inn,tk);
+ const apply=(u,z)=>{C.u=Math.max(0,Math.min(8,u));C.z=z;if(G3)return G3.git();const q=at(C.u),x=C.W/2-q[0]*z,y=470-q[1]*z;
   inn.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) scale(${z.toFixed(3)})`;
   // büyüteç: kameranın baktığı basamak büyür, uzaklaştıkça küçülür
   FL.forEach(n=>{const d=Math.abs(+n.dataset.fi-C.u),sc=.86+.52*Math.exp(-d*d*1.25);n.style.transform=`translate(-50%,-50%) scale(${sc.toFixed(3)})`;n.style.zIndex=String(10-Math.min(9,Math.round(d)))});
@@ -5901,7 +5912,7 @@ function mapCamInit(from,to,tk){const cam=$('#mcam'),inn=$('#mcin');if(!cam||!in
   const st=now=>{if(MCAM!==C||!cam.isConnected)return res();const k=Math.min(1,(now-t0)/ms),q=ease(k);let z=z0+(Z-z0)*q;if(midZ)z-=(Z-midZ)*Math.sin(Math.PI*k);apply(u0+(u1-u0)*q,z);k<1?requestAnimationFrame(st):res()};requestAnimationFrame(st)});
  apply(from,Z);
  if(from!==to){const t1=Date.now();(async()=>{for(let n=0;n<160&&(CINE_ON||Date.now()-t1<500);n++)await rawSleep(100);if(MCAM!==C||!cam.isConnected)return;
-   if(tk){const [x,y]=tk.dataset.to.split(',');tk.classList.add('mv');tk.style.transition='left 1.7s cubic-bezier(.45,0,.2,1),top 1.7s cubic-bezier(.45,0,.2,1)';tk.style.left=x+'px';tk.style.top=y+'px';sfx.whet&&sfx.whet()}
+   if(G3){G3.yuru(to);sfx.whet&&sfx.whet()}else if(tk){const [x,y]=tk.dataset.to.split(',');tk.classList.add('mv');tk.style.transition='left 1.7s cubic-bezier(.45,0,.2,1),top 1.7s cubic-bezier(.45,0,.2,1)';tk.style.left=x+'px';tk.style.top=y+'px';sfx.whet&&sfx.whet()}
    await tween(from,to,1800,Z*.72);
    const dn=inn.querySelector(`.fl[data-fi="${from}"]`);if(dn&&dn.classList.contains('done')){dn.classList.add('stoning');sfx.shatter&&sfx.shatter()}})()}
  else{if(tk){const [x,y]=tk.dataset.to.split(',');tk.style.left=x+'px';tk.style.top=y+'px'}
@@ -5926,7 +5937,7 @@ function flAsk(){const h=MS.scnHero,R=runOf(h),path=pathOf(h),f=R.floor,foe=PATH
 function scnFit(){const p=document.querySelector('#scnmap .scnside');if(!p)return;p.style.transform='';p.style.top='';
  const S=stageScale(),sr=$('#stage').getBoundingClientRect(),R=e=>{const r=e.getBoundingClientRect();return {l:(r.left-sr.left)/S,t:(r.top-sr.top)/S,r:(r.right-sr.left)/S,b:(r.bottom-sr.top)/S}};
  const pr=R(p),w0=pr.r-pr.l,h0=pr.b-pr.t,right=pr.r;
- const obs=[...document.querySelectorAll('#scnmap>*:not(.scnside):not(#mapfx):not(svg):not(#mcam)')].map(R).filter(o=>o.r>o.l);
+ const obs=[...document.querySelectorAll('#scnmap>*:not(.scnside):not(#mapfx):not(svg):not(#mcam):not(#map3)')].map(R).filter(o=>o.r>o.l);
  let s=Math.min(1.6,(900-2*24)/h0);
  for(;s>1;s-=.01){const L=right-w0*s-12,T=(900-h0*s)/2;if(!obs.some(o=>o.r>L&&o.l<right&&o.b>T&&o.t<T+h0*s))break}
  s=Math.max(1,s);p.style.transformOrigin='100% 0';p.style.top=((900-h0*s)/2).toFixed(1)+'px';p.style.transform=`scale(${s.toFixed(3)})`}
@@ -6149,6 +6160,7 @@ function kismetAuto(){if(!PROFS||!tutDone())return;const st=kState();if(st.done)
 /* ================= YENİ SÜRÜM PENCERESİ VE DEĞİŞİKLİK GÜNLÜĞÜ ================= */
 // En yeni sürüm en üstte. Her güncellemede buraya yeni sürümün maddeleri eklenir; oyun açılışta bu sürümün maddelerini bir kez gösterir.
 const CHANGELOG=[
+ ['1.12.0-beta',['Ödül sandıkları geldi! Her gün ilk 3 dereceli galibiyetin birer sandık verir: Sıradan, Ender, Destansı ya da Efsanevi. İçinden Yarmak, Tamga, kart arkası, yetenek, tanrı kart seti ve karakter parçası çıkabilir. 4 parça bir karakteri açar.','Market\'e 6 yeni kart eklendi: Kurt Dişi, Turna Tüyü, Bengü Taş, Yada Taşı, Ayna Kalkan ve Kün-Ay Kılıcı. Her değer ayrı satılır. Bunlar özel kart sayılır.','Yeni kartları büyütüp yana yatır: kılıç, kalkan ya da taş önde durur, arkası derinlikle kayar. Artık bütün kartlar büyütülünce yatırılabiliyor.','36 tanrı yeteneğinin hepsi gerçek üç boyutlu efektle oynuyor.','Kılıç vuruşunda kılıç karttan çıkıp saplanıyor. Kırılan kalkan çatlayıp parçalanıyor. Kartlar havada dönerek açılıyor.','Senaryo haritası üç boyutlu: göğe dağın çevresinden tırmanıyor, yeraltına kulenin çevresinden iniyorsun. Parmağınla kaydırıp bütün katlara bak.','Derece atlayınca yeni amblemin dönerek geliyor. Günlük Kısmet\'in 7. gününde sandık açılıyor. Market\'te kart arkalarını ve Tamga\'yı elinde çevirebilirsin.','Tanrı kart setlerinin Tamga fiyatı artık karaktere göre değişiyor.']],
  ['1.11.0-beta',['Savaş alanı artık yüksekte: altta dibinden lav akan derin bir uçurum, üstte bulut denizinden çıkan karlı zirveler var. Fareyi oynatınca manzara derinlikle kayıyor, kartlar yerin üstünde süzülüyor.','Her tanrı yeteneğinin kendi efekti var: Yarasa Sürüsü\'nde yarasalar uçuyor, Kusursuz Atış\'ta oklar yağıyor, Ters Esinti\'de rüzgâr dönüyor. 36 yeteneğin hepsi farklı.','Yetenek afişi, efekti kapatmasın diye yeteneği kullananın tarafında çıkıyor.','Pura ve Karşıt\'ın portrelerine mavi rünlü isim levhası eklendi.']],
  ['1.10.1-beta',['Savaş alanı baştan yapıldı ve gerçekten hareket ediyor: yeraltında lav nehri akıyor, gökte bulutlar kayıyor, karlı dağların ardında güneş doğup batıyor, gece ay yükseliyor. Gök altta kalınca manzara göle yansıyor.','Portrelerdeki çatlaklar kaldırıldı; sağlık azalınca ekran kenarı yine kızarıyor.','Kart arkalarındaki tanrı simgeleri halkanın tam ortasına alındı.']],
  ['1.10.0-beta',['Savaş alanı canlandı: üstünde dağlar ve gökyüzü, altında çatlaklarından lav akan yeraltı var.','Gün gerçekten dönüyor: elini düzenlerken şafak, kart oynarken öğle, kartlar açılınca akşam, kılıçlar çarpışırken gece.','Kılıç vuruşları yenilendi: iz, kıvılcım, kopan parçalar ve büyük hasar sayısı.','Sağlığın 10\'un altına inince portren çatlıyor, ekranın kenarı kızarıyor.','Deste kart sayısına göre kalınlaşıyor; çekilen ve oynanan kartlar arkasında ışık izi bırakıyor.','Tanrı kartları büyütülünce parmağınla (bilgisayarda fareyle) eğilip parlıyor; maçta açılınca da parıldıyor.','Sezon ve derece kart arkaları canlı: kar yağıyor, kor yükseliyor, yıldız kayıyor.','Maç sonu ekranı baştan yapıldı: kazanan tanrının büyük resmi ve uçan Yarmak. Grafik ve ayrıntılar Detay düğmesinde.','Çevrimiçi maça girerken satın aldığın yeteneklerden hangilerini götüreceğini seçiyorsun: kendi yeteneklerinle birlikte en fazla 5 farklı yetenek. Her yetenek maçta kendi hakkı kadar kullanılır.','Zaten sahip olduğun yetenekler Market\'te artık satılmıyor; daha önce aldıysan Tamga\'n geri verildi.']],
