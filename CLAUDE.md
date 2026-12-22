@@ -95,7 +95,7 @@ python3 build.py --apk      # Erlik vs Ulgen.apk  (Java + Android SDK /opt/asdk)
 - Hata bildirim formu Web3Forms'a gider (anahtar template'te `BUG_KEY`).
 
 ## Bekleyen işler
-- 1.12.0 yalnız web'de hazır; **exe/APK derlenmedi**. 18 zafer videosu (`video/zafer_<tanrı>.mp4`, 8 sn döngü) gelince hepsi topluca derlenecek.
+- Zafer videoları (`video/zafer_<tanrı>.mp4`, 8 sn döngü, sessiz): yalnız `erlik` geldi; kalan 17 gelince toplu eklenip yeni sürüm derlenecek.
 - 1.8.0'da rakip sağlıkları yeni zorluklara göre `araclar/sim/denge.js` ile ayarlandı (`KAHRAMAN=hard node araclar/sim/denge.js erlik 7 40 0`).
   Yalnız birkaç kahraman ölçüldü; `SCN_HERO_HP` bütün kahramanlar için yeniden ölçülmeli.
 - Zor-Zor maçlarında Yeraltı %58 kazanıyor; istenirse `ASYM_HP` yüksek zorluklar için ayrıca dengelenebilir.
