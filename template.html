@@ -1015,34 +1015,14 @@ body.fs-large #log{font-size:16px}body.fs-large #info{font-size:19px}body.fs-lar
 .campgrid{display:grid;grid-template-columns:repeat(4,290px);gap:16px}
 .campcard{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:8px;padding:16px;border-radius:16px;border:2px solid var(--c);background:rgba(10,8,6,.75);cursor:pointer;min-height:430px;transition:transform .2s}
 .campcard:hover{transform:translateY(-4px)}.campcard.done{cursor:default;opacity:.85}
-.campcard>*{position:relative;z-index:1}.campcard .cfx{position:absolute;inset:0;z-index:0;opacity:.7}
+.campcard>*{position:relative;z-index:1}.campcard .cgr{position:absolute;left:0;right:0;top:0;height:190px;z-index:0;background-size:cover;-webkit-mask:linear-gradient(#000 55%,transparent);mask:linear-gradient(#000 55%,transparent)}.campcard>b{margin-top:138px;text-shadow:0 2px 8px #000,0 0 3px #000}
 .campcard b{font-size:26px;color:var(--c)}.campcard>span{font-size:14px;line-height:1.4;opacity:.9}
 .cpips{display:flex;gap:6px;margin-top:auto}.cpips em{flex:1;text-align:center;font-style:normal;font-size:13px;padding:5px 0;border-radius:8px;border:1px solid #6d5430;opacity:.5}
 .cpips em.on{background:var(--c);color:#1a120a;opacity:1;font-weight:bold}.cpips em.nx{opacity:1;border-color:var(--c);animation:twNext 1.6s infinite}
 .cst{font-size:14px;text-align:center;opacity:.85}
 .alock{display:block;margin-top:8px;font-size:13px;opacity:.8}
-#agefx{position:absolute;left:0;top:0;width:1262px;height:900px;pointer-events:none;overflow:hidden;z-index:30;mix-blend-mode:screen}
-#agefx.kara{mix-blend-mode:normal}
-.agefx{pointer-events:none;overflow:hidden}
-.agefx.kara,.cfx.kara{background:radial-gradient(ellipse at 50% 50%,transparent 30%,rgba(30,10,45,.55))}
-.fog{position:absolute;width:160%;height:60%;left:-30%;border-radius:50%;background:radial-gradient(ellipse,rgba(170,150,200,.3),transparent 65%);filter:blur(10px);animation:fogMv 26s ease-in-out infinite alternate}
-.fog.f1{top:-5%}.fog.f2{top:30%;animation-duration:34s;animation-delay:-8s}.fog.f3{top:60%;animation-duration:30s;animation-delay:-16s}
-@keyframes fogMv{from{transform:translateX(-12%)}to{transform:translateX(12%)}}
-.agefx.demir,.cfx.demir{background:linear-gradient(0deg,rgba(255,90,20,.22),transparent 45%)}
-.emb{position:absolute;bottom:-10px;width:4px;height:4px;border-radius:50%;background:#ffb040;box-shadow:0 0 8px #ff6a00;animation:embUp linear infinite}
-@keyframes embUp{0%{transform:translate(0,0);opacity:0}10%{opacity:1}100%{transform:translate(40px,-900px);opacity:0}}
-.heat{position:absolute;inset:auto 0 0 0;height:40%;background:linear-gradient(0deg,rgba(255,120,30,.18),transparent);animation:heatP 3s ease-in-out infinite}
-@keyframes heatP{50%{opacity:.5}}
-.agefx.ak,.cfx.ak{background:radial-gradient(ellipse at 50% -10%,rgba(255,245,200,.35),transparent 60%)}
-.ray{position:absolute;top:-20%;width:140px;height:140%;background:linear-gradient(180deg,rgba(255,245,210,.28),transparent 80%);transform-origin:top;filter:blur(6px);animation:raySw 9s ease-in-out infinite alternate}
-.ray.r1{left:20%;transform:rotate(18deg)}.ray.r2{left:48%;transform:rotate(4deg);animation-delay:-3s}.ray.r3{left:72%;transform:rotate(-14deg);animation-delay:-6s}
-@keyframes raySw{from{opacity:.4}to{opacity:1}}
-.agefx .glow,.cfx .glow{position:absolute;inset:0;background:radial-gradient(circle at 50% 40%,rgba(255,240,190,.12),transparent 60%)}
-.agefx.goc,.cfx.goc{background:linear-gradient(180deg,rgba(180,220,240,.18),transparent 50%)}
-.snow{position:absolute;left:-2%;width:5px;height:5px;border-radius:50%;background:#eaf6ff;opacity:.8;animation:snowX linear infinite}
-@keyframes snowX{from{transform:translateX(0) translateY(0)}to{transform:translateX(110vw) translateY(120px)}}
-.gust{position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(220,240,255,.12),transparent);animation:gust 5s linear infinite}
-@keyframes gust{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+.evim{width:100%;height:100%;object-fit:contain;display:block;border-radius:50%}.ab:has(>.evim){background:none!important;border:0;box-shadow:none}.evt .oi:has(>.evim){background:none;border:0;padding:0;width:74px;height:74px}.campcard .aev .evim{display:inline-block;width:22px;height:22px;vertical-align:middle;margin-right:6px}
+#bg .cagc{position:absolute;left:0;top:0;width:100%;height:100%}#bg .cagr{position:absolute;inset:0;background-size:cover;background-position:center}
 .vbtns[style*="row"] .btn{width:auto;white-space:nowrap;padding-left:26px;padding-right:26px}
 .evsel.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;width:1160px}
 .evt{display:flex;flex-direction:column;align-items:center;gap:5px;padding:10px 10px 12px;border-radius:12px;border:2px solid #4d3b22;background:rgba(0,0,0,.35);cursor:pointer;text-align:center;opacity:.38;filter:grayscale(.75);transition:opacity .15s,filter .15s,transform .15s,border-color .15s}
@@ -2197,7 +2177,9 @@ const EV_LD={
  quake:'Yer sarsılır. Olay başladığı anda iki tarafın da kalkanının üstündeki en üst kılıç düşer ve oyun dışına çıkar. Kalkanlar kırılmaz; sıralama rahatlar.'};
 const EV_SVG='<svg viewBox="0 0 24 24"><path d="M12 2l2.6 6.9L22 9.3l-5.8 4.6 2 7.1L12 17l-6.2 4 2-7.1L2 9.3l7.4-.4z"/></svg>';
 
-/* ======================================================================== */
+
+// gün olayı simgesi: art/olay_<anahtar>.webp varsa o, yoksa eski yıldız
+const evIc=e=>ART['olay_'+e.key]?`<img class="evim" src="${ART['olay_'+e.key]}" alt="">`:EV_SVG;
 
 const TNAME={sword:'Kılıç',shield:'Kalkan',heal:'Sağlık',hammer:'Çekiç'};
 const SPNAME={fast:'Hızlı saldırı',pierce:'Kalkan delen',repeat:'Tekrar saldırı',lethal:'Ölümcül darbe',plus:'(+) Birleşebilir'};
@@ -2511,7 +2493,7 @@ function renderPanel(){
  {const ph=$('#phase');ph.textContent=(PANEL.title||'').toLocaleUpperCase('tr');ph.style.fontSize='';for(let i=0;i<3&&ph.clientWidth>0&&ph.scrollWidth>ph.clientWidth;i++)ph.style.fontSize=Math.max(12,parseFloat(getComputedStyle(ph).fontSize)*ph.clientWidth/ph.scrollWidth*.97)+'px'} // uzun başlık panele sığsın
  $('#turnno').textContent=G&&G.turn>0?`${G.turn}. Gün`:'';
  const evk=!G?'':(G.ev?'ev:'+G.ev.key:'')+(G.cfg.scn?'scn'+G.cfg.scn.path+G.cfg.scn.floor:'');const eb=$('#evbar');
- if(eb.dataset.k!==evk){eb.dataset.k=evk;eb.innerHTML=!G?'':G.ev?`<div class="evcard" data-evtip="${G.ev.key}" style="background:linear-gradient(135deg,${G.ev.col},rgba(20,14,10,.95))"><div class="ab" style="width:42px;height:42px;background:${G.ev.col}">${EV_SVG}</div><div><small>GÜN OLAYI · bugün</small><b>${G.ev.name}</b></div></div>`:'';if(G&&G.cfg.scn)eb.innerHTML+=floorCard();}
+ if(eb.dataset.k!==evk){eb.dataset.k=evk;eb.innerHTML=!G?'':G.ev?`<div class="evcard" data-evtip="${G.ev.key}" style="background:linear-gradient(135deg,${G.ev.col},rgba(20,14,10,.95))"><div class="ab" style="width:42px;height:42px;background:${G.ev.col}">${evIc(G.ev)}</div><div><small>GÜN OLAYI · bugün</small><b>${G.ev.name}</b></div></div>`:'';if(G&&G.cfg.scn)eb.innerHTML+=floorCard();}
  $('#info').innerHTML=PANEL.text;emoSync();
  $('#actbar').innerHTML=PANEL.btns.map(b=>b.note?`<div class="defnote">${b.note}</div>`:`<button class="btn ${b.cls||''}" data-act="${b.act}" ${b.dis?'disabled':''}>${b.label}</button>`).join('');
  if(TUT&&TUT.target) document.querySelectorAll('#actbar '+TUT.target).forEach(e=>e.classList.add('tut-hl'));
@@ -3182,7 +3164,7 @@ async function startEvent(e){
  if(FAST) return;
  setPanel('Gün Olayı',`<b>${e.name}</b>: ${e.desc}`);
  sfx.reveal();if(!TUT)voicePlay('korkut_tur_'+e.key,'korkut');
- $('#banner').innerHTML=`<div class="bx ev" style="background:linear-gradient(90deg,rgba(20,14,10,.95),${e.col}ee,rgba(20,14,10,.95))"><div class="ab" style="width:84px;height:84px;background:${e.col}">${EV_SVG}</div><div><div style="font-size:14px;letter-spacing:2px;opacity:.85">GÜN OLAYI</div><h2 class="gold">${e.name}</h2><p>${e.desc}</p></div></div>`;
+ $('#banner').innerHTML=`<div class="bx ev" style="background:linear-gradient(90deg,rgba(20,14,10,.95),${e.col}ee,rgba(20,14,10,.95))"><div class="ab" style="width:84px;height:84px;background:${e.col}">${evIc(e)}</div><div><div style="font-size:14px;letter-spacing:2px;opacity:.85">GÜN OLAYI</div><h2 class="gold">${e.name}</h2><p>${e.desc}</p></div></div>`;
  const bx=$('#banner .bx');bx.animate([{transform:'scale(.6)',opacity:0},{transform:'scale(1.05)',opacity:1,offset:.6},{transform:'scale(1)',opacity:1}],{duration:450,easing:'ease-out'});
  await sleep(1800);
  await bx.animate([{opacity:1},{opacity:0}],{duration:300,fill:'forwards'}).finished.catch(()=>{});
@@ -4505,7 +4487,7 @@ let CUR_SCR='',BIT_LAST=null;
 function syncVer(){const sp=$('#splash');const onMain=!$('#menu').classList.contains('hidden')&&CUR_SCR==='main'&&(!sp||sp.classList.contains('out'));$('#ver').style.display=onMain?'':'none'}
 function menuBack(){MSTACK.pop();const s=MSTACK[MSTACK.length-1]||'main';MSTACK.pop();showMenu(s);sfx.click()}
 function hideMenus(){['#menu','#end','#pass','#rules','#welcome'].forEach(x=>$(x).classList.add('hidden'));stopEmbers();syncVer();if(TW3)tw3Stop()}
-function toMenu(scr='main'){talkClear();['#agefx','#clocks'].forEach(x=>{const e=$(x);if(e)e.remove()});
+function toMenu(scr='main'){talkClear();{const e=$('#clocks');if(e)e.remove()}
  MAINANIM=true;
  if(RUNNING){ABORT=true;wake()}
  TUT=null;coachOff();hideTip();$('#banner').innerHTML='';$('#banner').style.top='';stopBoardFx();
@@ -4566,7 +4548,7 @@ const MENU={
   return `${dailyCal()}<div class="scr"><h2 class="gold">Tengri'nin Günü</h2><div class="lead">${D.label} · Bugün herkese aynı savaş düşer: aynı karakterler, aynı deste sırası, aynı olaylar. <b>Tek deneme hakkın var.</b></div>
   <div class="dlyvs"><div class="mmp" style="--d:0s"><div class="cp ${c1.side}" style="background-image:url(&quot;${charPic(D.me,true)}&quot;)"></div><b>${c1.name}</b><span>Sen · ${c1.side==='red'?'Yeraltı':'Gök'}</span></div>
    <div class="mmvs gold">VS</div><div class="mmp" style="--d:.15s"><div class="cp ${c2.side}" style="background-image:url(&quot;${charPic(D.opp,true)}&quot;)"></div><b>${c2.name}</b><span>Rakip · ${DIFFNAME[D.diff]}</span></div></div>
-  <div class="aev row">${D.ev.map(k=>{const e=EVENTS.find(x=>x.key===k);return `<span><i style="background:${e.col}"></i>${e.name}</span>`}).join('')}</div>
+  <div class="aev row">${D.ev.map(k=>{const e=EVENTS.find(x=>x.key===k);return `<span>${ART['olay_'+e.key]?evIc(e):`<i style="background:${e.col}"></i>`}${e.name}</span>`}).join('')}</div>
   ${st?`<div class="dlyres ${st.won?'ok':''}">${st.won?`✓ Bugünkü sınavı <b>${st.turns} günde</b> kazandın!`:st.fin?'Bugünkü sınavı kaybettin.':'Bugünkü denemeni kullandın.'} Yeni sınava ${left} kaldı.</div>`:''}
   <div class="vbtns">${st?'':'<button class="btn red" data-act="m-dly-go">Sınava Başla</button>'}<button class="btn ghost" data-act="m-back">Geri</button></div>
   <div style="font-size:13px;opacity:.7">Kazanılan Tengri'nin Günü: ${STATS.dailyWins||0}</div></div>`},
@@ -4589,8 +4571,8 @@ const MENU={
   return `<div class="scr" style="gap:10px"><h2 class="gold">Boy Savaşı</h2>${cupView(C)}<div class="twinfo">${cupInfo(C)}</div>
    <div class="vbtns" style="flex-direction:row">${C.done?'<button class="btn red" data-act="m-cup-new">Yeni turnuva</button>':`<button class="btn red" data-act="m-cup-next">${cupNextLabel(C)}</button><button class="btn ghost" data-act="m-cup-quit">Turnuvadan çekil</button>`}<button class="btn ghost" data-act="m-back">Geri</button></div></div>`},
  camp:()=>{const P=campData();return `<div class="scr"><h2 class="gold">Çağlar Seferi</h2><div class="lead">Her çağda Kolay, Normal ve Zor rakipleri sırayla yen. Üçünü de geçtiğin çağ, Gün Olayları'nda seçilebilir olur. Savaş alanı her çağda başka bir havaya bürünür.</div>
-  <div class="campgrid">${AGES.filter(a=>a.ev).map(A=>{const n=P[A.key]||0;return `<div class="campcard ${n>=3?'done':''}" style="--c:${A.col}" ${n<3?`data-act="m-camp-${A.key}"`:''}><div class="cfx ${A.key}">${AGE_FX[A.key]()}</div>
-   <b>${A.name}</b><span>${A.desc}</span><div class="aev">${A.ev.map(k=>{const e=EVENTS.find(x=>x.key===k);return `<span><i style="background:${e.col}"></i>${e.name}</span>`}).join('')}</div>
+  <div class="campgrid">${AGES.filter(a=>a.ev).map(A=>{const n=P[A.key]||0;return `<div class="campcard ${n>=3?'done':''}" style="--c:${A.col}" ${n<3?`data-act="m-camp-${A.key}"`:''}><div class="cgr" style="background-image:url(&quot;${ART['cag_'+A.key]}&quot;)"></div>
+   <b>${A.name}</b><span>${A.desc}</span><div class="aev">${A.ev.map(k=>{const e=EVENTS.find(x=>x.key===k);return `<span>${ART['olay_'+e.key]?evIc(e):`<i style="background:${e.col}"></i>`}${e.name}</span>`}).join('')}</div>
    <div class="cpips">${['normal','hard','legend'].map((d,i)=>`<em class="${i<n?'on':i===n?'nx':''}">${DIFFNAME[d]}</em>`).join('')}</div>
    <div class="cst">${n>=3?'✓ Çağ açıldı':`Sıradaki: ${DIFFNAME[['normal','hard','legend'][n]]} rakip`}</div></div>`}).join('')}</div>
   <div class="vbtns"><button class="btn ghost" data-act="m-back">Geri</button></div></div>`},
@@ -4667,12 +4649,12 @@ const MENU={
   <div class="evcol ${evOn&&!fx?'on':''}"><div class="evtog side ${fx?'fixed':''}" ${fx?'':'data-act="m-events"'}><span class="ei">${MI.events}</span><b>Gün Olayları</b><span class="sw ${evOn?'on':''}"><i></i></span>
    <div class="evpop"><b>Gün Olayları · <span class="evst">${evOn?'Açık':'Kapalı'}</span></b>Standart ve Asimetrik maçlarda her 3 günde bir rastgele bir olay yaşanır. Senaryo modunu etkilemez.${fx?'<i>Ayarlar\'da sabitlendi · Ayarlar › Genel</i>':''}</div></div>
   ${fx?'':(()=>{if(!ageOpen(MS.age))MS.age='free';const A=ageOf(MS.age);return `<div class="agewrap"><div class="evtog side age" data-act="m-age-next"><button class="aar" data-act="m-age-prev">‹</button><span class="adot" style="background:${A.col};color:${A.col}"></span><b>${A.name}</b><button class="aar" data-act="m-age-next">›</button>
-   <div class="evpop"><b style="color:${A.col}">Çağ · ${A.name}</b>${A.desc}${A.key==='free'&&agesAvail().length<2?'<i class="alock">Çağlar, Tek Oyuncu › Çağlar Seferi\'nde her çağın üç sınavını geçince açılır.</i>':''}${A.ev?`<div class="aev">${A.ev.map(k=>{const e=EVENTS.find(x=>x.key===k);return `<span><i style="background:${e.col}"></i>${e.name}</span>`}).join('')}</div>`:''}</div></div></div>`})()}</div></div>
+   <div class="evpop"><b style="color:${A.col}">Çağ · ${A.name}</b>${A.desc}${A.key==='free'&&agesAvail().length<2?'<i class="alock">Çağlar, Tek Oyuncu › Çağlar Seferi\'nde her çağın üç sınavını geçince açılır.</i>':''}${A.ev?`<div class="aev">${A.ev.map(k=>{const e=EVENTS.find(x=>x.key===k);return `<span>${ART['olay_'+e.key]?evIc(e):`<i style="background:${e.col}"></i>`}${e.name}</span>`}).join('')}</div>`:''}</div></div></div>`})()}</div></div>
   ${SCN_STYLE==='hero'&&one?'<div class="cor">ya da</div>'+SCN:''}</div>
   ${descBox()}
   <div class="vbtns"><button class="btn ghost" data-act="m-back">Geri</button></div></div>`},
  events:()=>`<div class="scr">${steps()}<h2 class="gold">Gün Olayları</h2><div class="lead">Oyunda yaşanabilecek olayları seç. Her 3 günde bir, seçtiklerinden biri rastgele gerçekleşir.</div>
-  ${MOBIL?'<div class="evpgw"><div class="evar l" data-act="m-evpg-p">‹</div>':''}<div class="evsel tiles">${(MOBIL?EVENTS.slice((MS.evPg||0)*4,(MS.evPg||0)*4+4):EVENTS).map(e=>`<div class="evt ${MS.evSel.includes(e.key)?'on':''}" style="--c:${e.col}" data-act="m-ev-${e.key}" data-evtip="${e.key}"><div class="oi">${EV_SVG}</div><b>${e.name}</b><span>${e.desc}</span></div>`).join('')}</div>${MOBIL?`<div class="evar r" data-act="m-evpg-n">›</div></div><div class="evdots">${Array.from({length:Math.ceil(EVENTS.length/4)},(_,i)=>`<i class="${i===(MS.evPg||0)?'on':''}"></i>`).join('')}</div>`:''}
+  ${MOBIL?'<div class="evpgw"><div class="evar l" data-act="m-evpg-p">‹</div>':''}<div class="evsel tiles">${(MOBIL?EVENTS.slice((MS.evPg||0)*4,(MS.evPg||0)*4+4):EVENTS).map(e=>`<div class="evt ${MS.evSel.includes(e.key)?'on':''}" style="--c:${e.col}" data-act="m-ev-${e.key}" data-evtip="${e.key}"><div class="oi">${evIc(e)}</div><b>${e.name}</b><span>${e.desc}</span></div>`).join('')}</div>${MOBIL?`<div class="evar r" data-act="m-evpg-n">›</div></div><div class="evdots">${Array.from({length:Math.ceil(EVENTS.length/4)},(_,i)=>`<i class="${i===(MS.evPg||0)?'on':''}"></i>`).join('')}</div>`:''}
   <div style="display:flex;gap:10px"><button class="btn ghost" data-act="m-ev-all">Tümünü seç</button><button class="btn ghost" data-act="m-ev-none">Hiçbirini seçme</button></div>
   ${MS.evSel.length?'':'<div style="color:#ff9a8a">Hiç olay seçilmedi: oyunda gün olayı yaşanmayacak.</div>'}
   <div class="vbtns"><button class="btn" data-act="m-next">Devam</button><button class="btn ghost" data-act="m-back">Geri</button></div></div>`,
@@ -5148,7 +5130,7 @@ document.addEventListener('mouseover',e=>{
   const rr=rectOf(fl);let x=rr.x-314;if(x<10)x=rr.x+rr.w+12;t.style.left=x+'px';t.style.top=Math.max(10,Math.min(rr.y,900-t.offsetHeight-10))+'px';t.classList.add('on');return}
  const r=e.target.closest&&e.target.closest('[data-evtip]');if(!r)return;
  const ev=EVENTS.find(x=>x.key===r.dataset.evtip),t=$('#tip');
- t.innerHTML=`<div class="th"><span class="ab" style="width:34px;height:34px;flex:none;display:inline-flex;align-items:center;justify-content:center;background:${ev.col}">${EV_SVG}</span><span class="gold">${ev.name}</span></div><div class="d">${EV_LD[ev.key]}</div>`;
+ t.innerHTML=`<div class="th"><span class="ab" style="width:34px;height:34px;flex:none;display:inline-flex;align-items:center;justify-content:center;background:${ev.col}">${evIc(ev)}</span><span class="gold">${ev.name}</span></div><div class="d">${EV_LD[ev.key]}</div>`;
  const rr=rectOf(r);let x=rr.x-314;if(x<10)x=rr.x+rr.w+12;t.style.left=x+'px';t.style.top=Math.max(10,Math.min(rr.y,900-t.offsetHeight-10))+'px';t.classList.add('on');
 });
 /* ================= SENARYO GİRİŞİ ================= */
@@ -5733,7 +5715,7 @@ function startBoardFx(){stopBoardFx();if(!G||!G.cfg.scn||!OPT.bgAnim)return;cons
    else if(P.k==='bat'){const w=Math.sin(t/4+p.ph)*p.r*.6;ctx.strokeStyle=`rgba(${r},${g},${b},${al})`;ctx.lineWidth=2.4;ctx.beginPath();ctx.moveTo(p.x-p.r,p.y-w);ctx.quadraticCurveTo(p.x-p.r/2,p.y,p.x,p.y+2);ctx.quadraticCurveTo(p.x+p.r/2,p.y,p.x+p.r,p.y-w);ctx.stroke()}}
   BFX.raf=requestAnimationFrame(f)};f()}
 function renderBg(){
- const bg=$('#bg');if(!G){bg.innerHTML='';stopBoardFx();return}
+ const bg=$('#bg');if(!G){cagKapat();bg.innerHTML='';stopBoardFx();return}
  const top=other(G.players[G.me]),bot=G.players[G.me];
  const half=(p,pos)=>{let h='';const n=OPT.bgAnim?1:0;
   if((p.fac||p.side)==='blue'&&n) for(let i=0;i<7;i++) h+=`<div class="cl" style="top:${Math.random()*380}px;width:${180+Math.random()*240}px;height:${50+Math.random()*50}px;animation-duration:${45+Math.random()*50}s;animation-delay:-${Math.random()*80}s"></div>`;
@@ -5741,7 +5723,6 @@ function renderBg(){
   return `<div class="half ${pos} ${p.fac||p.side}">${h}</div>`};
  let tint='';
  if(G.cfg.scn){const f=G.cfg.scn.floor;tint=G.cfg.scn.path==='sky'?`<div class="tint" style="background:linear-gradient(180deg,rgba(170,210,255,${f*.035}),transparent 70%)"></div>`:`<div class="tint" style="background:radial-gradient(ellipse at 50% 100%,rgba(255,60,20,${f*.03}),rgba(0,0,0,${f*.05}))"></div>`}
- {let af=document.getElementById('agefx');if(af)af.remove();if(G.cfg.age&&AGE_FX[G.cfg.age]){af=document.createElement('div');af.id='agefx';af.className='agefx '+G.cfg.age;af.innerHTML=AGE_FX[G.cfg.age]();$('#stage').appendChild(af)}}
  bg.innerHTML=half(top,'top')+half(bot,'bot')+tint;delete bg.dataset.day;{const rc=document.documentElement.classList;rc.toggle('anim',!!OPT.bgAnim);rc.toggle('noanim',!OPT.bgAnim)}fieldBuild(bg,[top.fac||top.side,bot.fac||bot.side]);
  let cv=$('#bgfx');if(!cv){cv=document.createElement('canvas');cv.id='bgfx';cv.width=STW;cv.height=900;$('#fx').before(cv)}cv.getContext('2d').clearRect(0,0,STW,900);
  startBoardFx();
@@ -7007,7 +6988,24 @@ function fglGo(){const F=FGL;if(!F)return;cancelAnimationFrame(F.raf);F.last=0;c
   // yavaş aygıtta çözünürlüğü düşür, yine yetmezse sabit bırak
   F.n++;if(dt>gap*1.9)F.slow++;F.bad=dt>170?(F.bad||0)+1:0;if(F.n>=45||F.bad>=5){if(F.bad>=5){F.slow=99;F.bad=0}if(F.slow>22){if(F.q>.34)F.q=Math.max(.32,F.q*.75);else F.still=true}F.n=F.slow=0}};
  F.raf=requestAnimationFrame(f)}
+/* ---- çağ dünyaları (kutuphane/caglar.js): çağ seçilen maçta savaş alanının yerini alır; 3B yoksa durağan resmi görünür ---- */
+let CAG=null;
+function cagKapat(){if(!CAG)return;const c=CAG;CAG=null;cancelAnimationFrame(c.raf);c.c.remove();try{c.Q.coz()}catch(e){}}
+function cagBuild(bg,k){bg.querySelectorAll('.half').forEach(h=>h.innerHTML='');if(CAG&&CAG.k!==k)cagKapat();
+ if(!CAG&&b3Ok())try{const c=document.createElement('canvas');c.className='cagc';const F={k,c,q:MOBIL?.55:.8,t:20,d:FGLP[DAYP],n:0,slow:0,last:0,raf:0,mx:0,my:0,px:0,py:0};F.Q=B3.cag(c,k,{az:MOBIL});F.Q.boy(STW,F.q,fieldSplit());c.addEventListener('webglcontextlost',()=>{if(CAG===F){CAG=null;cancelAnimationFrame(F.raf);c.remove();if(G)cagRes(bg,k)}});CAG=F}catch(e){console.warn('cag',e);CAG=null}
+ if(!CAG){cagRes(bg,k);dayPhase(DAYP);return}
+ bg.prepend(CAG.c);dayPhase(DAYP);cagGo()}
+const cagRes=(bg,k)=>{const d=document.createElement('div');d.className='cagr';d.style.backgroundImage=`url("${ART['cag_'+k]}")`;bg.prepend(d)};
+function cagGo(){const F=CAG;if(!F)return;cancelAnimationFrame(F.raf);F.last=0;const gap=MOBIL?38:24;
+ const f=now=>{if(CAG!==F||!F.c.isConnected)return;const to=FGLP[DAYP];let far=((to-F.d)%4+4)%4;if(far<.002||far>3.998){far=0;F.d=to}
+  if(!OPT.bgAnim||F.still){F.d=to;F.Q.ciz(F.t,F.d);return}
+  F.raf=requestAnimationFrame(f);if(document.hidden||!$('#end').classList.contains('hidden'))return void(F.last=0);
+  const dt=F.last?now-F.last:gap;if(F.last&&dt<gap-4)return;F.last=now;const s=Math.min(.1,dt/1000);F.t+=s;F.px+=(F.mx-F.px)*Math.min(1,s*2.5);F.py+=(F.my-F.py)*Math.min(1,s*2.5);if(far)F.d+=Math.min(far,Math.max(.06,Math.min(.55,far*.9))*s);F.Q.ciz(F.t,F.d,F.px,F.py);
+  F.n++;if(dt>gap*1.9)F.slow++;F.bad=dt>170?(F.bad||0)+1:0;if(F.n>=45||F.bad>=5){if(F.bad>=5){F.slow=99;F.bad=0}if(F.slow>22){if(F.q>.36){F.q=Math.max(.34,F.q*.75);F.Q.boy(STW,F.q,fieldSplit())}else{F.still=true;F.Q.boy(STW,MOBIL?.7:.9,fieldSplit())}}F.n=F.slow=0}};
+ F.raf=requestAnimationFrame(f)}
+if(typeof addEventListener==='function'&&!MOBIL)addEventListener('pointermove',e=>{if(CAG){CAG.mx=(e.clientX/innerWidth-.5)*.05;CAG.my=(e.clientY/innerHeight-.5)*.03}},{passive:true});
 function fieldBuild(bg,kinds){const W=STW,sp=fieldSplit();$('#stage').classList.add('fld');
+ if(G&&G.cfg.age&&ART['cag_'+G.cfg.age]){cagBuild(bg,G.cfg.age);return}cagKapat();
  if(fglInit()){bg.querySelectorAll('.half').forEach(h=>h.innerHTML='');FGL.k=kinds[0]==='blue'?1:0;bg.prepend(FGL.c);FGL.d=FGLP[DAYP];dayPhase(DAYP);fglGo();return}
  kinds.forEach((k,i)=>{const h=bg.querySelectorAll('.half')[i],H=i?900-sp:sp;h.style.top=i?sp+'px':0;h.style.height=H+'px';const f=document.createElement('div');f.className='fldl';
   if(k==='blue')for(const t of DAYS){const c=document.createElement('canvas');c.className='sky '+t;skyDraw(c,W,H,t,!!i);f.appendChild(c)}
@@ -7018,7 +7016,7 @@ function fieldBuild(bg,kinds){const W=STW,sp=fieldSplit();$('#stage').classList.
  for(const [w,col] of [[26,'rgba(255,120,40,.12)'],[9,'rgba(255,140,50,.35)'],[2.5,'#ffd890']]){x.strokeStyle=col;x.lineWidth=w;x.beginPath();for(let i=0;i<=60;i++){const u=i/60*W,y=30+Math.sin(i*1.7)*4+Math.sin(i*.6)*5;i?x.lineTo(u,y):x.moveTo(u,y)}x.stroke()}
  bg.appendChild(c);dayPhase(DAYP)}
 // bir oyun günü: el düzenleme şafak, kart oynama öğle, kartlar açılınca akşam, kılıçlar gece
-function dayPhase(t){DAYP=t;if(FAST)return;const b=$('#bg');if(!b||b.dataset.day===t)return;b.dataset.day=t;if(FGL&&(!OPT.bgAnim||FGL.still))fglGo()}
+function dayPhase(t){DAYP=t;if(FAST)return;const b=$('#bg');if(!b||b.dataset.day===t)return;b.dataset.day=t;if(FGL&&(!OPT.bgAnim||FGL.still))fglGo();if(CAG&&(!OPT.bgAnim||CAG.still))cagGo()}
 
 /* ---- anlık çizim katmanı: vuruş ve kart izleri ---- */
 let FXR=0;const FXL=[];
@@ -7495,8 +7493,6 @@ function cupAct(a){
 const campData=()=>Object.assign({kara:0,demir:0,ak:0,goc:0},lsGet('evu_camp',{}));
 const ageOpen=k=>k==='free'||(campData()[k]||0)>=3||/*UNLOCK*/false;
 const agesAvail=()=>AGES.filter(a=>ageOpen(a.key));
-const AGE_FX={kara:()=>'<i class="fog f1"></i><i class="fog f2"></i><i class="fog f3"></i>',demir:()=>Array.from({length:18},(_,i)=>`<i class="emb" style="left:${(i*53)%100}%;animation-delay:-${(i*0.7)%6}s;animation-duration:${5+(i%5)}s"></i>`).join('')+'<i class="heat"></i>',
- ak:()=>'<i class="ray r1"></i><i class="ray r2"></i><i class="ray r3"></i><i class="glow"></i>',goc:()=>Array.from({length:40},(_,i)=>`<i class="snow" style="top:${(i*37)%100}%;animation-delay:-${(i*.37)%4}s;animation-duration:${2.5+(i%4)*.6}s"></i>`).join('')+'<i class="gust"></i>'};
 /* --- mod sonuçları --- */
 function xmCfg(cfg){const k=MS.xm;cfg.xm=k;cfg.mode='asym';cfg.abFor={red:!!MS.abil,blue:!!MS.abil};
  if(k==='duel'){cfg.events=false;cfg.age=null;cfg.hp={red:20,blue:20};cfg.clock=300;cfg.clockInc=5;cfg.think=[15000,25000]}
