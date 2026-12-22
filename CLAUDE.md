@@ -76,6 +76,8 @@ python3 build.py --apk      # Erlik vs Ulgen.apk  (Java + Android SDK /opt/asdk)
 - **Canlı görseller** (`CANLI GÖRSELLER` bölümü): savaş alanı `fieldBuild` (WebGL gölgelendirici `FGL_FS`, döngü `fglGo`, tek kare `fglDraw`; yavaş aygıtta çözünürlük kendiliğinden düşer, WebGL yoksa eski düz çizim), gün dönümü `dayPhase` (şafak=el düzenleme, öğle=oynama, akşam=açılma, gece=kılıçlar),
   vuruş `hitFx`, kart izi `trailFx` (ortak çizim `fxAdd`), eğilen tanrı kartı `lv-f`/`foilShow`, canlı kart arkası `lvHTML`/`LVB`.
   Hepsi FAST'ta (simülasyon) kapalı; sürekli hareketler `OPT.bgAnim` ile kapanır.
+- Yetenek efektleri: `ABFX` tablosu (şekil, hareket, renkler, hedef), şekiller `ABSH`, çizim `abFx`; `banner()` çağırır. Yeni yetenek eklenince `ABFX`'e satırı da eklenir.
+- Zafer videosu: `video/zafer_<tanrı>.mp4` (16:9, tanrı solda, sessiz döngü) varsa maç sonunda resmin yerine oynar (yalnız exe/APK, `vidOK`).
 - Maç sonu: `endHero` (büyük ekran, `#endv`) ve `endView(true|false)` (sonuç / Detay). `#endbtns` iki görünüm arasında taşınır, kopyalanmaz.
 - Yarmak ödülleri (kahramanın senaryo kesesine): Ak Kayın `twPay/twPot` (yalnız "Tırmanışı bırak" ile), Boy Savaşı `CUP_PAY`.
 - Çevrimiçi deste ekranı: `MENU.mdeck`, durum `MDU`, hata açıklamaları `mdIssues()`, değiştirme kuralı `mdSwapOk()`.
@@ -84,6 +86,9 @@ python3 build.py --apk      # Erlik vs Ulgen.apk  (Java + Android SDK /opt/asdk)
 - Hata bildirim formu Web3Forms'a gider (anahtar template'te `BUG_KEY`).
 
 ## Bekleyen işler
+- Market'e özel 6 kart (Kurt Dişi, Turna Tüyü, Bengü Taş, Yada Taşı, Ayna Kalkan, Kün-Ay Kılıcı): resimleri bekliyor (`uq_<kurt|turna|bengu|yada|ayna|kunay>_<red|blue>.jpg`).
+  Bunlar **özel kart sayılır ve özel kart limitine dahildir**; "destede tek çeşit" gibi ek kural yok. Tamga fiyatı kart değeri arttıkça artar.
+  Kün-Ay Kılıcı tek günlerde hızlı, çift günlerde tekrar saldırı.
 - 1.8.0'da rakip sağlıkları yeni zorluklara göre `araclar/sim/denge.js` ile ayarlandı (`KAHRAMAN=hard node araclar/sim/denge.js erlik 7 40 0`).
   Yalnız birkaç kahraman ölçüldü; `SCN_HERO_HP` bütün kahramanlar için yeniden ölçülmeli.
 - Zor-Zor maçlarında Yeraltı %58 kazanıyor; istenirse `ASYM_HP` yüksek zorluklar için ayrıca dengelenebilir.
