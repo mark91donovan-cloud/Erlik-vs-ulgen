@@ -76,9 +76,10 @@ python3 build.py --apk      # Erlik vs Ulgen.apk  (Java + Android SDK /opt/asdk)
 - **Canlı görseller** (`CANLI GÖRSELLER` bölümü): savaş alanı `fieldBuild` (WebGL gölgelendirici `FGL_FS`, döngü `fglGo`, tek kare `fglDraw`; yavaş aygıtta çözünürlük kendiliğinden düşer, WebGL yoksa eski düz çizim), gün dönümü `dayPhase` (şafak=el düzenleme, öğle=oynama, akşam=açılma, gece=kılıçlar),
   vuruş `hitFx`, kart izi `trailFx` (ortak çizim `fxAdd`), eğilen tanrı kartı `lv-f`/`foilShow`, canlı kart arkası `lvHTML`/`LVB`.
   Hepsi FAST'ta (simülasyon) kapalı; sürekli hareketler `OPT.bgAnim` ile kapanır.
-- **3B parçalar**: `kutuphane/boyut.js` (build.py `/*BOYUT*/` olarak gömer), `b3Ok()` ile yüklenir → `B3` (`yetenek, kilic, kalkan, kupa, sandik, vitrin, harita`). FAST'ta, `OPT.vfx===false`
+- **3B parçalar**: `kutuphane/boyut.js` (build.py `/*BOYUT*/` olarak gömer), `b3Ok()` ile yüklenir → `B3` (`yetenek, kilic, kur, sifa, cekic, kalkan` (kırılma)`, kupa, sandik, vitrin, harita`; kart efektleri `flySword` ve `kartFx`). FAST'ta, `OPT.vfx===false`
   iken ya da WebGL yoksa `false` döner ve eski düz efektler çalışır. Yeni yetenek eklenince `boyut.js` içindeki `TB`/`Y3` tablosuna da satır eklenir. three paketi `kutuphane/three_giris.js` ile esbuild'den çıkar (0.170);
   yeni bir three sınıfı gerekirse oraya eklenip yeniden paketlenir.
+- **Maç tekrarı**: `render()` her tahta değişiminde `recFrame()` ile kare saklar (`G.rec`, kayda yazılmaz); `rpRun` bunları `update` kaydırmasıyla, efektsiz oynatır. `RP` doluyken efekt çağıran yeni kod çalışmamalı.
 - **Ödül sandıkları**: günün ilk 3 dereceli galibiyeti (`tmg.sd`), oranlar `SND_*`, ödül `sandikIci` anında verilir, `sandikAc` yalnız gösterir. Ekonomi denemesi `node araclar/ekonomi/osim.js`
   (oranlar orada `oran.js` içinde ayrı durur; değişirse ikisi birlikte değişir). Karakter parçası: `tmg.pr`, 4 parça = karakter.
 - **Market kartları** (`MUQ`): 6 kart, değer başına ayrı satılır (`tmg.mc`), **özel kart sayılır ve özel kart limitine dahildir**, tek kopya kuralı yok. Resimler iki katman + derinlik, paralaks `pkHTML/PK_FS`.
