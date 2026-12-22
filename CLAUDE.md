@@ -86,6 +86,8 @@ python3 build.py --apk      # Erlik vs Ulgen.apk  (Java + Android SDK /opt/asdk)
 - Hata bildirim formu Web3Forms'a gider (anahtar template'te `BUG_KEY`).
 
 ## Bekleyen işler
+- Sonraki sürüme girecek (derlenmedi): tanrı kart seti fiyatı = karakter fiyatı − iki yeteneğinin fiyatı + kat×5 (405–2190, `MKT.gc`). Sürüm yükseltme ve
+  derleme, zafer videoları (`zafer_<tanrı>.mp4`) ile market kartı resimleri gelince topluca yapılacak; `CHANGELOG`'a fiyat değişikliği de yazılır.
 - Market'e özel 6 kart (Kurt Dişi, Turna Tüyü, Bengü Taş, Yada Taşı, Ayna Kalkan, Kün-Ay Kılıcı): resimleri bekliyor (`uq_<kurt|turna|bengu|yada|ayna|kunay>_<red|blue>.jpg`).
   Bunlar **özel kart sayılır ve özel kart limitine dahildir**; "destede tek çeşit" gibi ek kural yok. Tamga fiyatı kart değeri arttıkça artar.
   Kün-Ay Kılıcı tek günlerde hızlı, çift günlerde tekrar saldırı.

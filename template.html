@@ -4235,7 +4235,8 @@ const tmgAdd=n=>{const t=tmgGet();t.n+=n;lsSet('evu_tamga',t)};
 const tmgIc=(sz=18)=>`<svg class="tmgi" width="${sz}" height="${sz}" viewBox="0 0 32 32"><path d="M16 1.5 28.5 8.7v14.6L16 30.5 3.5 23.3V8.7z" fill="#12665f" stroke="#7ff0dc" stroke-width="1.6" stroke-linejoin="round"/><path d="M16 4.6 25.8 10.3 16 16z" fill="#2fae9f" opacity=".55"/><path d="M16 4.6 6.2 10.3 16 16z" fill="#1d8b80" opacity=".6"/><path d="M10 11.5a6 6 0 0 0 12 0M16 8v16M11.5 24h9" fill="none" stroke="#e9fff9" stroke-width="2.3" stroke-linecap="round"/></svg>`;
 // fiyatlar: açmanın zorluğuna göre (kurtarılma sırası ilerledikçe pahalı)
 const godRank=g=>{for(const k of ['sky','under']){const i=RESCUE[k].indexOf(g);if(i>=0)return i}return 8};
-const MKT={ch:g=>CHARS[g].master?6000:600+godRank(g)*300,gc:g=>240+godRank(g)*80,ab:a=>a.god?100+godRank(a.god)*25:250,bk:()=>500};
+// kart seti = karakter fiyatı - iki yeteneğinin toplamı + kat x 5
+const MKT={ch:g=>CHARS[g].master?6000:600+godRank(g)*300,gc:g=>MKT.ch(g)-ABALL.filter(a=>a.god===g).reduce((n,a)=>n+MKT.ab(a),0)+(godRank(g)+1)*5,ab:a=>a.god?100+godRank(a.god)*25:250,bk:()=>500};
 const godCardOwn=g=>rescuedChars().includes(g)||tmgGet().ch.includes(g)||tmgGet().gc.includes(g);
 // kart arkaları: art/arka_<ad>_<red|blue>.jpg; aylar sezon ödülü (Market'te de satılır), platin/elmas/efsanevi yalnızca derece ödülü
 const BK_M=['ocak','subat','mart','nisan','mayis','haziran','temmuz','agustos','eylul','ekim','kasim','aralik'],BK_T=[null,null,null,'platin','elmas','efsanevi'];
