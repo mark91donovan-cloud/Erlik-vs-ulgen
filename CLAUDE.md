@@ -64,12 +64,17 @@ python3 build.py --apk      # Erlik vs Ulgen.apk  (Java + Android SDK /opt/asdk)
 - Ölçümler (asimetrik, Erlik–Ülgen): Zor, Normal'e karşı %93 (Yeraltı) / %90 (Gök). Efsanevi, Zor'a karşı %75 / %50;
   Zor-Zor tabanı %58 / %42 (bu seviyede Yeraltı biraz güçlü).
 - Denge sabitleri: `ASYM_HP` (asimetrik başlangıç sağlığı), `SCN_OPP_HP` (senaryo kat başına rakip sağlığı),
-  `SCN_HERO_HP` (kahramana göre rakip ek sağlığı), `FLOOR_DIFF` (kat zorlukları: 1–2 Kolay, 3–6 Normal, 7–9 Zor),
+  `SCN_HERO_HP` (kahramana göre rakip ek sağlığı), `FLOOR_DIFF` (kat zorlukları: 1–2 Normal, 3–6 Zor, 7–9 Efsanevi; rakibin yetenekleri her katta açık),
   `RANK_DIFF` (dereceli lig başına zorluk dağılımı).
 - Oyunda "tur" yerine **"gün"** denir (seslendirmeler "tur" der, bu kabul edildi).
+- **Tamga** (premium para, `evu_tamga`: `tmgGet/tmgAdd`): Günlük Kısmet'ten gelir, Market'te (`MENU.market`, fiyatlar `MKT`) harcanır.
+  Gerçek parayla satış henüz yok (sunucu ve ödeme gerekir). Kart arkası eklemek: `art/arka_<ad>.jpg` + istenirse `BACKN` adı; Market'te kendiliğinden görünür.
+- Çevrimiçi deste ekranı: `MENU.mdeck`, durum `MDU`, hata açıklamaları `mdIssues()`, değiştirme kuralı `mdSwapOk()`.
+- Ak Kayın 3B ağaç: `tw3Start` (three.js `kutuphane/three.min.js`, build.py gömer); WebGL yoksa eski düz görünüm. Orada "kat" değil **"dal"** denir.
+- Beklenen sesler: `voice/ses_kese.mp3` (ödül), `mobil_apk/res/raw/bildirim.mp3` (bildirim). Dosya yoksa yedek ses çalar.
 - Hata bildirim formu Web3Forms'a gider (anahtar template'te `BUG_KEY`).
 
 ## Bekleyen işler
-- Zor seviyesi çok güçlendi (1.7.0): senaryonun 7–9. katları ve dereceli üst ligler zorlaştı. Senaryoda hedef
-  "her kahraman ortalama ~7 denemede bitirir"; `guide.js` ile kahraman başına 100 yolculuk ölçüp `SCN_HERO_HP` yeniden ayarlanmalı.
+- 1.8.0'da rakip sağlıkları yeni zorluklara göre `araclar/sim/denge.js` ile ayarlandı (`KAHRAMAN=hard node araclar/sim/denge.js erlik 7 40 0`).
+  Yalnız birkaç kahraman ölçüldü; `SCN_HERO_HP` bütün kahramanlar için yeniden ölçülmeli.
 - Zor-Zor maçlarında Yeraltı %58 kazanıyor; istenirse `ASYM_HP` yüksek zorluklar için ayrıca dengelenebilir.

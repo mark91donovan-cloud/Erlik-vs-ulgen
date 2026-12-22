@@ -2024,8 +2024,8 @@ const FLOORS={
   {rule:'Yeraltının Efendisi',desc:'Efendi Erlik kendi kurduğu destesi ve seçtiği iki yetenekle Efsanevi seviyede bekliyor: her hamlesini ileriyi hesaplayarak yapar. Ama Ülgen\'in inişi onu yıprattı.',opp:{hp:25}},
  ]};
 const FLOOR_DIFF={'sky':['hard','hard','legend','legend','legend','legend','myth','myth','myth'],'under':['hard','hard','legend','legend','legend','legend','myth','myth','myth']}; // 1.5.1: ilk 2 kat Normal, 3–6 Zor, son 3 kat Efsanevi
-const FLOOR_RED={'sky': [1, 1, 1, 0, 0, 0, 0, -1, 1], 'under': [1, 1, 1, 0, 0, 0, 0, -1, -1]}; // alt katlarda kart değerleri bu kadar düşük (simülasyonla ayarlandı)
-const SCN_OPP_HP={'sky': [13, 0, -5, -3, 1, 4, 0, -9, 4], 'under': [4, 6, 5, 1, -2, -8, 0, -7, 12]}; // katlara göre rakibe ek sağlık (senaryo dengesi)
+const FLOOR_RED={'sky': [1, 1, 1, 0, 0, 1, 0, 0, 1], 'under': [1, 1, 1, 0, 0, 0, 1, 1, -1]}; // alt katlarda kart değerleri bu kadar düşük (simülasyonla ayarlandı)
+const SCN_OPP_HP={'sky': [13, 0, -12, -10, -17, -14, -16, -19, -12], 'under': [4, 6, -4, -9, -19, -18, -18, -18, 0]}; // katlara göre rakibe ek sağlık (senaryo dengesi)
 function scaledDeck(spec,r){return spec.map(([t,v,sp,n,u])=>[t,Math.min(t==='hammer'?4:10,Math.max(1,v-r)),(sp==='lethal'&&r>=2&&!u)?null:sp,n,u])}
 // Gün olayları (her 3 günde bir, o gün boyunca iki tarafı etkiler)
 const EVENTS=[
@@ -2698,6 +2698,7 @@ function scnCfg(hero,floor){
  if(T){addMod(T.mod);if(T.hp)addMod({hp:T.hp});if(T.oppHp)hp[oppSide]=(hp[oppSide]||START_HP)+T.oppHp}
  if(SCN_OPP_HP[path][floor])hp[oppSide]=(hp[oppSide]||START_HP)+SCN_OPP_HP[path][floor];
  if(SCN_HERO_HP[hero])hp[oppSide]=(hp[oppSide]||START_HP)+SCN_HERO_HP[hero];
+ if(hp[oppSide])hp[oppSide]=Math.max(16,hp[oppSide]); // rakip çok düşük sağlıkla başlamasın
  const nm=Object.assign({},R0.nextMod||{});const hpAdd=nm.hpAdd||0;delete nm.hpAdd;addMod(nm);
  if(hpAdd)hp[heroSide]=(hp[heroSide]||START_HP)+hpAdd;
  if(R0.wolf>0)addMod({drawBonus:1});
