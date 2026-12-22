@@ -1,0 +1,31 @@
+Erlik vs Ulgen kaynak paketi (v1.7.0-beta)
+
+- template.html: oyunun kaynak kodu
+- build.py: art/, voice/, runik.ttf ve caveat.ttf dosyalarini gomup "Erlik vs Ulgen.html" ve test surumunu uretir; Kut Bitig okumalari ve tanri replikleri ses/ klasorune ayrilir
+- caveat.ttf: Destan defterinin el yazisi fontu (Turkce karakterlerle kucultulmus, OFL lisansi caveat_OFL.txt)
+- masaustu_iskelet/: Windows baslatici ve kurulum dosyalari
+- Videolar ve muzikler bu pakette yok; masaustu zip icindeki oyun/video ve oyun/muzik klasorlerinde
+- mobil_apk/: Android (telefon) surumunun kaynagi: Java kabugu, manifest, simgeler, kopru_mobil.js ve IMZA DOSYASI imza.jks
+- masaustu_exe/: tek dosyalik Windows uygulamasinin kaynagi (Go). Kullandigi kutuphaneler kutuphane/ icinde, derlerken internet gerekmez
+
+TEK DOSYALIK EXE URETMEK
+1. Python 3 ve Go 1.24 ya da ustunu kur (https://go.dev/dl).
+2. Videolar ve muzikler bu pakette yok. "Erlik_vs_Ulgen_-_Masaustu.zip" dosyasini bu klasorun icine ya da yanina koy
+   (ya da video/ ve muzik/ klasorlerini dogrudan buraya koy; varsa once bunlar kullanilir).
+3. python build.py --exe
+   Sonuc: "Erlik vs Ulgen.exe". Surum numarasi template.html icindeki VERSION'dan alinir.
+
+Yeni video eklemek icin: video/ klasorune koyup yeniden derlemek yeterli.
+
+ANDROID APK URETMEK
+1. Python 3 ve Java (JDK 17 ya da ustu) kur.
+2. Android SDK'dan iki zip indir ve bu klasorun yanina (ya da icine) "asdk" adli klasore ac:
+   https://dl.google.com/android/repository/build-tools_r35_linux.zip  (Windows icin: build-tools_r35_windows.zip)
+   https://dl.google.com/android/repository/platform-35_r02.zip
+   (Android Studio kuruluysa ANDROID_SDK ortam degiskenini onun SDK klasorune vermek de olur.)
+3. Videolar ve muzikler exe'deki gibi bulunur (video/ ve muzik/ klasorleri ya da Masaustu zip).
+4. python build.py --apk
+   Sonuc: "Erlik vs Ulgen.apk". Surum numarasi VERSION'dan alinir (1.0.2-beta -> surum kodu 10002).
+
+ONEMLI: mobil_apk/imza.jks dosyasini kaybetme. Telefondaki oyunu silmeden guncellemek (ve ilerlemeyi korumak) icin
+her yeni APK ayni imzayla derlenmelidir. Baska imzali bir APK eski kurulumun uzerine yuklenmez.

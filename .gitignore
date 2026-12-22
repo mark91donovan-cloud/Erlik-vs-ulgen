@@ -1,0 +1,19 @@
+# Üretilen dosyalar
+Erlik vs Ulgen.html
+Erlik vs Ulgen - Test*.html
+index.html
+ses/
+*.apk
+*.apk.idsig
+*.exe
+masaustu_exe/oyun/
+mobil_apk/yapi/
+araclar/sim/game.js
+araclar/sim/*.log
+# İmza anahtarı depoya GİRMEZ
+mobil_apk/imza.jks
+*.jks
+# Diğer
+__pycache__/
+node_modules/
+.DS_Store

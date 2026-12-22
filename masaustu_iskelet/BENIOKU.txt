@@ -1,0 +1,26 @@
+﻿ERLİK vs ÜLGEN · Masaüstü sürümü (v1.0.0-beta)
+
+KURULUM (Windows 10 / 11)
+1. Bu zip dosyasına sağ tıkla, "Tümünü ayıkla" de ve klasörü çıkar.
+2. Çıkan klasördeki "Kurulum.bat" dosyasına çift tıkla.
+   Windows "Bilgisayarınız korundu" uyarısı gösterirse "Ek bilgi" > "Yine de çalıştır" de.
+3. Kurulum bitince masaüstünde ve Başlat menüsünde "Erlik vs Ülgen" simgesi oluşur.
+   Ona çift tıklayınca oyun kendi penceresinde açılır.
+
+KURMADAN OYNAMAK
+Klasördeki "Oyna.vbs" dosyasına çift tıklaman da yeterli.
+
+GÜNCELLEME
+Yeni sürümü indirip yine "Kurulum.bat"ı çalıştır. İlerlemen ve ayarların korunur.
+
+KALDIRMA
+Oyun klasöründeki (%LOCALAPPDATA%\Programs\ErlikVsUlgen) "Kaldir.bat" dosyasını çalıştır.
+Kayıtlarının da silinip silinmeyeceğini sorar.
+
+NOTLAR
+- Oyun, bilgisayarındaki Microsoft Edge'i (yoksa Google Chrome'u) adres çubuğu olmayan
+  kendi penceresinde kullanır; internet bağlantısı gerekmez.
+- İlerleme şu klasörde saklanır: %LOCALAPPDATA%\ErlikVsUlgen\Kayit
+- Ayarlar > Kayıt dosyası bölümünden ilerlemeni bir dosyaya yedekleyebilir, başka bir
+  bilgisayara taşıyabilirsin.
+- Tam ekran için F11 ya da Ayarlar > Tam ekran.

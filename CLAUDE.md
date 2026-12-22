@@ -1,0 +1,75 @@
+# Erlik vs Ülgen — proje kuralları
+
+Ozan Yılmaz'ın tasarladığı, Türk/Altay mitolojisi temalı kart oyunu. Tek bir HTML/JS oyunu; buradan üç sürüm üretilir:
+Windows exe, Android APK ve web sayfası (claude.ai'deki oyun sayfası).
+
+## Konuşma
+- Ozan ile **her zaman Türkçe** konuş.
+- Büyük değişikliklerde (yeni özellik, denge değişikliği, arayüz düzeni) önce nasıl olacağını açıkla, gerekiyorsa
+  ekran görüntüsü/taslak göster, onay al; sonra uygula. Küçük düzeltmeleri doğrudan yap.
+- Ozan genelde telefondan bakıyor: kısa, net, sonuç odaklı yaz.
+
+## Dosyalar
+- `template.html` — **oyunun tamamı** (HTML+CSS+JS, ~7000 satır). Neredeyse tüm değişiklikler burada.
+- `build.py` — sürümleri üretir. `art/` resimler, `voice/` seslendirmeler (gömülür), `video/` ve `muzik/` (exe/APK içine).
+- `mobil_apk/` Android kabuğu (Java WebView + `kopru_mobil.js`), `masaustu_exe/` Go + WebView2 kabuğu
+  (bağımlılıklar `kutuphane/` içinde, çevrimdışı derlenir), `masaustu_iskelet/` simge ve kurulum dosyaları.
+- `araclar/sim/` Node simülasyonları, `araclar/test/` tarayıcı testleri (Playwright + Chrome).
+- Üretilen dosyalar (`Erlik vs Ulgen.html`, `*Test*.html`, `ses/`, `*.apk`, `*.exe`, `araclar/sim/game.js`) git'e girmez.
+
+## Derleme
+```bash
+python3 build.py            # Erlik vs Ulgen.html (web) + test sayfaları + ses/
+python3 build.py --exe      # Erlik vs Ulgen.exe  (Go 1.24+, Windows için çapraz derleme)
+python3 build.py --apk      # Erlik vs Ulgen.apk  (Java + Android SDK /opt/asdk)
+```
+- APK imzası `mobil_apk/imza.jks` (depoda YOK). Bulutta `EVU_IMZA_B64` ortam değişkeninden otomatik yazılır.
+  İmza yoksa build.py durur; **asla `--yeni-imza` kullanma** (yeni imzalı APK telefondaki oyunun üzerine yüklenmez).
+- İmza doğrulama: `$(find /opt/asdk -name apksigner -type f|head -1) verify --print-certs "Erlik vs Ulgen.apk"`
+  → SHA-256 **a963d95788ad415b24e5038fd69130f13878b60190f8f40a7f021016bc6120c2** olmalı.
+- APK sürüm kodu = major*10000+minor*100+patch (otomatik).
+
+## Sürüm kuralları
+- Biçim: `1.7.0-beta`. Yeni özellik → minor artar (1.8.0), yalnız düzeltme → patch artar (1.7.1).
+- Her sürümde:
+  1. `template.html` içinde `const VERSION='…'` ve `OKUBENI.txt` ilk satırı güncellenir.
+  2. `const CHANGELOG=[` dizisinin **en üstüne** yeni giriş eklenir (oyunda "Bu Sürümde Neler Var?" penceresinde
+     görünür; oyuncuya hitap eden sade Türkçe).
+  3. `python3 build.py`, `--exe`, `--apk` çalıştırılır, imza doğrulanır, `python3 araclar/test/dbg_menus.py | grep -c ERR`
+     çalıştırılır (**5 = normal**; bunlar testin durumsuz menü çağrılarından gelen bilinen hatalar).
+  4. Değişiklikler commit + push edilir. APK ve exe GitHub'a dosya olarak giremez (100 MB sınırı): GitHub Release
+     olarak yükle (`gh release create v1.7.0-beta "Erlik vs Ulgen.apk" "Erlik vs Ulgen.exe" --title … --notes …`).
+     Olmazsa Ozan'a durumu söyle.
+  5. Web sürümü: claude.ai oyun sayfası (artifact slug `8b742947-f2e6-4f29-b1ab-68095636c34e`) — bu oturumda
+     artifact araçları varsa `Erlik vs Ulgen.html` ile güncelle ve Ozan'a "güncelledim" de ("yayınladım" deme,
+     sayfa yalnız ona açık). Araç yoksa söyle.
+  6. Önemli değişikliklerin ekran görüntüsünü göster (bilgisayar ve telefon görünümü).
+
+## Test
+- Ekran görüntüsü: `python3 araclar/test/scr.py d|m önek "js1" "W1500:js2" …` → `/tmp/evu_ekran/önek0.png…`
+  (`d` bilgisayar 1600×900, `m` telefon 915×412; telefon için önce `bash araclar/test/mkmob.sh`).
+  Açılışta "Bu Sürümde Neler Var?" (`#wnew`) ve Günlük Kısmet (`#kismet`) pencereleri çıkar; adımlarda kaldır.
+- `startGame(cfg)` oyun bitene kadar dönmez: tarayıcıda `setTimeout(()=>startGame({...}),10)` ile başlat.
+- Simülasyon: `bash araclar/sim/build.sh` (template değişince yeniden), sonra örn.
+  `node araclar/sim/lvt.js 60 red legend hard` (zorluk A'nın B'ye karşı kazanma oranı),
+  `node araclar/sim/guide.js erlik,ulgen 100` (senaryo yolculuğu: kaç denemede biter),
+  `node araclar/sim/mx2.js` (asimetrik tanrı matrisi). Betikler sonunda `process.exit(0)` çağırmalı.
+- Uzun simülasyonları arka planda çalıştır (`nohup … > log &`), 4 çekirdek var.
+
+## Oyun hakkında bilinmesi gerekenler
+- Zorluk iç anahtarları ≠ görünen adlar: `normal`=**Kolay**, `hard`=**Normal**, `legend`=**Zor**, `myth`=**Efsanevi**
+  (`DIFFNAME`, `DIFFS`). Eski `easy` kaldırıldı (kayıtlarda `normal`'e çevrilir).
+  Zor/Efsanevi: `legendPlay`, `legendManage`, `legendInstants`, ayarlar `LEG` / `MYTH`. Oyuncu nesnesinde
+  `p.diff==='hard'` + `p.legend` (+ `p.myth`).
+- Ölçümler (asimetrik, Erlik–Ülgen): Zor, Normal'e karşı %93 (Yeraltı) / %90 (Gök). Efsanevi, Zor'a karşı %75 / %50;
+  Zor-Zor tabanı %58 / %42 (bu seviyede Yeraltı biraz güçlü).
+- Denge sabitleri: `ASYM_HP` (asimetrik başlangıç sağlığı), `SCN_OPP_HP` (senaryo kat başına rakip sağlığı),
+  `SCN_HERO_HP` (kahramana göre rakip ek sağlığı), `FLOOR_DIFF` (kat zorlukları: 1–2 Kolay, 3–6 Normal, 7–9 Zor),
+  `RANK_DIFF` (dereceli lig başına zorluk dağılımı).
+- Oyunda "tur" yerine **"gün"** denir (seslendirmeler "tur" der, bu kabul edildi).
+- Hata bildirim formu Web3Forms'a gider (anahtar template'te `BUG_KEY`).
+
+## Bekleyen işler
+- Zor seviyesi çok güçlendi (1.7.0): senaryonun 7–9. katları ve dereceli üst ligler zorlaştı. Senaryoda hedef
+  "her kahraman ortalama ~7 denemede bitirir"; `guide.js` ile kahraman başına 100 yolculuk ölçüp `SCN_HERO_HP` yeniden ayarlanmalı.
+- Zor-Zor maçlarında Yeraltı %58 kazanıyor; istenirse `ASYM_HP` yüksek zorluklar için ayrıca dengelenebilir.
