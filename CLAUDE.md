@@ -86,6 +86,9 @@ python3 build.py --apk      # Erlik vs Ulgen.apk  (Java + Android SDK /opt/asdk)
 - Hata bildirim formu Web3Forms'a gider (anahtar template'te `BUG_KEY`).
 
 ## Bekleyen işler
+- **Ödül sandıkları (taslak, onay bekliyor, oyunda değil)**: `araclar/taslak_sandik/` — `sandik.js` 3B sandık, `oran.js` oranlar, `osim.js` ekonomi denemesi (`node osim.js`),
+  `yetenek3b.js` yeni 3B yetenek efektleri (6 örnek; kalan 30 onaydan sonra), `three_giris.js` genişletilmiş three.js paketinin esbuild girişi (three 0.170).
+  Kural: günün ilk 3 dereceli galibiyetinde birer sandık (1/3, 2/3, 3/3).
 - Sonraki sürüme girecek (derlenmedi): tanrı kart seti fiyatı = karakter fiyatı − iki yeteneğinin fiyatı + kat×5 (405–2190, `MKT.gc`). Sürüm yükseltme ve
   derleme, zafer videoları (`zafer_<tanrı>.mp4`) ile market kartı resimleri gelince topluca yapılacak; `CHANGELOG`'a fiyat değişikliği de yazılır.
 - Market'e özel 6 kart (Kurt Dişi, Turna Tüyü, Bengü Taş, Yada Taşı, Ayna Kalkan, Kün-Ay Kılıcı): resimleri bekliyor (`uq_<kurt|turna|bengu|yada|ayna|kunay>_<red|blue>.jpg`).
