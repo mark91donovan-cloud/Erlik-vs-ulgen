@@ -647,7 +647,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0d0a12;font-family:
 .decklist{display:flex;flex-direction:column;gap:14px}
 .deckrow{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end}
 .deckrow .dc{position:relative}.deckrow .dc .cnt{position:absolute;right:-6px;bottom:-6px;z-index:5;background:#d9a441;color:#2a1606;font-weight:bold;border-radius:10px;padding:1px 7px;font-size:13px;border:2px solid #fff1b8}
-.deckbtn{position:absolute;top:70px;width:52px;height:68px;border-radius:8px;cursor:pointer;background-size:cover;border:2px solid #f3cf6e;box-shadow:4px 4px 0 -1px #1a1008,4px 4px 0 1px #8a6a32,8px 8px 0 -1px #1a1008,8px 8px 0 1px #8a6a32,0 0 14px rgba(255,213,106,.4);transition:transform .15s}
+.deckbtn{position:absolute;top:70px;width:52px;height:68px;border-radius:8px;cursor:pointer;background-size:cover;background-position:center;border:2px solid #f3cf6e;box-shadow:4px 4px 0 -1px #1a1008,4px 4px 0 1px #8a6a32,8px 8px 0 -1px #1a1008,8px 8px 0 1px #8a6a32,0 0 14px rgba(255,213,106,.4);transition:transform .15s}
 .deckbtn:hover{transform:translateY(-4px) rotate(-3deg)}
 .deckbtn span{position:absolute;bottom:-22px;left:50%;transform:translateX(-50%);font-size:12px;white-space:nowrap;opacity:.85}
 .cport.pick{cursor:pointer}
@@ -1702,6 +1702,7 @@ html.mob,.mob body{overscroll-behavior:none}
 @keyframes shTremble{0%,100%{transform:translate(0,0)}25%{transform:translate(-1.2px,.6px) rotate(-.4deg)}50%{transform:translate(1px,-.6px)}75%{transform:translate(-.6px,-.8px) rotate(.4deg)}}
 @keyframes shWarn{50%{opacity:.35}}
 /* ---- canlı savaş alanı ---- */
+#bg .fgl{position:absolute;left:0;top:0;width:100%;height:100%}
 #bg .fldl,#bg .fldl canvas,#bg .twk{position:absolute;left:0;top:0;width:100%;height:100%}
 #bg .fldl .sky{opacity:0;transition:opacity 2.4s ease}.noanim #bg .fldl .sky{transition:none}
 #bg[data-day=safak] .safak,#bg[data-day=ogle] .ogle,#bg[data-day=aksam] .aksam,#bg[data-day=gece] .gece{opacity:1!important}
@@ -1712,7 +1713,6 @@ html.mob,.mob body{overscroll-behavior:none}
 #stage.fld #bg .half.blue,#stage.fld #bg .half.red{background:none}
 #stage.fld .row.red,#stage.fld .row.blue{background:rgba(5,4,10,.26);border-color:rgba(255,220,150,.24)}
 #fxcv{position:absolute;left:0;top:0;width:var(--stw,1600px);height:900px;z-index:1240;pointer-events:none}
-.portrait .pic .crk{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;pointer-events:none}
 /* ---- kalın deste ---- */
 .pile.deck .slot.under:before,.pile.disc .slot.under:before{display:none}
 .pile .slot.dk1 .card{left:-0px;top:-1px;box-shadow:1px 1px 0 #d8c08a,5px 8px 12px rgba(0,0,0,.65)}
@@ -2162,7 +2162,7 @@ const ICON={
  hammer:'<svg class="ti" viewBox="0 0 24 24"><path d="M3 6l6-4 4 4-2 2 9 9-3 3-9-9-2 2-4-4z"/></svg>'};
 
 /* ---------------- ses ---------------- */
-const VERSION='1.10.0-beta';
+const VERSION='1.10.1-beta';
 const OPT_DEF={music:.3,sfx:.8,speed:'normal',bgAnim:true,hand:'row',fsStart:true,talk:true,voice:.9,fit:'contain',tab:'genel',defDiff:'ask',defEv:'ask',evFix:null,confirmPlay:false,autoDef:'ask',vol:1,vfx:true,fsz:'normal',logShow:true,shake:true,vib:true,graph:true,subs:true,lang:'tr'};
 let OPT=Object.assign(JSON.parse(JSON.stringify(OPT_DEF)),(()=>{try{return JSON.parse(localStorage.getItem('evu_opt')||'{}')}catch(e){return{}}})());
 if(OPT.defDiff==='easy')OPT.defDiff='normal';
@@ -2407,7 +2407,7 @@ function playerHTML(p,pos){
  const deckClick=UI.mode==='draw'&&UI.player===p&&p.deck.length+p.discard.length>0?' clickable':'';
  const res=p.reserve.map(c=>{const el=UI.mode==='draw'&&UI.player===p&&c.resTurn<G.turn;return cardHTML(c,{face:vis,size:'res',cls:el?'elig':'',tags:vis&&c.resTurn>=G.turn?'<div class="tag new">bugün</div>':''})}).join('');
  const OPF=G.cfg.online&&G.cfg.online.pp?G.cfg.online.pp[p.side]:null,NL=p.name.length;
- return `<div class="portrait ${OPF?'olf ':''}${OPF&&OPF.fr?'hf ':''}${p.fac||p.side} ${dispHp(p)<10&&dispHp(p)>0?'low':''}" data-pidx="${p.idx}"><div class="pic" style="background-image:url(&quot;${charPic(p.charId)}&quot;)">${crkHTML(p.hp)}</div>${OPF&&OPF.fr?`<div class="pfrm">${frameSVG(OPF.fr.t,OPF.fr.c,true)}</div>`:''}${OPF?medCol(OPF.sb):''}
+ return `<div class="portrait ${OPF?'olf ':''}${OPF&&OPF.fr?'hf ':''}${p.fac||p.side} ${dispHp(p)<10&&dispHp(p)>0?'low':''}" data-pidx="${p.idx}"><div class="pic" style="background-image:url(&quot;${charPic(p.charId)}&quot;)"></div>${OPF&&OPF.fr?`<div class="pfrm">${frameSVG(OPF.fr.t,OPF.fr.c,true)}</div>`:''}${OPF?medCol(OPF.sb):''}
   <div class="nm gold${NL>9?' ln2':NL>7?' ln':''}">${p.name}</div><div class="hpx ${HPOPEN[p.idx]>Date.now()?'open':''}" id="hpx${p.idx}"><div class="hpt"><i style="width:${Math.max(0,dispHp(p))/p.maxHp*100}%"></i></div><span>${dispHp(p)} / ${p.maxHp}</span></div><div class="hp" id="hp${p.idx}" title="Sağlık çubuğunu göster">${dispHp(p)}</div>
   <div class="pnick" style="font-size:12px;opacity:.75">${G.cfg.nick&&G.cfg.nick[p.side]?esc(G.cfg.nick[p.side]):p.ctrl==='ai'?'Bilgisayar':(G.mode==='hot'?'Oyuncu':esc(profName()))}${G.cfg.online&&G.cfg.online.elo&&G.cfg.online.elo[p.side]!=null?` · <b class="pelo">${G.cfg.online.elo[p.side]}</b>`:''}</div>${OPF&&OPF.ttl?`<div class="bttl">${esc(achName(OPF.ttl))}</div>`:''}</div>
   ${p.hasAb?`<div class="abil ${abMany(abList(p))?'more':''}">${abShown(p).map(a=>abBtn(p,a)).join('')}${abMany(abList(p))?`<button class="abmore ${abList(p).some(a=>abUsable(p,a))?'usable':''}" data-abl="${p.idx}" title="Tüm yetenekler"><b>${abList(p).length}</b><span>Tümü</span></button>`:''}</div>`:''}
@@ -4241,7 +4241,8 @@ const BKSZ={agustos_red:29,elmas_red:25,elmas_blue:29,platin_red:30,platin_blue:
 const bkKey=(m,side)=>'arka_'+m+'_'+side,bkM=k=>k.split('_')[1],bkSd=k=>k.split('_')[2];
 const bkName=k=>k?BKN[bkM(k)][bkSd(k)==='red'?1:2]:'Standart',bkSub=k=>k?BKN[bkM(k)][0]:'';
 const bkArt=(side,k)=>ART[k&&ART[k]?k:side+'_back'];
-const bkEmb=(side,k,ch)=>{const c=CHARS[ch];if(!c||!c.emb)return '';const m=k&&ART[k]?k.slice(5):'';return `<div class="bkem ${side} ${m}" style="width:${BKSZ[m]||36}%"><svg viewBox="0 0 100 100" fill="#f3d58a" stroke="#f3d58a">${EMB[c.emb]}</svg></div>`};
+const EMC={erlik:[0,1],ulgen:[0,1.5],karsit:[-1,-4],karakus:[0,7],katay:[0,4],ayata:[3.1,.8],mergen:[6,0],kizagan:[0,3],temir:[1,4],yabas:[1.5,-7.3],komur:[0,-4],kistey:[0,-4],singay:[3.8,0],matir:[0,1],karas:[0,-2],erlik_m:[0,1],ulgen_m:[0,1.5]}; // simge çiziminin merkezden kayması
+const bkEmb=(side,k,ch)=>{const c=CHARS[ch];if(!c||!c.emb)return '';const m=k&&ART[k]?k.slice(5):'';return `<div class="bkem ${side} ${m}" style="width:${BKSZ[m]||36}%${m==='elmas_red'?';top:48.3%':''}"><svg viewBox="${(EMC[ch]||[0,0]).join(' ')} 100 100" style="overflow:visible" fill="#f3d58a" stroke="#f3d58a">${EMB[c.emb]}</svg></div>`};
 const bkFace=(side,k,ch,cls='')=>`<div class="bkf ${cls}"><img src="${bkArt(side,k)}" alt="">${lvHTML(side,k)}${bkEmb(side,k,ch||(side==='red'?'erlik':'ulgen'))}</div>`;
 // kullanılan kart arkası: Yeraltı ve Gök için ayrı ayrı seçilir (evu_tamga: selR, selB); null = standart
 let BACK_SEL=null;const bkReset=()=>{BACK_SEL=null};
@@ -6072,6 +6073,7 @@ function kismetAuto(){if(!PROFS||!tutDone())return;const st=kState();if(st.done)
 /* ================= YENİ SÜRÜM PENCERESİ VE DEĞİŞİKLİK GÜNLÜĞÜ ================= */
 // En yeni sürüm en üstte. Her güncellemede buraya yeni sürümün maddeleri eklenir; oyun açılışta bu sürümün maddelerini bir kez gösterir.
 const CHANGELOG=[
+ ['1.10.1-beta',['Savaş alanı baştan yapıldı ve gerçekten hareket ediyor: yeraltında lav nehri akıyor, gökte bulutlar kayıyor, karlı dağların ardında güneş doğup batıyor, gece ay yükseliyor. Gök altta kalınca manzara göle yansıyor.','Portrelerdeki çatlaklar kaldırıldı; sağlık azalınca ekran kenarı yine kızarıyor.','Kart arkalarındaki tanrı simgeleri halkanın tam ortasına alındı.']],
  ['1.10.0-beta',['Savaş alanı canlandı: üstünde dağlar ve gökyüzü, altında çatlaklarından lav akan yeraltı var.','Gün gerçekten dönüyor: elini düzenlerken şafak, kart oynarken öğle, kartlar açılınca akşam, kılıçlar çarpışırken gece.','Kılıç vuruşları yenilendi: iz, kıvılcım, kopan parçalar ve büyük hasar sayısı.','Sağlığın 10\'un altına inince portren çatlıyor, ekranın kenarı kızarıyor.','Deste kart sayısına göre kalınlaşıyor; çekilen ve oynanan kartlar arkasında ışık izi bırakıyor.','Tanrı kartları büyütülünce parmağınla (bilgisayarda fareyle) eğilip parlıyor; maçta açılınca da parıldıyor.','Sezon ve derece kart arkaları canlı: kar yağıyor, kor yükseliyor, yıldız kayıyor.','Maç sonu ekranı baştan yapıldı: kazanan tanrının büyük resmi ve uçan Yarmak. Grafik ve ayrıntılar Detay düğmesinde.','Çevrimiçi maça girerken satın aldığın yeteneklerden hangilerini götüreceğini seçiyorsun: kendi yeteneklerinle birlikte en fazla 5 farklı yetenek. Her yetenek maçta kendi hakkı kadar kullanılır.','Zaten sahip olduğun yetenekler Market\'te artık satılmıyor; daha önce aldıysan Tamga\'n geri verildi.']],
  ['1.9.0-beta',['Kart arkaları geldi! Her sezonun kendi Yeraltı ve Gök kart arkası var. Sezonda o tarafla en az 1 çevrimiçi maç kazan; yeni sezon başlarken ayın kart arkası senin olsun.','Platin, Elmas ve Efsanevi derecelerin özel kart arkaları var. Satılmaz, sezonu o derecede bitirip kazanırsın.','Çevrimiçi › Profil: Yeraltı ve Gök kart arkanı ayrı ayrı seç. Ortadaki simge, oynadığın tanrıya göre değişir. Rakiplerin de kendi kart arkalarını kullanıyor.','Standart kart arkaları yenilendi. Sezon kart arkaları Market\'te de var.','Market\'teki yetenekler artık çevrimiçi maçlar için: seçtiğin karakterle hazır olur, bir kez kullanınca biter. Fiyatlar güncellendi.','Ak Kayın: her dal Yarmak biriktirir. "Tırmanışı bırak" dersen kahramanının senaryo kesesine geçer; kaybedersen yanar.','Boy Savaşı: her galibiyet, yiğidinin senaryo kesesine Yarmak koyar.','Yeni ödül, bildirim ve öğretici sesleri.']],
  ['1.8.0-beta',['Market açıldı! Ana sayfanın sağ üst köşesinden gir: Tamga ile karakterleri, tanrı kartlarını ve yetenekleri kalıcı olarak aç. Eski sezonların kart arkaları da yakında burada.','Günlük Kısmet artık Tamga veriyor; 7. günün ödülü 100 Tamga.','Çevrimiçi deste düzenleme ekranı baştan yapıldı: solda bütün kartlar ve süzgeçler, sağda desten. Destenin neden hazır olmadığı yazıyor; Değiştir düğmesi yalnızca uygun kartları gösteriyor.','Ak Kayın üç boyutlu bir ağaç oldu: dal dal tırmanıyorsun, ağacı parmağınla çevirebilirsin. Katların adı artık "dal".','Senaryoda rakiplerin de yetenekleri var ve bunları uygun zamanda kullanıyorlar. İlk 2 kat Normal, 3–6. katlar Zor, 7–9. katlar Efsanevi.','Tekrar saldırı cana isabet ederse artık +2 hasar verir.','Satıg: kalkan delen kartın değerini 8 Yarmak\'a düşürebilir, Ölümcül özelliğini kartın değerine göre değişen fiyatla silebilirsin.','Zafer ve yenilgide yalnızca kendi müziğimiz çalar. Çağlar\'daki zorluk adları ve telefonda maç sonu yazılarının düğmelerin altına girmesi düzeltildi.']],
@@ -6794,7 +6796,97 @@ function lavaDraw(c,gl,W,H){const R=gRnd(7),x=c.getContext('2d'),y=gl.getContext
   ln(x,3.6,'rgba(120,30,8,.45)');ln(x,1.6,'#b8480f');ln(x,.6,'#ffb050');ln(y,8,'rgba(255,90,15,.14)');ln(y,3.4,'rgba(255,130,40,.34)');ln(y,1,'#ffe9a8')};
  for(const [a,b,c2,l,w] of [[.01,190,-.1,62,3],[.32,210,.25,58,2.4],[.79,70,2.7,66,3.2],[.47,30,1.2,40,1.8],[.11,20,.9,44,1.8],[.62,150,-.4,40,1.6],[.95,330,3.4,52,2]])crack(a*W,b,c2,l,w)}
 const fieldSplit=()=>MOBIL?408:449;
+/* ---- hareketli manzara (WebGL): gökte bulut, güneş, ay, dağ, göl; yeraltında akan lav. WebGL yoksa eski düz çizim ---- */
+const FGL_FS=`precision highp float;uniform vec2 R;uniform float T,S,K,Q;uniform vec4 D;uniform vec4 O;uniform sampler2D N;
+float AX=1.;float n(vec2 x){vec2 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return texture2D(N,(i+f+.5)/256.).r;}
+const mat2 M=mat2(1.62,1.22,-1.22,1.62);
+float fb(vec2 p){float s=0.,a=.5;for(int i=0;i<5;i++){s+=a*n(p);p=M*p+3.7;a*=.5;}return s/.97;}
+float f3(vec2 p){return (n(p)*.57+n(M*p)*.29+n(M*M*p)*.14);}
+float rg(float x,float s){float r=0.,a=.55;for(int i=0;i<5;i++){r+=a*(1.-abs(2.*n(vec2(x,s))-1.));x=x*2.07+1.3;s+=7.3;a*=.47;}return r;}
+vec3 pk(vec3 a,vec3 b,vec3 c,vec3 d){return a*D.x+b*D.y+c*D.z+d*D.w;}
+vec3 sky(vec2 u,float lo){
+ vec3 zen=pk(vec3(.13,.17,.38),vec3(.09,.32,.66),vec3(.14,.10,.30),vec3(.012,.03,.10)),hor=pk(vec3(.95,.62,.45),vec3(.62,.80,.93),vec3(.96,.45,.22),vec3(.13,.24,.46)),mid=pk(vec3(.62,.38,.50),vec3(.30,.56,.84),vec3(.58,.22,.36),vec3(.05,.11,.28));
+ vec3 c=mix(hor,mid,smoothstep(0.,.34,u.y));c=mix(c,zen,smoothstep(.26,.95,u.y));
+ vec3 sc=pk(vec3(1.,.72,.42),vec3(1.,.95,.80),vec3(1.,.52,.22),vec3(1.,.6,.3));
+ float ds=length((u-O.xy)*vec2(AX,1.)),dm=length((u-O.zw)*vec2(AX,1.));
+ c+=sc*(exp(-ds*3.2)*.42+exp(-ds*11.)*.5)*(1.-D.w);c+=vec3(.45,.6,1.)*(exp(-dm*4.)*.22+exp(-dm*14.)*.35)*D.w;
+ if(lo<.5&&D.w>.02){vec2 g=u*46.,id=floor(g);float h=n(id*7.13+.5);vec2 o=fract(g)-.5-(vec2(n(id*3.1+9.),n(id*5.7+2.))-.5)*.7;c+=vec3(.85,.92,1.)*smoothstep(.11,0.,length(o))*step(.62,h)*(.45+.55*sin(T*(1.+h*2.)+h*80.))*D.w*smoothstep(.02,.3,u.y);}
+ c=mix(c,sc*1.15+.12,smoothstep(.078,.071,ds)*(1.-D.w));
+ float md=smoothstep(.066,.060,dm);if(md>0.&&D.w>.01){vec2 q=(u-O.zw)*vec2(AX,1.)/.066;float cr=f3(q*2.6+20.);float sh=smoothstep(-.55,.35,q.x*.8+q.y*.35+.15);c=mix(c,vec3(.93,.95,1.)*(.55+.55*cr)*(.12+.88*sh)+vec3(.02,.03,.07),md*min(1.,D.w*1.6));}
+ vec2 q=vec2((u.x-1.75)*AX/(.55+.55*u.y),u.y*4.6/(.55+.75*u.y))*1.25+vec2(T*.022+7.,0.);float cl=lo>.5?f3(q):fb(q+.30*f3(q*2.3-T*.02));cl+=.07*(1.-abs(2.*n(q*.45+3.)-1.))-.03;float cv=smoothstep(.52,.66,cl)*smoothstep(-.02,.10,u.y);
+ if(cv>.01){vec2 dr=normalize(mix(O.xy,O.zw,D.w)-u+.001);float lt=clamp((cl-(lo>.5?.5:fb(q+dr*.24)))*2.6+.62,0.,1.);
+  vec3 ca=pk(vec3(.42,.30,.44),vec3(.52,.63,.78),vec3(.34,.16,.30),vec3(.05,.08,.17)),cb=pk(vec3(1.,.76,.62),vec3(.97,.98,1.),vec3(1.,.60,.36),vec3(.30,.40,.62));
+  float nr=mix(ds,dm,D.w);c=mix(c,mix(ca,cb,lt)+sc*exp(-nr*8.)*.75*(1.-D.w*.7),cv*.90);}
+ return c;}
+vec3 land(vec2 u,float lo,float am){vec3 c=sky(u,lo);
+ vec3 hz=pk(vec3(.80,.55,.50),vec3(.62,.77,.90),vec3(.78,.36,.28),vec3(.12,.21,.40)),lc=pk(vec3(1.,.72,.55),vec3(1.,.98,.92),vec3(1.,.55,.32),vec3(.50,.62,.95)),am0=pk(vec3(.24,.19,.33),vec3(.24,.36,.50),vec3(.22,.12,.24),vec3(.035,.06,.15));
+ float lx=clamp((mix(O.x,O.z,D.w)-u.x)*3.,-1.,1.);
+ for(int i=0;i<3;i++){float k=float(i),f=1.25+k*.55,o=11.+k*17.3+T*0.;float x=u.x*f+o;float h=(.66-k*.19)*am*(rg(x,k*3.+1.5)-.27);
+  if(u.y<h+.004){float dp=h-u.y,e=.012,h2=(.66-k*.19)*am*(rg(x+e*f,k*3.+1.5)-.27);
+   vec2 g=vec2(u.x*(7.+k*3.),dp*(9.+k*4.)+h*6.);float a=lo>.5?.5:fb(g+o),b=lo>.5?.5:fb(g+o+vec2(.16*lx,-.1));
+   float l=clamp(.42+(a-b)*4.6-(h2-h)/e*.38*lx*exp(-dp*7.),0.,1.);
+   vec3 rk=mix(am0*(1.15-k*.25),lc*pk(vec3(.52,.40,.44),vec3(.46,.52,.56),vec3(.50,.28,.27),vec3(.17,.23,.38))*(1.-k*.16),l);
+   if(i<2){float sn=smoothstep(.02,-.05,dp-.075*am*(.6+k*-.25)-(a-.5)*.22+(.27*am-h)*.55);rk=mix(rk,mix(am0*1.5+hz*.22,lc,l*.85+.08),sn*.85);}
+   float fg=smoothstep(.17*am+.03,-.02,u.y)*(.82-k*.2)*(lo>.5?.8:.55+.75*f3(vec2(u.x*2.2+T*(.05+.02*k),u.y*9.+k*5.)));
+   rk=mix(rk,hz,clamp(fg+(.30-k*.13),0.,.93));c=mix(c,rk,smoothstep(h+.003,h-.001,u.y));}}
+ float tx=u.x*30.,ti=floor(tx),tf=abs(fract(tx)-.5)*2.,th=(.028+.052*n(vec2(ti*1.7,3.)))*(.45+.8*n(vec2(u.x*2.3,8.)))*(am*.6+.4);
+ float tr=th*(1.-tf*(.72+.35*fract((u.y/th)*4.)));float gd=.016*n(vec2(u.x*5.,1.))+.006;
+ vec3 tc=pk(vec3(.10,.08,.15),vec3(.07,.15,.18),vec3(.085,.04,.09),vec3(.010,.022,.055));c=mix(c,mix(tc,hz,.12),smoothstep(.003,-.001,u.y-max(tr,gd)));
+ return c;}
+vec3 lake(vec2 p,float bs,float un){AX=1.5;float dy=(p.y-bs)/un;float ps=1./(dy+.10);vec2 w=vec2(p.x/un*ps*.55,ps*3.+T*.32);float a=f3(w*vec2(1.6,1.9)),b=f3(w*vec2(3.1,3.7)+vec2(T*.21,4.));
+ vec2 u=vec2(p.x/450.+(a-.5)*.09*(dy+.12)*2.,max(.004,dy*.86+(b-.5)*.11*(dy+.1)*2.));vec3 c=land(u,1.,un/450.*1.1);
+ vec3 tn=pk(vec3(.16,.15,.28),vec3(.05,.22,.40),vec3(.18,.08,.20),vec3(.012,.035,.10));c=mix(c*.78,tn,.30+.35*smoothstep(0.,1.2,dy));
+ float lx=mix(O.x,O.z,D.w),gl=exp(-pow((p.x/450.-lx)/(.07+dy*.28),2.));vec3 sc=pk(vec3(1.,.70,.42),vec3(1.,.96,.85),vec3(1.,.5,.2),vec3(.7,.82,1.));c+=sc*gl*smoothstep(.56,.80,b*.55+a*.5)*.75;
+ return c+vec3(.5,.6,.7)*exp(-dy*70.)*.12;}
+vec3 ramp(float h){return vec3(1.,.16,.02)*smoothstep(.05,.45,h)*.75+vec3(.55,.42,.05)*smoothstep(.40,.78,h)+vec3(.1,.45,.38)*smoothstep(.75,1.05,h);}
+float chan(vec2 v,float c0){float c=c0+.075*sin(v.x*1.7+.6)+.05*sin(v.x*3.9+2.);float w=.075+.085*n(vec2(v.x*1.35+4.,2.));float d=abs(v.y-c)-w;
+ vec2 q=v*vec2(1.05,1.45)+vec2(5.3,c0*3.+1.);float s=f3(q),gx=f3(q+vec2(.02,0.))-s,gy=f3(q+vec2(0.,.02))-s;float st=abs(s-.5)*.02/(length(vec2(gx*1.05,gy*1.45))+.0022)-.010-.026*n(v*1.7+8.);return min(d,st);}
+vec3 vor(vec2 x){vec2 i=floor(x),f=fract(x);float a=9.,b=9.,h=0.;for(int j=-1;j<=1;j++)for(int k=-1;k<=1;k++){vec2 g=vec2(float(k),float(j));vec4 t=texture2D(N,(i+g+.5)/256.);vec2 o=g+t.yz*.9-f;float d=dot(o,o);if(d<a){b=a;a=d;h=t.w;}else if(d<b)b=d;}return vec3(sqrt(a),sqrt(b),h);}
+vec3 lava(vec2 p,float c0,float ed){vec2 v=p/450.;vec2 wv=vec2(fb(v*4.2),fb(v*4.2+31.))-.5;float d=chan(v+wv*.17,c0);d=max(d,.05-ed*.9/450.);
+ float hh=fb(v*6.+wv)*.62+n(v*31.)*.13+f3(v*15.)*.25;vec2 L=vec2(.013,-.016);float h2=fb((v+L)*6.+wv)*.62+n((v+L)*31.)*.13+f3((v+L)*15.)*.25;
+ float sl=clamp(.38+(hh-h2)*3.4,0.,1.);vec3 rk=mix(vec3(.020,.012,.018),vec3(.215,.135,.125),sl*sl)*(.55+.75*hh);
+ vec3 vo=vor(v*7.+wv*2.2);float ve=vo.y-vo.x;rk*=.55+.75*vo.z;rk*=smoothstep(-.03,.14,ve)*.75+.25;rk+=vec3(.10,.065,.06)*smoothstep(.16,.10,ve)*smoothstep(.04,.10,ve)*sl;float gw=exp(-max(d,0.)*9.),pu=.82+.18*sin(T*.7+v.x*3.);rk+=vec3(1.,.27,.05)*gw*(.10+.62*sl*sl)*pu;rk+=vec3(1.,.30,.05)*exp(-max(d,0.)*38.)*.42;rk+=vec3(1.,.34,.06)*smoothstep(.07,.0,ve)*exp(-max(d,0.)*13.)*.9*pu;
+ vec3 c=rk;
+ if(d<.02){float sp=.10*smoothstep(.02,-.10,d)+.05;vec3 a=vec3(0.);float t=T*.16;for(int i=0;i<2;i++){float ph=fract(t+float(i)*.5),wt=1.-abs(2.*ph-1.);vec2 q=vec2(v.x-(ph-.5)*sp*6.2-T*.02,v.y)*vec2(3.4,6.4)+float(i)*13.7;vec2 r=vec2(f3(q+T*.07),f3(q+9.-T*.05));float m=fb(q+r*1.7);a.x+=wt*m;a.y+=wt*abs(fb(q*1.7+r*2.2+5.)-.5);}
+  float cr=smoothstep(.46,.60,a.x)*smoothstep(.015,.10,a.y);float ht=.98-1.35*a.y-.18*smoothstep(-.03,.0,d);vec3 lv=ramp(ht);vec3 cs=vec3(.085,.030,.022)+vec3(.55,.10,.01)*smoothstep(.12,.03,a.y)+vec3(.05)*sl;
+  lv=mix(lv,cs,cr*.88);lv=mix(lv,ramp(.62),smoothstep(-.022,-.004,d)*.45);c=mix(c,lv,smoothstep(.006,-.006,d));}
+ float sm=f3(vec2(v.x*1.6-T*.03,v.y*2.4+T*.09)+wv);c=mix(c,vec3(.17,.055,.035),smoothstep(.52,.85,sm)*.34);
+ for(int i=0;i<2;i++){float k=float(i);vec2 g=vec2(v.x*(8.+k*6.)+sin(v.y*5.+T*.6+k)*.35,v.y*(5.+k*3.)+T*(.42+.25*k)),id=floor(g);float h=n(id*5.31+k*40.+.5);vec2 o=fract(g)-.5-(vec2(n(id*2.7+3.),n(id*4.9+6.))-.5)*.6;c+=vec3(1.,.48,.12)*smoothstep(.055,0.,length(o*vec2(1.,1.5)))*step(.60,h)*(.55+.45*sin(T*4.+h*60.));}
+ return c;}
+void main(){vec2 p=vec2(gl_FragCoord.x,Q-gl_FragCoord.y)*R.y/Q;float e=S+(fb(vec2(p.x*.011,4.))-.5)*46.+(n(vec2(p.x*.07,9.))-.5)*7.;float dn=p.y-e;bool up=dn<0.;bool bl=up==(K>.5);vec3 c;float ad=abs(dn);
+ if(bl){if(up){float bs=S-16.;vec2 u=vec2(p.x,bs-p.y)/450.;c=u.y>-.0?land(u,0.,1.):land(vec2(u.x,0.),0.,1.);}
+  else{float bs=S+150.,un=300.;AX=1.5;c=p.y<bs?land(vec2(p.x/450.,(bs-p.y)/un),0.,.86):lake(p,bs,un);}
+  float rk=smoothstep(9.,3.,ad);c=mix(c,vec3(.045,.028,.035)*(1.+n(p*.2)),rk);}
+ else{c=lava(p,up?.79:1.27,ad);}
+ float rim=(bl?exp(-ad*.55):exp(-ad*.16))*(.35+.9*n(vec2(p.x*.012-T*.25,2.)));c+=vec3(1.,.40,.08)*rim*(bl?.55:.75);
+ vec2 vg=p/R-.5;c*=1.-dot(vg,vg)*.42;c=mix(vec3(dot(c,vec3(.3,.59,.11))),c,1.04);gl_FragColor=vec4(pow(clamp(c*(bl?.90:.80),0.,1.),vec3(.94)),1.);}`;
+let FGL=null;const FGLP={safak:0,ogle:1,aksam:2,gece:3};
+function fglInit(){if(FGL!==null)return FGL;FGL=false;try{const c=document.createElement('canvas');c.className='fgl';const g=c.getContext('webgl',{alpha:false,antialias:false,depth:false,powerPreference:'high-performance'});if(!g)return FGL;
+  const pr=g.createProgram();for(const [t,s] of [[g.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'],[g.FRAGMENT_SHADER,FGL_FS]]){const h=g.createShader(t);g.shaderSource(h,s);g.compileShader(h);if(!g.getShaderParameter(h,g.COMPILE_STATUS)){console.warn('fgl',g.getShaderInfoLog(h));return FGL}g.attachShader(pr,h)}
+  g.linkProgram(pr);if(!g.getProgramParameter(pr,g.LINK_STATUS))return FGL;g.useProgram(pr);
+  g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);const a=g.getAttribLocation(pr,'a');g.enableVertexAttribArray(a);g.vertexAttribPointer(a,2,g.FLOAT,false,0,0);
+  const r=gRnd(42),d=new Uint8Array(65536*4);for(let i=0;i<d.length;i++)d[i]=r()*256;g.bindTexture(g.TEXTURE_2D,g.createTexture());g.texImage2D(g.TEXTURE_2D,0,g.RGBA,256,256,0,g.RGBA,g.UNSIGNED_BYTE,d);
+  for(const [k,v] of [[g.TEXTURE_MIN_FILTER,g.LINEAR],[g.TEXTURE_MAG_FILTER,g.LINEAR],[g.TEXTURE_WRAP_S,g.REPEAT],[g.TEXTURE_WRAP_T,g.REPEAT]])g.texParameteri(g.TEXTURE_2D,k,v);
+  const u={};for(const k of 'RTSKQDO')u[k]=g.getUniformLocation(pr,k);
+  c.addEventListener('webglcontextlost',()=>{if(FGL)cancelAnimationFrame(FGL.raf);FGL=false;if(G&&$('#bg').innerHTML)renderBg()});
+  FGL={c,g,u,q:MOBIL?.5:.72,t:40,d:0,last:0,slow:0,n:0,raf:0,ph:0,still:false}}catch(e){FGL=false}return FGL}
+const fglMix=(a,b,k)=>a+(b-a)*k;
+function fglDraw(){const F=FGL,g=F.g,W=STW,H=900,cw=Math.round(W*F.q),ch=Math.round(H*F.q);if(F.c.width!==cw||F.c.height!==ch){F.c.width=cw;F.c.height=ch}g.viewport(0,0,cw,ch);
+ const d=((F.d%4)+4)%4,w=[0,1,2,3].map(i=>{let q=Math.abs(d-i);q=Math.min(q,4-q);q=Math.max(0,1-q);return q*q*(3-2*q)}),sm=w.reduce((a,b)=>a+b,0),X=W/450,dr=Math.min(1,F.ph/70)*.05;
+ // güneş soldan doğar, sağda batar; ay gece yükselir
+ const P=d<1?[fglMix(.17,.42,d),fglMix(.25,.36,d)]:d<2?[fglMix(.42,.70,d-1),fglMix(.36,.22,d-1)]:d<3?[fglMix(.70,.82,d-2),fglMix(.22,-.5,d-2)]:[fglMix(.10,.17,d-3),fglMix(-.35,.25,d-3)];
+ const M=d<2?[.4,-.5]:d<3?[fglMix(.42,.60,d-2),fglMix(-.3,.36,d-2)]:[fglMix(.60,.80,d-3),fglMix(.36,-.45,d-3)];
+ g.uniform2f(F.u.R,W,H);g.uniform1f(F.u.T,F.t);g.uniform1f(F.u.S,fieldSplit());g.uniform1f(F.u.K,F.k);g.uniform1f(F.u.Q,ch);g.uniform4f(F.u.D,...w.map(v=>v/sm));g.uniform4f(F.u.O,(P[0]+dr)*X,P[1],(M[0]+dr)*X,M[1]);g.drawArrays(g.TRIANGLES,0,3)}
+function fglGo(){const F=FGL;if(!F)return;cancelAnimationFrame(F.raf);F.last=0;const gap=MOBIL?38:30;
+ const f=now=>{if(!F.c.isConnected||FGL!==F)return;const to=FGLP[DAYP];let far=((to-F.d)%4+4)%4;if(far<.002||far>3.998){far=0;F.d=to}const mv=OPT.bgAnim&&!F.still;
+  if(!mv){F.d=to;fglDraw();return}
+  F.raf=requestAnimationFrame(f);if(document.hidden||!$('#end').classList.contains('hidden'))return void(F.last=0);
+  const dt=F.last?now-F.last:gap;if(F.last&&dt<gap-4)return;F.last=now;const s=Math.min(.1,dt/1000);F.t+=s;if(far){F.d+=Math.min(far,Math.max(.06,Math.min(.55,far*.9))*s);F.ph=0}else F.ph+=s;fglDraw();
+  // yavaş aygıtta çözünürlüğü düşür, yine yetmezse sabit bırak
+  F.n++;if(dt>gap*1.9)F.slow++;F.bad=dt>170?(F.bad||0)+1:0;if(F.n>=45||F.bad>=5){if(F.bad>=5){F.slow=99;F.bad=0}if(F.slow>22){if(F.q>.34)F.q=Math.max(.32,F.q*.75);else F.still=true}F.n=F.slow=0}};
+ F.raf=requestAnimationFrame(f)}
 function fieldBuild(bg,kinds){const W=STW,sp=fieldSplit();$('#stage').classList.add('fld');
+ if(fglInit()){bg.querySelectorAll('.half').forEach(h=>h.innerHTML='');FGL.k=kinds[0]==='blue'?1:0;bg.prepend(FGL.c);FGL.d=FGLP[DAYP];dayPhase(DAYP);fglGo();return}
  kinds.forEach((k,i)=>{const h=bg.querySelectorAll('.half')[i],H=i?900-sp:sp;h.style.top=i?sp+'px':0;h.style.height=H+'px';const f=document.createElement('div');f.className='fldl';
   if(k==='blue')for(const t of DAYS){const c=document.createElement('canvas');c.className='sky '+t;skyDraw(c,W,H,t,!!i);f.appendChild(c)}
   else{const a=document.createElement('canvas'),b=document.createElement('canvas');b.className='lgl';lavaDraw(a,b,W,H);f.append(a,b)}
@@ -6804,7 +6896,7 @@ function fieldBuild(bg,kinds){const W=STW,sp=fieldSplit();$('#stage').classList.
  for(const [w,col] of [[26,'rgba(255,120,40,.12)'],[9,'rgba(255,140,50,.35)'],[2.5,'#ffd890']]){x.strokeStyle=col;x.lineWidth=w;x.beginPath();for(let i=0;i<=60;i++){const u=i/60*W,y=30+Math.sin(i*1.7)*4+Math.sin(i*.6)*5;i?x.lineTo(u,y):x.moveTo(u,y)}x.stroke()}
  bg.appendChild(c);dayPhase(DAYP)}
 // bir oyun günü: el düzenleme şafak, kart oynama öğle, kartlar açılınca akşam, kılıçlar gece
-function dayPhase(t){DAYP=t;if(FAST)return;const b=$('#bg');if(!b||b.dataset.day===t)return;b.dataset.day=t}
+function dayPhase(t){DAYP=t;if(FAST)return;const b=$('#bg');if(!b||b.dataset.day===t)return;b.dataset.day=t;if(FGL&&(!OPT.bgAnim||FGL.still))fglGo()}
 
 /* ---- anlık çizim katmanı: vuruş ve kart izleri ---- */
 let FXR=0;const FXL=[];
@@ -6836,10 +6928,6 @@ function trailFx(el,ms,col){if(TRN>=(MOBIL?4:8))return;TRN++;setTimeout(()=>TRN-
   if(P.length<2)return;const f=k<1?1:Math.max(0,1-(k-1)*ms/260),n=Math.min(P.length,18),L=P.slice(-n);x.globalCompositeOperation='lighter';x.lineCap='round';
   for(const [w,a,c] of [[44,.10,C[0]],[20,.22,C[0]],[6,.8,C[1]]])for(let i=1;i<n;i++){x.strokeStyle=`rgba(${c},${a*f*i/n})`;x.lineWidth=w*i/n;x.beginPath();x.moveTo(...L[i-1]);x.lineTo(...L[i]);x.stroke()}
   x.fillStyle=`rgb(${C[1]})`;for(const d of D){const a=1-(k-d.b)*2.2;if(a>0){x.globalAlpha=a*f;x.fillRect(d.x,d.y+(k-d.b)*30,3,3)}}})}
-/* ---- can azken çatlayan portre ---- */
-const CRKS=(()=>{const mk=(n,sd)=>{const R=gRnd(sd);let s='';for(let k=0;k<n;k++){let a=k/n*6.28+.3,px=50+Math.cos(a)*9,py=50+Math.sin(a)*9;s+=`M${px.toFixed(1)} ${py.toFixed(1)}`;for(let i=0;i<7;i++){a+=(R()-.5)*.9;px+=Math.cos(a)*7.5;py+=Math.sin(a)*7.5;s+=`L${px.toFixed(1)} ${py.toFixed(1)}`;if(R()<.25)s+=`l${(Math.cos(a+1)*7).toFixed(1)} ${(Math.sin(a+1)*7).toFixed(1)}M${px.toFixed(1)} ${py.toFixed(1)}`}}
-  return `<svg class="crk" viewBox="0 0 100 100" fill="none" stroke-linejoin="round"><path d="${s}" stroke="rgba(0,0,0,.7)" stroke-width="2.6"/><path d="${s}" stroke="rgba(255,228,195,.85)" stroke-width=".8"/></svg>`};return[mk(5,3),mk(10,8)]})();
-const crkHTML=h=>h>0&&h<10?CRKS[h<=5?1:0]:'';
 /* ---- eğilen, parlayan tanrı kartı ---- */
 const TILTZ='#cmod,#shz,.spmodal,#dzm';
 function tiltSet(ci,e){const r=ci.parentElement.getBoundingClientRect(),X=Math.max(-1,Math.min(1,(e.clientX-r.left)/r.width*2-1)),Y=Math.max(-1,Math.min(1,(e.clientY-r.top)/r.height*2-1));

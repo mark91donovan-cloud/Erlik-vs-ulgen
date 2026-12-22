@@ -73,8 +73,8 @@ python3 build.py --apk      # Erlik vs Ulgen.apk  (Java + Android SDK /opt/asdk)
 - **Kart arkaları**: `art/arka_<ay|platin|elmas|efsanevi>_<red|blue>.jpg` (400×600), adlar `BKN`, simge boyu `BKSZ`; standart `red_back`/`blue_back`.
   Sezon bitince ayın arkası verilir (o tarafla ≥1 çevrimiçi galibiyet, `R.bw`, `seasonCheck`); derece arkaları yalnız sezon ödülü, satılmaz.
   Seçim Çevrimiçi › Profil'de, taraf başına ayrı (`backSel(side)`). Botlarınki `aiProf(...).bk`.
-- **Canlı görseller** (`CANLI GÖRSELLER` bölümü): savaş alanı `fieldBuild`, gün dönümü `dayPhase` (şafak=el düzenleme, öğle=oynama, akşam=açılma, gece=kılıçlar),
-  vuruş `hitFx`, kart izi `trailFx` (ortak çizim `fxAdd`), çatlak portre `crkHTML`, eğilen tanrı kartı `lv-f`/`foilShow`, canlı kart arkası `lvHTML`/`LVB`.
+- **Canlı görseller** (`CANLI GÖRSELLER` bölümü): savaş alanı `fieldBuild` (WebGL gölgelendirici `FGL_FS`, döngü `fglGo`, tek kare `fglDraw`; yavaş aygıtta çözünürlük kendiliğinden düşer, WebGL yoksa eski düz çizim), gün dönümü `dayPhase` (şafak=el düzenleme, öğle=oynama, akşam=açılma, gece=kılıçlar),
+  vuruş `hitFx`, kart izi `trailFx` (ortak çizim `fxAdd`), eğilen tanrı kartı `lv-f`/`foilShow`, canlı kart arkası `lvHTML`/`LVB`.
   Hepsi FAST'ta (simülasyon) kapalı; sürekli hareketler `OPT.bgAnim` ile kapanır.
 - Maç sonu: `endHero` (büyük ekran, `#endv`) ve `endView(true|false)` (sonuç / Detay). `#endbtns` iki görünüm arasında taşınır, kopyalanmaz.
 - Yarmak ödülleri (kahramanın senaryo kesesine): Ak Kayın `twPay/twPot` (yalnız "Tırmanışı bırak" ile), Boy Savaşı `CUP_PAY`.
