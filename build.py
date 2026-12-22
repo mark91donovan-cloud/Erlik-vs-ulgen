@@ -6,8 +6,9 @@ for f in sorted(os.listdir(d)):
     n,e=os.path.splitext(f)
     A[n]=f'data:{M.get(e,"image/jpeg")};base64,'+base64.b64encode(open(d+f,'rb').read()).decode()
 t=open('template.html',encoding='utf-8',newline='').read().replace('/*ART*/',json.dumps(A))
-THREE=open('kutuphane/three.min.js',encoding='utf-8').read()  # Ak Kayin 3B agaci
-t=t.replace('/*THREE*/',THREE)
+THREE=open('kutuphane/three.min.js',encoding='utf-8').read()  # Ak Kayin 3B agaci, 3B efektler
+BOYUT=open('kutuphane/boyut.js',encoding='utf-8').read()
+t=t.replace('/*THREE*/',THREE).replace('/*BOYUT*/',BOYUT)
 # video/ icindeki hangi videolarda ses kaydi var (oyunda bunlar oynarken fon muzigi susar)
 def vid_audio(d='video'):
     out=[]
@@ -106,7 +107,7 @@ if '--apk' in sys.argv:
         yer,say=medya_bul(O);print('medya:',yer,say)
         kopru=open(M+'/kopru_mobil.js',encoding='utf-8').read()
         # Telefon surumu: resimler ve TUM sesler sayfaya gomulmez, APK icinde ayri dosya olarak durur (acilis hizlanir, bellek azalir)
-        tm=open('template.html',encoding='utf-8',newline='').read().replace('/*THREE*/',THREE)
+        tm=open('template.html',encoding='utf-8',newline='').read().replace('/*THREE*/',THREE).replace('/*BOYUT*/',BOYUT)
         tm=tm.replace('/*VIDAUDIO*/[]',json.dumps(vid_audio(O+'/video')))
         tm=tm.replace('/*ART*/',json.dumps({os.path.splitext(f)[0]:'art/'+f for f in sorted(os.listdir('art'))}))
         tv=[os.path.splitext(f)[0] for f in sorted(os.listdir('voice')) if f.endswith('.mp3')]
