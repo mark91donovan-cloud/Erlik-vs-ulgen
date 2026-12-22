@@ -68,10 +68,15 @@ python3 build.py --apk      # Erlik vs Ulgen.apk  (Java + Android SDK /opt/asdk)
   `RANK_DIFF` (dereceli lig başına zorluk dağılımı).
 - Oyunda "tur" yerine **"gün"** denir (seslendirmeler "tur" der, bu kabul edildi).
 - **Tamga** (premium para, `evu_tamga`: `tmgGet/tmgAdd`): Günlük Kısmet'ten gelir, Market'te (`MENU.market`, fiyatlar `MKT`) harcanır.
-  Gerçek parayla satış henüz yok (sunucu ve ödeme gerekir). Market yetenekleri yalnız **çevrimiçi** maçta, alındığı karakterle 1 kullanımlık (`oxApply`, `abSpend`).
+  Gerçek parayla satış henüz yok (sunucu ve ödeme gerekir). Market yetenekleri yalnız **çevrimiçi** maçta, alındığı karakterle. Maç öncesi `MENU.onab` ekranında seçilir (`MS.oxS`, `oxSel`): karakterin kendi yetenekleri zorunlu,
+  toplam en fazla `OX_MAX`=5 farklı; her yetenek maçta kendi `uses` hakkı kadar kullanılır, ilk kullanımda satın alınan biter (`oxApply`, `abSpend`).
 - **Kart arkaları**: `art/arka_<ay|platin|elmas|efsanevi>_<red|blue>.jpg` (400×600), adlar `BKN`, simge boyu `BKSZ`; standart `red_back`/`blue_back`.
   Sezon bitince ayın arkası verilir (o tarafla ≥1 çevrimiçi galibiyet, `R.bw`, `seasonCheck`); derece arkaları yalnız sezon ödülü, satılmaz.
   Seçim Çevrimiçi › Profil'de, taraf başına ayrı (`backSel(side)`). Botlarınki `aiProf(...).bk`.
+- **Canlı görseller** (`CANLI GÖRSELLER` bölümü): savaş alanı `fieldBuild`, gün dönümü `dayPhase` (şafak=el düzenleme, öğle=oynama, akşam=açılma, gece=kılıçlar),
+  vuruş `hitFx`, kart izi `trailFx` (ortak çizim `fxAdd`), çatlak portre `crkHTML`, eğilen tanrı kartı `lv-f`/`foilShow`, canlı kart arkası `lvHTML`/`LVB`.
+  Hepsi FAST'ta (simülasyon) kapalı; sürekli hareketler `OPT.bgAnim` ile kapanır.
+- Maç sonu: `endHero` (büyük ekran, `#endv`) ve `endView(true|false)` (sonuç / Detay). `#endbtns` iki görünüm arasında taşınır, kopyalanmaz.
 - Yarmak ödülleri (kahramanın senaryo kesesine): Ak Kayın `twPay/twPot` (yalnız "Tırmanışı bırak" ile), Boy Savaşı `CUP_PAY`.
 - Çevrimiçi deste ekranı: `MENU.mdeck`, durum `MDU`, hata açıklamaları `mdIssues()`, değiştirme kuralı `mdSwapOk()`.
 - Ak Kayın 3B ağaç: `tw3Start` (three.js `kutuphane/three.min.js`, build.py gömer); WebGL yoksa eski düz görünüm. Orada "kat" değil **"dal"** denir.
