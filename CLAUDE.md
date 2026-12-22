@@ -96,6 +96,7 @@ python3 build.py --apk      # Erlik vs Ulgen.apk  (Java + Android SDK /opt/asdk)
 - Hata bildirim formu Web3Forms'a gider (anahtar template'te `BUG_KEY`).
 
 ## Bekleyen işler
+- Derece rozetleri: Ozan 6 resim gönderecek (`rozet_bronz, _gumus, _altin, _platin, _elmas, _efsanevi`.png, düz macenta zemin #FF00FF, altta boş levha). Gelince zemin silinir; `rankBadge` ve `boyut.js` `amblemN` bunları kullanır, III/II/I'i oyun levhaya yazar.
 - Zafer videoları (`video/zafer_<tanrı>.mp4`, 8 sn döngü, sessiz): yalnız `erlik` geldi; kalan 19 (17 tanrı + `erlik_m`, `ulgen_m`) gelince toplu eklenip yeni sürüm derlenecek.
 - 1.8.0'da rakip sağlıkları yeni zorluklara göre `araclar/sim/denge.js` ile ayarlandı (`KAHRAMAN=hard node araclar/sim/denge.js erlik 7 40 0`).
   Yalnız birkaç kahraman ölçüldü; `SCN_HERO_HP` bütün kahramanlar için yeniden ölçülmeli.
