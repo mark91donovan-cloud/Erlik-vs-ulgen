@@ -913,6 +913,8 @@ body.fs-large #log{font-size:16px}body.fs-large #info{font-size:19px}body.fs-lar
 .onstat{display:flex;align-items:center;gap:8px;font-size:14px;opacity:.8;margin-top:-8px}.onstat i{width:9px;height:9px;border-radius:50%;background:#5fe37a;box-shadow:0 0 8px #5fe37a;animation:pulseDot 1.6s infinite}
 @keyframes pulseDot{50%{opacity:.35}}
 .pcard.rk .pi svg{fill:initial;stroke:initial;filter:drop-shadow(0 0 12px rgba(255,213,106,.35))}
+.rbadge{display:inline-block;background:center/contain no-repeat;vertical-align:middle}.rbadge svg{display:block;width:100%;height:100%;overflow:visible}.rbadge text{font-family:Georgia,serif;font-weight:900;text-anchor:middle}
+.pcard .pi .rbadge svg{width:100%;height:100%;stroke:none;filter:none}
 .rbadge{flex:none;filter:drop-shadow(0 3px 6px rgba(0,0,0,.5))}
 .ranklad{display:flex;gap:16px;align-items:flex-end}.ranklad>div{display:flex;flex-direction:column;align-items:center;gap:3px;opacity:.38;font-size:12px}.ranklad>div.on{opacity:1}
 .neterr svg{width:80px;height:80px;fill:none;stroke:#ff8a6a;stroke-width:1.4}
@@ -2217,7 +2219,7 @@ const ICON={
  hammer:'<svg class="ti" viewBox="0 0 24 24"><path d="M3 6l6-4 4 4-2 2 9 9-3 3-9-9-2 2-4-4z"/></svg>'};
 
 /* ---------------- ses ---------------- */
-const VERSION='1.13.0-beta';
+const VERSION='1.14.0-beta';
 const OPT_DEF={music:.3,sfx:.8,speed:'normal',bgAnim:true,hand:'row',fsStart:true,talk:true,voice:.9,fit:'contain',tab:'genel',defDiff:'ask',defEv:'ask',evFix:null,confirmPlay:false,autoDef:'ask',vol:1,vfx:true,fsz:'normal',logShow:true,shake:true,vib:true,graph:true,subs:true,lang:'tr'};
 let OPT=Object.assign(JSON.parse(JSON.stringify(OPT_DEF)),(()=>{try{return JSON.parse(localStorage.getItem('evu_opt')||'{}')}catch(e){return{}}})());
 if(OPT.defDiff==='easy')OPT.defDiff='normal';
@@ -2987,8 +2989,8 @@ function musHush(on){HUSH=!!on;try{const M=MUS;if(on){if(M&&M.audio)fadeA(M.audi
  else{if(M&&M.audio)fadeA(M.audio,musVol());if(musGain&&AC)musGain.gain.setTargetAtTime(OPT.music*.6*DUCK,AC.currentTime,.6)}}catch(e){}}
 const vidVol=()=>Math.max(0,Math.min(1,OPT.vol*Math.max(OPT.music,OPT.sfx)));
 // senaryoda "Savaşa Başla": kahramanın 8 saniyelik konuşmasız savaş videosu (video/savas_<kahraman>.mp4 varsa)
-async function scnFight(h,floor){const foe=PATHS[pathOf(h)].foes[floor]; // karşıdaki rakibin videosu (9. kattaki Efendi'de yok)
- if(foe&&!CHARS[foe].master)await playClip('savas_'+foe,null,null,CHARS[foe].name);return startGame(scnCfg(h,floor))}
+async function scnFight(h,floor){const foe=PATHS[pathOf(h)].foes[floor]; // karşıdaki rakibin videosu (9. katta Efendi)
+ if(foe)await playClip('savas_'+foe,null,null,CHARS[foe].name);return startGame(scnCfg(h,floor))}
 async function playClip(n,vk,vch,title){if(CINE_ON||FAST||!OPT.cine&&OPT.cine!==undefined)return;if(!(await vidOK(n)))return;
  audioInit();CINE_ON=true;hideTip();const el=$('#cine'),[A,B]=[...el.querySelectorAll('.cv')],fx=el.querySelector('.cfx');let skip=false,wk=null;
  const wait=ms=>new Promise(r=>{if(skip)return r();const t=setTimeout(r,ms);wk=()=>{clearTimeout(t);r()}});
@@ -4609,7 +4611,7 @@ const MENU={
    <div class="pcard" data-act="m-on-casual"><div class="pi">${SWORDS_IC}</div><b>Hızlı Maç</b><span>Derecen etkilenmez. Rastgele bir rakiple asimetrik destelerle hemen savaşa gir.</span></div>
    <div class="pcard rk" data-act="m-on-ranked"><div class="pi">${rankBadge(d,130,true)}</div><b>Dereceli</b><span>Kazandıkça ELO puanın artar, derece atlarsın. Günün ilk galibiyeti +10 ELO, galibiyet serisi bonusu.</span>${sndKutu()}</div>
   </div>
-  <div class="ranklad">${RANK_TIERS.map((t,i)=>`<div class="${divOf(RK.elo)>=i*3?'on':''}" title="${t.n}">${rankBadge(i===5?15:i*3+2,34)}<span>${t.n}</span></div>`).join('')}</div>
+  <div class="ranklad">${RANK_TIERS.map((t,i)=>`<div class="${divOf(RK.elo)>=i*3?'on':''}" title="${t.n}">${rankBadge(i===5?15:i*3+2,46,'lig')}<span>${t.n}</span></div>`).join('')}</div>
   <div class="vbtns"><button class="btn ghost" data-act="m-back">Geri</button></div></div>
   <div class="onhub">${[['prof','Profil','Portre · çerçeve · unvan'],['rank','Sıralama','İlk 50 batur'],['hist','Maç Geçmişi','Son 10 maç'],['quest','Görevler',`${qn(Q.d)}/3 günlük · ${qn(Q.w)}/3 haftalık`]].map(([k,b,t])=>`<div class="ohb" data-act="m-on-${k}">${hubIc(k)}<div><b>${b}</b><span>${t}</span></div></div>`).join('')}</div>`},
  onpick:()=>{const L=Object.keys(CHARS).filter(id=>isUnlocked(id)&&!CHARS[id].master);if(!L.includes(MS.onChar))MS.onChar=L[0];
@@ -6178,6 +6180,7 @@ function kismetAuto(){if(!PROFS||!tutDone())return;const st=kState();if(st.done)
 /* ================= YENİ SÜRÜM PENCERESİ VE DEĞİŞİKLİK GÜNLÜĞÜ ================= */
 // En yeni sürüm en üstte. Her güncellemede buraya yeni sürümün maddeleri eklenir; oyun açılışta bu sürümün maddelerini bir kez gösterir.
 const CHANGELOG=[
+ ['1.14.0-beta',['Dereceli lig rozetleri yenilendi: Bronz kurt, Gümüş geyik, Altın kartal, Platin pars, Elmas ejder ve taçlı Efsanevi. Derece atlayınca yeni rozetin üç boyutlu madalyonu dönerek geliyor, kaçıncı seviyede olduğun alttaki levhada yazıyor.','Bütün tanrıların zafer videosu geldi: maçı kim kazanırsa onun sahnesi oynuyor.','Efendi Erlik ve Efendi Ülgen ile savaşmadan önce tahtlarından kalkıp sana meydan okuyorlar.']],
  ['1.13.0-beta',['Kalkan, şifa ve çekiç de artık üç boyutlu: kalkan karttan çıkıp yerine oturuyor, kalp atarak portrene akıyor, çekiç kalkanına inip saplı kılıçları havaya savuruyor.','Maç tekrarı baştan yapıldı: kareler yerine maçın gerçek akışını izliyorsun, kartlar çekilip oynanıyor ve sağlık düşüyor. Efektler kapalı, hız 1x, 2x ya da 4x. Oklar önceki ve sonraki güne götürür.','Tekrar düğmeleri sağ panele taşındı; elini ve sağlığını artık örtmüyor.','Büyütülen kart eğilince arkasında kalan boş gölge kaldırıldı; parıltı artık kartla birlikte dönüyor.','Mağlubiyet ekranında da kazananın zafer videosu oynuyor.','Dolunay\'ın parlaklığı ve kül göktaşlarının görünümü düzeltildi.']],
  ['1.12.0-beta',['Ödül sandıkları geldi! Her gün ilk 3 dereceli galibiyetin birer sandık verir: Sıradan, Ender, Destansı ya da Efsanevi. İçinden Yarmak, Tamga, kart arkası, yetenek, tanrı kart seti ve karakter parçası çıkabilir. 4 parça bir karakteri açar.','Market\'e 6 yeni kart eklendi: Kurt Dişi, Turna Tüyü, Bengü Taş, Yada Taşı, Ayna Kalkan ve Kün-Ay Kılıcı. Her değer ayrı satılır. Bunlar özel kart sayılır.','Yeni kartları büyütüp yana yatır: kılıç, kalkan ya da taş önde durur, arkası derinlikle kayar. Artık bütün kartlar büyütülünce yatırılabiliyor.','36 tanrı yeteneğinin hepsi gerçek üç boyutlu efektle oynuyor.','Kılıç vuruşunda kılıç karttan çıkıp saplanıyor. Kırılan kalkan çatlayıp parçalanıyor. Kartlar havada dönerek açılıyor.','Senaryo haritası üç boyutlu: göğe dağın çevresinden tırmanıyor, yeraltına kulenin çevresinden iniyorsun. Parmağınla kaydırıp bütün katlara bak.','Derece atlayınca yeni amblemin dönerek geliyor. Günlük Kısmet\'in 7. gününde sandık açılıyor. Market\'te kart arkalarını ve Tamga\'yı elinde çevirebilirsin.','Tanrı kart setlerinin Tamga fiyatı artık karaktere göre değişiyor.']],
  ['1.11.0-beta',['Savaş alanı artık yüksekte: altta dibinden lav akan derin bir uçurum, üstte bulut denizinden çıkan karlı zirveler var. Fareyi oynatınca manzara derinlikle kayıyor, kartlar yerin üstünde süzülüyor.','Her tanrı yeteneğinin kendi efekti var: Yarasa Sürüsü\'nde yarasalar uçuyor, Kusursuz Atış\'ta oklar yağıyor, Ters Esinti\'de rüzgâr dönüyor. 36 yeteneğin hepsi farklı.','Yetenek afişi, efekti kapatmasın diye yeteneği kullananın tarafında çıkıyor.','Pura ve Karşıt\'ın portrelerine mavi rünlü isim levhası eklendi.']],
@@ -6548,14 +6551,13 @@ const divDiff=d=>{const w=RANK_DIFF[Math.max(0,Math.min(5,tierOf(d)))];let r=Mat
 const rankData=()=>Object.assign({elo:RANK_BASE,peak:RANK_BASE,g:0,w:0,cg:0,cw:0},lsGet('evu_rank',{}));
 const netOk=()=>{try{if(window.EVUAndroid&&typeof EVUAndroid.cevrimici==='function')return !!EVUAndroid.cevrimici()}catch(e){}return typeof navigator==='undefined'||navigator.onLine!==false}; // APK: Android'e sorulur (WebView'de navigator.onLine hep true)
 function netErr(){rbody().innerHTML=`<div class="pfbox"><div class="neterr">${MI.net}</div><h2 class="gold">Bağlantı yok</h2><p>Çevrimiçi oynamak için internet bağlantısı gerekiyor. Bağlantını kontrol edip tekrar dene.</p><div class="vbtns" style="flex-direction:row"><button class="btn" data-act="m-on-retry">Tekrar dene</button><button class="btn ghost" data-act="close-rules">Kapat</button></div></div>`;$('#rules').classList.remove('hidden');sfx.lose&&sfx.lose()}
-function rankBadge(d,sz=60,big){const t=tierOf(d),T=RANK_TIERS[t],top=d>=RANK_MAXDIV,div=top?'':['III','II','I'][d%3],id='rb'+(Math.random()*1e6|0);
- const gems=top?'<path d="M30 40l8-10 12 8 12-8 8 10-6 14H36z" fill="#a8460c" stroke="#5a2204" stroke-width="2"/><circle cx="50" cy="32" r="4" fill="#ffd27a"/>':[...Array(t+1)].map((_,k)=>{const x=50+(k-t/2)*11;return `<path d="M${x} ${33} l5 7 -5 7 -5 -7z" fill="${T.d}" opacity=".85"/>`}).join('');
- return `<svg class="rbadge" width="${sz}" height="${sz}" viewBox="0 0 100 100"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".18" stop-color="${T.c}"/><stop offset="1" stop-color="${T.d}"/></linearGradient></defs>
-  ${t>=3?`<path d="M14 30L4 18l16 2M86 30l10-12-16 2" fill="none" stroke="${T.c}" stroke-width="3" stroke-linecap="round"/>`:''}
-  <path d="M50 4L88 20v28c0 22-16 38-38 48C28 86 12 70 12 48V20z" fill="url(#${id})" stroke="${T.d}" stroke-width="3"/>
-  <path d="M50 12L80 25v23c0 17-12 30-30 39C32 78 20 65 20 48V25z" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="1.5"/>
-  ${gems}${div?`<text x="50" y="74" text-anchor="middle" font-size="22" font-weight="bold" fill="${T.d}" font-family="Georgia,serif">${div}</text>`:'<text x="50" y="76" text-anchor="middle" font-size="12" font-weight="bold" fill="#7a3208" font-family="Georgia,serif">EFSANEVİ</text>'}
- </svg>`}
+// rozet resimleri art/rozet_*.webp (araclar/rozet/hazirla.py); III/II/I alttaki boş levhaya kazınır, küçük boyda okunsun diye levha büyür. big==='lig': yalnız lig, seviyesiz
+const RKART=['bronz','gumus','altin','platin','elmas','efsanevi'],RKINK=[['#451c06','#f0b98c'],['#27313f','#ffffff'],['#5e3202','#fff0b0'],['#07433f','#e6fffb'],['#122c74','#f2f7ff']];
+if(!FAST&&document.head)document.head.insertAdjacentHTML('beforeend','<style>'+RKART.map((n,i)=>`.rzt${i}{background-image:url(${ART['rozet_'+n]})}`).join('')+'</style>');
+function rozetYazi(c,d,w){const [k,a]=RKINK[tierOf(d)],y=['III','II','I'][d%3];c.save();c.font=`900 ${w*.092}px Georgia,serif`;c.textAlign='center';c.textBaseline='middle';c.fillStyle=a;c.fillText(y,w*.5,w*.8585);c.fillStyle=k;c.fillText(y,w*.5,w*.855);c.restore()}
+function rankBadge(d,sz=60,big){const t=tierOf(d),T=RANK_TIERS[t],y=d>=RANK_MAXDIV||big==='lig'?'':['III','II','I'][d%3];let s='';
+ if(y){const [k,a]=RKINK[t],id='rb'+(Math.random()*1e6|0);s='<svg viewBox="0 0 100 100">'+(sz<100?`<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".25" stop-color="${T.c}"/><stop offset="1" stop-color="${T.c}"/></linearGradient></defs><path d="M24 70H76L81 86L50 100L19 86Z" fill="url(#${id})" stroke="${k}" stroke-width="3" stroke-linejoin="round"/><text x="50" y="91" font-size="23" fill="${k}">${y}</text>`:`<text x="50" y="89.1" font-size="9.2" fill="${a}">${y}</text><text x="50" y="88.7" font-size="9.2" fill="${k}">${y}</text>`)+'</svg>'}
+ return `<span class="rbadge rzt${t}" style="width:${sz}px;height:${sz}px">${s}</span>`}
 const NICK_A=["Kara", "Ak", "Boz", "Gök", "Demir", "Kızıl", "Yağız", "Alp", "Tunç", "Börü", "Kurt", "Ay", "Yel", "Ateş", "Tarkan", "Bilge", "Sarp", "Çelik", "Tolga", "Oğuz", "Kaya", "Dağ", "Er", "Ulu", "Al", "Sarı", "Kır", "Yalın", "Tan", "Gün", "Bulut", "Kartal", "Aslan", "Doğan", "Kayra", "Atlas", "Batu", "Bars", "Toprak", "Çağ", "Erk", "Kam", "Yıldız", "Tuğ", "Ilgaz", "Arslan", "Göktürk", "Kaan", "Turan", "Ertuğ"];
 const NICK_B=["kurt", "kartal", "atlı", "okçu", "han", "bey", "kam", "tigin", "yay", "bars", "yürek", "kılıç", "kalkan", "pençe", "avcı", "şahin", "toğrul", "tepe", "yel", "bulut", "ok", "balta", "mızrak", "gürz", "kaya", "dağ", "yurt", "boğa", "ayı", "sungur", "alp", "er", "arslan", "yağı", "çerik", "tuğ", "yıldız", "ateş", "buz", "fırtına", "gölge", "diş", "tırnak", "kanat", "kaplan", "pars", "doru", "yağız", "demir", "oba"];
 function randNick(){const r=Math.random();let n=NICK_A[Math.random()*NICK_A.length|0]+NICK_B[Math.random()*NICK_B.length|0];n=n[0].toUpperCase()+n.slice(1);
