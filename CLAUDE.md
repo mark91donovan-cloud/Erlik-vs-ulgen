@@ -124,7 +124,8 @@ python3 build.py --apk      # Erlik vs Ulgen.apk  (Java + Android SDK /opt/asdk)
 - Çevrimiçi deste ekranı: `MENU.mdeck`, durum `MDU`, hata açıklamaları `mdIssues()`, değiştirme kuralı `mdSwapOk()`.
   Kart öner (1.24): `mdOneri()` en fazla 3 kart döner; `mdDol()` (değer → tür en büyük akış) sayesinde desteyi tamamlanamaz hale getiren kart önerilmez. Puan `onDeg` − değer + tür eksikliği. Ölçüm (400 maç, tanrı kartsız): Erlik asıl deste %37 → öneri %46, Ülgen %63 → %65.
 - Analiz kutuları: `#ank` sağdan 330 birimde biter (sağ sütuna girmez), `#anp` yüksekliğini `anSig()` oynatıcıya göre keser. Yeni metin eklenince 740×416, 1024×768 ve büyük yazıda bak.
-- **Çevrimiçi maçta kimlik** (telefon): portrenin altında ana rozet (`.bttl`, tanrı adının yerine), altında ad + ELO + fark (`eloHTML`). Rozet varken rakibin yetenekleri yukarı-sola, senin yeteneklerin 74 birim sağa kayar; el `mz()` ile kalan yere sığar. Sınama: 12 kart, 5 yetenek, en uzun rozet.
+- **Çevrimiçi maçta kimlik** (telefon): portrenin altında ana rozet (`.bttl`; tanrı adıyla aynı yerde, `html.adg` sınıfı dakikada bir yer değiştirir), altında ad + ELO + fark (`eloHTML`). Rozet varken rakibin yetenekleri yukarı-sola, senin yeteneklerin 74 birim sağa kayar; el `mz()` ile kalan yere sığar. Sınama: 12 kart, 5 yetenek, en uzun rozet.
+- **Kopya maç sızıntısı**: `legRun` maçın kopyasını `FAST` ile oynatır, orada tüm oyuncular `ai`. Çözümleme içinden `setTimeout` ile gecikmeli iş kuran kod başta `FAST` ise dönmeli; yoksa iş, deneme bitince gerçek maçta çalışır (1.24.1'de `emoAI` böyle oyuncunun karakterini konuşturuyordu).
 - Ak Kayın 3B ağaç: `tw3Start` (three.js `kutuphane/three.min.js`, build.py gömer); WebGL yoksa eski düz görünüm. Orada "kat" değil **"dal"** denir.
 - Sesler: `voice/ses_kese.mp3` (ödül), `mobil_apk/res/raw/bildirim.mp3` (bildirim).
 - Hata bildirim formu Web3Forms'a gider (anahtar template'te `BUG_KEY`).

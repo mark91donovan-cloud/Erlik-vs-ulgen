@@ -1868,7 +1868,9 @@ lv-b.altin lv-z{height:100%;top:0;background:linear-gradient(112deg,transparent 
 /* telefonda ad ve ELO, panelin en altında soldan başlayan tek satır: ekran dışına ve yeteneklerin altına girmez */
 .mob .portrait .pnick:has(.pelo){position:absolute;left:4px;bottom:-4px;z-index:4;font-size:26px!important;line-height:28px;opacity:1!important;text-shadow:0 2px 3px #000;display:flex;gap:9px;align-items:baseline}.mob .pnn{max-width:250px;overflow:hidden;text-overflow:ellipsis}.mob #ptop .portrait:has(.pelo){padding-bottom:30px}.mob #pbot .portrait:has(.pelo){padding-bottom:36px}.mob #pbot .portrait .pnick:has(.pelo){bottom:-12px}.mob #pbot:has(.pelo) .abil{position:relative;top:-18px}
 /* çevrimiçi: ana rozet tanrı adının yerinde, ad ve ELO onun altında; yetenekler rozete yer açar (rakipte yukarı, sende sağa) */
-.mob .portrait:has(.pelo) .bttl{position:absolute;left:4px;bottom:26px;margin:0;font-size:24px;line-height:30px;padding:0 12px;z-index:6}.mob #pbot .portrait:has(.pelo) .bttl{bottom:20px;font-size:22px}.mob .portrait:has(.pelo):has(.bttl) .nm{visibility:hidden}
+.mob .portrait:has(.pelo) .bttl{position:absolute;left:4px;bottom:26px;margin:0;font-size:24px;line-height:30px;padding:0 12px;z-index:6}.mob #pbot .portrait:has(.pelo) .bttl{bottom:20px;font-size:22px}
+/* rozet ile tanrı adı aynı yerde, dakikada bir yer değiştirir (html.adg) */
+.mob .portrait:has(.pelo):has(.bttl) .nm,.mob .portrait:has(.pelo) .bttl{transition:opacity 1.2s ease}.mob .portrait:has(.pelo):has(.bttl) .nm{opacity:0}.mob.adg .portrait:has(.pelo):has(.bttl) .nm{opacity:1}.mob.adg .portrait:has(.pelo) .bttl{opacity:0}
 .mob #pbot:has(.bttl) .abil{margin-left:74px}.mob #ptop:has(.bttl) .abil{position:relative;top:-30px;left:-8px;gap:8px}.mob #ptop:has(.bttl) .abil .abmore{position:absolute;left:62px;top:34px}
 .mob #ptop .portrait .nm{font-size:28px}.mob #pbot .portrait .nm{font-size:30px}.mob .hp{font-size:32px}
 .mob #ptop .ab .n{min-width:36px;height:36px;border-radius:18px;font-size:27px;right:-14px;bottom:-10px}.mob #pbot .abil .ab .n{transform:none;min-width:40px;height:40px;border-radius:20px;font-size:29px;right:-12px;bottom:-8px}
@@ -2328,7 +2330,7 @@ const ICON={
  banner:'<svg class="ti" viewBox="0 0 24 24"><path d="M11.1 8.5h1.8V23h-1.8zM7.6 1.2a4.5 4.5 0 0 0 8.8 0 4.6 4.6 0 0 1-3.5 3.1V8h-1.8V4.3a4.6 4.6 0 0 1-3.5-3.1zM10.4 9C6.6 9.4 4 12 4.2 15.6c.1 1.7.8 3 .4 5 2.8-1.5 4.4-3.7 4.5-6.2.1-2 .5-3.3 1.3-4zM13.6 9c3.8.4 6.4 3 6.2 6.6-.1 1.7-.8 3-.4 5-2.8-1.5-4.4-3.7-4.5-6.2-.1-2-.5-3.3-1.3-4z"/></svg>'};
 
 /* ---------------- ses ---------------- */
-const VERSION='1.24.1-beta';
+const VERSION='1.24.2-beta';
 const OPT_DEF={music:.3,sfx:.8,speed:'normal',bgAnim:true,hand:'row',fsStart:true,talk:true,voice:.9,fit:'contain',tab:'genel',defDiff:'ask',defEv:'ask',evFix:null,confirmPlay:false,autoDef:'ask',vol:1,vfx:true,fsz:'normal',logShow:true,shake:true,vib:true,graph:true,subs:true,lang:'tr'};
 let OPT=Object.assign(JSON.parse(JSON.stringify(OPT_DEF)),(()=>{try{return JSON.parse(localStorage.getItem('evu_opt')||'{}')}catch(e){return{}}})());
 if(OPT.defDiff==='easy')OPT.defDiff='normal';
@@ -3112,7 +3114,8 @@ async function emote(p,k){if(!emoOn()||FAST||!p)return;const lab=(EMOS.find(e=>e
  b.style.left=(r.right-sr.left)/S+14+'px';b.style.top=(r.top-sr.top+r.height/2)/stageScaleY()+'px';st.appendChild(b);requestAnimationFrame(()=>b.classList.add('on'));
  const q={b,pri:9,t:0};QCUR=q;log(`💬 ${pname(p)}: ${txt}`);const vd=await voicePlay(p.charId+'_ifade_'+k,p.charId);if(QCUR!==q)return;
  q.t=setTimeout(()=>{if(QCUR===q)quipClear()},vd?vd*1000+500:2000+txt.length*45)}
-function emoAI(k,ms){if(!emoOn())return;const ai=G.players.find(x=>x.ctrl!=='human');if(!ai)return;setTimeout(()=>{if(emoOn())emote(ai,k)},ms||1400)}
+// yapay zekâ hamle denerken maçın kopyasını oynatır (FAST); oradan gelen ifade gerçek maça sızmasın, yalnız rakip konuşsun
+function emoAI(k,ms){if(FAST||!emoOn())return;const g=G,ai=g.players.find(x=>x.ctrl!=='human');if(!ai)return;setTimeout(()=>{if(G===g&&emoOn())emote(ai,k)},ms||1400)}
 let EMO_T=0;
 function emoSync(){const bar=$('#emobar');if(!bar)return;const on=emoOn();bar.classList.toggle('hidden',!on);if(!on)bar.classList.remove('open')}
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('#emobar [data-emo],#emobar .emot');if(!t)return;e.preventDefault();e.stopImmediatePropagation();
@@ -6315,6 +6318,7 @@ if(MOBIL){
   h.style.transformOrigin='0 0';h.style.transform=`translate(${tx.toFixed(1)}px,${ty.toFixed(1)}px) scale(${s.toFixed(3)})`;LZ={sig,tr:h.style.transform,zm,s}};
  window.__mzNow=mz; // update() ölçümden önce eli hemen büyütsün
  setInterval(mz,150);
+ setInterval(()=>document.documentElement.classList.toggle('adg'),60000); // ana rozet ↔ tanrı adı
  new MutationObserver(mz).observe($('#pbot'),{childList:true,subtree:true});
  new MutationObserver(mz).observe($('#actbar'),{childList:true});
  // Kartları Yaklaştır: el ekranın alt yarısını kaplar; Tamam seçimleri korur, Vazgeç açılıştaki hâline döndürür
@@ -6612,6 +6616,7 @@ function kismetAuto(){if(!PROFS||!tutDone())return;const st=kState();if(st.done)
 /* ================= YENİ SÜRÜM PENCERESİ VE DEĞİŞİKLİK GÜNLÜĞÜ ================= */
 // En yeni sürüm en üstte. Her güncellemede buraya yeni sürümün maddeleri eklenir; oyun açılışta bu sürümün maddelerini bir kez gösterir.
 const CHANGELOG=[
+ ['1.24.2-beta',['Çevrimiçi maçta karakterin artık sen ifade seçmeden kendi kendine konuşmuyor.','Telefonda ana rozet ile tanrı adı dakikada bir yer değiştiriyor; ikisi de görünüyor.']],
  ['1.24.1-beta',['Telefonda çevrimiçi maçta ana rozetin geri geldi: portrenin altında, adının ve ELO’nun üstünde.']],
  ['1.24.0-beta',['Çevrimiçi deste ekranında “Kart öner”: destendeki eksiklere ve sınırlara bakar, üç kart gösterir. Birini seç, destene eklensin, yenileri gelsin.','“Desteyi boşalt” düğmesi: desteni tek dokunuşla sıfırla. Yanlışlıkla bastıysan “Geri al” var.','Maç analizinde açıklamalar artık oynatıcının arkasında kalmıyor.','Telefonda çevrimdışı maçta oyuncu adının tanrı adının üstüne binmesi düzeltildi.']],
  ['1.23.3-beta',['Çevrimiçi maçta kendi adın ve ELO’n da görünüyor. Rakibin ELO’sunun yanında aranızdaki fark yazıyor; rakip bulununca da iki ELO birden görünüyor.','Telefonda rakibin adı ve ELO’su artık ekran dışına taşmıyor.','Maç sonunda zafer videosu ilk seferde açılmazsa yeniden deneniyor. “İzle ve analiz et”ten dönünce de video sürüyor.']],
