@@ -7,7 +7,7 @@ for f in sorted(os.listdir(d)):
     A[n]=f'data:{M.get(e,"image/jpeg")};base64,'+base64.b64encode(open(d+f,'rb').read()).decode()
 t=open('template.html',encoding='utf-8',newline='').read().replace('/*ART*/',json.dumps(A))
 THREE=open('kutuphane/three.min.js',encoding='utf-8').read()  # Ak Kayin 3B agaci, 3B efektler
-BOYUT=open('kutuphane/boyut.js',encoding='utf-8').read().replace('/*CAGLAR*/',open('kutuphane/dunyalar.js',encoding='utf-8').read()+open('kutuphane/olaylar.js',encoding='utf-8').read()+open('kutuphane/caglar.js',encoding='utf-8').read()).replace('/*KARTLAR*/',open('kutuphane/kartlar.js',encoding='utf-8').read().replace('/*KONTUR*/{}',open('kutuphane/kontur.json').read()))
+BOYUT=open('kutuphane/boyut.js',encoding='utf-8').read().replace('/*CAGLAR*/',open('kutuphane/dunyalar.js',encoding='utf-8').read()+open('kutuphane/olaylar.js',encoding='utf-8').read()+open('kutuphane/caglar.js',encoding='utf-8').read()).replace('/*OTAG*/',open('kutuphane/otag.js',encoding='utf-8').read()).replace('/*KARTLAR*/',open('kutuphane/kartlar.js',encoding='utf-8').read().replace('/*KONTUR*/{}',open('kutuphane/kontur.json').read()))
 t=t.replace('/*THREE*/',THREE).replace('/*BOYUT*/',BOYUT)
 # video/ icindeki hangi videolarda ses kaydi var (oyunda bunlar oynarken fon muzigi susar)
 def vid_audio(d='video'):

@@ -120,8 +120,8 @@ python3 build.py --apk      # Erlik vs Ulgen.apk  (Java + Android SDK /opt/asdk)
 - **Derece rozetleri**: `art/rozet_<bronz|gumus|altin|platin|elmas|efsanevi>.webp`, düz macenta zeminli resimden `araclar/rozet/hazirla.py` üretir; betiğin bastığı dış hatlar `boyut.js` `RKH`'ye yazılır (3B madalyon `amblemN`). III/II/I oyun içinde levhaya yazılır (`rankBadge`, `rozetYazi`, renkler `RKINK`); Efsanevi'de levha yok.
 - Savaş videosu: `video/savas_<rakip>.mp4`, Efendiler dahil (`scnFight`).
 - Maç sonu: `endHero` (büyük ekran, `#endv`) ve `endView(true|false)` (sonuç / Detay). `#endbtns` iki görünüm arasında taşınır, kopyalanmaz.
-- Yarmak ödülleri (kahramanın senaryo kesesine): Ak Kayın `twPay/twPot` (yalnız "Tırmanışı bırak" ile), Boy Savaşı `CUP_PAY`.
-- Boy Savaşı girişi: `MS.cupSt` = `ask` (yarım turnuva, devam mı yeni mi), `new` (yiğit seçimi; eski turnuva yenisi başlayana dek saklanır), boş (tablo). Yiğit elendiyse (`cupAlive`) girişte turnuva kapanır.
+- Yarmak ödülleri (ortak kasaya, `kasaAdd`): Ak Kayın `twPay/twPot` (yalnız "Tırmanışı bırak" ile), Büyük Toy `CUP_PAY`.
+- Büyük Toy (özel mod turnuvası; 1.25'e kadar adı Boy Savaşı'ydı) girişi: `MS.cupSt` = `ask` (yarım turnuva, devam mı yeni mi), `new` (yiğit seçimi; eski turnuva yenisi başlayana dek saklanır), boş (tablo). Yiğit elendiyse (`cupAlive`) girişte turnuva kapanır.
 - Çevrimiçi deste ekranı: `MENU.mdeck`, durum `MDU`, hata açıklamaları `mdIssues()`, değiştirme kuralı `mdSwapOk()`.
   Kart öner (1.24): `mdOneri()` en fazla 3 kart döner; `mdDol()` (değer → tür en büyük akış) sayesinde desteyi tamamlanamaz hale getiren kart önerilmez. Puan `onDeg` − değer + tür eksikliği. Ölçüm (400 maç, tanrı kartsız): Erlik asıl deste %37 → öneri %46, Ülgen %63 → %65.
 - Analiz kutuları: `#ank` sağdan 330 birimde biter (sağ sütuna girmez), `#anp` yüksekliğini `anSig()` oynatıcıya göre keser. Yeni metin eklenince 740×416, 1024×768 ve büyük yazıda bak.
@@ -141,5 +141,13 @@ python3 build.py --apk      # Erlik vs Ulgen.apk  (Java + Android SDK /opt/asdk)
 - **Günlük Kısmet parçası**: üst üste 14 günde bir (`st.day%14`, sıradaki gün `kParca`) sandıktan `seriParca` hep eksik bir tanrı parçası verir, hepsi açıksa +100 Tamga; 7. günde yalnız Tamga. Ölçüm (günde 3 galibiyet, sandıklardan en az 1 karakter): 30 günde %25, 90 günde %93 (parça yokken %4 / %43).
 - **Videolar** x264 crf 28 ile sıkıştırıldı (138 → 84 MB). Yeni video eklenince: `ffmpeg -i giriş -an -c:v libx264 -preset slow -crf 28 -pix_fmt yuv420p -movflags +faststart çıkış`; yeni dosya küçülmüyorsa eskisi kalsın.
 
+- **Ortak kasa** (1.25): `kasa()/kasaAdd`; senaryoya başlarken `kasaSor` ile en fazla `CEK_MAX`=100 çekilir, ölünce kesenin `OLUM_KAYIP`=%25'i gider, yol bitince kese kasaya döner. Ölçüm (hep 100 çekerek, 38 yolculuk): ortalama 5,3 (±0,4), eskisi 6,25.
+- **Boy Savaşları** (1.25, `BOY SAVAŞLARI` bölümü; çevrimiçi menüde): sunucu yok, boydaşlar yapay zekâ ve ekranda YZ işaretli. Durum `evu_boy` = `{b:boy, od:bekleyen ödüller}` (`boyE/boyKay`); her girişte `boyTik()` geçen zamanı işler.
+  Zaman hep `bSimdi()`'den okunur; sınamada `BOY_KAY` (ms) ile ileri sarılır. Otağ tablosu `OTAG`, ekranlar `MENU_BOY` (`boy, boysnc, boyuye, boyef, boyku`), düğmeler `m-by-…` ve maç sonunda `e-by-…` → `boyAct`.
+  Karşı tanrı kuralı her yerde geçerli, tek istisna Büyük Toy. Ortak Efendi: `EF_CAN/EF_ZOR/EF_EV/EF_OD`, haftalık, günde 3 (3. seviyede 4) hak. Kuşatma: yalnız 3. seviye otağ; `KU_CAN` 200/300/400, yenilen o kata 60 dk giremez, maç 15 dk, hafta içi 2 kuşatma, 7. gün dinlenme. 4. seviyede yerini Bozkır Haritası alacak (henüz yok, "yakında" yazar).
+  Maç: `cfg.boy` ({k:'ef'|'ku',d:dünya…}), `cfg.hep` = maç boyunca süren gün olayı, `cfg.hpTav` = şifa tavanı (o maça başlanan sağlık). Hasar her gün `boyGun` ile `b.mac`'e yazılır, uygulama kapanırsa sonraki `boyTik` sayar. Kayıtlı maç, istatistik ve analiz bu maçlarda kapalı.
+  Sancak/arma: ışık haritaları `art/boy_*.webp` (`araclar/boy/hazirla.py`), boyama `boyBoya` (renk×haritalar), hareket `sncGo`. 3B otağ `kutuphane/otag.js` (`B3.otag`). Sancağın sahnesi dar telefonda `html.dar` (STW<1800) kurallarıyla sığar.
+
 ## Bekleyen işler
 - `rh_satig_guclendir` seslendirmesi hâlâ "kılıç ve kalkanlara özellik" diyor olabilir; yazısı düzeltildi, ses yeniden kaydedilmeli.
+- Bozkır Haritası (4. seviye otağ) ve Boy Çarşısı tasarlanacak; Bey/Alp/Er yetkileri konuşulmadı.
