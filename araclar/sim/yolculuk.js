@@ -1,6 +1,6 @@
 // Senaryo yolculuğu: kahraman 9 katı kaç denemede bitirir? Kahramanı ZEKA (varsayılan legend = Zor) oynar, Satıg alışverişini ALIS stratejisi yapar.
 // Kullanım: node yolculuk.js <kahraman,…> <yolculuk> <çıktı.jsonl>
-// Ortam: ZEKA=legend|hard, HIZLI=1 (bütün katlar Normal; strateji karşılaştırması), ALIS=rehber|deger, DENGE='{"SCN_HERO_HP":{…},…}' (yalnız bu koşuda), MAXT
+// Ortam: ZEKA=legend|hard, HIZLI=1 (bütün katlar Normal; strateji karşılaştırması), ALIS=rehber|deger, DENGE='{"SCN_HERO_HP":{…},…}' (yalnız bu koşuda), MAXT, BITMIS=1 (yolu bitirmiş kahraman: rakipler bir üst zorlukta)
 const {A,shop:rehber,autoEv,TPRI,setHero}=require('./guide.js'),fs=require('fs');
 const [,,hs,ns,out]=process.argv,N=+ns,ZEKA=process.env.ZEKA||'legend',HIZ=!!process.env.HIZLI,ALIS=process.env.ALIS||'deger',MAXT=+process.env.MAXT||40;
 if(process.env.DENGE)for(const [k,v] of Object.entries(JSON.parse(process.env.DENGE)))for(const [a,b] of Object.entries(v))if(typeof b==='object'&&A[k][a]&&!Array.isArray(b))Object.assign(A[k][a],b);else A[k][a]=b;
@@ -23,7 +23,7 @@ function deger(h){const r=A.runOf(h);let g=0;while(g++<150){const n=A.runDeckSiz
   if(!b.f())return}}
 const shop=ALIS==='rehber'?rehber:deger;
 const deste=h=>{const o={};A.runOf(h).deck.forEach(e=>{const k=e[4]||e[0];o[k]=(o[k]||'')+(' '+e[1]).repeat(e[3])});return o};
-(async()=>{for(let i=0;i<N;i++)for(const hero of hs.split(',')){setHero(hero);A.RUN={};const P=A.PROG();P.sky.done=0;P.under.done=0;shop(hero);const K=Array.from({length:9},()=>[0,0]);const ol=[];let mac=0,bitti=0,deneme=0;const t0=Date.now();
+(async()=>{for(let i=0;i<N;i++)for(const hero of hs.split(',')){setHero(hero);A.RUN={};const P=A.PROG();P.sky.done=0;P.under.done=0;if(process.env.BITMIS)A.runOf(hero).win=1;shop(hero);const K=Array.from({length:9},()=>[0,0]);const ol=[];let mac=0,bitti=0,deneme=0;const t0=Date.now();
  while(true){const r=A.runOf(hero),f=r.floor,sd=A.CHARS[hero].side,c=A.scnCfg(hero,f);c.human=null;c.kind='sim';c.diff[sd]=ZEKA;await A.simulate(1,c);mac++;
   const won=A.G.result===sd;if(!won)ol.push(f+1);K[f][0]++;if(won)K[f][1]++;deneme=r.tries;A.setFast(true);let q;try{q=A.scenarioProgress(won)}finally{A.setFast(false)}
   if(q.completed){bitti=1;break}
