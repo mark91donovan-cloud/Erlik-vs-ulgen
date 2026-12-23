@@ -2081,7 +2081,7 @@ const MUQ={
  kunay:{name:'Kün-Ay Kılıcı',type:'sword',vals:[3,4,6,8],pr:600,ic:'🌗',desc:'Tek günlerde hızlı saldırı, çift günlerde tekrar saldırı yapar.'},
  // saha kartları: oynandıktan sonra sahada kalır (p.trap, p.tug)
  tuzak:{name:'Tuzak',type:'trap',vals:[3,4,5,6],pr:500,ic:'🪤',desc:'Sahada kapalı bekler. Rakip aynı gün 2 ya da daha çok kılıç açarsa kapanır ve değeri kadar hasar verir. Kalkan durdurmaz.'},
- tug:{name:'Tuğ',type:'banner',vals:[2,3,4,5],pr:550,ic:'🚩',desc:'Sahada durdukça bütün kılıçların +1 hasar verir. Tek bir kılıç sağlığına bu değer kadar ya da daha çok hasar verirse tuğ düşer.'},
+ tug:{name:'Tuğ',type:'banner',vals:[3,4,5,6],pr:550,ic:'🚩',desc:'Sahada durdukça bütün kılıçların +1 hasar verir. Tek bir kılıç sağlığına bu değer kadar ya da daha çok hasar verirse düşer; dikildiği gün düşmez.'},
 };
 for(const [k,v] of Object.entries(MUQ)){v.mk=1;Object.defineProperty(UNQ,k,{value:v,enumerable:false})}
 const MUQ_EMB={kurt:'<path d="M14 12 L34 30 Q50 22 66 30 L86 12 L82 52 Q74 78 50 92 Q26 78 18 52 Z M32 46 L44 54 L34 58 Z M68 46 L56 54 L66 58 Z M42 72 L50 80 L58 72 Z" fill-rule="evenodd" stroke="none"/>',
@@ -2287,7 +2287,7 @@ const ICON={
  banner:'<svg class="ti" viewBox="0 0 24 24"><path d="M11.1 8.5h1.8V23h-1.8zM7.6 1.2a4.5 4.5 0 0 0 8.8 0 4.6 4.6 0 0 1-3.5 3.1V8h-1.8V4.3a4.6 4.6 0 0 1-3.5-3.1zM10.4 9C6.6 9.4 4 12 4.2 15.6c.1 1.7.8 3 .4 5 2.8-1.5 4.4-3.7 4.5-6.2.1-2 .5-3.3 1.3-4zM13.6 9c3.8.4 6.4 3 6.2 6.6-.1 1.7-.8 3-.4 5-2.8-1.5-4.4-3.7-4.5-6.2-.1-2-.5-3.3-1.3-4z"/></svg>'};
 
 /* ---------------- ses ---------------- */
-const VERSION='1.21.0-beta';
+const VERSION='1.21.1-beta';
 const OPT_DEF={music:.3,sfx:.8,speed:'normal',bgAnim:true,hand:'row',fsStart:true,talk:true,voice:.9,fit:'contain',tab:'genel',defDiff:'ask',defEv:'ask',evFix:null,confirmPlay:false,autoDef:'ask',vol:1,vfx:true,fsz:'normal',logShow:true,shake:true,vib:true,graph:true,subs:true,lang:'tr'};
 let OPT=Object.assign(JSON.parse(JSON.stringify(OPT_DEF)),(()=>{try{return JSON.parse(localStorage.getItem('evu_opt')||'{}')}catch(e){return{}}})());
 if(OPT.defDiff==='easy')OPT.defDiff='normal';
@@ -3589,7 +3589,7 @@ function planDef(st,swords){
  }
  return best;
 }
-function defState(p){const t=topSword(p);return{hp:p.hp,ex:!!p.shield,sv:shieldVal(p),raw:shieldRaw(p),top:t?t.v:null,ruz:hasU(p,'ruzgar'),kaya:hasU(p,'kaya'),dag:!!fl(p).dag,red:p.redLeft||0,tug:p.tug?p.tug.v:0}}
+function defState(p){const t=topSword(p);return{hp:p.hp,ex:!!p.shield,sv:shieldVal(p),raw:shieldRaw(p),top:t?t.v:null,ruz:hasU(p,'ruzgar'),kaya:hasU(p,'kaya'),dag:!!fl(p).dag,red:p.redLeft||0,tug:p.tug&&p.tug.kur!==G.turn?p.tug.v:0}}
 function hardDef(def,rem){return planDef(defState(def),rem).first}
 function subsets(a,k){const r=[[]];for(const x of a){const L=r.length;for(let i=0;i<L;i++)if(r[i].length<k)r.push(r[i].concat([x]))}return r}
 function evalPlay(p,set){
@@ -3897,7 +3897,7 @@ const SAHA=c=>c.type==='trap'||c.type==='banner';
 async function resolveSaha(p,c){const k=c.type==='trap'?'trap':'tug',old=p[k];
  if(k==='trap'){removeFrom(p.played,c);p.trap=c;if(old)p.discard.push(old);log(`🪤 ${pname(p)} sahaya kapalı bir tuzak kurdu.${old?' Eski tuzağı ıskartaya gitti.':''}`);if(!FAST){sfx.card();await update(520)}return}
  await emblem(c);if(!FAST)await sahaFx(p,c,'tugDik',sahaR(p,'tug'));
- removeFrom(p.played,c);p.tug=c;if(old)p.discard.push(old);log(`🚩 ${pname(p)} ${c.v} dayanıklılıkta tuğ dikti: kılıçları +1.`);
+ removeFrom(p.played,c);p.tug=c;c.kur=G.turn;if(old)p.discard.push(old);log(`🚩 ${pname(p)} ${c.v} dayanıklılıkta tuğ dikti: kılıçları +1.`);
  if(!FAST){sfx.shieldUp();await update(380)}await tugVer(p)}
 // tuğdan kılıçlara ışık gider, sonra sayıları artar
 async function tugVer(p){if(fl(p).tug)return;if(!FAST&&!ANK()){const t=document.querySelector(`#stage [data-cid="${p.tug.id}"]`),L=G.kgz?[]:p.played.filter(c=>c.type==='sword').map(c=>document.querySelector(`#stage .playzone [data-cid="${c.id}"]`)).filter(Boolean);
@@ -3912,8 +3912,8 @@ async function kapanBak(p){const c=p.trap,o=other(p);if(!c||!G.ks||G.ks[o.idx]<2
  G.st.dealt[p.idx]+=d;G.st.taken[o.idx]+=d;if(!FAST){hitFx(portraitEl(o),{dmg:d,up:o.idx===G.me});sfx.hit()}damage(o,d,true);
  log(`🪤 Tuzak kapandı! ${pname(o)} aynı gün ${G.ks[o.idx]} kılıç açtığı için ${d} hasar aldı.`);
  if(!FAST)await sleep(700);delete c.ac;p.trap=null;p.discard.push(c);if(!FAST)await update(420)}
-// tek kılıç sağlığa tuğun değeri kadar hasar verdiyse tuğ düşer
-async function tugBak(p,d){const c=p.tug;if(!c||d<c.v)return;log(`🚩 ${ek(pname(p),'in')} tuğu düştü (${d} hasar, dayanıklılık ${c.v}).`);
+// tek kılıç sağlığa tuğun değeri kadar hasar verdiyse tuğ düşer (dikildiği gün düşmez: c.kur)
+async function tugBak(p,d){const c=p.tug;if(!c||d<c.v)return;if(c.kur===G.turn){log(`🚩 ${ek(pname(p),'in')} tuğu bugün dikildi, darbeye dayandı.`);return}log(`🚩 ${ek(pname(p),'in')} tuğu düştü (${d} hasar, dayanıklılık ${c.v}).`);
  if(!FAST){const e=document.querySelector(`#stage [data-cid="${c.id}"]`);const v=e&&await sahaFx(p,c,'tugYik',rectOf(e));sfx.shatter();if(!v)burst(e,'shard',16)}
  p.tug=null;p.discard.push(c);if(!FAST)await update(420)}
 async function resolveShield(p,c){
@@ -6405,6 +6405,7 @@ function kismetAuto(){if(!PROFS||!tutDone())return;const st=kState();if(st.done)
 /* ================= YENİ SÜRÜM PENCERESİ VE DEĞİŞİKLİK GÜNLÜĞÜ ================= */
 // En yeni sürüm en üstte. Her güncellemede buraya yeni sürümün maddeleri eklenir; oyun açılışta bu sürümün maddelerini bir kez gösterir.
 const CHANGELOG=[
+ ['1.21.1-beta',['Tuğ güçlendi: dikildiği gün artık hiç düşmüyor, değerleri de 2-3-4-5 yerine 3-4-5-6 oldu. Fiyatı aynı.']],
  ['1.21.0-beta',['Yeni Market kartı: Tuzak. Sahada kapalı bekler. Rakibin aynı gün 2 ya da daha çok kılıç açarsa kapan portresinin üstüne kapanır ve kartın değeri kadar hasar verir. Kalkan durdurmaz.','Yeni Market kartı: Tuğ. Sahaya dikilir, durduğu sürece bütün kılıçların +1 hasar verir. Tek bir kılıç sağlığına tuğun değeri kadar ya da daha çok hasar verirse düşer.','Market kartları artık sandıktan da çıkıyor: Destansı sandıkta %10, Efsanevi sandıkta %15. Kart sende varsa yerine Tamga gelir.','Kartların gücü değişince üzerindeki sayı da değişiyor: artan yeşil, azalan kırmızı. Etki bitince sayı eski hâline döner.','Birleşen kalkanlar tek kart oluyor ve toplam değerini üzerinde gösteriyor. Alttaki “Kalkan” yazısı kalktı.','Senaryoda kartları güçlü olan tanrılar da kartlarını normal oynuyor; kartlar açılınca sayının arttığını görürsün.','Kurallar kitabına Market kartları sayfası eklendi.']],
  ['1.20.0-beta',['Kartların sol köşesi yenilendi: rün sayının hemen altında kartın türü (kılıç, kalkan, şifa, çekiç) simgeyle görünüyor. Kartlar üst üste gelince de ne olduğunu anlarsın.','Telefon görünümü baştan düzenlendi: yazılar ve düğmeler büyüdü, menüler ekranın boş kenarlarını kullanıyor. Market ve Satıg\'da sekmeler sola geçti.','Maçta deste, ıskarta ve rezerve kartları büyüdü, altlarında altın simgeler var. Simgeye dokununca ne olduğunu söyler. Oyun dışı destesi kaldırıldı.','Günlük Kısmet\'e üst üste 14 gün gelirsen sandıktan 100 Tamga\'nın yanında bir tanrı parçası da çıkıyor. Hep sende olmayan bir parça gelir; 4 parça bir karakter açar.','Boş ya da bozuk bir kayıt dosyası yüklenince ilerlemen artık silinmiyor. Zararlı dosyalar hiç açılmıyor.','Videolar sıkıştırıldı: oyun dosyası epey küçüldü.']],
  ['1.19.0-beta',['Satıg\'a “Kart öner” düğmesi geldi: desteni ve kesendeki Yarmak\'ı inceleyip sana en yararlı 3 kartı, nedeniyle birlikte gösterir.','Senaryoda ölünce artık bu sefer kaçıncı kata vardığını, rekorunu ve kesendeki Yarmak\'ı görürsün. Rekor kırarsan kutlanır.','Bir kahramanla 9 katı bitirdiysen, onunla yeniden yola çıktığında bütün rakipler bir üst zorlukta oynar. Yola çıkarken uyarılırsın.','Maçı bitiren son vuruş ağır çekimde gelir, kamera düşen tarafa yaklaşır.','Sağlığa gelen her hasarda portre titrer; hasar büyüdükçe daha sert.','Ayarlar › Yazı boyutu artık menü yazılarında da çalışıyor.','Düzeltme: telefonda “Büyük” yazı seçeneği maçtaki yazıları büyüteceğine küçültüyordu.','Düzeltme: senaryoda sağlığı 39\'dan yüksek başlayan rakip iyileşince sağlığı artacağına 39\'a düşüyordu.']],
