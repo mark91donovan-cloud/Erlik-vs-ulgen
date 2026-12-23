@@ -71,6 +71,7 @@ python3 build.py --apk      # Erlik vs Ulgen.apk  (Java + Android SDK /opt/asdk)
 - **Bitirince +1 zorluk**: `RUN[h].win` = kahramanın yolu kaç kez bitirdiği (`newRun` sonrası taşınır). `win` varsa `katZor(h,f)` her katı bir üst zorluğa çıkarır (Efsanevi kalır); `zorUyar` ilk açılışta bir kez uyarır (`R.uyar`). Eski kayıtlarda sayı destandan okunur (`eskiBitirenler`).
 - **Azami sağlık**: şifa en fazla `maxHp` (39) yapar, ama her iyileşme `canEk(p,n)` ile yazılmalı; doğrudan `Math.min(maxHp,…)` 39'dan yüksek başlayan senaryo rakibinin canını düşürüyordu (1.18 hatası). Çubukta görünen tavan `p.hpTop`.
 - **Son vuruş**: `sonVurus` (yakınlaşma `translate/scale`, `YAV` = efekt süre çarpanı) ve `sonBitir`; `applyHit` sarmalar. **Kart öner**: `oneriler(h)`, ağırlıklar `ONW` = simülasyondaki `w0`. **Ölüm ekranı**: `olumYol`. **Yazı boyutu**: maçta CSS (`fs-*`, telefon için ayrı satır), menüde `yaziOlc`.
+- 1.19.0 ölçümü (şifa düzeltmesi sonrası, 72 yolculuk): ortalama 6,25 (±0,6). Yolu bitirmiş kahraman (`BITMIS=1`, 36 yolculuk): 9,7 (±1,3).
 - 1.18.0 ölçümü (Zor yapay zekâ oynar, `araclar/sim/yolculuk.js`, 180 yolculuk): senaryo ortalama 6,6 denemede biter, karakterler 5,9–8,3 (en zor Kızagan). Hedef: 6–7. Asimetrikte herkes %45–54 (`asim.js`).
 - Senaryo haritasında rakibin sağlık/zorluk/kart bilgisi **bilerek** yazılmaz; Satıg'da özellik yalnız kılıca eklenir.
 - Oyunda "tur" yerine **"gün"** denir (seslendirmeler "tur" der, bu kabul edildi).
