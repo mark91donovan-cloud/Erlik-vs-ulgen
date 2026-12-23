@@ -551,6 +551,10 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0d0a12;font-family:
 .flask .fpic{width:110px;height:110px;margin:0 auto 10px;border-radius:50%;background-size:cover;background-position:center;border:3px solid #ffd56a;box-shadow:0 0 24px rgba(255,200,90,.5)}
 .flask h3{margin:0 0 6px;font-size:26px;color:#ffd56a}.flask p{margin:0 0 18px;font-size:16px;opacity:.85}
 .flask .fbt{display:flex;gap:14px;justify-content:center}.flask .btn{min-width:170px;font-size:19px}
+.kss{display:flex;align-items:center;justify-content:center;gap:22px;margin:4px 0 12px}.kss .btn{min-width:64px!important;width:64px;height:64px;padding:0!important;font-size:34px!important}.ksn{display:flex;align-items:center;gap:12px;min-width:190px;justify-content:center}.ksn b{font-size:54px;color:#ffe7a0;min-width:96px;text-align:left}
+.ksb{height:12px;border-radius:8px;background:rgba(0,0,0,.5);border:1px solid rgba(201,154,69,.5);overflow:hidden;margin:0 20px 14px}.ksb i{display:block;height:100%;background:linear-gradient(90deg,#8a5a14,#ffd56a)}
+.ksh{display:flex;gap:10px;justify-content:center;margin-bottom:14px}.ksh button{min-width:64px;padding:8px 0;border-radius:10px;border:1px solid rgba(201,154,69,.6);background:rgba(0,0,0,.4);color:#f0dcb0;font:inherit;font-size:19px;cursor:pointer}.ksh button.on{background:#c99a43;color:#1c0f04;font-weight:bold}.ksk{font-size:16px;margin-bottom:18px}.ksk b{color:#ffe7a0}.olkay{color:#ff9a7a}
+.mob .kss .btn{width:100px;height:100px;min-width:100px!important;font-size:50px!important}.mob .ksn b{font-size:76px}.mob .ksh button{min-width:110px;font-size:30px;padding:16px 0}.mob .ksk{font-size:26px}.mob .kasab{font-size:26px}.mob .kasab b{font-size:32px}
 .mob .flask .fb{width:760px;padding:34px 40px}.mob .flask .fpic{width:150px;height:150px}.mob .flask h3{font-size:36px}.mob .flask p{font-size:23px}.mob .flask .btn{min-width:250px;font-size:29px;padding:16px 24px}
 .fl.cur .fp{width:100px;height:100px;border-color:#fff;animation:curp 1.4s ease-in-out infinite}
 @keyframes curp{50%{box-shadow:0 0 0 6px rgba(255,255,255,.35),0 0 40px #ffd56a}}
@@ -859,9 +863,11 @@ body.fs-large #log{font-size:16px}body.fs-large #info{font-size:19px}body.fs-lar
 .profbtn{position:absolute;left:22px;top:18px;z-index:5;display:flex;align-items:center;gap:10px;padding:7px 16px 7px 8px;border-radius:30px;border:1px solid rgba(201,154,69,.6);background:rgba(0,0,0,.35);cursor:pointer;transition:border-color .2s,background .2s}
 .mktbtn{position:absolute;right:22px;top:18px;z-index:5;display:flex;align-items:center;gap:9px;padding:7px 14px;border-radius:30px;border:1px solid rgba(201,154,69,.6);background:rgba(0,0,0,.35);cursor:pointer;color:#ffe7a0;font-size:17px;font-weight:bold;transition:border-color .2s,background .2s}
 .mktbtn>svg{width:28px;height:28px}.mktbtn i{font-style:normal;display:flex;align-items:center;gap:5px;padding-left:10px;border-left:1px solid rgba(201,154,69,.4);color:#a9f5e6}
+.mktbtn i.ks{color:#ffe0a0}.mktbtn i.ks em{font-style:normal}
+.kasab{display:inline-flex;align-items:center;gap:8px;padding:6px 18px;border-radius:30px;border:1px solid rgba(201,154,69,.6);background:rgba(0,0,0,.35);font-size:17px}.kasab b{font-size:22px;color:#ffe7a0}
 .mktbtn:hover{border-color:#e8c26a;background:rgba(40,26,12,.6)}
 .mob .mkgrid .btn.buy svg,.mob .mdz .btn svg{width:34px;height:34px}.mob .mkgrid .sab .t b{font-size:23px}.mob .mkgrid .sab .t{font-size:20px;line-height:1.3}.mob .mkh small{font-size:20px}
-.mob .mktbtn{right:34px;top:26px;font-size:26px;padding:12px 24px;gap:14px;border-radius:40px}.mob .mktbtn>svg{width:44px;height:44px}.mob .mktbtn i svg{width:34px;height:34px}
+.mob .mktbtn{right:34px;top:26px;font-size:26px;padding:12px 24px;gap:14px;border-radius:40px}.mob .mktbtn>svg{width:44px;height:44px}.mob .mktbtn i img{width:34px;height:34px}
 .tmgi{vertical-align:middle;flex:none}.tmgw{border-color:#3fb6a6;color:#d9fff7}.tmgw .btn{font-size:13px;margin-left:8px;opacity:.6}
 .mkgrid{width:1320px;height:600px;overflow:auto;display:grid;grid-template-columns:repeat(9,1fr);gap:12px;padding:8px;align-content:start}
 .mkgrid.k-gc{grid-template-columns:repeat(8,1fr)}.mkgrid.k-ab{grid-template-columns:1fr 1fr}.mkgrid.k-bk{grid-template-columns:repeat(7,1fr)}
@@ -1686,7 +1692,7 @@ html.mob,.mob body{overscroll-behavior:none}
 #kismet .kdone{text-align:center;font-size:22px;margin:30px 0 10px}#kismet .kdone b{color:#ffd56a}
 .mob #kismet .kb{width:calc(var(--stw) - 120px);max-width:1500px;padding:30px 40px}
 .mob #kismet h1{font-size:56px}.mob #kismet .ksub{font-size:22px}.mob #kismet .kst b{font-size:38px}.mob #kismet .kst span{font-size:21px}
-.mob #kismet .kd{min-height:230px}.mob #kismet .kd .dn{font-size:19px}.mob #kismet .kd .rw b{font-size:32px}.mob #kismet .kd .rw svg.coin{width:58px;height:58px}
+.mob #kismet .kd{min-height:230px}.mob #kismet .kd .dn{font-size:19px}.mob #kismet .kd .rw b{font-size:32px}.mob #kismet .kd .rw img.tmgi{width:58px;height:58px}
 .mob #kismet .kbt .btn{font-size:30px;padding:16px 50px}.mob #kismet .knote{font-size:19px}
 .mob #kismet .kg{width:200px}.mob #kismet .kg .kp{width:130px;height:130px}.mob #kismet .kg b{font-size:23px}.mob #kismet .kg span{font-size:18px}.mob #kismet .kdone{font-size:30px}
 /* ---- yeni sürüm penceresi ve değişiklik günlüğü ---- */
@@ -4204,13 +4210,13 @@ async function endGame(dead){
   const hero=G.players[G.me],won=w===hero,sp=scenarioProgress(won),{path,floor}=cfg.scn,foe=PATHS[path].foes[floor];
   good=won;olum=sp.yol;pic=charPic(won?hero.charId:foe);
   const yk=` +${sp.gain}\u0001`;
-  if(won&&sp.completed){title=`${PATHS[path].name} Tamamlandı!`;text=`${hero.name}, ${ek(CHARS[foe].name,'i')} yendi ve ${PATHS[path].name}'nı fethetti!${yk}. Yolculuk tamamlandı; ${hero.name} bir sonraki yolculuğa yeniden asimetrik destesiyle başlayacak ve rakipler bir üst zorlukta olacak.`;
+  if(won&&sp.completed){title=`${PATHS[path].name} Tamamlandı!`;text=`${hero.name}, ${ek(CHARS[foe].name,'i')} yendi ve ${PATHS[path].name}'nı fethetti!${yk}. Kesendeki ${sp.donen} ${CUR} ortak kasana döndü. Yolculuk tamamlandı; ${hero.name} bir sonraki yolculuğa yeniden asimetrik destesiyle başlayacak ve rakipler bir üst zorlukta olacak.`;
    if(sp.unlocked){RESCUED=sp.unlocked;const u=CHARS[sp.unlocked];title=`${u.name} Kurtarıldı!`;text+=u.master?` ${u.name} uyandı! Artık destesini ve yeteneklerini kendin kurabileceğin bu güçlü haliyle Tek Oyuncu ve 2 Oyuncu modlarında oynayabilirsin.`:` ${u.name} ${path==='sky'?'Göğün':'Yeraltının'} zindanlarındaki zincirlerinden kurtuldu ve sana katıldı! Onu Senaryoda kahraman olarak, Tek Oyuncu ve 2 Oyuncu modlarında da seçebilirsin.`;if(u.master)title=`${u.name} Uyandı!`;pic=charPic(sp.unlocked)}
    btns='<button class="btn" data-act="e-map">Haritaya dön</button><button class="btn ghost" data-act="e-menu">Ana menü</button>'}
-  else if(won){title=`${KAT(path,floor)} Kat Geçildi!${yk}`;text=`${CHARS[foe].name} yenildi. Sıradaki: ${KAT(path,floor+1)} kat — ${CHARS[PATHS[path].foes[floor+1]].name}. Kasanda ${runOf(hero.charId).pts} ${CUR} var; ${SHOP}'tan güçlenebilirsin.`;
+  else if(won){title=`${KAT(path,floor)} Kat Geçildi!${yk}`;text=`${CHARS[foe].name} yenildi. Sıradaki: ${KAT(path,floor+1)} kat — ${CHARS[PATHS[path].foes[floor+1]].name}. Kesende ${runOf(hero.charId).pts} ${CUR} var; ${SHOP}'tan güçlenebilirsin.`;
    if(runOf(hero.charId).pendEv)text+=` Yolda bir şey seni bekliyor…`;
    btns=`<button class="btn red" data-act="e-next">${runOf(hero.charId).pendEv?'Yola devam':'Sıradaki kata geç'}</button><button class="btn ghost shopbtn" data-act="e-shop">${SHOP_SVG}${SHOP}</button><button class="btn ghost" data-act="e-map">Haritaya dön</button>`}
-  else{title=(draw?'Berabere — yolculuk bitti':'Yolculuk Bitti')+yk;text=`${CHARS[foe].name} ${KAT(path,floor)} katta yolunu kesti. Tekrar deneme yok: yolculuk ${KAT(path,0)} kattan yeniden başlayacak. Satın aldığın kartlar, kalan yetenek hakların ve ${CUR}'ların seninle kalıyor.`;
+  else{title=(draw?'Berabere — yolculuk bitti':'Yolculuk Bitti')+yk;text=`${CHARS[foe].name} ${KAT(path,floor)} katta yolunu kesti. Tekrar deneme yok: yolculuk ${KAT(path,0)} kattan yeniden başlayacak. Satın aldığın kartlar ve kalan yetenek hakların seninle kalıyor.${sp.kayip?` Kesendeki ${CUR}'ın dörtte biri (${sp.kayip}) yolda kaldı.`:''}`;
    btns=`<button class="btn shopbtn" data-act="e-shop">${SHOP_SVG}${SHOP}</button><button class="btn ghost" data-act="e-map">Haritaya dön</button>`}
  } else {
   if(draw){title='Berabere!';text='İki taraf da aynı anda düştü. Gök ve yeraltı dengede kaldı… bu sefer.';pic=charPic(G.players[0].charId)}
@@ -4521,13 +4527,19 @@ function scaleCard(){const S=scaleState(),nm=sd=>sd==='red'?'<b style="color:#ff
 const statAdd=(k,v)=>{if(!STATS[k].includes(v)){STATS[k].push(v);saveAll()}return STATS[k].length};
 let ACHS=lsGet('evu_ach',{});
 let RUN=lsGet('evu_run',{});
+/* ---------- ortak Yarmak kasası: bütün modların kazancı burada; senaryoya başlarken en fazla CEK_MAX'ı tanrının kesesine alınır ---------- */
+const CEK_MAX=100,OLUM_KAYIP=.25; // ölünce kesenin bu kadarı yolda kalır
+const kasa=()=>Math.max(0,Math.floor(+lsGet('evu_kasa',0)||0));
+const kasaAdd=n=>{lsSet('evu_kasa',Math.max(0,kasa()+n));return n};
+// 1.25.0'dan önceki kayıtlar: bütün keseler kasaya toplanır; süren yolculukta kesede en fazla CEK_MAX kalır
+if(lsGet('evu_kasa',null)===null&&Object.keys(RUN).length){let t=0;for(const h in RUN){const R=RUN[h];if(!R)continue;const yolda=R.floor>0||(R.tries||1)>1,p=Math.max(0,R.pts|0),k=yolda?Math.min(CEK_MAX,p):0;t+=p-k;R.pts=k;if(yolda)R.cek=1}lsSet('evu_kasa',t);lsSet('evu_run',RUN)}
 const saveAll=()=>{lsSet('evu_menu',MS);lsSet('evu_prog',PROG);lsSet('evu_stats',STATS);lsSet('evu_ach',ACHS);lsSet('evu_run',RUN)};
 const ALLUNLOCK=/*UNLOCK*/false;
 /* ---------- Tamga ve Market ---------- */
 // gc: kartı satın alınan tanrılar, ch: satın alınan karakterler, ab: karakter → çevrimiçi maçta 1 kullanımlık ek yetenekler, bk: kart arkaları, selR/selB: kullanılan kart arkaları
 const tmgGet=()=>Object.assign({n:0,ch:[],gc:[],mc:[],pr:{},ab:{},bk:[],selR:null,selB:null},lsGet('evu_tamga',{}));
 const tmgAdd=n=>{const t=tmgGet();t.n+=n;lsSet('evu_tamga',t)};
-const tmgIc=(sz=18)=>`<svg class="tmgi" width="${sz}" height="${sz}" viewBox="0 0 32 32"><path d="M16 1.5 28.5 8.7v14.6L16 30.5 3.5 23.3V8.7z" fill="#12665f" stroke="#7ff0dc" stroke-width="1.6" stroke-linejoin="round"/><path d="M16 4.6 25.8 10.3 16 16z" fill="#2fae9f" opacity=".55"/><path d="M16 4.6 6.2 10.3 16 16z" fill="#1d8b80" opacity=".6"/><path d="M10 11.5a6 6 0 0 0 12 0M16 8v16M11.5 24h9" fill="none" stroke="#e9fff9" stroke-width="2.3" stroke-linecap="round"/></svg>`;
+const tmgIc=(sz=18)=>`<img class="tmgi" src="${ART[sz>44?'para_t':'para_tk']}" width="${sz}" height="${sz}" alt="">`;
 // fiyatlar: açmanın zorluğuna göre (kurtarılma sırası ilerledikçe pahalı)
 const godRank=g=>{for(const k of ['sky','under']){const i=RESCUE[k].indexOf(g);if(i>=0)return i}return 8};
 // kart seti = karakter fiyatı - iki yeteneğinin toplamı + kat x 5
@@ -4723,7 +4735,7 @@ function showMenu(scr,push=true){
  {const kb=document.querySelector('.kbub');if(kb&&['main','newgame','mode','xmodes','mp','online','stats','saves'].includes(scr)){voiceStop();kb.remove()}}
  if((scr!=='bitig'||MS.dtab==='prof')&&BIT_LAST){voiceStop();BIT_LAST=null}
  const H=MENU[scr]();CUR_SCR=scr;if(scr==='map')setTimeout(katGecis,250);if(scr==='cup')setTimeout(cupAnnounce,0);
- $('#mscreen').innerHTML=H;if(MOBIL)mobText($('#mscreen'));yaziOlc($('#mscreen'));if(scr==='map')zorUyar();if(MOBIL&&scr==='main')mcarInit();
+ $('#mscreen').innerHTML=H;if(MOBIL)mobText($('#mscreen'));yaziOlc($('#mscreen'));if(scr==='map'){zorUyar();kasaSor()}if(MOBIL&&scr==='main')mcarInit();
  if(MOBIL&&(scr==='mode'||scr==='events')){const vb=document.querySelector('#mscreen .scr>.vbtns');if(vb){const c=document.createElement('div');c.className='mcorn';const bk=vb.querySelector('[data-act=m-back]'),nx=vb.querySelector('[data-act=m-next]');if(bk){bk.classList.add('cl');c.appendChild(bk)}if(nx){nx.className='btn cr';c.appendChild(nx)}vb.remove();$('#mscreen').appendChild(c)}}
  if(MOBIL){ // telefonda "Geri" düğmeleri yerine sol üstte ok
   const bs=[...document.querySelectorAll('#mscreen [data-act=m-back]')].filter(b=>/^\s*Geri\s*$/.test(b.textContent));
@@ -4768,7 +4780,7 @@ const cbtn=(act,icon,title,desc,cls='')=>`<button class="cbtn ${cls}" data-act="
 const descBox=()=>`<div class="cdesc" id="cdesc">Seçeneklerin üzerine gelince açıklaması burada görünür.</div>`;
 const opt=(act,icon,title,desc,on)=>`<div class="opt ${on?'on':''}" data-act="${act}"><div class="oi">${icon}</div><div><b>${title}</b><span>${desc}</span></div><div class="chk">✔</div></div>`;
 const MENU={
- main:()=>{const au=saveInfo(readSave('evu_auto'));const sl=MAINANIM?' slide':'';MAINANIM=false;return `<div class="mface e${sl}"><img src="${ART.full_erlik}"></div><div class="mface u${sl}"><img src="${ART.full_ulgen}"></div><div class="profbtn" data-act="m-prof"><span class="pav">${MI.one}</span><b>${esc(profName())}</b></div><div class="mktbtn" data-act="m-market" title="Market">${MKT_SVG}<span>Market</span><i>${tmgIc(22)}<b>${tmgGet().n}</b></i></div><div class="scr"><h1 class="gold runik">ERLİK <small>vs</small> ÜLGEN</h1>
+ main:()=>{const au=saveInfo(readSave('evu_auto'));const sl=MAINANIM?' slide':'';MAINANIM=false;return `<div class="mface e${sl}"><img src="${ART.full_erlik}"></div><div class="mface u${sl}"><img src="${ART.full_ulgen}"></div><div class="profbtn" data-act="m-prof"><span class="pav">${MI.one}</span><b>${esc(profName())}</b></div><div class="mktbtn" data-act="m-market" title="Market">${MKT_SVG}<span>Market</span><i>${tmgIc(22)}<b>${tmgGet().n}</b></i><i class="ks">${coin(22)}<em>${kasa()}</em></i></div><div class="scr"><h1 class="gold runik">ERLİK <small>vs</small> ÜLGEN</h1>
   <div class="lead" style="max-width:520px">İyilik ile kötülüğün kadim savaşı</div>
   ${MOBIL?'<div class="mcarw"><i class="mcp l"></i><i class="mcp r"></i><i class="mch u">▲</i><i class="mch d">▼</i>':''}<div class="vbtns${MOBIL?' mcar':''}" style="margin-top:10px">
    ${au?`<button class="btn red" data-act="m-continue">Devam Et<div style="font-size:12.5px;font-weight:normal;opacity:.9">${au.kind} · Gün ${au.turn}</div></button>`:''}
@@ -4815,7 +4827,7 @@ const MENU={
   <div class="vbtns">${st?'':'<button class="btn red" data-act="m-dly-go">Sınava Başla</button>'}<button class="btn ghost" data-act="m-back">Geri</button></div>
   <div style="font-size:13px;opacity:.7">Kazanılan Tengri'nin Günü: ${STATS.dailyWins||0}</div></div>`},
  tower:()=>{const T=towerData(),run=T.run;
-  if(!run){const L=heroList();if(!L.includes(MS.twHero))MS.twHero=L[0];return `<div class="scr"><h2 class="gold">Ak Kayın</h2><div class="lead">Kahramanını seç ve göğe uzanan Ak Kayın'a tırman. Sağlığın daldan dala taşınır (her daldan sonra +5). Her 10. dalda bir efendi bekler. Her dal Yarmak biriktirir: "Tırmanışı bırak" dersen kahramanının senaryo kesesine geçer, kaybedersen yanar.</div>${(g=>{if(!g)return '';MS.twGot=null;return `<div class="twgot">${coin(30)} +${g.y} ${CUR} ${ek(CHARS[g.h].name,'in')} senaryo kesesine kondu.</div>`})(MS.twGot)}
+  if(!run){const L=heroList();if(!L.includes(MS.twHero))MS.twHero=L[0];return `<div class="scr"><h2 class="gold">Ak Kayın</h2><div class="lead">Kahramanını seç ve göğe uzanan Ak Kayın'a tırman. Sağlığın daldan dala taşınır (her daldan sonra +5). Her 10. dalda bir efendi bekler. Her dal Yarmak biriktirir: "Tırmanışı bırak" dersen ortak kasana geçer, kaybedersen yanar.</div>${(g=>{if(!g)return '';MS.twGot=null;return `<div class="twgot">${coin(30)} +${g.y} ${CUR} ortak kasana kondu.</div>`})(MS.twGot)}
    <div class="onpick"><div class="opbig ${CHARS[MS.twHero].side}" style="background-image:url(&quot;${charPic(MS.twHero,true)}&quot;)"><b class="gold">${CHARS[MS.twHero].name}</b><span>${CHARS[MS.twHero].title}</span></div>
    <div class="roster wide">${L.map(r=>`<div class="rc ${r===MS.twHero?'on':''}" data-act="m-tw-h-${r}" data-chtip="${r}" style="background-image:url(&quot;${charPic(r)}&quot;)"></div>`).join('')}</div></div>
    <div style="font-size:15px">En yüksek dal: <b style="color:#ffd56a">${T.best}</b></div>
@@ -4825,16 +4837,16 @@ const MENU={
    <div class="twinfo"><b>${CHARS[run.hero].name}</b> · Sağlık <b style="color:#ff8a8a">${run.hp}</b> <i>·</i> <span>Sıradaki: <b>${nf}. dal</b>, ${towerFoeTxt(nf)}</span> <i>·</i> <span>En yüksek: ${T.best}. dal</span>${run.floor?` <i>·</i> <span class="twpot">Biriken: <b>${twPot(run.floor)}</b> ${coin(24)}</span>`:''}</div>
    <div class="vbtns" style="flex-direction:row"><button class="btn red" data-act="m-tw-fight">${nf}. Dala Çık</button><button class="btn ghost" data-act="m-tw-quit">Tırmanışı bırak${run.floor?` · ${twPot(run.floor)} ${coin(24)} al`:''}</button><button class="btn ghost" data-act="m-back">Geri</button></div></div>`},
  cup:()=>{const C=lsGet('evu_cup',null);
-  if(C&&!C.done&&MS.cupSt==='ask')return `<div class="scr"><h2 class="gold">Boy Savaşı</h2><div class="lead">Yarım kalan bir turnuvan var.</div>
+  if(C&&!C.done&&MS.cupSt==='ask')return `<div class="scr"><h2 class="gold">Büyük Toy</h2><div class="lead">Yarım kalan bir turnuvan var.</div>
    <div class="roster" style="gap:18px">${C.humans.map(h=>`<div class="rc on" data-chtip="${h}" style="width:120px;height:120px;background-image:url(&quot;${charPic(h)}&quot;)"></div>`).join('')}</div>
    <div class="twinfo">${cupInfo(C)}</div>
    <div class="vbtns" style="flex-direction:row;width:auto;justify-content:center"><button class="btn red" data-act="m-cup-cont">${ekIle(C.humans.map(h=>CHARS[h].name).join(' ve '))} devam et</button><button class="btn ghost" data-act="m-cup-pick">Yeni yiğit seç</button><button class="btn ghost" data-act="m-back">Geri</button></div></div>`;
   if(!C||C.done&&MS.cupNew||MS.cupSt==='new'){const two=MS.kind==='2p',L=heroList(),pk=MS.cupPick||[];const need=two?2:1,cur=pk.length;
-   return `<div class="scr"><h2 class="gold">Boy Savaşı</h2><div class="lead">Sekiz boyun yiğidi eleme usulü karşılaşır. ${two?'İki oyuncu ayrı ayrı yiğit seçer; karşılaşırlarsa sıra değişirken ekran kararır.':'Kahramanını seç ve finale kadar çık.'} Boy Savaşı'nda aynı taraftan iki yiğit de karşılaşabilir: ikisi de kendi destesiyle dövüşür.${two?'':` Her galibiyet, yiğidinin senaryo kesesine ${CUR} koyar (${CUP_PAY.join(' · ')}).`}</div>
+   return `<div class="scr"><h2 class="gold">Büyük Toy</h2><div class="lead">Sekiz boyun yiğidi eleme usulü karşılaşır. ${two?'İki oyuncu ayrı ayrı yiğit seçer; karşılaşırlarsa sıra değişirken ekran kararır.':'Kahramanını seç ve finale kadar çık.'} Büyük Toy'da aynı taraftan iki yiğit de karşılaşabilir: ikisi de kendi destesiyle dövüşür.${two?'':` Her galibiyet ortak kasana ${CUR} koyar (${CUP_PAY.join(' · ')}).`}</div>
    <div class="lead" style="font-size:18px;color:#ffd56a">${cur<need?(two?`${cur+1}. Oyuncu yiğidini seçsin`:'Yiğidini seç'):'Hazır!'}</div>
    <div class="roster wide">${L.map(r=>`<div class="rc ${pk.includes(r)?'on':''}" data-act="m-cup-h-${r}" data-chtip="${r}" style="background-image:url(&quot;${charPic(r)}&quot;)">${pk.indexOf(r)>=0&&two?`<em class="pnum">${pk.indexOf(r)+1}</em>`:''}</div>`).join('')}</div>
    <div class="vbtns" style="flex-direction:row;width:auto;justify-content:center">${cur>=need?'<button class="btn red" data-act="m-cup-start">Turnuvayı Başlat</button>':''}${cur?'<button class="btn ghost" data-act="m-cup-clear">Seçimi temizle</button>':''}<button class="btn ghost" data-act="m-back">Geri</button></div></div>`}
-  return `<div class="scr" style="gap:10px"><h2 class="gold">Boy Savaşı</h2>${cupView(C)}<div class="twinfo">${cupInfo(C)}</div>
+  return `<div class="scr" style="gap:10px"><h2 class="gold">Büyük Toy</h2>${cupView(C)}<div class="twinfo">${cupInfo(C)}</div>
    <div class="vbtns" style="flex-direction:row;width:auto;justify-content:center">${C.done?'<button class="btn red" data-act="m-cup-new">Yeni turnuva</button>':`<button class="btn red" data-act="m-cup-next">${cupNextLabel(C)}</button><button class="btn ghost" data-act="m-cup-quit">Turnuvadan çekil</button>`}<button class="btn ghost" data-act="m-back">Geri</button></div></div>`},
  camp:()=>{const P=campData();return `<div class="scr"><h2 class="gold">Çağlar Seferi</h2><div class="lead">Her çağda Kolay, Normal ve Zor rakipleri sırayla yen. Üçünü de geçtiğin çağ, Gün Olayları'nda seçilebilir olur. Savaş alanı her çağda başka bir havaya bürünür.</div>
   <div class="campgrid">${AGES.filter(a=>a.ev).map(A=>{const n=P[A.key]||0;return `<div class="campcard ${n>=3?'done':''}" style="--c:${A.col}" ${n<3?`data-act="m-camp-${A.key}"`:''}><div class="cgr" style="background-image:url(&quot;${ART['cag_'+A.key]}&quot;)"></div>
@@ -4911,7 +4923,7 @@ const MENU={
   <div class="cbtns">${SCN_STYLE==='top'?SCN:''}
   <div class="mrow"><div class="cbtns">${cbtn('m-mode-std',MI.std,'Standart Mod',MODEDESC.std)}
   ${cbtn('m-mode-asym',MI.asym,'Asimetrik Mod',MODEDESC.asym)}
-  ${cbtn('m-xmodes',MI.cup,'Özel Modlar',one?'Tengri\'nin Günü, Yalın Kılıç, Kurultay, Ak Kayın, Boy Savaşı ve Çağlar Seferi.':'Yalın Kılıç, Kurultay ve Boy Savaşı.')}</div>
+  ${cbtn('m-xmodes',MI.cup,'Özel Modlar',one?'Tengri\'nin Günü, Yalın Kılıç, Kurultay, Ak Kayın, Büyük Toy ve Çağlar Seferi.':'Yalın Kılıç, Kurultay ve Büyük Toy.')}</div>
   <div class="evcol ${evOn&&!fx?'on':''}"><div class="evtog side ${fx?'fixed':''}" ${fx?'':'data-act="m-events"'}><span class="ei">${MI.events}</span><b>Gün Olayları</b><span class="sw ${evOn?'on':''}"><i></i></span>
    <div class="evpop"><b>Gün Olayları · <span class="evst">${evOn?'Açık':'Kapalı'}</span></b>Standart ve Asimetrik maçlarda her 3 günde bir rastgele bir olay yaşanır. Senaryo modunu etkilemez.${fx?'<i>Ayarlar\'da sabitlendi · Ayarlar › Genel</i>':''}</div></div>
   ${fx?'':(()=>{if(!ageOpen(MS.age))MS.age='free';const A=ageOf(MS.age);return `<div class="agewrap"><div class="evtog side age" data-act="m-age-next"><button class="aar" data-act="m-age-prev">‹</button><span class="adot" style="background:${A.col};color:${A.col}"></span><b>${A.name}</b><button class="aar" data-act="m-age-next">›</button>
@@ -4956,7 +4968,7 @@ const MENU={
     <div class="prog">${Array.from({length:9},(_,i)=>`<i class="${i<r.floor?'d':''}"></i>`).join('')}</div>
     <div class="hstat">${KAT(path,r.floor)} kat · ${coin()} ${r.pts} · deste ${runDeckSize(r)}${r.tries>1?` · ${r.tries}. deneme`:''}</div>${r.win?`<div class="zorb">★ ${r.win>1?r.win+' kez bitirdi':'Bitirdi'} · Zorluk +1</div>`:''}</div>`};
   return `<div class="scr">${steps()}<h2 class="gold">Senaryo Modu</h2>
-   <div class="lead" style="max-width:1100px">Bir kahraman seç ve katları geç. Her galibiyette katına göre <b>${CUR}</b> kazanırsın (1. katta 30, her katta +5), kalan sağlığının yarısı kadar da bonus (en fazla 15); kaybedersen 10 teselli. ${CUR}'larınla <b>${SHOP}</b>'tan kart ve yetenek alırsın. Kaybedersen yolculuk ilk kattan yeniden başlar ama aldıkların seninle kalır. 9 katı bitirince esir bir tanrıyı kurtarırsın; kahraman da yeni yolculuğa ilk asimetrik destesiyle ve sıfır ${CUR}'la başlar.</div>
+   <div class="lead" style="max-width:1100px">Bir kahraman seç ve katları geç. Her galibiyette katına göre <b>${CUR}</b> kazanırsın (1. katta 30, her katta +5), kalan sağlığının yarısı kadar da bonus (en fazla 15); kaybedersen 10 teselli. Yolculuğa başlarken ortak kasandan kesene en fazla ${CEK_MAX} ${CUR} alırsın; <b>${SHOP}</b>'ta kesendeki harcanır. Kaybedersen yolculuk ilk kattan yeniden başlar, kesenin dörtte biri yolda kalır, aldıkların seninle kalır. 9 katı bitirince esir bir tanrıyı kurtarırsın ve kesen ortak kasana döner.</div><div class="kasab">Ortak kasa ${coin(30)} <b>${kasa()}</b></div>
    <div class="heropick">${scnHeroes().map(card).join('')}</div>
    <div class="vbtns" style="width:240px"><button class="btn ghost" data-act="m-back">Geri</button></div></div>`;
  },
@@ -5120,7 +5132,7 @@ function menuAct(act){
  if(a.startsWith('tw-h-')){MS.twHero=a.slice(5);voicePlay(MS.twHero+'_secim',MS.twHero);return showMenu('tower',false)}
  if(a==='tw-start'){const T=towerData();T.run={hero:MS.twHero,floor:0,hp:START_HP,b0:T.best};lsSet('evu_tower',T);return showMenu('tower',false)}
  if(a==='tw-fight') return towerFight();
- if(a==='tw-quit'){const T=towerData();if(T.run){const y=twPot(T.run.floor);if(y){runOf(T.run.hero).pts+=y;MS.twGot={h:T.run.hero,y};saveAll();sfx.purse()}towerDestan(T.run);T.best=Math.max(T.best,T.run.floor);T.runs++;T.run=null;lsSet('evu_tower',T)}return showMenu('tower',false)}
+ if(a==='tw-quit'){const T=towerData();if(T.run){const y=twPot(T.run.floor);if(y){kasaAdd(y);MS.twGot={h:T.run.hero,y};saveAll();sfx.purse()}towerDestan(T.run);T.best=Math.max(T.best,T.run.floor);T.runs++;T.run=null;lsSet('evu_tower',T)}return showMenu('tower',false)}
  if(a.startsWith('cup-')) return cupAct(a.slice(4));
  if(a.startsWith('camp-')){MS.xm='camp';MS.campAge=a.slice(5);MS.diff=['normal','hard','legend'][campData()[MS.campAge]||0];MS.mode='asym';MS.kind='1p';saveAll();return showMenu('chars')}
  if(a==='online'){if(!netOk())return netErr();return showMenu('online')}
@@ -5266,7 +5278,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.defaultPrevented
 
 let DKV={};
 const MASTER_MAX=3;
-const coin=(sz=16)=>`<svg class="coin" width="${sz}" height="${sz}" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5" fill="#e3b04b" stroke="#7a5414" stroke-width="1.6"/><circle cx="12" cy="12" r="7.6" fill="none" stroke="#fff1b8" stroke-opacity=".6" stroke-width="1"/><rect x="9" y="9" width="6" height="6" fill="#3a2608" stroke="#7a5414"/></svg>`;
+const coin=(sz=16)=>`<img class="coin" src="${ART[sz>44?'para_y':'para_yk']}" width="${sz}" height="${sz}" alt="">`;
 function chainSVG(n){ // n px kare; çapraz iki zincir ve ortada asma kilit
  let L='';const link=(x,y,k)=>L+=`<ellipse cx="${x}" cy="${y}" rx="8.5" ry="${k%2?2.6:5}" transform="rotate(${45} ${x} ${y})" fill="none" stroke="url(#chg)" stroke-width="3.2"/>`;
  for(let i=0;i<10;i++){const t=10+i*(n-20)/9;link(t,t,i);link(n-t,t,i+1)}
@@ -5627,12 +5639,12 @@ const ACH=[
  ['tow_boss','Bekçiyi Deviren','Ak Kayın\'da bir efendi dalını geç.','horns','modes'],
  ['tow_boss_t2','Bekçi Avcısı','Ak Kayın\'da 3 efendi dalı geç.','horns','modes'],
  ['tow_boss_t3','Kayının Fatihi','Ak Kayın\'da 5 efendi dalı geç.','crown','modes'],
- ['cup_win','Boy Beyi','Boy Savaşı\'nda kupayı kaldır.','crown','modes'],
- ['cup_win_t2','Boylar Hanı','Boy Savaşı\'nda 5 kupa kaldır.','sun','modes'],
- ['cup_win_t3','Bozkırın Kağanı','Boy Savaşı\'nda 15 kupa kaldır.','horns','modes'],
- ['cup_friends','Ezeli Dostlar','2 oyunculu Boy Savaşı\'nda iki oyuncu finalde karşılaşsın.','two','modes'],
- ['cup_friends_t2','Kan Kardeşleri','2 oyunculu Boy Savaşı finalinde 3 kez karşılaşın.','swords','modes'],
- ['cup_friends_t3','Destanlık Dostluk','2 oyunculu Boy Savaşı finalinde 10 kez karşılaşın.','crown','modes'],
+ ['cup_win','Toy Yiğidi','Büyük Toy\'da kupayı kaldır.','crown','modes'],
+ ['cup_win_t2','Boylar Hanı','Büyük Toy\'da 5 kupa kaldır.','sun','modes'],
+ ['cup_win_t3','Bozkırın Kağanı','Büyük Toy\'da 15 kupa kaldır.','horns','modes'],
+ ['cup_friends','Ezeli Dostlar','2 oyunculu Büyük Toy\'da iki oyuncu finalde karşılaşsın.','two','modes'],
+ ['cup_friends_t2','Kan Kardeşleri','2 oyunculu Büyük Toy finalinde 3 kez karşılaşın.','swords','modes'],
+ ['cup_friends_t3','Destanlık Dostluk','2 oyunculu Büyük Toy finalinde 10 kez karşılaşın.','crown','modes'],
  ['camp_kara','Kara Çağ\'ı Aşan','Çağlar Seferi\'nde Kara Çağ\'ın üç sınavını geç.','moon','modes'],
  ['camp_demir','Demir Çağı\'nı Aşan','Çağlar Seferi\'nde Demir Çağı\'nın üç sınavını geç.','axe','modes'],
  ['camp_ak','Ak Çağ\'ı Aşan','Çağlar Seferi\'nde Ak Çağ\'ın üç sınavını geç.','sun','modes'],
@@ -5855,13 +5867,14 @@ function scenarioProgress(won){
  for(const [k,n] of Object.entries(r.ab)){const st=G.cfg.abUses[hp.side][k]||0,left=hp.ab[k]||0,used=st-left,extra=Math.max(0,used-baseUses(hero,k));r.ab[k]=Math.max(0,n-extra)}
  const eskiRekor=r.tries>1||r.best>0?Math.min(9,r.best+1):0;r.best=Math.max(r.best,floor+(won?1:0));
  r.kol=r.kol||{};if(won)delete r.kol[floor];else r.kol[floor]=(r.kol[floor]||0)+1;
- if(!won){r.floor=0;r.tries++;r.pendEv=null;r.talOffer=(r.tries-1)%TAL_EVERY===0?talOffer(r,floor):null}
+ let kayip=0,donen=0;
+ if(!won){kayip=Math.floor(Math.max(0,ptsBefore)*OLUM_KAYIP);r.pts-=kayip;r.floor=0;r.tries++;r.pendEv=null;r.talOffer=(r.tries-1)%TAL_EVERY===0?talOffer(r,floor):null}
  if(won){
   STATS.scnBest[path]=Math.max(STATS.scnBest[path],floor+1);
   if(floor===0) grant(path==='sky'?'sky1':'under1');
   if(floor===4) grant(path==='sky'?'sky5':'under5');
   if(floor<8){pr.floor=floor+1;r.floor=floor+1;if(EV_FLOORS.includes(floor)){r.evCnt=r.evCnt||{};if((r.evCnt[floor]||0)<EV_MAX_PER_STOP){r.evCnt[floor]=(r.evCnt[floor]||0)+1;r.pendEv=randEv(r)}}}
-  else{completed=true;pr.floor=0;pr.done++;grant(path==='sky'?'skyall':'underall');{const t=r.tal;RUN[hero]=newRun(hero);RUN[hero].tal=t;RUN[hero].win=(r.win||0)+1}
+  else{completed=true;pr.floor=0;pr.done++;grant(path==='sky'?'skyall':'underall');{const t=r.tal;donen=kasaAdd(r.pts);RUN[hero]=newRun(hero);RUN[hero].tal=t;RUN[hero].win=(r.win||0)+1}
    if(pr.done<=8){unlocked=RESCUE[path][pr.done-1];grant('unlock1');grant('rescue1');if(PROG.under.done>=8)grant('skyfree');if(PROG.sky.done>=8)grant('underfree')}else if(pr.done===9)unlocked=EFENDI_OF[path];
    if(rescuedChars().length>=18) grant('pantheon');
    {const H=ekIle(CHARS[hero].name),sky=path==='sky';let t=sky?`${H} Göğün dokuz katını aştı; Göğün Efendisi'ni dize getirip`:`${H} Yeraltının dokuz katına indi; Yeraltının Efendisi'ni yenip`;
@@ -5870,7 +5883,7 @@ function scenarioProgress(won){
  }
  tierCheck();
  saveAll();
- return {unlocked,completed,gain,yol:won?null:{kat:floor+1,eski:eskiRekor,path,kese:r.pts}};
+ return {unlocked,completed,gain,kayip,donen,yol:won?null:{kat:floor+1,eski:eskiRekor,path,kese:r.pts,kayip}};
 }
 
 /* ================= v0.5: GÖRSEL EFEKTLER ================= */
@@ -6256,10 +6269,21 @@ function kartOner(){const h=MS.scnHero,r=runOf(h),side=CHARS[h].side,S=oneriler(
 // 1.19.0'dan önce bitirenler: bitirme sayısı destandan okunur (yalnız yolculuğu henüz başlamamış kahramanlarda; süren yol ortasında zorlaşmasın)
 function eskiBitirenler(){if(!PROFS||lsGet('evu_win19',0))return;lsSet('evu_win19',1);const L=lsGet('evu_destan',[]);
  for(const h in CHARS){const R=RUN[h];if(!R||R.win||R.floor>0||(R.tries||1)>1)continue;const a=ekIle(CHARS[h].name),n=L.filter(x=>x&&typeof x.t==='string'&&(x.t.startsWith(a+' Göğün dokuz katını')||x.t.startsWith(a+' Yeraltının dokuz katına'))).length;if(n)R.win=n}saveAll()}
+// yolculuk başında bir kez: ortak kasadan tanrının kesesine 0–100 Yarmak
+function kasaSor(){const h=MS.scnHero||'erlik',R=runOf(h),K=kasa();if(R.cek||!K||R.floor>0||CUR_SCR!=='map'||!gdSeen('map')||document.querySelector('.flask'))return;
+ const mx=Math.min(CEK_MAX,K);let n=mx;const o=document.createElement('div');o.className='flask ksor';
+ const ciz=()=>{o.querySelector('.ksn b').textContent=n;o.querySelector('.ksk b').textContent=K-n;o.querySelector('.ksb i').style.width=(mx?n/mx*100:0)+'%';o.querySelectorAll('.ksh button').forEach(b=>b.classList.toggle('on',+b.dataset.n===n))};
+ o.innerHTML=`<div class="fb"><h3>Yola kaç ${CUR} alacaksın?</h3><p>${ek(CHARS[h].name,'in')} kesesine ortak kasandan en fazla ${CEK_MAX} ${CUR} girer. Ölürsen kesenin dörtte biri yolda kalır. Dokuz katı bitirirsen kesedekinin hepsi kasana döner.</p>
+  <div class="kss"><button class="btn" data-d="-5" aria-label="Azalt">−</button><div class="ksn">${coin(64)}<b></b></div><button class="btn" data-d="5" aria-label="Artır">+</button></div><div class="ksb"><i></i></div>
+  <div class="ksh">${[...new Set([0,25,50,75,100].map(v=>Math.min(v,mx)))].map(v=>`<button data-n="${v}">${v}</button>`).join('')}</div><div class="ksk">Kasanda kalacak: ${coin(24)} <b></b></div>
+  <div class="fbt"><button class="btn red" data-k="ok">Yola çık</button></div></div>`;
+ o.addEventListener('click',e=>{const b=e.target.closest('button');e.preventDefault();e.stopPropagation();if(!b)return;sfx.click();if(b.dataset.d)n=Math.max(0,Math.min(mx,n+ +b.dataset.d));else if(b.dataset.n)n=+b.dataset.n;
+  else{kasaAdd(-n);R.pts+=n;R.cek=1;saveAll();o.remove();if(n)sfx.purse();showMenu('map',false);return}ciz()});
+ $('#stage').appendChild(o);ciz()}
 // yolu bitirmiş kahramanla yeni yolculuğa başlarken bir kez uyarır
 function zorUyar(){eskiBitirenler();const h=MS.scnHero||'erlik',R=runOf(h);if(!R.win||R.uyar||R.floor>0||(R.tries||1)>1||document.querySelector('.flask'))return;R.uyar=1;saveAll();
  const o=document.createElement('div');o.className='flask zoruy';o.innerHTML=`<div class="fb"><div class="fpic" style="background-image:url(&quot;${charPic(h)}&quot;)"></div><h3>Yol artık daha zor</h3><p>${CHARS[h].name} bu yolu ${R.win>1?R.win+' kez':'daha önce'} bitirdi. Rakipler onu tanıyor: bu yolculukta hepsi <b>bir üst zorlukta</b> oynayacak.</p><div class="fbt"><button class="btn red" data-k="ok">Hazırım</button></div></div>`;
- o.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b&&e.target!==o)return;e.preventDefault();e.stopPropagation();o.remove();sfx.click()});$('#stage').appendChild(o)}
+ o.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b&&e.target!==o)return;e.preventDefault();e.stopPropagation();o.remove();sfx.click();kasaSor()});$('#stage').appendChild(o)}
 function scnFit(){const p=document.querySelector('#scnmap .scnside');if(!p)return;p.style.transform='';p.style.top='';
  const S=stageScale(),sr=$('#stage').getBoundingClientRect(),R=e=>{const r=e.getBoundingClientRect();return {l:(r.left-sr.left)/S,t:(r.top-sr.top)/S,r:(r.right-sr.left)/S,b:(r.bottom-sr.top)/S}};
  const pr=R(p),w0=pr.r-pr.l,h0=pr.b-pr.t,right=pr.r;
@@ -7624,7 +7648,7 @@ function seriParca(){const t=tmgGet(),L=[...RESCUE.sky,...RESCUE.under].filter(g
  return{k:'parca',img:charPic(g),n,var:v,ad:tam?`${CHARS[g].name} açıldı!`:`${CHARS[g].name} parçası`,alt:tam?'4 parça tamam':`${A.length} / 4 parça`,tam:tam&&g}}
 // içindekileri çeker ve hemen hesaba yazar (oyun kapansa da ödül kaybolmaz); h: maçı kazanan tanrı
 function sandikIci(tier,h){const t=tmgGet(),GD=[...RESCUE.sky,...RESCUE.under],P=[],hs=CHARS[h].side,ters=f=>sndSec(GD.map(g=>[g,1/f(g)]));
- const Y=n=>{runOf(h).pts+=n;return{k:'yarmak',ad:`+${n} Yarmak`,alt:`${CHARS[h].name} · senaryo kesesi`}},T=(n,not)=>{t.n+=n;return{k:'tamga',ad:`+${n} Tamga`,alt:not||''}};
+ const Y=n=>{kasaAdd(n);return{k:'yarmak',ad:`+${n} Yarmak`,alt:'Ortak kasana kondu'}},T=(n,not)=>{t.n+=n;return{k:'tamga',ad:`+${n} Tamga`,alt:not||''}};
  const arka=()=>{const L=['red','blue'].flatMap(s=>BK_M.map(m=>bkKey(m,s))).filter(k=>ART[k]),k=L[Math.random()*L.length|0];if(t.bk.includes(k))return T(250,`${bkName(k)} kart arkası sende var`);t.bk.push(k);return{k:'arka',img:ART[k],ad:bkName(k),alt:'Kart arkası'}};
  const set=()=>{const g=ters(MKT.gc),u=UNQ[GODUQ[g]];if(isUnlocked(g)||t.gc.includes(g))return T(Math.round(MKT.gc(g)/2),`${u.name} kartları sende var`);t.gc.push(g);return{k:'set',img:[0,1,2,3].map(()=>ART['uq_'+GODUQ[g]]),ad:u.name,alt:`${CHARS[g].name} kart seti`}};
  const mkt=()=>{const L=Object.entries(MUQ).flatMap(([k,u])=>u.vals.map(v=>[k,v])),[k,v]=sndSec(L.map(e=>[e,1/mcPrice(...e)])),u=UNQ[k];if(t.mc.includes(k+v))return T(Math.round(mcPrice(k,v)/2),`${u.name} ${v} sende var`);t.mc.push(k+v);return{k:'arka',img:ART['uq_'+k+'_'+hs],on:ART[hs+'_sword'],ad:`${u.name} ${v}`,alt:'Market kartı'}};
@@ -7737,7 +7761,7 @@ const VZKAY={temir:12,karakus:13,mergen:11};
 function olumYol(y){const u=y.path==='under',fiil=u?'indin':'çıktın',rekor=Math.max(y.kat,y.eski),yeni=y.eski&&y.kat>y.eski;
  return `<div class="oly ${y.path}"><div class="olk">${Array.from({length:9},(_,i)=>`<i class="${i<y.kat?'d':''} ${i+1===y.kat?'son':''} ${i+1===rekor?'rek':''}" style="animation-delay:${(.5+i*.09).toFixed(2)}s">${i+1}</i>`).join('')}</div>
   <div class="olt ${yeni?'yeni':''}">${yeni?`Yeni rekor! ${y.kat}. kata ${fiil} <span>(eski rekorun ${y.eski})</span>`:!y.eski?`İlk yolculuğunda ${y.kat}. kata ${fiil}`:y.kat===y.eski?`Yine ${y.kat}. kata ${fiil}: rekoruna ulaştın`:`Bu sefer ${y.kat}. kata ${fiil} · Rekorun ${y.eski}. kat`}</div>
-  <div class="olp">Kesende ${coin(28)} <b>${y.kese}</b> ${CUR} var. Kartların seninle; güçlenip dön.</div></div>`}
+  <div class="olp">Kesende ${coin(28)} <b>${y.kese}</b> ${CUR} var${y.kayip?` <span class="olkay">(${y.kayip} yolda kaldı)</span>`:''}. Kartların seninle; güçlenip dön.</div></div>`}
 // Önceden yoklamaz; açılmayan ya da duran videoyu yeniden dener. Sonuç ekranı gizliyken (tekrar, analiz) durur, dönünce sürer
 function zaferVid(v,id){if(!DESKTOP)return;let d=null,n=0,t=0;
  const kur=()=>{if(d){d.onplaying=null;d.removeAttribute('src');d.load();d.remove()}n++;t=0;v.classList.remove('vid');
@@ -7779,7 +7803,7 @@ const XM={daily:{name:'Tengri\'nin Günü',ic:'daily',desc:'Her gün herkese ayn
  duel:{name:'Yalın Kılıç',ic:'duel',desc:'20 sağlıkla başlanır, olay yok. Satranç saati: iki tarafın da 5 dakikası var, süresi biten kaybeder.'},
  kurultay:{name:'Kurultay',ic:'kurul',desc:'İki tarafın oynadığı kartlar tek destede karıştırılır ve rastgele sırayla çözülür. Kalkan önce mi gelir, kılıç mı? Kurultay karar verir.'},
  tower:{name:'Ak Kayın',ic:'tower',desc:'Ak Kayın\'a tırman: arka arkaya gelen rakipler, daldan dala taşınan sağlık, her 10. dalda bir efendi. Kayın bitmez; en yüksek dalın kaydedilir.'},
- cup:{name:'Boy Savaşı',ic:'cup',desc:'Sekiz yiğitlik eleme turnuvası. Çeyrek final, yarı final, final: kupayı kaldıran boy beyi olur.'},
+ cup:{name:'Büyük Toy',ic:'cup',desc:'Sekiz yiğitlik eleme turnuvası. Çeyrek final, yarı final, final: kupayı kaldıran toyun yiğidi olur.'},
  camp:{name:'Çağlar Seferi',ic:'camp',desc:'Dört çağın her birinde Kolay, Normal ve Zor rakipleri yen; geçtiğin çağ Gün Olayları\'nda seçilebilir olur.'}};
 const XM_1P=['daily','duel','kurultay','tower','cup','camp'],XM_2P=['duel','kurultay','cup'];
 const heroList=()=>Object.keys(CHARS).filter(id=>isUnlocked(id)&&!CHARS[id].master);
@@ -7790,7 +7814,7 @@ const XM_TELL={
  duel:'Yalın kılıçla, oğul! Burada uzun söze, uzun düşünceye yer yok. Yirmi canla başlarsın, her yiğidin beş dakikası vardır; her gün başında saatine beş saniye eklenir. Kum saati dolan yenilir, kılıcı ne kadar keskin olursa olsun.',
  kurultay:'Kurultay toplandı, oğul. Burada sıra töreye değil, kadere bakar. İki yanın oynadığı kartlar tek destede karılır, rastgele çözülür. Kalkan mı önce gelir, kılıç mı? Bunu kurultay bilir.',
  tower:'Bak oğul, şu Ak Kayın göğe uzanır, ucu bucağı yoktur. Her dalında bir hasım bekler; yaran daldan dala seninle taşınır, her daldan sonra biraz iyileşirsin. Her onuncu dalda bir efendi oturur. Düştüğün yer, adının yazıldığı yerdir.',
- cup:'Sekiz boyun sekiz yiğidi meydana çıktı, oğul. Eleme usulüdür: kaybeden atına binip yurduna döner, kazanan bir sonraki yiğide yürür. Finalde kupayı kaldıran boy beyi olur, adı dillerde destan olur.',
+ cup:'Sekiz boyun sekiz yiğidi meydana çıktı, oğul. Eleme usulüdür: kaybeden atına binip yurduna döner, kazanan bir sonraki yiğide yürür. Finalde kupayı kaldıran toyun yiğidi olur, adı dillerde destan olur.',
  camp:'Dört çağ vardır, oğul: Kara Çağ, Demir Çağı, Ak Çağ ve Göç Çağı. Her çağın töresi başkadır. Her birinde önce kolay, sonra orta, sonra zorlu rakibi yen. Üçünü de geçtiğin çağ sana açılır; o çağın olaylarıyla dilediğin zaman savaşırsın.'};
 function xmTell(k){const el=document.querySelector('.kbub');if(el)el.remove();if(!XM_TELL[k]||lsGet('evu_xmskip',{})[k])return;
  const d=document.createElement('div');d.className='kbub';
@@ -7889,9 +7913,9 @@ async function resolveKurultay(){
 }
 /* --- Ak Kayın (kule) --- */
 const towerData=()=>Object.assign({run:null,best:0,runs:0},lsGet('evu_tower',{}));
-// her dal Yarmak biriktirir; yalnız "Tırmanışı bırak" deyince kahramanın senaryo kesesine geçer, kaybedince yanar
+// her dal Yarmak biriktirir; yalnız "Tırmanışı bırak" deyince ortak kasaya geçer, kaybedince yanar
 const twPay=f=>10+2*f+(f%10===0?30:0),twPot=n=>{let s=0;for(let i=1;i<=n;i++)s+=twPay(i);return s};
-const CUP_PAY=[25,40,70]; // Boy Savaşı: çeyrek, yarı, final galibiyeti
+const CUP_PAY=[25,40,70]; // Büyük Toy: çeyrek, yarı, final galibiyeti
 const towerDiff=f=>f<=7?'normal':'hard';
 const towerFoeTxt=f=>f%10===0?'<b style="color:#ff8adf">Efendi dalı!</b>':`${DIFFNAME[towerDiff(f)]} rakip${f>8?` (+${Math.min(20,(f-8)*2)} sağlık)`:''}`;
 /* --- Ak Kayın: 3B ağaç (three.js; WebGL yoksa düz görünüm kullanılır) --- */
@@ -7995,7 +8019,7 @@ function towerFight(){const T=towerData(),run=T.run;if(!run)return;const f=run.f
   hp:{[me]:run.hp,[opp]:START_HP+(f>8?Math.min(20,(f-8)*2):0)},tower:{floor:f}};
  if(CHARS[oc].master){cfg.decks={[opp]:aiMasterDeck(opp,diff)};cfg.abl={[opp]:aiMasterAb(opp,diff)}}
  startGame(cfg)}
-/* --- Boy Savaşı --- */
+/* --- Büyük Toy --- */
 const CUP_RN=['Çeyrek final','Yarı final','Final'];
 function cupRounds(C){const R=[C.slots];for(let r=0;r<3;r++){const prev=R[r],res=C.res[r]||[];R.push(prev.reduce((a,_,i)=>i%2?a:(a.push(res[i/2]||null),a),[]))}return R}
 function cupNext(C){const R=cupRounds(C);for(let r=0;r<3;r++){const P=R[r],L=[];for(let i=0;i<P.length;i+=2){if(!(C.res[r]||[])[i/2]&&P[i]&&P[i+1])L.push({r,m:i/2,a:P[i],b:P[i+1]})}
@@ -8065,10 +8089,10 @@ function xmResult(won,draw,winner){const cfg=G.cfg,k=cfg.xm,out={msg:'',btns:nul
    if(won){const me=G.players[G.me];run.floor=f;run.hp=Math.min(39,Math.max(1,me.hp)+5);T.best=Math.max(T.best,f);MS.twAnim={from:f-1};if(f%10===0)grant('tow_boss');out.msg=`${f}. dal geçildi! Sağlığın ${run.hp} (+5) ile sıradaki dala çıkıyorsun. Biriken ödül: ${twPot(f)} ${CUR}. Almak için Tırmanışı bırak; kaybedersen yanar.`;out.gain=twPay(f)}
    else{T.best=Math.max(T.best,run.floor);T.runs++;out.msg=`Tırmanış ${f}. dalda bitti. Bu tırmanışta ${run.floor} dal çıktın · En yüksek: ${T.best}. dal.${run.floor?` Biriken ${twPot(run.floor)} ${CUR} yandı.`:''}`;T.run=null}
    lsSet('evu_tower',T);STATS.towerBest=T.best}out.btns=back(won?'Ak Kayın\'a dön':'Ak Kayın')}
- if(k==='cup'){const C=lsGet('evu_cup',null);if(C&&!C.done){const n=cfg.cup,ch=cfg.chars;if(won&&!draw&&cfg.human!=='both'){const y=CUP_PAY[n.r],h=winner.charId;runOf(h).pts+=y;out.gain=y;out.gm=` +${y} ${CUR}, ${ek(CHARS[h].name,'in')} senaryo kesesinde (toplam ${runOf(h).pts}).`}const wid=draw?(Math.random()<.5?ch.red:ch.blue):winner.charId;(C.res[n.r]=C.res[n.r]||[])[n.m]=wid;
+ if(k==='cup'){const C=lsGet('evu_cup',null);if(C&&!C.done){const n=cfg.cup,ch=cfg.chars;if(won&&!draw&&cfg.human!=='both'){const y=kasaAdd(CUP_PAY[n.r]);out.gain=y;out.gm=` +${y} ${CUR} ortak kasanda (toplam ${kasa()}).`}const wid=draw?(Math.random()<.5?ch.red:ch.blue):winner.charId;(C.res[n.r]=C.res[n.r]||[])[n.m]=wid;
    if(n.r===2){C.done=true;if(cupHum(C,wid)>=0&&C.humans.length===1){POST_VID={v:'kupa',t:'Batur '+profName()+' boy beyi oldu'}}if(cupHum(C,wid)>=0&&C.humans.length===1)destanAdd(`sekiz boyun yiğidi arasından ${ekIle(CHARS[wid].name)} kupayı kaldırdı ve boy beyi oldu.`);if(cupHum(C,wid)>=0)grant('cup_win');if(C.humans.length>1&&cupHum(C,ch.red)>=0&&cupHum(C,ch.blue)>=0)grant('cup_friends')}
    const alive=cupAlive(C);
-   lsSet('evu_cup',C);out.msg=n.r===2?(cupHum(C,wid)>=0?`${CHARS[wid].name} Boy Savaşı'nın kupasını kaldırdı!`:`Kupa ${CHARS[wid].name}'e gitti.`):`${CUP_RN[n.r]} tamamlandı.${alive.length?'':' Turnuvada yiğidin kalmadı.'}`}
+   lsSet('evu_cup',C);out.msg=n.r===2?(cupHum(C,wid)>=0?`${CHARS[wid].name} Büyük Toy'un kupasını kaldırdı!`:`Kupa ${CHARS[wid].name}'e gitti.`):`${CUP_RN[n.r]} tamamlandı.${alive.length?'':' Turnuvada yiğidin kalmadı.'}`}
   if(out.gm)out.msg+=out.gm;out.btns=back('Turnuvaya dön')}
  if(k==='camp'){const P=campData(),a=cfg.camp,ix=['normal','hard','legend'].indexOf(diffKey(other(G.players[G.me])));
   if(won&&ix===(P[a]||0)){P[a]=(P[a]||0)+1;lsSet('evu_camp',P);if(P[a]>=3){POST_VID={v:'cag_'+a,t:ageOf(a).name+' açıldı'};destanAdd(`${ek(ageOf(a).name,'in')} üç sınavını geçti; o günden sonra ${ageOf(a).name} ona açıldı.`);grant('camp_'+a);out.msg=`${ageOf(a).name} aşıldı! Artık Gün Olayları'nda bu çağı seçebilirsin.`;setTimeout(()=>voicePlay('korkut_cag_'+a,'korkut'),2600);if(['kara','demir','ak','goc'].every(x=>(P[x]||0)>=3))grant('camp_all')}
