@@ -116,7 +116,7 @@ python3 build.py --apk      # Erlik vs Ulgen.apk  (Java + Android SDK /opt/asdk)
 - **Senaryo haritası**: `B3.harita` (gök = dağ, yeraltı = kule); `map3Kur` HTML simgelerini sahneye izdüşürür. WebGL yoksa eski merdiven.
 - Tanrı kart seti fiyatı = karakter fiyatı − iki yeteneğinin fiyatı + kat×5 (`MKT.gc`).
 - Yetenek efektleri: `ABFX` tablosu (şekil, hareket, renkler, hedef), şekiller `ABSH`, çizim `abFx`; `banner()` çağırır. Yeni yetenek eklenince `ABFX`'e satırı da eklenir.
-- Zafer videosu: `video/zafer_<tanrı>.mp4` (16:9, tanrı solda, sessiz döngü) varsa maç sonunda resmin yerine oynar (yalnız exe/APK, `vidOK`). Mağlubiyette de **kazananın** videosu karartılmış gelir; ayrı mağlubiyet videosu yok.
+- Zafer videosu: `video/zafer_<tanrı>.mp4` (16:9, tanrı solda, sessiz döngü) varsa maç sonunda resmin yerine oynar (yalnız exe/APK, `vidOK`). Mağlubiyette de **kazananın** videosu karartılmış gelir; ayrı mağlubiyet videosu yok. `zaferVid` açılmayan videoyu 6 kez dener, `#end` gizliyken durdurur.
 - **Derece rozetleri**: `art/rozet_<bronz|gumus|altin|platin|elmas|efsanevi>.webp`, düz macenta zeminli resimden `araclar/rozet/hazirla.py` üretir; betiğin bastığı dış hatlar `boyut.js` `RKH`'ye yazılır (3B madalyon `amblemN`). III/II/I oyun içinde levhaya yazılır (`rankBadge`, `rozetYazi`, renkler `RKINK`); Efsanevi'de levha yok.
 - Savaş videosu: `video/savas_<rakip>.mp4`, Efendiler dahil (`scnFight`).
 - Maç sonu: `endHero` (büyük ekran, `#endv`) ve `endView(true|false)` (sonuç / Detay). `#endbtns` iki görünüm arasında taşınır, kopyalanmaz.
