@@ -51,10 +51,8 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0d0a12;font-family:
 .shieldzone{position:relative;width:560px;height:196px;display:flex;align-items:center;padding-left:6px}
 .shieldslot{width:102px;height:150px;border:2px dashed rgba(241,226,192,.25);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:13px;opacity:.8;text-align:center;flex:none}
 .shieldcards{position:relative;display:flex;flex:none}
-.shieldcards .card+.card{margin-left:-62px}
 .stack{display:flex;align-items:center;margin-left:14px;position:relative}
 .stack .card{margin-left:-48px}.stack .card:first-child{margin-left:0}
-.shieldval{position:absolute;left:10px;bottom:-2px;font-size:14px;background:rgba(0,0,0,.6);padding:2px 8px;border-radius:8px;border:1px solid #8a6a32;white-space:nowrap}
 .playzone{position:relative;flex:1;height:196px;display:flex;align-items:center;justify-content:center;gap:14px;border-left:1px solid rgba(241,226,192,.15)}
 .playzone .empty{opacity:.35;font-size:15px}
 
@@ -1824,9 +1822,8 @@ lv-b.altin lv-z{height:100%;top:0;background:linear-gradient(112deg,transparent 
 .mob .plb .cnt{font:bold 33px/1 Georgia,serif;color:#ffe7a0;text-shadow:0 2px 4px #000}
 .mob #pbot .plb .cnt{font-size:36px}.mob #pbot .plb::before{width:36px;height:44px}
 #plbt{position:absolute;z-index:900;transform:translate(-50%,-100%);max-width:420px;padding:12px 18px;border-radius:12px;background:#170d06f5;border:2px solid #d9a441;color:#f3e2bb;font-size:27px;line-height:1.25;text-align:center;pointer-events:none}#plbt b{display:block;color:#ffd56a;font-size:31px}
-.mob .zlabel{display:none}.mob .shieldcards,.mob .shieldslot{transform:translateY(-20px)}
+.mob .zlabel{display:none}
 .mob .shieldslot{font-size:0;background:center 46%/64px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f1e2c0' stroke-opacity='.55' stroke-width='1.6' stroke-linejoin='round'%3E%3Cpath d='M12 2.5 20 5v6c0 5-3.4 8.6-8 10.5C7.4 19.6 4 16 4 11V5z'/%3E%3C/svg%3E"),#0005}
-.mob .shieldval{left:6px;bottom:-10px;min-width:92px;padding:0;border:0;background:none;text-align:center;font-size:27px;line-height:34px;color:#ffe7a0;text-shadow:0 2px 4px #000,0 0 6px #000}.mob .shieldval b{font-size:33px}
 .mob #ptop .pnick:not(:has(.pelo)),.mob #pbot .pnick{display:none}.mob #ptop .pnick{font-size:27px!important;opacity:1!important;white-space:nowrap}
 .mob #ptop .portrait .nm{font-size:28px}.mob #pbot .portrait .nm{font-size:30px}.mob .hp{font-size:32px}
 .mob #ptop .ab .n{min-width:36px;height:36px;border-radius:18px;font-size:27px;right:-14px;bottom:-10px}.mob #pbot .abil .ab .n{transform:none;min-width:40px;height:40px;border-radius:20px;font-size:29px;right:-12px;bottom:-8px}
@@ -1867,6 +1864,11 @@ lv-b.altin lv-z{height:100%;top:0;background:linear-gradient(112deg,transparent 
 .mob.mbig #pbot .piles{opacity:0}
 .card .val>*{position:relative}.card .val::before{content:'';position:absolute;inset:0;border-radius:inherit;opacity:.2;background:url(data:image/webp;base64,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) center/100% 100%}
 .card .val.iki span{font-size:19cqw;letter-spacing:-1.5cqw;margin-left:-1.5cqw}
+.card .val.up span,.dgf.up{color:#8dff8a;text-shadow:0 0 .35em #1f9a2a,0 1px 2px #000}.card .val.dn span,.dgf.dn{color:#ff8d78;text-shadow:0 0 .35em #b01c10,0 1px 2px #000}
+.card .val.dgs{animation:dgs .75s cubic-bezier(.3,1.5,.5,1) both;z-index:5}@keyframes dgs{0%{transform:none}35%{transform:scale(1.55);filter:brightness(1.7)}100%{transform:none}}
+.dgf{position:absolute;font:normal 40px/1 Runik,serif;pointer-events:none;z-index:70;animation:dgf 1.05s ease-out both}@keyframes dgf{0%{transform:translate(-50%,0) scale(.5);opacity:0}25%{transform:translate(-50%,-30px) scale(1.15);opacity:1}100%{transform:translate(-50%,-74px);opacity:0}}
+.mob .row .card .val{width:37cqw;height:62cqw;border-radius:18cqw;font-size:31cqw}.mob .row .card .val.iki span{font-size:27cqw}.mob .row .card .val .ti{width:25cqw;height:25cqw}.mob .row .card .spb{top:48cqh}
+.shieldcards.zn .card{outline:4px double #ffd56a;outline-offset:2px}
 .card .val .ti{position:static;display:block;width:19cqw;height:19cqw;fill:#ffd56a;stroke:none}.card .spb{top:35cqh}
 </style>
 </head>
@@ -2212,7 +2214,7 @@ const FLOORS={
 const FLOOR_DIFF={sky:['hard','hard','legend','legend','myth','myth','myth','myth','myth'],under:['hard','hard','legend','legend','myth','myth','myth','myth','myth']}; // 1.18.0: 1–2 Normal, 3–4 Zor, 5–9 Efsanevi
 const FLOOR_RED={sky:[0,0,1,0,0,0,0,-1,-1],under:[0,0,0,0,0,0,0,0,0]}; // kart değerleri bu kadar düşük; eksi = daha güçlü (son rakibe de uygulanır)
 const SCN_OPP_HP={sky:[-6,-1,8,15,5,20,9,19,12],under:[-3,-2,-11,-2,3,0,8,15,20]}; // katlara göre rakibe ek sağlık (senaryo dengesi)
-function scaledDeck(spec,r){return spec.map(([t,v,sp,n,u])=>[t,Math.min(t==='hammer'?4:10,Math.max(1,v-r)),(sp==='lethal'&&r>=2&&!u)?null:sp,n,u])}
+function scaledDeck(spec,r){return spec.map(([t,v,sp,n,u])=>[t,Math.min(t==='hammer'?4:10,Math.max(1,v-r)),(sp==='lethal'&&r>=2&&!u)?null:sp,n,u,...(r<0?[Math.min(t==='hammer'?4:10,v-r)-v]:[])])} // 6. öğe: kartta gizlenen artış, kartlar açılınca görünür
 // Gün olayları (her 3 günde bir, o gün boyunca iki tarafı etkiler)
 const EVENTS=[
  {key:'cloud',name:'Kara Bulut',desc:'Bugün sağlık kartları yarısı kadar iyileştirir.',mod:{healMult:.5},col:'#6a7a96'},
@@ -2428,7 +2430,7 @@ const sleep=ms=>FAST?Promise.resolve():rawSleep(ms*SPD()).then(()=>{if(ABORT)thr
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
 let CID=0;
 const facOf=side=>(G&&G.cfg&&G.cfg.fac&&G.cfg.fac[side])||side;
-function buildDeck(side){const d=[],fac=facOf(side);G.deckSpec[side].forEach(([t,v,sp,n,u])=>{for(let i=0;i<n;i++)d.push({id:side[0]+(CID++),side,fac,type:t,v,sp:sp==='plus'?null:sp,plus:sp==='plus',u:u||null})});return shuffle(d)}
+function buildDeck(side){const d=[],fac=facOf(side);G.deckSpec[side].forEach(([t,v,sp,n,u,bs])=>{for(let i=0;i<n;i++)d.push({id:side[0]+(CID++),side,fac,type:t,v,sp:sp==='plus'?null:sp,plus:sp==='plus',u:u||null,...(bs?{bs}:{})})});return shuffle(d)}
 /* yetenek düğmeleri: 4 ve daha fazla yetenek varsa portrenin yanında 2 tanesi + "Tümü" düğmesi */
 const AB_MAX_SHOW=2,abMany=L=>L.length>=(MOBIL?3:4);
 function abUsable(p,a){return UI.mode==='play'&&UI.player===p&&p.ab[a.key]>0&&(a.kind!=='instant'||abReady(p,a.key))}
@@ -2481,7 +2483,30 @@ function removeFrom(arr,c){const i=arr.indexOf(c);if(i>=0)arr.splice(i,1)}
 
 /* ---------------- çizim ---------------- */
 let UI={};
-function cardHTML(c,{face=true,size='hand',cls='',tags=''}={}){
+/* Kartta görünen sayı: oyunun hesabı hep c.v ile yapılır, bu yalnız gösterimdir. Artışlar kartlar açılınca (G.vb) görünür, gün bitince eski sayı döner */
+const kBaz=c=>c.v-(c.bs||0);
+const kBir=(p,c)=>p.shield.cards.length===1&&canComb2(c,p.shield.cards[0])&&shieldRaw(p)+cv(c)<=SHIELD_MAX;
+function kGor(p,c){if(!G.vb||(G.kgz&&G.kgz.has(c.id)))return kBaz(c);
+ if(c.type==='sword')return Math.max(0,c.v+swordBonus(p,c));
+ if(c.type==='hammer')return c.v+M(p,'hammerBonus');
+ if(c.type==='heal'){const f=fl(p);return Math.ceil(c.v*M(p,'healMult')*(f.noHeal?0:f.yada||f.halfHeal?.5:1))}
+ return c.v+(p.played.find(x=>x.type==='shield')===c&&!(p.shield&&kBir(p,c))?M(p,'shieldBonus'):0)} // kalkan artışı toplam kalkana bir kez eklenir
+// birleşik kalkan tek kart görünür: tanrı kartı varsa o, yoksa son gelen
+const kUst=p=>p.shield.cards.find(c=>c.u)||p.shield.cards[p.shield.cards.length-1];
+// sahadaki kartın şu an görünen sayısı (büyütme ve ipucu pencereleri için)
+function kNe(c){const kp=G&&G.players?G.players.find(p=>p.shield&&p.shield.cards.includes(c)):null,op=!kp&&G&&G.vb?G.players.find(p=>p.played.includes(c)):null;
+ return{kp,val:kp?shieldVal(kp):op?kGor(op,c):c.v,baz:kp?kp.shield.cards.reduce((a,x)=>a+kBaz(x),0):kBaz(c)}}
+let SV={};
+function degerIz(){if(RP||FAST||!G)return;if(SV.g!==G)SV={g:G};const now=performance.now();
+ const koy=(k,id,n,ilk,gec=0)=>{const o=SV[k],e=SV[k]=o||{n:ilk,t:0};
+  if(e.n!==n){e.d=n-e.n;e.n=n;e.t=now+gec;e.yeni=1}
+  if(!e.t||now-e.t>800||ANK())return;const v=document.querySelector(`#stage .row [data-cid="${id}"] .val`);if(!v)return;
+  v.style.animationDelay=(e.t-now)+'ms';v.classList.add('dgs');
+  if(e.yeni){e.yeni=0;const q=rectOf(v),d=document.createElement('div');d.className='dgf '+(e.d>0?'up':'dn');d.textContent=(e.d>0?'+':'−')+Math.abs(e.d);d.style.left=(q.x+q.w/2)+'px';d.style.top=q.y+'px';d.style.animationDelay=gec+'ms';$('#fx').appendChild(d);setTimeout(()=>d.remove(),1100+gec)}};
+ for(const p of G.players){
+  const K='k'+p.idx;if(!p.shield)delete SV[K];else{const a=p.shield.cards[0].id,n=shieldVal(p);if(SV[K]&&SV[K].a!==a)delete SV[K];{const L=p.shield.cards.length;koy(K,kUst(p).id,n,SV[a]?SV[a].n:n,SV[K]&&SV[K].l<L&&b3Ok()?750:0);SV[K].a=a;SV[K].l=L}} // birleşmede 3B kalkan çekilince görünsün
+  for(const c of p.played){if(!G.vb||(G.kgz&&G.kgz.has(c.id)))delete SV[c.id];else koy(c.id,c.id,kGor(p,c),kBaz(c))}}}
+function cardHTML(c,{face=true,size='hand',cls='',tags='',val=kBaz(c),baz=kBaz(c)}={}){
  if(!face){const ch=G&&G.players?CHARS[G.players[c.side==='red'?0:1].charId]:null;
   const F=c.fac||c.side;const bs=G?sideBack(c.side):null;
   return `<div class="card back s-${size} ${F} ${cls}" data-cid="${c.id}" data-face="0"><div class="ci"><img decoding="sync" class="art" src="${bkArt(F,bs)}">${lvHTML(F,bs)}${ch?bkEmb(F,bs,G.players[c.side==='red'?0:1].charId):''}</div>${tags}</div>`;}
@@ -2491,7 +2516,7 @@ function cardHTML(c,{face=true,size='hand',cls='',tags=''}={}){
  const F=c.fac||c.side,mk=c.u&&UNQ[c.u].mk,ak=kartAd(c);
   const ub=c.u?`<div class="ub"><svg viewBox="0 0 100 100" fill="#3a2208" stroke="#3a2208">${uqEmb(c.u)}</svg></div>`:'';if(c.u)cls+=' uq';
  return `<div class="card s-${size} ${c.fac||c.side} ${cls}" data-cid="${c.id}" data-face="1"><div class="ci"><img decoding="sync" class="art" src="${ART[ak]}">${mk?pkHTML(c.u+'_'+F):''}
- <div class="val${c.v>9?' iki':''}"><span>${c.v}</span>${ICON[c.type]}</div>${sp}${pl}${ub}<lv-f${c.u?'':' class="pl"'}></lv-f></div>${tags}</div>`;
+ <div class="val${val>9?' iki':''}${val>baz?' up':val<baz?' dn':''}"><span>${val}</span>${ICON[c.type]}</div>${sp}${pl}${ub}<lv-f${c.u?'':' class="pl"'}></lv-f></div>${tags}</div>`;
 }
 const isViewer=p=>G.viewer===p.idx;
 function render(){setTimeout(lowCheck,0);if(MOBIL)setTimeout(defZoomSync,0);
@@ -2499,7 +2524,7 @@ function render(){setTimeout(lowCheck,0);if(MOBIL)setTimeout(defZoomSync,0);
  const bot=G.players[G.me], top=other(bot);
  $('#ptop').innerHTML=playerHTML(top,'top'); $('#pbot').innerHTML=playerHTML(bot,'bot');
  const rt=$('#rtop'),rb=$('#rbot'); rt.className='area row '+(top.fac||top.side); rb.className='area row '+(bot.fac||bot.side);
- rt.innerHTML=rowHTML(top); rb.innerHTML=rowHTML(bot);
+ rt.innerHTML=rowHTML(top); rb.innerHTML=rowHTML(bot);degerIz();
  renderPanel();
  if(TUT&&TUT.target) document.querySelectorAll(TUT.target).forEach(e=>e.classList.add('tut-hl'));
  hpTick();
@@ -2519,7 +2544,7 @@ function playerHTML(p,pos){
    if(vis&&UI.mode==='play'){cls='clickable';const k=UI.playSel.indexOf(c.id);if(k>=0){cls+=' picked';tags=`<div class="tag ord">${k+1}</div>`}else if(cardWaste(p,c))cls+=' waste'}
    const k=n>1?i/(n-1)-.5:0;
    const wh=!vis&&!!G.whisp&&G.whisp.includes(c.id);if(wh){cls+=' whisp';tags+='<div class="tag wh">👁</div>'}
-   return `<div class="fw" style="margin-left:${i?ml:0}px;--rot:${(k*Math.min(30,n*4)).toFixed(1)}deg;--dy:${(Math.abs(k)**2*40).toFixed(0)}px">${cardHTML(c,{face:vis||wh,size,cls,tags})}</div>`}).join('');
+   return `<div class="fw" style="margin-left:${i?ml:0}px;--rot:${(k*Math.min(30,n*4)).toFixed(1)}deg;--dy:${(Math.abs(k)**2*40).toFixed(0)}px">${cardHTML(c,{face:vis||wh,size,cls,tags,...(wh?{val:c.v}:{})})}</div>`}).join('');
  const dtop=p.deck[p.deck.length-1], disc=p.discard[p.discard.length-1];
  const deckClick=UI.mode==='draw'&&UI.player===p&&p.deck.length+p.discard.length>0?' clickable':'';
  const res=p.reserve.map(c=>{const el=UI.mode==='draw'&&UI.player===p&&c.resTurn<G.turn;return cardHTML(c,{face:vis,size:'res',cls:el?'elig':'',tags:vis&&c.resTurn>=G.turn?'<div class="tag new">bugün</div>':''})}).join('');
@@ -2539,11 +2564,11 @@ const CRACK_SVG='<div class="crk"><svg viewBox="0 0 100 140" preserveAspectRatio
 function rowHTML(p){
  let sh='';
  if(p.shield){
-  const cards=p.shield.cards.map(c=>cardHTML(c,{size:'board'})).join('');
-  const sw=p.shield.swords.map(c=>cardHTML(c,{size:'stack'})).join('');
+  const cards=cardHTML(kUst(p),{size:'board',val:shieldVal(p),baz:p.shield.cards.reduce((a,c)=>a+kBaz(c),0)});
+  const sw=p.shield.swords.map(c=>cardHTML(c,{size:'stack',val:c.v})).join('');
   const t=topSword(p);
   const cs=!t?0:t.v>=7?1:t.v>=4?2:t.v>=2?3:4;
-  sh=`<div class="shieldcards ${p.fl&&p.fl.dag?'dagglow':''}${cs?' cs'+cs:''}">${cards}${cs?CRACK_SVG:''}</div><div class="stack">${sw}</div><div class="shieldval">${MOBIL?'':'🛡 Kalkan: '}<b>${shieldVal(p)}</b>${t?` · ${MOBIL?'kılıç':'sıradaki kılıç'} ${STRICT_ORDER?'&lt;':'≤'} <b>${t.v}</b>`:''}</div>`;
+  sh=`<div class="shieldcards ${p.fl&&p.fl.dag?'dagglow':''}${cs?' cs'+cs:''}${p.shield.cards.length>1?' zn':''}">${cards}${cs?CRACK_SVG:''}</div><div class="stack">${sw}</div>`;
  } else sh=`<div class="shieldslot">Kalkan yok</div>`;
  const pre=(UI.mode==='play'&&UI.player===p&&isViewer(p))?UI.playSel.map((id,k)=>{const c=p.hand.find(x=>x.id===id);return c?cardHTML(c,{size:'board',cls:'clickable picked',tags:`<div class="tag ord">${k+1}</div>`}):''}).join(''):'';
  const pl=pre+p.played.map(c=>{
@@ -2551,7 +2576,7 @@ function rowHTML(p){
    let cls='';
    if(UI.mode==='defend'&&UI.elig&&UI.elig.includes(c)) cls=UI.sel===c?'sel':'elig';
    if(G.kgz&&G.kgz.has(c.id)) cls+=' kgiz';
-   return cardHTML(c,{face,size:'board',cls});
+   return cardHTML(c,{face,size:'board',cls,...(G.revealed?{val:kGor(p,c)}:{})});
  }).join('');
  return `<div class="zlabel" style="left:14px">${p.name} · Kalkan bölgesi</div><div class="zlabel" style="left:600px">Oynanan kartlar</div>
   <div class="shieldzone">${sh}</div><div class="playzone">${pl||'<span class="empty">—</span>'}</div>`;
@@ -3745,7 +3770,7 @@ async function chooseHand(p,cards,title,msg,aiPick){if(!cards.length)return null
  try{while(true){const r=await waitAct();if(r.cid&&UI.ids.includes(r.cid))return cards.find(c=>c.id===r.cid)}}finally{UI=prev.mode==='play'?prev:{};UI=prev;render()}}
 async function whisperShow(opp){const ids=(G.whisp||[]).filter(id=>opp.hand.some(c=>c.id===id));if(!ids.length)return;if(PHFX){PHFX.remove();PHFX=null} // büyük başlık kartların ardında kalmasın
  const cs=ids.map(id=>opp.hand.find(c=>c.id===id));const d=document.createElement('div');d.className='whispop';
- d.innerHTML=`<div class="wh">Albastı fısıldıyor: <b>${opp.name}</b> elinde bunları tutuyor</div><div class="wcs">${cs.map((c,i)=>`<div class="wc" style="animation-delay:${i*.18}s">${cardHTML(c,{face:true})}</div>`).join('')}</div><button class="btn" data-act="whisp-ok">Tamam</button>`;
+ d.innerHTML=`<div class="wh">Albastı fısıldıyor: <b>${opp.name}</b> elinde bunları tutuyor</div><div class="wcs">${cs.map((c,i)=>`<div class="wc" style="animation-delay:${i*.18}s">${cardHTML(c,{face:true,val:c.v})}</div>`).join('')}</div><button class="btn" data-act="whisp-ok">Tamam</button>`;
  $('#stage').appendChild(d);
  try{while(true){const r=await waitAct();if(r.act==='whisp-ok')break}}finally{d.classList.add('back');await rawSleep(600);d.remove()}}
 async function poisonFx(p){const el=portraitEl(p);if(!el)return;sfx.poison&&sfx.poison();el.classList.add('poisoned');floatText(hpEl(p),'-1','dmg');await sleep(900);el.classList.remove('poisoned')}
@@ -3803,6 +3828,7 @@ async function resolveTurn(){
  G.tdmg=[0,0];
  for(const p of G.players) for(const c of p.played){delete c.tb;delete c.tFast;delete c.dbl}
  G.nosp=[false,false];G.hpHit=[false,false];
+ G.vb=G.cfg.xm!=='kurultay';if(!FAST&&G.vb){const D=G.players.some(p=>p.played.some(c=>kGor(p,c)!==kBaz(c)));render();if(D){sfx.shieldUp();await sleep(850)}} // artan değerler kartın üzerinde görünür
  for(const p of G.players) if(p.armed){abSpend(p,p.armed);await banner(p,p.armed);applyReveal(p,p.armed);render()}
  const KU=G.cfg.xm==='kurultay';
  for(const [type,title] of KU?[]:[['shield','Kalkanlar'],['heal','Sağlık'],['hammer','Çekiçler']]){
@@ -3840,7 +3866,7 @@ async function resolveTurn(){
  for(const p of G.players)if(p.shield)for(const c of p.shield.cards)if(c.u==='bengu'&&(c.gr||0)<3&&shieldRaw(p)<SHIELD_MAX){c.gr=(c.gr||0)+1;c.dv=(c.dv||0)+1;log(`🗿 Bengü Taş güçlendi: ${ek(pname(p),'in')} kalkanı ${shieldVal(p)}.`)}
  G.lastDmg=[...G.tdmg];G.tdmg.forEach((d,i)=>G.st.maxTurn[i]=Math.max(G.st.maxTurn[i],d));
  G.players.forEach(p=>{p.armed=null;p.fl={};p.tBonus=0;p.extraPlay=0;p.redLeft=0});G.nosp=[false,false];
- G.revealed=false; if(G.mode!=='hot') G.viewer=G.me; UI={}; render();
+ G.revealed=false;G.vb=false; if(G.mode!=='hot') G.viewer=G.me; UI={}; render();
 }
 async function resolveShield(p,c){
  removeFrom(p.played,c);
@@ -3853,8 +3879,8 @@ async function resolveShield(p,c){
   if(p.ctrl==='ai') choice='combine';
   else{
    if(G.mode==='hot') G.viewer=null;
-   setPanel('Kalkan Kararı',`${pname(p)}: Yeni kalkan (${cdesc(c)}) mevcut kalkanla (<b>${sv}</b>) birleştirilebilir.<br>Birleştir: toplam <b>${sv+c.v}</b>, üstteki kılıçlar kalır.<br>Değiştir: kalkan <b>${c.v}</b> olur, eski kalkan ıskartaya gider ve en üstteki rakip kılıç kaldırılır.`,
-    [{act:'combine',label:`🔗 Birleştir (${sv+c.v})`},{act:'replace',label:`🔁 Değiştir (${c.v})`}]);
+   setPanel('Kalkan Kararı',`${pname(p)}: Yeni kalkan (${cdesc(c)}) mevcut kalkanla (<b>${sv}</b>) birleştirilebilir.<br>Birleştir: toplam <b>${sv+cv(c)}</b>, üstteki kılıçlar kalır.<br>Değiştir: kalkan <b>${cv(c)+M(p,'shieldBonus')}</b> olur, eski kalkan ıskartaya gider ve en üstteki rakip kılıç kaldırılır.`,
+    [{act:'combine',label:`🔗 Birleştir (${sv+cv(c)})`},{act:'replace',label:`🔁 Değiştir (${cv(c)+M(p,'shieldBonus')})`}]);
    p.played.push(c);render();
    while(true){const r=await waitAct();if(r.act==='combine'||r.act==='replace'){choice=r.act;break}}
    removeFrom(p.played,c);
@@ -3899,6 +3925,7 @@ async function resolveHammer(p,c){
 async function defend(def,att,swords){
  let rem=[...swords],auto=def.ctrl==='ai';
  for(const s of swords) if(UQ(s)==='asker') s.tb=(s.tb||0)+swords.length-1;
+ if(swords.length>1&&swords.some(s=>UQ(s)==='asker'))render();
  while(rem.length){
   const pool=rem.some(s=>UQ(s)!=='agir')?rem.filter(s=>UQ(s)!=='agir'):rem;
   const elig=pool.some(s=>SP(s)==='pierce')?pool.filter(s=>SP(s)==='pierce'):pool;
@@ -4161,10 +4188,13 @@ function findAny(id){
 }
 function hideTip(){$('#tip').classList.remove('on')}
 function tipHTML(c){
- let h=`<div class="th">${ICON[c.type].replace('class="ti"','')}<span class="gold">${TNAME[c.type]} ${c.v}</span></div><div class="d">${TDESC[c.type]}</div>`;
+ let h=`<div class="th">${ICON[c.type].replace('class="ti"','')}<span class="gold">${TNAME[c.type]} ${kBaz(c)}</span></div><div class="d">${TDESC[c.type]}</div>`;
+ const {kp,val:su}=kNe(c);
+ if(kp&&kp.shield.cards.length>1){h+=`<div class="d"><b>Birleşik kalkan:</b> ${kp.shield.cards.map(x=>cdesc(x)).join(' + ')}</div>`;const y=kp.shield.cards.find(x=>x!==c);if(y.u)h+=`<div class="d"><b>${UNQ[y.u].name}:</b> ${UNQ[y.u].desc}</div>`}
+ if(su!==kBaz(c))h+=`<div class="d" style="color:#ffb070">${kp?'Şu anki':'Bugünkü'} değeri: ${su}</div>`;
  if(c.sp) h+=`<div class="spx"><div class="spbig">${SP_SVG[c.sp]}</div><div><b>${SPNAME[c.sp]}</b><div class="d">${SPDESC[c.sp]}</div></div></div>`;
  if(c.plus) h+=`<div class="spx"><div class="spbig">${SP_SVG.plus}</div><div><b>Birleşebilir kalkan</b><div class="d">${SPDESC.plus}</div></div></div>`;
- if(c.u){const U=UNQ[c.u];h+=`<div class="spx"><div class="spbig" style="background:radial-gradient(circle at 40% 35%,#fff1b8,#d9a440 60%,#8a5a14)"><svg viewBox="0 0 100 100" fill="#3a2208" stroke="#3a2208">${uqEmb(c.u)}</svg></div><div><b>${U.name}</b> <span style="opacity:.7">(${U.mk?'Market':CHARS[U.god].name} kartı)</span><div class="d">${U.desc}</div>${c.dv?`<div class="d" style="color:#ffb070">Şu anki değeri: ${cv(c)}</div>`:''}</div></div>`}
+ if(c.u){const U=UNQ[c.u];h+=`<div class="spx"><div class="spbig" style="background:radial-gradient(circle at 40% 35%,#fff1b8,#d9a440 60%,#8a5a14)"><svg viewBox="0 0 100 100" fill="#3a2208" stroke="#3a2208">${uqEmb(c.u)}</svg></div><div><b>${U.name}</b> <span style="opacity:.7">(${U.mk?'Market':CHARS[U.god].name} kartı)</span><div class="d">${U.desc}</div></div></div>`}
  return h}
 function showTip(c,el){
  const t=$('#tip');t.innerHTML=tipHTML(c);
@@ -5960,14 +5990,14 @@ function defZoomSync(){let z=$('#dzm');const c=UI&&UI.mode==='defend'&&UI.sel&&G
  const L0=Math.min(...cards.map(r=>r.x)),R0=Math.max(...cards.map(r=>r.x+r.w));
  const leftW=L0-24,rightW=pan.x-R0-24,useLeft=leftW>=rightW,W=Math.min(760,Math.max(leftW,rightW));
  if(!z){$('#stage').insertAdjacentHTML('beforeend','<div id="dzm"></div>');z=$('#dzm')}
- if(z.dataset.k!==c.id+':'+Math.round(H)){z.dataset.k=c.id+':'+Math.round(H);z.innerHTML=`<div class="dzc">${cardHTML(c,{size:'hand'})}</div><div class="dzt">${tipHTML(c)}</div>`}
+ if(z.dataset.k!==c.id+':'+Math.round(H)){z.dataset.k=c.id+':'+Math.round(H);z.innerHTML=`<div class="dzc">${cardHTML(c,{size:'hand',...kNe(c)})}</div><div class="dzt">${tipHTML(c)}</div>`}
  z.style.cssText=`top:${top}px;height:${H}px;width:${W}px;left:${useLeft?L0-12-W:R0+12}px`;
  const cw=z.querySelector('.dzc'),cd=cw.querySelector('.card');if(cd){const sc=Math.min(2.2,(H-18)/168);cw.style.width=112*sc+'px';cw.style.height=168*sc+'px';cd.style.transform=`scale(${sc})`}
  const tx=z.querySelector('.dzt');tx.style.fontSize='';for(let i=0;i<6&&tx.scrollHeight>tx.clientHeight+2;i++)tx.style.fontSize=(parseFloat(getComputedStyle(tx).fontSize)*.9)+'px'}
 function cardModal(c){if(!MOBIL||!c)return;let m=$('#cmod');if(!m){$('#stage').insertAdjacentHTML('beforeend','<div id="cmod"></div>');m=$('#cmod');m.addEventListener('click',e=>{e.stopPropagation();const b=e.target.closest('[data-cm]');
    if(b&&b.disabled)return;m.classList.remove('on');m.innerHTML='';
    if(b&&waiter){audioInit();const w=waiter;waiter=null;const [k,id]=b.dataset.cm.split(':');w(k==='r'?{cid:id,btn:'r'}:{cid:id})}})}
- m.innerHTML=`<div class="cmw"><div class="cmc">${cardHTML(c,{size:'hand'})}</div><div class="cmt">${tipHTML(c)}${cmBtns(c)}<div class="cmx">Kapatmak için boşluğa dokun</div></div></div>`;m.classList.add('on');try{sfx.click()}catch(e){}}
+ m.innerHTML=`<div class="cmw"><div class="cmc">${cardHTML(c,{size:'hand',...kNe(c)})}</div><div class="cmt">${tipHTML(c)}${cmBtns(c)}<div class="cmx">Kapatmak için boşluğa dokun</div></div></div>`;m.classList.add('on');try{sfx.click()}catch(e){}}
 /* büyütülen kartta eylem düğmeleri: el düzenlemede Iskarta / Rezerve, oynamada Oyna */
 function cmBtns(c){if(!waiter||!UI||!UI.player||TUT)return'';const p=UI.player;
  const inHand=p.hand.some(x=>x.id===c.id);
@@ -6243,8 +6273,8 @@ function notifInit(){if(!MOBIL||!window.EVUAndroid||!EVUAndroid.bildirimIzni)ret
 const RP_PLAY='<svg viewBox="0 0 24 24" fill="#2a1606"><path d="M7 4.5v15l12.5-7.5z"/></svg>';
 const RP_PAUSE='<svg viewBox="0 0 24 24" fill="#2a1606"><rect x="6" y="4.5" width="4.2" height="15" rx="1"/><rect x="13.8" y="4.5" width="4.2" height="15" rx="1"/></svg>';
 // Maç boyunca tahtanın her değişimi saklanır (değişmeyen taraf önceki kaydı paylaşır); tekrar bunları gerçek sırasıyla, kartlar kayarak ve efektsiz oynatır
-function recFrame(){if(RP||!G||FAST||!G.rec||G.endShown||G.turn<1||!G.players)return;try{const L=G.rec,o=L[L.length-1],p=G.players.map((x,i)=>{const q=JSON.stringify(x);return o&&o.p[i]===q?o.p[i]:q}),v=!!G.revealed;
- if(o&&o.t===G.turn&&o.v===v&&o.p.every((q,i)=>q===p[i]))return;if(L.length<2500)L.push({t:G.turn,v,p,ms:Date.now(),ev:G.ev||null,h:G.log[0]||'',l:G.log.slice(0,o?Math.max(0,o.h?G.log.indexOf(o.h):G.log.length):G.log.length)})}catch(e){}}
+function recFrame(){if(RP||!G||FAST||!G.rec||G.endShown||G.turn<1||!G.players)return;try{const L=G.rec,o=L[L.length-1],p=G.players.map((x,i)=>{const q=JSON.stringify(x);return o&&o.p[i]===q?o.p[i]:q}),v=!!G.revealed,b=!!G.vb;
+ if(o&&o.t===G.turn&&o.v===v&&o.b===b&&o.p.every((q,i)=>q===p[i]))return;if(L.length<2500)L.push({t:G.turn,v,b,p,ms:Date.now(),ev:G.ev||null,h:G.log[0]||'',l:G.log.slice(0,o?Math.max(0,o.h?G.log.indexOf(o.h):G.log.length):G.log.length)})}catch(e){}}
 let RP=null;
 function rpOpen(){if(!G||!G.rec||G.rec.length<1||RP)return;RP={real:G,ui:UI,panel:PANEL,i:0,play:true,spd:1,tk:0};
  $('#end').classList.add('hidden');document.documentElement.classList.add('rpon');
@@ -6270,7 +6300,7 @@ function rpBar(){const b=$('#rpl');if(!b||!RP)return;const R=RP.real.rec,n=R.len
 // oynarken yalnız gösterge güncellenir (düğmeler yeniden kurulursa dokunuşlar kaçar)
 function rpTik(){const b=$('#rpl');if(!b||!RP||!b.firstChild)return;const R=RP.real.rec,pc=(R.length>1?RP.i/(R.length-1)*100:0)+'%';b.querySelector('.fi').style.width=pc;b.querySelector('.kn').style.left=pc;b.querySelector('.rlbl').innerHTML=`<b>Gün ${R[RP.i].t}</b> · Maç tekrarı`}
 function rpShow(i,ms){if(!RP)return;const R=RP.real.rec;RP.i=Math.max(0,Math.min(R.length-1,i));const f=R[RP.i];
- G=Object.assign({},RP.real,{players:f.p.map(q=>JSON.parse(q)),turn:f.t,revealed:f.v,ev:f.ev,whisp:null,endShown:true,viewer:RP.real.me,log:R.slice(0,RP.i+1).reverse().flatMap(x=>x.l).slice(0,60)});UI={};
+ G=Object.assign({},RP.real,{players:f.p.map(q=>JSON.parse(q)),turn:f.t,revealed:f.v,vb:!!f.b,ev:f.ev,whisp:null,endShown:true,viewer:RP.real.me,log:R.slice(0,RP.i+1).reverse().flatMap(x=>x.l).slice(0,60)});UI={};
  PANEL={title:'Tekrar',text:G.log[0]||'',btns:[]};renderLog();
  if(ms)update(ms/SPD()).catch(()=>{});else{G.players.forEach(p=>DISP[p.idx]=Math.max(0,p.hp));ORIGIN={};render()}rpTik()}
 async function rpRun(){const Q=RP;if(!Q)return;const tk=++Q.tk,R=Q.real.rec;if(Q.play&&Q.i>=R.length-1)Q.play=false;rpBar();
@@ -7541,6 +7571,7 @@ async function resolveKurultay(){
  let n=0,K=null;
  try{
   if(!FAST){PANEL.title='Kurultay Toplandı';/* büyük başlık kartların önünde uçmasın */setPanel('Kurultay Toplandı',`${order.length} kart tek destede karılıyor…`);if(ANK()){G.kgz=new Set(order.map(c=>c.id));render()}else K=await kurKar(order)}
+  G.vb=true; // her kartın değeri kendi açılışında artar
   for(const c of order){n++;const p=owner(c);if(!FAST&&G.kgz)setPanel(PANEL.title=`Kurultay ${n}/${order.length}`,'Sıradaki kart açılıyor…');
    if(K)await K.ac(c);else if(G.kgz&&G.kgz.delete(c.id)){render();await sleep(350)}
    if(!p.played.includes(c))continue;
