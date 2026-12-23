@@ -68,6 +68,7 @@ python3 build.py --apk      # Erlik vs Ulgen.apk  (Java + Android SDK /opt/asdk)
   `RANK_DIFF` (dereceli lig başına zorluk dağılımı).
 - **Kolaylaşma kuralı** (senaryo): ölünen katta her ölüm rakibin kararlarının %20'sini daha düşük seviyeye indirir (`SCN_KOL`, `SCN_ALT`, sayaç `runOf(h).kol`), kat geçilince sıfırlanır; can ve kart değişmez.
   Efsanevi doğrudan Normal'e iner, çünkü senaryoda Efsanevi = Zor ölçüldü. `mix.her` her kararda `zar(p)` atar; ileri oynatmada (`legRun`) `q.mix=null` şart, yoksa iç içe oynatma kilitlenir. Sınama: `node araclar/sim/kolaylasma.js`.
+- 1.18.0 ölçümü (Zor yapay zekâ oynar, `araclar/sim/yolculuk.js`, 180 yolculuk): senaryo ortalama 6,6 denemede biter, karakterler 5,9–8,3 (en zor Kızagan). Hedef: 6–7. Asimetrikte herkes %45–54 (`asim.js`).
 - Senaryo haritasında rakibin sağlık/zorluk/kart bilgisi **bilerek** yazılmaz; Satıg'da özellik yalnız kılıca eklenir.
 - Oyunda "tur" yerine **"gün"** denir (seslendirmeler "tur" der, bu kabul edildi).
 - **Tamga** (premium para, `evu_tamga`: `tmgGet/tmgAdd`): Günlük Kısmet'ten gelir, Market'te (`MENU.market`, fiyatlar `MKT`) harcanır.
