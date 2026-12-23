@@ -115,5 +115,12 @@ python3 build.py --apk      # Erlik vs Ulgen.apk  (Java + Android SDK /opt/asdk)
 - Sesler: `voice/ses_kese.mp3` (ödül), `mobil_apk/res/raw/bildirim.mp3` (bildirim).
 - Hata bildirim formu Web3Forms'a gider (anahtar template'te `BUG_KEY`).
 
+- **Telefon düzeni** (1.20): sahne 2000×900 birim, 12 piksel = 26–27 birim, 44 piksel = 96 birim. `telSig(scr)` (yalnız telefon) her menüyü sığdığı kadar büyütür (`zoom`), yazıları en az 26 birim yapar; çakışma ya da taşma olursa bir adım küçüğünü dener.
+  Kendi düzeni olanlar `TEL_YOK`'ta (Market `.mkt2`, Satıg `.mkt2.stg2`, harita, ana menü, deste ekranı). Telefonda sağ paneldeki kısa kutular `bzt`; deste simgeleri `.plb` (adı `PLB`).
+- **Kart köşesi**: `.val` içinde rün sayı (`Runik`) + tür simgesi (`ICON`); 10 için `.iki`. Özellik rozeti `.spb` onun altında.
+- **Kayıt dosyası**: `kayitTamam` boş, bozuk ya da kod taşıyan dosyayı reddeder (`kodVar`); `importApply` yazma yarıda kalırsa eski kaydı geri koyar.
+- **7. gün sandığı**: `seriParca` hep eksik bir tanrı parçası verir, hepsi açıksa +100 Tamga. Ölçüm (günde 3 galibiyet): 30 günde en az 1 karakter %50, 90 günde %100 (parça yokken %4 / %43).
+- **Videolar** x264 crf 28 ile sıkıştırıldı (138 → 84 MB). Yeni video eklenince: `ffmpeg -i giriş -an -c:v libx264 -preset slow -crf 28 -pix_fmt yuv420p -movflags +faststart çıkış`; yeni dosya küçülmüyorsa eskisi kalsın.
+
 ## Bekleyen işler
 - `rh_satig_guclendir` seslendirmesi hâlâ "kılıç ve kalkanlara özellik" diyor olabilir; yazısı düzeltildi, ses yeniden kaydedilmeli.

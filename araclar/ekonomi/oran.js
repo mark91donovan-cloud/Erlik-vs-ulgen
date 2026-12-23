@@ -14,3 +14,5 @@ function sandikIci(tier,D,R=Math.random){const ters=k=>sec(TNR.map(g=>[g,1/g[k]]
  if(tier==='ender')return[yS(),R()*100<O_ARKA_E?arka():T(sec(O_TAMGA_E,R))];
  if(tier==='destansi')return[yS(),tE(),sec([[arka,O_ARKA_D],[yet,O_YET_D],[parca,O_PARCA_D],[set,O_SET_D]],R)()];
  return[sec([[()=>Y(100),35],[()=>Y(150),20],[()=>T(15),27],[()=>T(25),18]],R)(),arka(),sec([[parca,55],[yet,20],[set,25]],R)()]}
+/* 7 günlük seri: hep eksik bir parça verir (oyundaki seriParca ile aynı ağırlık) */
+function seriParca(D,R=Math.random){const L=TNR.filter(g=>!D.kar.has(g.id));if(!L.length)return;const g=sec(L.map(g=>[g,((D.parca[g.id]||[]).length?PARCA_KAT:1)/g.kr]),R),A=D.parca[g.id]=D.parca[g.id]||[],B=[0,1,2,3].filter(n=>!A.includes(n));A.push(B[R()*B.length|0]);if(A.length===4)D.kar.add(g.id)}
