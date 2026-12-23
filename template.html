@@ -2287,7 +2287,7 @@ const ICON={
  banner:'<svg class="ti" viewBox="0 0 24 24"><path d="M11.1 8.5h1.8V23h-1.8zM7.6 1.2a4.5 4.5 0 0 0 8.8 0 4.6 4.6 0 0 1-3.5 3.1V8h-1.8V4.3a4.6 4.6 0 0 1-3.5-3.1zM10.4 9C6.6 9.4 4 12 4.2 15.6c.1 1.7.8 3 .4 5 2.8-1.5 4.4-3.7 4.5-6.2.1-2 .5-3.3 1.3-4zM13.6 9c3.8.4 6.4 3 6.2 6.6-.1 1.7-.8 3-.4 5-2.8-1.5-4.4-3.7-4.5-6.2-.1-2-.5-3.3-1.3-4z"/></svg>'};
 
 /* ---------------- ses ---------------- */
-const VERSION='1.21.1-beta';
+const VERSION='1.22.0-beta';
 const OPT_DEF={music:.3,sfx:.8,speed:'normal',bgAnim:true,hand:'row',fsStart:true,talk:true,voice:.9,fit:'contain',tab:'genel',defDiff:'ask',defEv:'ask',evFix:null,confirmPlay:false,autoDef:'ask',vol:1,vfx:true,fsz:'normal',logShow:true,shake:true,vib:true,graph:true,subs:true,lang:'tr'};
 let OPT=Object.assign(JSON.parse(JSON.stringify(OPT_DEF)),(()=>{try{return JSON.parse(localStorage.getItem('evu_opt')||'{}')}catch(e){return{}}})());
 if(OPT.defDiff==='easy')OPT.defDiff='normal';
@@ -5290,13 +5290,21 @@ function aiMasterDeck(side,diff){if(diff==='legend'||diff==='myth')diff='hard';i
 // ---- Çevrimiçi deste: oyuncu kendi tanrısının ve kurtardığı tanrıların kartlarını ekleyebilir ----
 function onAllow(id){const sd=CHARS[id].side,path=sd==='red'?'sky':'under',S=new Set([id,...RESCUE[path].filter(g=>CHARS[g].side===sd&&godCardOwn(g))]);S.mc=true;return S}
 function onDeck(id){const d=MS.odeck&&MS.odeck[id],A=onAllow(id),sd=CHARS[id].side;return d&&deckValidRef(d,godDeck(sd,id))&&d.every(e=>!e[4]||(UNQ[e[4]]&&(UNQ[e[4]].mk?mcOwn(e[4],e[1]):A.has(UNQ[e[4]].god)&&CHARS[UNQ[e[4]].god].side===sd)))?d:null}
-// rakip: yalnızca kendisinin ve sıralamada (foeOrder) altındaki tanrıların kartları; her değerde 0–2 kart değiştirir
-function aiOnlineDeck(side,id){const L=foeOrder(side),ix=L.indexOf(id);if(ix<0)return null;const A=new Set(L.slice(0,ix+1).filter(g=>!CHARS[g].master));const s0=REFD;setRef(godDeck(side,id));try{
- const P=masterPool(side,A),C=specToCounts(side,godDeck(side,id),A);
- for(const v of Object.keys(VREQ).map(Number)){const uq=P.map((e,i)=>i).filter(i=>P[i][1]===v&&P[i][3]);const nr=P.map((e,i)=>i).filter(i=>P[i][1]===v&&!P[i][3]);
-  let k=Math.floor(Math.random()*3);while(k-->0&&uq.length){const j=uq[Math.random()*uq.length|0];if(C[j]>=MASTER_MAX)continue;const sj=isSpS([P[j][0],P[j][1],P[j][2],1,P[j][3]]);
-   const out=nr.filter(i=>C[i]>0&&P[i][0]===P[j][0]&&isSpS([P[i][0],P[i][1],P[i][2],1,null])===sj);if(!out.length)continue;const i=out[Math.random()*out.length|0];C[i]--;C[j]++}}
- const d=P.map((e,i)=>[e[0],e[1],e[2],C[i],e[3]]).filter(e=>e[3]>0);return deckValid(d)?d:null}finally{setRef(s0)}}
+// lige göre (0 Bronz … 5 Efsanevi) rakipte Market kartı olma oranı; olanda 1–3 kart
+const BOT_MKT=[.05,.15,.25,.40,.55,.70];
+// lige göre rakibin destesinde kendi tarafından başka tanrıların kartı olma oranı ve kaç kart (en az, en çok)
+const BOT_TNR=[[.20,1,2],[.30,1,3],[.45,2,3],[.60,2,4],[.70,3,5],[.80,3,6]];
+// destedeki n kartı, aynı değerdeki L kartlarıyla ([tür,değer,özellik,1,anahtar]) değiştirir; tür ve özel kart sınırları korunur
+function aiTak(d,ref,L,n){const s0=REFD;setRef(ref);try{d=d.map(e=>[...e]);for(let t=0;n>0&&t<40;t++){const c=L[Math.random()*L.length|0],ty=c[0]==='trap'||c[0]==='banner'?'sword':c[0],sp=isSpS(c);
+  if((ty!==c[0]||UNQ[c[4]].mk)&&d.some(e=>e[4]===c[4]))continue; // bir Market kartından tek tane
+  const O=d.filter(e=>e[3]>0&&e[0]===ty&&e[1]===c[1]&&!e[4]&&isSpS(e)===sp);if(!O.length)continue;
+  const q=d.map(e=>[...e]),i=d.indexOf(O[Math.random()*O.length|0]);q[i][3]--;const v=q.find(e=>e[0]===c[0]&&e[1]===c[1]&&e[4]===c[4]);v?v[3]++:q.push([...c]);const y=q.filter(e=>e[3]>0);if(deckValid(y)){d=y;n--}}return d}finally{setRef(s0)}}
+// çevrimiçi rakibin destesi (lig: 0–5); null = tanrının asıl destesi
+function botDeste(side,id,lig,diff){const M=CHARS[id].master,ref=M?null:godDeck(side,id);let d=M?aiMasterDeck(side,diff):null;
+ const [o,a,b]=BOT_TNR[lig],bas=id==='erlik'||id==='ulgen'; // Erlik ve Ülgen yalnız Platin ve üstünde, 2–4 kart
+ if(!M&&!(bas&&lig<3)&&Math.random()<o)d=aiTak(ref,ref,Object.entries(UNQ).filter(([k,u])=>!u.mk&&u.god!==id&&CHARS[u.god].side===side).flatMap(([k,u])=>u.vals.map(v=>[u.type,v,u.sp||null,1,k])),bas?2+(Math.random()*3|0):a+(Math.random()*(b-a+1)|0));
+ if(Math.random()<BOT_MKT[lig])d=aiTak(d||ref,ref,Object.entries(MUQ).flatMap(([k,u])=>u.vals.map(v=>[u.type,v,null,1,k])),1+(Math.random()*3|0));
+ return d}
 function aiMasterAb(side,diff){if(diff==='legend'||diff==='myth')diff='hard';if(diff==='easy')diff='normal';const R=MASTER_AI[side].ab;
  const L=diff==='hard'?R.slice(0,3):diff==='normal'?R.slice(3,12):R.slice(Math.floor(R.length/2));
  return L[Math.random()*L.length|0].split('+')}
@@ -6405,6 +6413,7 @@ function kismetAuto(){if(!PROFS||!tutDone())return;const st=kState();if(st.done)
 /* ================= YENİ SÜRÜM PENCERESİ VE DEĞİŞİKLİK GÜNLÜĞÜ ================= */
 // En yeni sürüm en üstte. Her güncellemede buraya yeni sürümün maddeleri eklenir; oyun açılışta bu sürümün maddelerini bir kez gösterir.
 const CHANGELOG=[
+ ['1.22.0-beta',['Çevrimiçi rakipler artık Market kartı da oynuyor. Lig yükseldikçe daha sık: Bronz\'da 20 rakipten 1\'i, Efsanevi\'de 10 rakipten 7\'si. Rakibin kapalı tuzağına dikkat et!','Çevrimiçi rakipler artık kendi tarafındaki her tanrının kartını destesine alabiliyor. Lig yükseldikçe hem olasılık hem kart sayısı artıyor. Erlik ve Ülgen bunu Platin\'den sonra yapıyor.']],
  ['1.21.1-beta',['Tuğ güçlendi: dikildiği gün artık hiç düşmüyor, değerleri de 2-3-4-5 yerine 3-4-5-6 oldu. Fiyatı aynı.']],
  ['1.21.0-beta',['Yeni Market kartı: Tuzak. Sahada kapalı bekler. Rakibin aynı gün 2 ya da daha çok kılıç açarsa kapan portresinin üstüne kapanır ve kartın değeri kadar hasar verir. Kalkan durdurmaz.','Yeni Market kartı: Tuğ. Sahaya dikilir, durduğu sürece bütün kılıçların +1 hasar verir. Tek bir kılıç sağlığına tuğun değeri kadar ya da daha çok hasar verirse düşer.','Market kartları artık sandıktan da çıkıyor: Destansı sandıkta %10, Efsanevi sandıkta %15. Kart sende varsa yerine Tamga gelir.','Kartların gücü değişince üzerindeki sayı da değişiyor: artan yeşil, azalan kırmızı. Etki bitince sayı eski hâline döner.','Birleşen kalkanlar tek kart oluyor ve toplam değerini üzerinde gösteriyor. Alttaki “Kalkan” yazısı kalktı.','Senaryoda kartları güçlü olan tanrılar da kartlarını normal oynuyor; kartlar açılınca sayının arttığını görürsün.','Kurallar kitabına Market kartları sayfası eklendi.']],
  ['1.20.0-beta',['Kartların sol köşesi yenilendi: rün sayının hemen altında kartın türü (kılıç, kalkan, şifa, çekiç) simgeyle görünüyor. Kartlar üst üste gelince de ne olduğunu anlarsın.','Telefon görünümü baştan düzenlendi: yazılar ve düğmeler büyüdü, menüler ekranın boş kenarlarını kullanıyor. Market ve Satıg\'da sekmeler sola geçti.','Maçta deste, ıskarta ve rezerve kartları büyüdü, altlarında altın simgeler var. Simgeye dokununca ne olduğunu söyler. Oyun dışı destesi kaldırıldı.','Günlük Kısmet\'e üst üste 14 gün gelirsen sandıktan 100 Tamga\'nın yanında bir tanrı parçası da çıkıyor. Hep sende olmayan bir parça gelir; 4 parça bir karakter açar.','Boş ya da bozuk bir kayıt dosyası yüklenince ilerlemen artık silinmiyor. Zararlı dosyalar hiç açılmıyor.','Videolar sıkıştırıldı: oyun dosyası epey küçüldü.']],
@@ -6825,8 +6834,8 @@ function mmStart(){mmStop();const t0=performance.now(),wait=2800+Math.random()*4
    <div class="mmvs gold">VS</div><div class="mmp" style="--d:.25s">${fpic(oc,OP.fr,230)}<b>${esc(nick)}</b>${ttlHTML(OP.ttl)}<span>${CHARS[oc].name}</span>${MS.onRanked?rankBadge(oD,44):''}</div></div><div class="mmok">Rakip bulundu!</div>`;
   const cfg={kind:'1p',mode:'asym',events:false,chars:{[me]:MS.onChar,[opp]:oc},human:me,abFor:{red:true,blue:true},diff:{[opp]:diff,[me]:'normal'},
    nick:{[me]:profName(),[opp]:nick},online:{ranked:!!MS.onRanked,oElo,oNick:nick,oChar:oc,op:{s:oseed},pp:{[me]:MP,[opp]:OP},elo:{[me]:RK.elo,[opp]:oElo}}};
-  if(CHARS[oc].master){cfg.decks={[opp]:aiMasterDeck(opp,diff)};cfg.abl={[opp]:aiMasterAb(opp,diff)}}
-  else if(Math.random()<.6){const d=aiOnlineDeck(opp,oc);if(d)cfg.decks={[opp]:d}}
+  if(CHARS[oc].master)cfg.abl={[opp]:aiMasterAb(opp,diff)};
+  {const d=botDeste(opp,oc,tierOf(oD),diff);if(d)cfg.decks={[opp]:d}}
   {const md=onDeck(MS.onChar);if(md)(cfg.decks=cfg.decks||{})[me]=md}
   oxApply(cfg,me,MS.onChar);
   cfg.think=[15000,25000];
