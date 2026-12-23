@@ -122,6 +122,8 @@ python3 build.py --apk      # Erlik vs Ulgen.apk  (Java + Android SDK /opt/asdk)
 - Maç sonu: `endHero` (büyük ekran, `#endv`) ve `endView(true|false)` (sonuç / Detay). `#endbtns` iki görünüm arasında taşınır, kopyalanmaz.
 - Yarmak ödülleri (kahramanın senaryo kesesine): Ak Kayın `twPay/twPot` (yalnız "Tırmanışı bırak" ile), Boy Savaşı `CUP_PAY`.
 - Çevrimiçi deste ekranı: `MENU.mdeck`, durum `MDU`, hata açıklamaları `mdIssues()`, değiştirme kuralı `mdSwapOk()`.
+  Kart öner (1.24): `mdOneri()` en fazla 3 kart döner; `mdDol()` (değer → tür en büyük akış) sayesinde desteyi tamamlanamaz hale getiren kart önerilmez. Puan `onDeg` − değer + tür eksikliği. Ölçüm (400 maç, tanrı kartsız): Erlik asıl deste %37 → öneri %46, Ülgen %63 → %65.
+- Analiz kutuları: `#ank` sağdan 330 birimde biter (sağ sütuna girmez), `#anp` yüksekliğini `anSig()` oynatıcıya göre keser. Yeni metin eklenince 740×416, 1024×768 ve büyük yazıda bak.
 - Ak Kayın 3B ağaç: `tw3Start` (three.js `kutuphane/three.min.js`, build.py gömer); WebGL yoksa eski düz görünüm. Orada "kat" değil **"dal"** denir.
 - Sesler: `voice/ses_kese.mp3` (ödül), `mobil_apk/res/raw/bildirim.mp3` (bildirim).
 - Hata bildirim formu Web3Forms'a gider (anahtar template'te `BUG_KEY`).
