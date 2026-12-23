@@ -64,8 +64,11 @@ python3 build.py --apk      # Erlik vs Ulgen.apk  (Java + Android SDK /opt/asdk)
 - Ölçümler (asimetrik, Erlik–Ülgen): Zor, Normal'e karşı %93 (Yeraltı) / %90 (Gök). Efsanevi, Zor'a karşı %75 / %50;
   Zor-Zor tabanı %58 / %42 (bu seviyede Yeraltı biraz güçlü).
 - Denge sabitleri: `ASYM_HP` (asimetrik başlangıç sağlığı), `SCN_OPP_HP` (senaryo kat başına rakip sağlığı),
-  `SCN_HERO_HP` (kahramana göre rakip ek sağlığı), `FLOOR_DIFF` (kat zorlukları: 1–2 Normal, 3–6 Zor, 7–9 Efsanevi; rakibin yetenekleri her katta açık),
+  `SCN_HERO_HP` (kahramana göre rakip ek sağlığı), `FLOOR_DIFF` (kat zorlukları: 1–2 Normal, 3–4 Zor, 5–9 Efsanevi; rakibin yetenekleri her katta açık), `FLOOR_RED` (kart gücü; eksi = güçlü, Efendilere de uygulanır),
   `RANK_DIFF` (dereceli lig başına zorluk dağılımı).
+- **Kolaylaşma kuralı** (senaryo): ölünen katta her ölüm rakibin kararlarının %20'sini daha düşük seviyeye indirir (`SCN_KOL`, `SCN_ALT`, sayaç `runOf(h).kol`), kat geçilince sıfırlanır; can ve kart değişmez.
+  Efsanevi doğrudan Normal'e iner, çünkü senaryoda Efsanevi = Zor ölçüldü. `mix.her` her kararda `zar(p)` atar; ileri oynatmada (`legRun`) `q.mix=null` şart, yoksa iç içe oynatma kilitlenir. Sınama: `node araclar/sim/kolaylasma.js`.
+- Senaryo haritasında rakibin sağlık/zorluk/kart bilgisi **bilerek** yazılmaz; Satıg'da özellik yalnız kılıca eklenir.
 - Oyunda "tur" yerine **"gün"** denir (seslendirmeler "tur" der, bu kabul edildi).
 - **Tamga** (premium para, `evu_tamga`: `tmgGet/tmgAdd`): Günlük Kısmet'ten gelir, Market'te (`MENU.market`, fiyatlar `MKT`) harcanır.
   Gerçek parayla satış henüz yok (sunucu ve ödeme gerekir). Market yetenekleri yalnız **çevrimiçi** maçta, alındığı karakterle. Maç öncesi `MENU.onab` ekranında seçilir (`MS.oxS`, `oxSel`): karakterin kendi yetenekleri zorunlu,
@@ -108,6 +111,4 @@ python3 build.py --apk      # Erlik vs Ulgen.apk  (Java + Android SDK /opt/asdk)
 - Hata bildirim formu Web3Forms'a gider (anahtar template'te `BUG_KEY`).
 
 ## Bekleyen işler
-- 1.8.0'da rakip sağlıkları yeni zorluklara göre `araclar/sim/denge.js` ile ayarlandı (`KAHRAMAN=hard node araclar/sim/denge.js erlik 7 40 0`).
-  Yalnız birkaç kahraman ölçüldü; `SCN_HERO_HP` bütün kahramanlar için yeniden ölçülmeli.
-- Zor-Zor maçlarında Yeraltı %58 kazanıyor; istenirse `ASYM_HP` yüksek zorluklar için ayrıca dengelenebilir.
+- `rh_satig_guclendir` seslendirmesi hâlâ "kılıç ve kalkanlara özellik" diyor olabilir; yazısı düzeltildi, ses yeniden kaydedilmeli.

@@ -2145,9 +2145,9 @@ const FLOORS={
   {rule:'Kara Ordu',desc:'Karaş iki günde bir (çift günlerde) 4 kart oynayabilir.',opp:{altPlay:1}},
   {rule:'Yeraltının Efendisi',desc:'Efendi Erlik kendi kurduğu destesi ve seçtiği iki yetenekle Efsanevi seviyede bekliyor: her hamlesini ileriyi hesaplayarak yapar. Ama Ülgen\'in inişi onu yıprattı.',opp:{hp:25}},
  ]};
-const FLOOR_DIFF={'sky':['hard','hard','legend','legend','legend','legend','myth','myth','myth'],'under':['hard','hard','legend','legend','legend','legend','myth','myth','myth']}; // 1.5.1: ilk 2 kat Normal, 3–6 Zor, son 3 kat Efsanevi
-const FLOOR_RED={'sky': [1, 1, 1, 1, 1, 1, 1, 0, 1], 'under': [1, 1, 1, 0, 0, 0, 1, 1, -1]}; // alt katlarda kart değerleri bu kadar düşük (simülasyonla ayarlandı)
-const SCN_OPP_HP={'sky': [13, 0, -9, 3, -4, -13, -4, -18, -14], 'under': [4, 6, -7, -9, -18, -17, -16, -18, -4]}; // katlara göre rakibe ek sağlık (senaryo dengesi)
+const FLOOR_DIFF={sky:['hard','hard','legend','legend','myth','myth','myth','myth','myth'],under:['hard','hard','legend','legend','myth','myth','myth','myth','myth']}; // 1.18.0: 1–2 Normal, 3–4 Zor, 5–9 Efsanevi
+const FLOOR_RED={sky:[0,0,1,0,0,0,0,-1,-1],under:[0,0,0,0,0,0,0,0,0]}; // kart değerleri bu kadar düşük; eksi = daha güçlü (son rakibe de uygulanır)
+const SCN_OPP_HP={sky:[-6,-1,8,15,5,20,9,19,12],under:[-3,-2,-11,-2,3,0,8,15,20]}; // katlara göre rakibe ek sağlık (senaryo dengesi)
 function scaledDeck(spec,r){return spec.map(([t,v,sp,n,u])=>[t,Math.min(t==='hammer'?4:10,Math.max(1,v-r)),(sp==='lethal'&&r>=2&&!u)?null:sp,n,u])}
 // Gün olayları (her 3 günde bir, o gün boyunca iki tarafı etkiler)
 const EVENTS=[
@@ -2211,7 +2211,7 @@ const ICON={
  hammer:'<svg class="ti" viewBox="0 0 24 24"><path d="M3 6l6-4 4 4-2 2 9 9-3 3-9-9-2 2-4-4z"/></svg>'};
 
 /* ---------------- ses ---------------- */
-const VERSION='1.17.0-beta';
+const VERSION='1.18.0-beta';
 const OPT_DEF={music:.3,sfx:.8,speed:'normal',bgAnim:true,hand:'row',fsStart:true,talk:true,voice:.9,fit:'contain',tab:'genel',defDiff:'ask',defEv:'ask',evFix:null,confirmPlay:false,autoDef:'ask',vol:1,vfx:true,fsz:'normal',logShow:true,shake:true,vib:true,graph:true,subs:true,lang:'tr'};
 let OPT=Object.assign(JSON.parse(JSON.stringify(OPT_DEF)),(()=>{try{return JSON.parse(localStorage.getItem('evu_opt')||'{}')}catch(e){return{}}})());
 if(OPT.defDiff==='easy')OPT.defDiff='normal';
@@ -2639,7 +2639,7 @@ async function startGame(cfg){{const kb=document.querySelector('.kbub');if(kb)kb
 // cfg: {kind:'1p'|'2p'|'scn'|'tut'|'sim', mode:'std'|'asym', events, chars:{red,blue}, human:'red'|'blue'|'both'|null,
 //       abFor:{red,blue}, diff:{red,blue}, mods:{red,blue}, hp:{red,blue}, decks:{red,blue}, scn:{path,floor}}
 // Asimetrik mod başlangıç sağlıkları (dengeleme için; senaryo ve Efendiler hariç). Sağlık yine en fazla MAX_HP'ye kadar çıkar.
-const ASYM_HP={erlik:28,temir:29,yabas:30,badis:31,komur:31,kistey:31,singay:31,matir:30,karas:32,ulgen:28,pura:28,karsit:28,karakus:28,katay:34,ayata:30,gunana:29,mergen:30,kizagan:32}; // 1.4.0: 162.000 maçlık simülasyonla ayarlandı
+const ASYM_HP={erlik:23,temir:34,yabas:33,badis:35,komur:32,kistey:35,singay:33,matir:29,karas:30,ulgen:29,pura:30,karsit:23,karakus:27,katay:36,ayata:33,gunana:29,mergen:29,kizagan:33}; // 1.18.0: Zor–Zor, yetenekler açık 8.100 maçta herkes %45–54 kazanıyor
 const asymHp=(cfg,id)=>cfg.mode==='asym'&&cfg.kind!=='scn'&&id&&CHARS[id]&&!CHARS[id].master&&ASYM_HP[id]?ASYM_HP[id]:undefined;
 function newG(cfg){
  G={turn:0,cfg,mode:cfg.human==='both'?'hot':cfg.kind,players:[],viewer:null,revealed:false,log:[],me:cfg.human==='blue'?1:0,
@@ -2675,7 +2675,7 @@ const scnHeroes=()=>['erlik','ulgen',...unlockedChars().filter(id=>!['erlik','ul
 // senaryoya özel lütuf: simülasyonda zor kalan tanrıların kendi yeteneklerine her maç fazladan hak (1v1 dengesini bozmaz)
 const TAL_EVERY=3; // ölünce tılsım teklifi her 3. ölümde gelir
 // senaryoda çok hızlı biten kahramanlara rakip ek sağlığı (simülasyonla)
-const SCN_HERO_HP={erlik:7,temir:1,yabas:-1,badis:7,komur:5,kistey:3,singay:7,matir:4,karas:4,ulgen:11,pura:9,karsit:10,karakus:1,katay:16,ayata:6,gunana:10,mergen:10,kizagan:6}; // 1.4.2: rakibe ek sağlık; rehberle oynanan 1800 yolculukta her kahraman ortalama ~7 denemede bitirir
+const SCN_HERO_HP={erlik:18,temir:-2,yabas:-2,badis:3,komur:6,kistey:3,singay:1,matir:13,karas:15,ulgen:3,pura:4,karsit:22,karakus:3,katay:8,ayata:6,gunana:4,mergen:3,kizagan:0}; // 1.18.0: rakibe ek sağlık; Zor yapay zekânın oynadığı yolculuklarla her kahraman ortalama ~6 denemede bitirecek biçimde ayarlandı
 const SCN_LUTUF={pura:{yolu:1},karsit:{savur:3,ters:2},kizagan:{nara:2,duvar:1},ayata:{dolunay:1},karas:{harac:1},matir:{solen:1},badis:{kemgoz:1},komur:{kul:1},karakus:{dalis:1},kistey:{kanemme:1}};
 const baseUses=(h,k)=>{const a=ABALL.find(x=>x.key===k);return abKeys(h).includes(k)?a.uses+((SCN_LUTUF[h]||{})[k]||0):0};
 // Türkçe ek: isimden sonra ünlü uyumuna göre 'in (ilgi), 'i (belirtme), 'e (yönelme) ekleri
@@ -2716,7 +2716,7 @@ const REV={
  ocak:{name:'Şaman Ocağı',ic:'fire',text:'Yol kenarında yaşlı bir kam ocağın başında dua ediyor. Ateşe uzattığın kart kutsanır ya da küle döner.',opts:[{t:'Bir kartının değerini +1 artır',k:'val'},{t:'Bir kartı ateşe at (desteden çıkar)',k:'rm',n:1}]},
  pinar:{name:'Kut Pınarı',ic:'drop',text:'Kayaların arasından kut dolu, ışıl ışıl bir pınar akıyor.',opts:[{t:'Bir yeteneğine +1 hak (yolculuk boyunca)',k:'ab'},{t:'Suyu matarana doldur: +20 Yarmak',k:'pts',n:20}]},
  davul:{name:'Kam Davulu',ic:'drum',text:'Uzaktan bir kam davulu duyuluyor; ritmi zihnini arındırıyor.',opts:[{t:'Destenden 2 kart çıkar',k:'rm',n:2},{t:'Sonraki maça Kalkan 3 ile başla',k:'mod',mod:{startShield:3}}]},
- ors:{name:'Demirci Örsü',ic:'anvil',text:'Terk edilmiş bir demirhanede örs hâlâ sıcak; çekiç seni bekliyor.',opts:[{t:'Özelliksiz bir kılıca ya da kalkana özellik ekle',k:'sp'},{t:'Bir kartının değerini +1 artır',k:'val'}]},
+ ors:{name:'Demirci Örsü',ic:'anvil',text:'Terk edilmiş bir demirhanede örs hâlâ sıcak; çekiç seni bekliyor.',opts:[{t:'Özelliksiz bir kılıca özellik ekle',k:'sp'},{t:'Bir kartının değerini +1 artır',k:'val'}]},
  kurgan:{name:'Unutulmuş Kurgan',ic:'chest',text:'Eski bir kurganın taşları arasında parıltılar görüyorsun.',opts:[{t:'Hazineyi al: +30 Yarmak',k:'pts',n:30},{t:'Kurgandaki tanrı armağanı: tarafından rastgele bir tanrı kartı',k:'god'}]},
  albasti:{name:'Albastı\'nın Pazarlığı',ic:'eye',text:'Karanlıkta bir Albastı fısıldıyor: "Bana iki kartını ver, sana servet vereyim…"',opts:[{t:'Rastgele 2 kartını ver, 50 Yarmak al',k:'trade',n:2,pts:50}]},
  tuccar:{name:'Gezgin Tüccar',ic:'chest',text:'Develeriyle uzak diyarlardan gelen bir tüccar, Satıg\'da bulunmayan kartlarını yarı fiyatına açıyor.',opts:[{t:'Tüccarın tezgâhına bak',k:'shop3'}]},
@@ -2746,8 +2746,8 @@ const DOWN_PRICE=8,downPrice=h=>Math.round(DOWN_PRICE*talDisc(h));
 const canDownVal=e=>e[0]==='sword'&&e[2]==='pierce'&&!e[4]&&e[1]>1; // kalkan delen: küçük değer kalkan sırasını korur
 const canUnSp=e=>e[2]==='lethal'&&!e[4];
 const unSpPrice=(h,e)=>Math.round(3*e[1]*talDisc(h)); // fiyat kartın değeriyle orantılı
-const canAddSp=e=>!e[2]&&!e[4]&&(e[0]==='sword'||e[0]==='shield');
-const spChoices=e=>e[0]==='sword'?['fast','pierce','repeat']:['plus'];
+const canAddSp=e=>!e[2]&&!e[4]&&e[0]==='sword'; // kalkana (+) eklemek para tuzağıydı, 1.18.0'da kalktı
+const spChoices=()=>['fast','pierce','repeat'];
 function runTake(r,k){const e=r.deck[k];if(!e)return null;e[3]--;const one=[e[0],e[1],e[2],1,e[4]||null];if(e[3]<=0)r.deck.splice(k,1);return one}
 function runPut(r,c){const f=r.deck.find(e=>e[0]===c[0]&&e[1]===c[1]&&e[2]===c[2]&&(e[4]||null)===(c[4]||null));if(f)f[3]++;else r.deck.push([c[0],c[1],c[2],1,c[4]||null])}
 function runUpVal(r,k){const c=runTake(r,k);if(!c)return;c[1]=Math.min(VAL_CAP(c),c[1]+1);runPut(r,c);if(c[1]===10&&typeof grant==='function')grant('blessed')}
@@ -2788,7 +2788,7 @@ const PRICE={plain:v=>Math.round(TUNE_SHOP.plainB+v*v*TUNE_SHOP.plainK),special:
 const itemKey=(kind,it)=>kind==='ab'?'ab:'+it.key:[it.t,it.v,it.sp,it.u].join(':');
 // aynı şeyi tekrar aldıkça fiyatı artar (her alımda temel fiyatın %50si kadar)
 const growP=(h,kind,it)=>Math.round(it.price*(1+TUNE_SHOP.grow*((runOf(h).bought||{})[itemKey(kind,it)]||0))*talDisc(h));
-// kart güçlendirme: +1 değer ya da özelliksiz kılıç/kalkana özellik; her güçlendirmede fiyatlar %20 artar
+// kart güçlendirme: +1 değer ya da özelliksiz kılıca özellik; her güçlendirmede fiyatlar %20 artar
 const upMul=h=>(1+.2*((runOf(h).bought||{}).up||0))*talDisc(h);
 const upValPrice=(h,e)=>Math.round(((e[4]?2:1)*(2*e[1]+1)+4)*upMul(h));
 // özellik ekleme fiyatı: türüne ve kartın değerine göre (hızlı saldırı büyük kılıçta, kalkan delen küçük kılıçta pahalı)
@@ -2825,6 +2825,9 @@ function shopBuy(h,kind,item){const r=runOf(h);
  if(r.pts<item.price)return false;r.pts-=item.price;r.spent=1;r.bought=r.bought||{};const ik=itemKey(kind,item);r.bought[ik]=(r.bought[ik]||0)+1;
  if(kind==='ab') r.ab[item.key]=(r.ab[item.key]||0)+1; else runAddCard(r,item);
  return true}
+// Ölünen kat kolaylaşır: o katta her ölüm, rakibin kararlarının %20'sini daha düşük seviyeye indirir; kat geçilince sıfırlanır (R.kol).
+// Efsanevi doğrudan Normal'e iner: senaryoda Efsanevi ile Zor eşit güçte ölçüldü, Zor'a inmek hiç kolaylaştırmıyordu.
+const SCN_KOL=.2,SCN_ALT={myth:'hard',legend:'hard',hard:'normal'};
 function scnCfg(hero,floor){
  const path=pathOf(hero),P=PATHS[path],F=FLOORS[path][floor],heroSide=CHARS[hero].side,oppSide=heroSide==='red'?'blue':'red',foe=P.foes[floor],ra=runAbl(hero);
  const mods={red:{},blue:{}};Object.assign(mods[oppSide],F.opp||{});
@@ -2840,9 +2843,10 @@ function scnCfg(hero,floor){
  if(hpAdd)hp[heroSide]=(hp[heroSide]||START_HP)+hpAdd;
  if(R0.wolf>0)addMod({drawBonus:1});
  if(R0.caravan){addMod({startShield:2});hp[oppSide]=(hp[oppSide]||START_HP)+3}
- return{kind:'scn',mode:'asym',events:false,chars:{[heroSide]:hero,[oppSide]:foe},human:heroSide,
-  abFor:{[heroSide]:true,[oppSide]:true},diff:{[oppSide]:FLOOR_DIFF[path][floor],[heroSide]:'normal'},mods,hp,
-  decks:{[heroSide]:runOf(hero).deck.map(e=>[...e]),[oppSide]:CHARS[foe].master?aiMasterDeck(oppSide,BOSS_DECK):scaledDeck(godDeck(oppSide,foe),FLOOR_RED[path][floor])},
+ const fd=FLOOR_DIFF[path][floor],kq=Math.min(1,SCN_KOL*((R0.kol||{})[floor]||0));
+ return{kind:'scn',mode:'asym',events:false,chars:{[heroSide]:hero,[oppSide]:foe},human:heroSide,...(kq?{mix:{[oppSide]:{lo:fd,hi:SCN_ALT[fd],q:kq,her:1}}}:{}),
+  abFor:{[heroSide]:true,[oppSide]:true},diff:{[oppSide]:fd,[heroSide]:'normal'},mods,hp,
+  decks:{[heroSide]:runOf(hero).deck.map(e=>[...e]),[oppSide]:scaledDeck(CHARS[foe].master?aiMasterDeck(oppSide,BOSS_DECK):godDeck(oppSide,foe),FLOOR_RED[path][floor])},
   abl:{[heroSide]:ra.keys,...(CHARS[foe].master?{[oppSide]:aiMasterAb(oppSide,BOSS_DECK)}:{})},abUses:{[heroSide]:ra.uses},scn:{path,floor,hero}};
 }
 async function simulate(n,cfg){
@@ -3323,9 +3327,11 @@ function aiScore(p,c){
  if(c.type==='hammer') return st?3+Math.min(c.v,st):.4;
  return 1;
 }
+// senaryoda ölünen kat: rakip her kararını q olasılıkla daha düşük bir seviyeyle verir (scnCfg, mix.her)
+const zar=p=>{if(!p.mix||!p.mix.her)return;const k=Math.random()<p.mix.q?p.mix.hi:p.mix.lo;p.myth=k==='myth';p.legend=p.myth||k==='legend';p.diff=p.legend?'hard':k};
 async function aiTurn(p){
  // terazi baskısı (akıl): bu günün kararları bir üst seviyenin aklıyla verilebilir
- if(p.mix)p.diff=Math.random()<p.mix.q?p.mix.hi:p.mix.lo;
+ if(p.mix){if(p.mix.her)zar(p);else p.diff=Math.random()<p.mix.q?p.mix.hi:p.mix.lo}
  if(!G.par)setPanel('Rakip düşünüyor…',`${pname(p)} kartlarını seçiyor.`);
  // çek
  for(let i=0;i<drawN(p);i++){await aiDrawOne(p);await update(200)}
@@ -3349,14 +3355,14 @@ async function aiTurn(p){
  }
  if(G.par){const th=G.cfg.think;if(th&&!FAST){const ms=th[0]+Math.random()*(th[1]-th[0]);await thinkWait(p,ms)}}
  // yetenekler (anında)
- if(p.hasAb&&p.legend) await legendInstants(p);
+ zar(p);if(p.hasAb&&p.legend) await legendInstants(p);
  else if(p.hasAb&&(p.diff!=='easy'||Math.random()<.3)){
   if(p.ab.pact&&p.hp>=10+AB_CFG.pactCost&&p.hand.filter(c=>c.type==='sword').length<2) await useInstant(p,'pact');
   if(p.ab.moon&&topSword(p)&&(p.shield.swords.length>=2||topSword(p).v<=4)) await useInstant(p,'moon');
   await aiInstants(p);
  }
  // oyna
- const play=p.legend?await legendPlay(p):p.diff==='easy'?easyPlay(p):p.diff==='hard'?hardPlay(p):aiChoosePlay(p);
+ zar(p);const play=p.legend?await legendPlay(p):p.diff==='easy'?easyPlay(p):p.diff==='hard'?hardPlay(p):aiChoosePlay(p);
  if(p.hasAb&&p.legend) p.armed=p._arm&&p.ab[p._arm]>0?p._arm:null;
  else if(p.hasAb&&(p.diff!=='easy'||Math.random()<.3)){
   const o=other(p),sw=play.filter(c=>c.type==='sword'),sum=sw.reduce((a,c)=>a+c.v,0);
@@ -3413,6 +3419,7 @@ function aiChoosePlay(p){
  return pick;
 }
 function aiDefChoice(def,elig,rem){
+ zar(def);
  if(def.diff==='hard') return hardDef(def,rem||elig);
  if(def.diff==='easy') return easyDef(def,elig);
  const s=[...elig].sort((a,b)=>b.v-a.v)[0];
@@ -3501,7 +3508,7 @@ const legP=p=>p.myth?MYTH:LEG;
 function legClone(){const c=JSON.parse(JSON.stringify(G,(k,v)=>k==='par'||k==='rec'||k==='log'||k==='clk'||k==='hist'?undefined:v));c.log=[];c.par=null;c.rec=null;c.hist=null;c.clk=null;return c}
 // ortak ileri oynatma: prep(me,op) bu günün hamlesini kurar; dönen puan bizim açımızdan
 async function legRun(base,meIdx,seed,prep,depth){const real=G,realF=FAST,R0=Math.random,P0=PANEL,S0=soundOn,U0=UI;let sc=0;
- try{G=JSON.parse(base);FAST=true;soundOn=false;Math.random=rng32(seed);G.players.forEach(q=>{q.ctrl='ai';q.legend=false;q.myth=false;if(q.diff==='easy'||q.diff==='normal')q.diff='hard'});
+ try{G=JSON.parse(base);FAST=true;soundOn=false;Math.random=rng32(seed);G.players.forEach(q=>{q.ctrl='ai';q.mix=null;q.legend=false;q.myth=false;if(q.diff==='easy'||q.diff==='normal')q.diff='hard'});
   const me=G.players[meIdx],op=G.players[1-meIdx];
   // gizli bilgiyi tahmin et: rakibin eli + destesi karıştırılıp yeniden dağıtılır, kendi destemiz karıştırılır
   if(op.played&&op.played.length){op.hand.push(...op.played);op.played=[]}
@@ -4430,7 +4437,7 @@ const GUIDES={
   {sel:'.wallet',v:'rh_satig_giris',t:()=>`<b>${SHOP}'a hoş geldin, oğul!</b> Kesendeki ${coin()} ${CUR} burada görünür. Aldıkların yolculuk bitene kadar destende kalır; 9 katı bitirince kahraman ilk destesine döner.`},
   {sel:'.seg',v:'rh_satig_bolumler',t:()=>`Bu pazarın dört köşesi var:<br>• <b>Tanrı kartları:</b> kendi tarafındaki tanrıların özel kartları<br>• <b>Yetenekler:</b> kendi tarafının özel yetenekleri; tekrar aldıkça hakkı artar<br>• <b>Kartlar:</b> standart ve özellikli kartlar<br>• <b>Destem:</b> desteni gör, istemediğin kartları çıkar`},
   {sel:'.shopgrid .btn.buy',v:'rh_satig_fiyat',t:()=>`<b>Fiyat</b> kartın değeriyle hızla artar: zayıf kartlar ucuzdur, güçlüler pahalı. Aynı şeyi her yeniden alışında fiyatı ilk fiyatının yarısı kadar artar.<br>Bir kartın ne yaptığını merak edersen üzerine gel.`},
-  {sel:'[data-act=m-stab-deck]',v:'rh_satig_guclendir',t:()=>`<b>Destem ve Güçlendir</b> bölümünde kartlarını demirci gibi döversin: değerini +1 artırabilir (en fazla 10), özelliksiz kılıç ve kalkanlara özellik ekleyebilir ya da ${coin()} ${PRICE.remove} ödeyerek zayıf kartları atabilirsin. Yalnız deste ${RUN_MIN_DECK} kartın altına inemez.`},
+  {sel:'[data-act=m-stab-deck]',v:'rh_satig_guclendir',t:()=>`<b>Destem ve Güçlendir</b> bölümünde kartlarını demirci gibi döversin: değerini +1 artırabilir (en fazla 10), özelliksiz kılıçlara özellik ekleyebilir ya da ${coin()} ${PRICE.remove} ödeyerek zayıf kartları atabilirsin. Yalnız deste ${RUN_MIN_DECK} kartın altına inemez.`},
  ]};
 let GD=null;
 const gSky=()=>pathOf(MS.scnHero||'erlik')==='sky';
@@ -4731,7 +4738,7 @@ const MENU={
    const bigC=(e,k)=>{const cc={id:'zz'+k,side,type:e[0],v:e[1],sp:e[2]==='plus'?null:e[2],plus:e[2]==='plus',u:e[4]||null};return `<div class="spcard">${cardHTML(cc,{size:'hand'})}</div>`};
    const spPick=MS.upSp!=null&&r.deck[MS.upSp]?(()=>{const e=r.deck[MS.upSp];return `<div class="spmodal" data-act="m-upx"><div class="spw" data-act="m-noop"><div class="spl">${bigC(e,MS.upSp)}<div class="spx">Kapatmak için boşluğa dokun</div></div><div class="sppick panelbox"><b>${TNAME[e[0]]} ${e[1]}</b> kartına hangi özellik eklensin?<div class="o">Kesende ${coin(22)} ${r.pts} ${CUR}</div><div class="spr">${spChoices(e).map(sp=>{const pr=upSpPrice(h,e,sp);return `<button class="btn" data-act="m-ups-${MS.upSp}-${sp}" ${r.pts>=pr?'':'disabled'}><span class="spi">${SP_SVG[sp]}</span>${SPNAME[sp]}<em>${coin(22)} ${pr}</em></button>`}).join('')}</div></div></div></div>`})():
     MS.rmAsk!=null&&r.deck[MS.rmAsk]?(()=>{const e=r.deck[MS.rmAsk],rp2=Math.round(PRICE.remove*talDisc(h));return `<div class="spmodal" data-act="m-upx"><div class="spw" data-act="m-noop"><div class="spl">${bigC(e,MS.rmAsk)}<div class="spx">Kapatmak için boşluğa dokun</div></div><div class="sppick panelbox"><b>${TNAME[e[0]]} ${e[1]}</b> desteden çıkarılacak. Emin misin?<div class="o">Destede bu karttan ${e[3]} tane var · deste ${runDeckSize(r)} → ${runDeckSize(r)-1} kart</div><div class="spr"><button class="btn red" data-act="m-rmok-${MS.rmAsk}" ${r.pts>=rp2&&runDeckSize(r)>RUN_MIN_DECK?'':'disabled'}>Evet, çıkar<em>${coin(22)} ${rp2}</em></button></div></div></div></div>`})():'';
-   body=spPick+`<div class="sgh"><b>+1</b>: kartın değerini artırır (en fazla 10, çekiçte 4). <b>Özellik</b>: özelliksiz kılıca ya da kalkana özellik ekler. Her güçlendirmede güçlendirme fiyatları %20 artar. <b>−1</b>: Kalkan delen kartın değerini düşürür. <b>Ölümcülü sil</b>: Ölümcül darbeyi kaldırır, kart özelliksiz olur. <b>Çıkar</b>: ${coin()} ${rp}, deste en az ${RUN_MIN_DECK} kart (şu an ${runDeckSize(r)}).</div>`+
+   body=spPick+`<div class="sgh"><b>+1</b>: kartın değerini artırır (en fazla 10, çekiçte 4). <b>Özellik</b>: özelliksiz kılıca özellik ekler. Her güçlendirmede güçlendirme fiyatları %20 artar. <b>−1</b>: Kalkan delen kartın değerini düşürür. <b>Ölümcülü sil</b>: Ölümcül darbeyi kaldırır, kart özelliksiz olur. <b>Çıkar</b>: ${coin()} ${rp}, deste en az ${RUN_MIN_DECK} kart (şu an ${runDeckSize(r)}).</div>`+
     (()=>{fbar=shFbar(r.deck.flatMap(e=>Array(e[3]).fill([e[0],e[2]])));fl=(MS.shF==='sword')?2:1;return ''})()+
     (r.deck.map((e,k)=>[e,k]).filter(([e])=>shFilt(e[0],e[2])).sort((a,b)=>a[0][1]-b[0][1]).map(([e,k])=>{const id='sd'+k,cc={id,side,type:e[0],v:e[1],sp:e[2]==='plus'?null:e[2],plus:e[2]==='plus',u:e[4]||null};DKV[id]=cc;
     const uv=upValPrice(h,e),us=upSpPrice(h,e);
@@ -4813,7 +4820,6 @@ const MENU={
     <div class="cport" style="background-image:url(&quot;${charPic(foe,true)}&quot;)"></div>
     <div class="cname gold">${CHARS[foe].name}</div>
     <div class="rulebox"><b>Kat kuralı: ${F.rule}</b><br>${F.desc}</div>
-    <div style="font-size:14px;opacity:.85;text-align:center">Rakip zorluğu: <b>${DIFFNAME[FLOOR_DIFF[path][f]]}</b>${SCN_OPP_HP[path][f]?` · Sağlık: <b>${(F.opp&&F.opp.hp||START_HP)+SCN_OPP_HP[path][f]}</b>`:''} · Kart gücü: ${FLOOR_RED[path][f]?(FLOOR_RED[path][f]>0?`-${FLOOR_RED[path][f]} (zayıflatılmış)`:`+${-FLOOR_RED[path][f]} (güçlendirilmiş)`):'tam'} · yetenekleri açık</div>
     <div class="runbox">${R.tal?`<div class="rtal">${talBadge(R.tal,26)}<span>${TALS[R.tal].name}</span></div>`:''}${runFx(R)}
      <div class="rab">${RA.keys.map(k=>`<div class="ab ${CHARS[hero].side}" data-ab="${CHARS[hero].side}:${k}">${AB_SVG[k]}<span class="n">${RA.uses[k]}</span></div>`).join('')}</div></div>
     ${MOBIL?`<div class="mqb"><button class="btn ghost shopbtn qb" data-act="m-shop">${SHOP_SVG}<span>${SHOP}</span></button><button class="btn red qb" data-act="m-fight">${R.pendEv?EV_SVG.replace('<svg','<svg class="qev"'):FIGHT_SVG}<span>${R.pendEv?'Yol Olayı':'Savaşa Başla'}</span></button></div><div class="vbtns"><button class="btn ghost" data-act="m-back">Geri</button></div>`:`<div class="vbtns" style="width:100%"><button class="btn red" data-act="m-fight">${R.pendEv?'Yol olayına git':'Savaşa Başla'}</button><button class="btn ghost shopbtn" data-act="m-shop">${SHOP_SVG}<span>${SHOP}</span></button><button class="btn ghost" data-act="m-back">Geri</button></div>`}
@@ -5574,6 +5580,7 @@ function scenarioProgress(won){
  // satın alınan yetenek hakları senaryo boyunca sınırlı: maçta temel hakkın üstünde kullanılanlar düşülür
  for(const [k,n] of Object.entries(r.ab)){const st=G.cfg.abUses[hp.side][k]||0,left=hp.ab[k]||0,used=st-left,extra=Math.max(0,used-baseUses(hero,k));r.ab[k]=Math.max(0,n-extra)}
  r.best=Math.max(r.best,floor+(won?1:0));
+ r.kol=r.kol||{};if(won)delete r.kol[floor];else r.kol[floor]=(r.kol[floor]||0)+1;
  if(!won){r.floor=0;r.tries++;r.pendEv=null;r.talOffer=(r.tries-1)%TAL_EVERY===0?talOffer(r,floor):null}
  if(won){
   STATS.scnBest[path]=Math.max(STATS.scnBest[path],floor+1);
@@ -6184,6 +6191,7 @@ function kismetAuto(){if(!PROFS||!tutDone())return;const st=kState();if(st.done)
 /* ================= YENİ SÜRÜM PENCERESİ VE DEĞİŞİKLİK GÜNLÜĞÜ ================= */
 // En yeni sürüm en üstte. Her güncellemede buraya yeni sürümün maddeleri eklenir; oyun açılışta bu sürümün maddelerini bir kez gösterir.
 const CHANGELOG=[
+ ['1.18.0-beta',['Senaryo baştan dengelendi: yol artık daha uzun ve zor. Öleceksin, güçlenip geri döneceksin; her karakterin yolculuğu birbirine yakın zorlukta.','Senaryoda öldüğün kat bir sonraki gelişinde biraz kolaylaşır: rakip bazı kararlarını daha acemice verir. Katı geçince rakip yine tam gücüne döner.','Asimetrik modda bütün karakterlerin başlangıç sağlığı yeniden ayarlandı. Erlik ve Karşıt daha az, Temir ve Badış daha çok sağlıkla başlıyor.','Satıg\'da kalkanlara artık özellik eklenmiyor; Yarmak\'ın boşa gitmesin.','Senaryo haritasında rakibin sağlığı, zorluğu ve kart gücü yazmıyor. Rakibini savaşarak tanı.','Düzeltme: Efendi Ülgen ve Efendi Erlik\'in kart gücü ayarı maça hiç yansımıyordu.']],
  ['1.17.0-beta',['Kurultay baştan canlandı: açılan bütün kartlar ortada tek destede karılıyor, sonra tepeden birer birer açılıp çözülüyor. Sırayı artık kimse önceden bilmiyor.','Ayarlar › Animasyon hızı\'na “Kapalı” seçeneği geldi. Kart, vuruş ve yetenek animasyonları gösterilmez; yavaş aygıtlarda oyun akıcı olur.','Kart çekerken yaşanan takılmalar büyük ölçüde giderildi.','Karaş\'ın Haraç yeteneği artık kılıcı ıskartaya değil oyun dışına gönderiyor.','Karanlık Ordu\'da Karaş\'ın kendi kartındaki yılanlı kılıç, Kalkan Duvarı\'nda kalkan kartındaki kalkan çıkıyor.','Gün olayları artık açık geliyor. İstersen mod ekranından kapatırsın, seçimin hatırlanır.','Düzeltme: maç bitince sonuç ekranının açılmaması ve ekranda yalnız “Detay” düğmesinin kalması.','Düzeltme: kart dönerken arkasındaki tanrı simgesi kaybolmuyor. Tengri\'nin Günü\'nde olay rozetleri küçüldü.','Temir, Karakuş ve Mergen\'in zafer sahnesi ortalandı. Boy Savaşı ve Göç Çağı alanları sadeleşti.']],
  ['1.16.1-beta',['Albastının Fısıltısı\'nda artık önce olay duyuruluyor, rakibin kartları ondan sonra görünüyor.','Maçı izlerken geri tuşu ana menüye atmıyor, zafer ekranına dönüyor. Maçı istediğin kadar yeniden izleyebilirsin.','Tanrı kartları açılırken altın renkli düz zemin yerine kart arkası görünüyor.','Gök dünyasındaki koşan atlar kaldırıldı.']],
  ['1.16.0-beta',['Yedi yeni üç boyutlu dünya geldi. Gök: karlı dağlar, ırmak ve kartallar. Yeraltı: lav nehri ve püsküren yanardağ. Tengri\'nin Günü, Yalın Kılıç, Kurultay, Ak Kayın ve Boy Savaşı da artık kendi dünyasında oynanıyor.','Senaryoda göğün bütün katları dağlarda ve ovada, yeraltının bütün katları lavların arasında geçiyor. Standart ve asimetrik maçlarda bu iki dünyadan biri rastgele geliyor.','Bütün dünyalarda gün dönüyor: şafak, öğle, akşam ve gece. Işık, gökyüzü ve gölgeler buna göre değişiyor.','Gün Olayları artık havayı değiştiriyor: Boran\'da kar savruluyor, Bereket Yağmuru\'nda yağmur yağıyor, Yer Sarsıntısı\'nda yer titreyip taş düşüyor, Kan Ayı\'nda her yer kızarıyor. 12 olayın hepsinin kendi havası var.','12 Gün Olayı\'nın yeni simgeleri geldi.','Açık renkli arka planlar kısıldı ve kenarları karartıldı; gözü daha az yoruyor.']],
