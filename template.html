@@ -52,6 +52,9 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0d0a12;font-family:
 .shieldslot{width:102px;height:150px;border:2px dashed rgba(241,226,192,.25);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:13px;opacity:.8;text-align:center;flex:none}
 .shieldcards{position:relative;display:flex;flex:none}
 .stack{display:flex;align-items:center;margin-left:14px;position:relative}
+.saha{position:absolute;right:8px;top:50%;transform:translateY(-50%);display:grid;grid-template-columns:84px 84px;gap:8px;z-index:2}.saha>div{height:126px}
+.tag.giz{left:auto;right:4%;top:auto;bottom:4%;width:34cqw;height:34cqw;padding:0;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(10,6,4,.82);color:#ffe7a0}.tag.giz svg{width:66%;height:66%}
+.tugk .ci{animation:tugk 2.6s ease-in-out infinite}@keyframes tugk{50%{box-shadow:0 0 18px 3px rgba(255,205,96,.75)}}
 .stack .card{margin-left:-48px}.stack .card:first-child{margin-left:0}
 .playzone{position:relative;flex:1;height:196px;display:flex;align-items:center;justify-content:center;gap:14px;border-left:1px solid rgba(241,226,192,.15)}
 .playzone .empty{opacity:.35;font-size:15px}
@@ -99,6 +102,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0d0a12;font-family:
  font-size:21cqw;font-weight:bold;color:#ffe7a0;text-shadow:0 1px 0 #000,0 0 4px #000;background:radial-gradient(circle at 40% 35%,#5b3a1c,#241309);border:1.6cqw solid #e0b250;box-shadow:0 0 0 .8cqw #3a2208}
 .card.blue .val{background:radial-gradient(circle at 40% 35%,#1d3d73,#0a1631)}
 .card .val.br{left:auto;top:auto;right:5cqw;bottom:3.5cqh;transform:rotate(180deg)}
+.ti{fill:#ffd56a}
 .card .ti{position:absolute;left:12cqw;top:25cqh;width:16cqw;height:16cqw;fill:#e9c47a;filter:drop-shadow(0 1px 1px #000)}
 .card .spb{position:absolute;left:-10cqw;top:35cqh;width:44cqw;height:44cqw;border-radius:50%;z-index:2;display:flex;align-items:center;justify-content:center;
  background:radial-gradient(circle at 38% 32%,#ff6a55,#c8241a 55%,#7a0f0a);border:2.2cqw solid #f3cf6e;box-shadow:0 0 0 1cqw #3a2208,0 0 12px 3px rgba(255,120,70,.7);animation:spglow 1.8s ease-in-out infinite}
@@ -2075,6 +2079,9 @@ const MUQ={
  ayna:{name:'Ayna Kalkan',type:'shield',vals:[3,4,6,7],pr:500,ic:'🪞',desc:'Karşıladığı ilk kılıç, sahibine 1 hasar yansıtır.'},
  yada:{name:'Yada Taşı',type:'sword',vals:[1,3,5,7],pr:550,ic:'⛈',desc:'Oynandığı gün rakibin sağlık kartları yarı etkili olur.'},
  kunay:{name:'Kün-Ay Kılıcı',type:'sword',vals:[3,4,6,8],pr:600,ic:'🌗',desc:'Tek günlerde hızlı saldırı, çift günlerde tekrar saldırı yapar.'},
+ // saha kartları: oynandıktan sonra sahada kalır (p.trap, p.tug)
+ tuzak:{name:'Tuzak',type:'trap',vals:[3,4,5,6],pr:500,ic:'🪤',desc:'Sahada kapalı bekler. Rakip aynı gün 2 ya da daha çok kılıç açarsa kapanır ve değeri kadar hasar verir. Kalkan durdurmaz.'},
+ tug:{name:'Tuğ',type:'banner',vals:[2,3,4,5],pr:550,ic:'🚩',desc:'Sahada durdukça bütün kılıçların +1 hasar verir. Tek bir kılıç sağlığına bu değer kadar ya da daha çok hasar verirse tuğ düşer.'},
 };
 for(const [k,v] of Object.entries(MUQ)){v.mk=1;Object.defineProperty(UNQ,k,{value:v,enumerable:false})}
 const MUQ_EMB={kurt:'<path d="M14 12 L34 30 Q50 22 66 30 L86 12 L82 52 Q74 78 50 92 Q26 78 18 52 Z M32 46 L44 54 L34 58 Z M68 46 L56 54 L66 58 Z M42 72 L50 80 L58 72 Z" fill-rule="evenodd" stroke="none"/>',
@@ -2082,7 +2089,8 @@ const MUQ_EMB={kurt:'<path d="M14 12 L34 30 Q50 22 66 30 L86 12 L82 52 Q74 78 50
  bengu:'<path d="M32 92 L26 30 Q50 -4 74 30 L68 92 Z M40 36 h20 v7 h-20 Z M40 52 h20 v7 h-20 Z M40 68 h20 v7 h-20 Z" fill-rule="evenodd" stroke="none"/>',
  ayna:'<path d="M50 6 L86 18 Q88 66 50 94 Q12 66 14 18 Z M50 18 L25 27 Q26 60 50 79 Q74 60 75 27 Z M36 34 L52 28 L38 58 Z" fill-rule="evenodd" stroke="none"/>',
  yada:'<path d="M58 4 L20 56 H44 L34 96 L80 40 H54 Z" stroke="none"/>',
- kunay:'<path d="M50 14 A36 36 0 1 0 50 86 Z M56 14 A36 36 0 0 1 56 86 Q74 66 74 50 Q74 34 56 14 Z M4 47 h7 v6 h-7 Z" fill-rule="evenodd" stroke="none"/>'};
+ kunay:'<path d="M50 14 A36 36 0 1 0 50 86 Z M56 14 A36 36 0 0 1 56 86 Q74 66 74 50 Q74 34 56 14 Z M4 47 h7 v6 h-7 Z" fill-rule="evenodd" stroke="none"/>',
+ tuzak:'<path transform="scale(4.17)" d="M3 11a9 9 0 0 1 18 0h-2.2l-1.6-2.8-1.7 3.2-1.8-3.4L12 11.8 10.3 8 8.5 11.4 6.8 8.2 5.2 11zM3 13a9 9 0 0 0 18 0h-2.2l-1.6 2.8-1.7-3.2-1.8 3.4L12 12.2 10.3 16l-1.8-3.4-1.7 3.2L5.2 13z" stroke="none"/>',tug:'<path transform="scale(4.17)" d="M11.1 8.5h1.8V23h-1.8zM7.6 1.2a4.5 4.5 0 0 0 8.8 0 4.6 4.6 0 0 1-3.5 3.1V8h-1.8V4.3a4.6 4.6 0 0 1-3.5-3.1zM10.4 9C6.6 9.4 4 12 4.2 15.6c.1 1.7.8 3 .4 5 2.8-1.5 4.4-3.7 4.5-6.2.1-2 .5-3.3 1.3-4zM13.6 9c3.8.4 6.4 3 6.2 6.6-.1 1.7-.8 3-.4 5-2.8-1.5-4.4-3.7-4.5-6.2-.1-2-.5-3.3-1.3-4z" stroke="none"/>'};
 const uqEmb=k=>UNQ[k].mk?MUQ_EMB[k]:EMB[CHARS[UNQ[k].god].emb];
 const mcOwn=(k,v)=>(tmgGet().mc||[]).includes(k+v),mcPrice=(k,v)=>UNQ[k].pr+100*UNQ[k].vals.indexOf(v);
 const TUNE={kayanDraw:2,korMin:2};
@@ -2257,7 +2265,7 @@ const EV_SVG='<svg viewBox="0 0 24 24"><path d="M12 2l2.6 6.9L22 9.3l-5.8 4.6 2 
 // gün olayı simgesi: art/olay_<anahtar>.webp varsa o, yoksa eski yıldız
 const evIc=e=>ART['olay_'+e.key]?`<img class="evim" src="${ART['olay_'+e.key]}" alt="">`:EV_SVG;
 
-const TNAME={sword:'Kılıç',shield:'Kalkan',heal:'Sağlık',hammer:'Çekiç'};
+const TNAME={sword:'Kılıç',shield:'Kalkan',heal:'Sağlık',hammer:'Çekiç',trap:'Tuzak',banner:'Tuğ'};
 const SPNAME={fast:'Hızlı saldırı',pierce:'Kalkan delen',repeat:'Tekrar saldırı',lethal:'Ölümcül darbe',plus:'(+) Birleşebilir'};
 const SP_SVG={
  fast:'<svg viewBox="0 0 24 24"><path d="M14 1.5L4.5 13.5h6L8.5 22.5 19.5 9.5h-6.2z"/></svg>',
@@ -2274,10 +2282,12 @@ const ICON={
  sword:'<svg class="ti" viewBox="0 0 24 24"><path d="M20 2l-2 .5L8.5 12l-2-1.5L5 12l2.2 2.2L3 18.5 5.5 21l4.3-4.2L12 19l1.5-1.5-1.5-2L21.5 6 22 4z"/></svg>',
  shield:'<svg class="ti" viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.5 9.5-8 11-4.5-1.5-8-6-8-11V5z"/></svg>',
  heal:'<svg class="ti" viewBox="0 0 24 24"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 018-2.8A4.5 4.5 0 0120 10c0 5.8-8 11-8 11z"/></svg>',
- hammer:'<svg class="ti" viewBox="0 0 24 24"><path d="M3 6l6-4 4 4-2 2 9 9-3 3-9-9-2 2-4-4z"/></svg>'};
+ hammer:'<svg class="ti" viewBox="0 0 24 24"><path d="M3 6l6-4 4 4-2 2 9 9-3 3-9-9-2 2-4-4z"/></svg>',
+ trap:'<svg class="ti" viewBox="0 0 24 24"><path d="M3 11a9 9 0 0 1 18 0h-2.2l-1.6-2.8-1.7 3.2-1.8-3.4L12 11.8 10.3 8 8.5 11.4 6.8 8.2 5.2 11zM3 13a9 9 0 0 0 18 0h-2.2l-1.6 2.8-1.7-3.2-1.8 3.4L12 12.2 10.3 16l-1.8-3.4-1.7 3.2L5.2 13z"/></svg>',
+ banner:'<svg class="ti" viewBox="0 0 24 24"><path d="M11.1 8.5h1.8V23h-1.8zM7.6 1.2a4.5 4.5 0 0 0 8.8 0 4.6 4.6 0 0 1-3.5 3.1V8h-1.8V4.3a4.6 4.6 0 0 1-3.5-3.1zM10.4 9C6.6 9.4 4 12 4.2 15.6c.1 1.7.8 3 .4 5 2.8-1.5 4.4-3.7 4.5-6.2.1-2 .5-3.3 1.3-4zM13.6 9c3.8.4 6.4 3 6.2 6.6-.1 1.7-.8 3-.4 5-2.8-1.5-4.4-3.7-4.5-6.2-.1-2-.5-3.3-1.3-4z"/></svg>'};
 
 /* ---------------- ses ---------------- */
-const VERSION='1.20.0-beta';
+const VERSION='1.21.0-beta';
 const OPT_DEF={music:.3,sfx:.8,speed:'normal',bgAnim:true,hand:'row',fsStart:true,talk:true,voice:.9,fit:'contain',tab:'genel',defDiff:'ask',defEv:'ask',evFix:null,confirmPlay:false,autoDef:'ask',vol:1,vfx:true,fsz:'normal',logShow:true,shake:true,vib:true,graph:true,subs:true,lang:'tr'};
 let OPT=Object.assign(JSON.parse(JSON.stringify(OPT_DEF)),(()=>{try{return JSON.parse(localStorage.getItem('evu_opt')||'{}')}catch(e){return{}}})());
 if(OPT.defDiff==='easy')OPT.defDiff='normal';
@@ -2451,7 +2461,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 function mk(side,charId,o={}){const ab={};const hasAb=!!o.abil;const abl=o.abl||GODAB[charId]||null;if(hasAb)(abl?abl.map(k=>ABALL.find(a=>a.key===k)):ABIL[facOf(side)]).forEach(a=>ab[a.key]=o.abUses&&o.abUses[a.key]!=null?o.abUses[a.key]:a.uses);
  const mod=Object.assign({swordBonus:0,fastBonus:0,shieldBonus:0,hammerBonus:0,drawBonus:0,healMult:1,playMax:MAX_PLAY,regen:0,burn:0,startShield:0},o.mod||{});
  const hp=o.hp||START_HP;
- return{side,fac:facOf(side),idx:side==='red'?0:1,charId,abl,name:CHARS[charId].name,hp,maxHp:MAX_HP,hpTop:Math.max(MAX_HP,hp),deck:buildDeck(side),discard:[],out:[],hand:[],reserve:[],shield:null,played:[],ctrl:'ai',diff:o.diff==='legend'||o.diff==='myth'?'hard':o.diff==='easy'?'normal':(o.diff||'normal'),myth:o.diff==='myth',legend:o.diff==='legend'||o.diff==='myth',mix:o.mix||null,ab,hasAb,armed:null,mod}}
+ return{side,fac:facOf(side),idx:side==='red'?0:1,charId,abl,name:CHARS[charId].name,hp,maxHp:MAX_HP,hpTop:Math.max(MAX_HP,hp),deck:buildDeck(side),discard:[],out:[],hand:[],reserve:[],shield:null,trap:null,tug:null,played:[],ctrl:'ai',diff:o.diff==='legend'||o.diff==='myth'?'hard':o.diff==='easy'?'normal':(o.diff||'normal'),myth:o.diff==='myth',legend:o.diff==='legend'||o.diff==='myth',mix:o.mix||null,ab,hasAb,armed:null,mod}}
 function M(p,k){const e=G.ev&&G.ev.mod?G.ev.mod[k]:undefined;if(k==='healMult')return p.mod.healMult*(e||1);return (p.mod[k]||0)+(e||0)}
 const drawN=p=>Math.max(1,HAND_DRAW+M(p,'drawBonus')+(G&&G.ev&&G.ev.key==='terazi'&&p.hp<other(p).hp?1:0)-(p.drawPen||0)+(p.mod.firstDraw&&G.turn<=1?p.mod.firstDraw:0));
 const resMax=p=>MAX_RESERVE+(p.mod.resBonus||0);
@@ -2471,7 +2481,7 @@ const isRep=s=>SP(s)==='repeat'||UQ(s)==='balta';
 const hasU=(p,k)=>!!(p.shield&&p.shield.cards.some(c=>c.u===k));
 const fl=p=>p.fl||(p.fl={});
 function canShieldS(def,s){return !!def.shield&&(!isFast(s)||hasU(def,'ruzgar'))&&!(UQ(s)==='agir'&&shieldVal(def)<=5)}
-function swordBonus(att,s){const b=M(att,'swordBonus')+(SP(s)==='fast'?M(att,'fastBonus'):0)+(att.tBonus||0)+(s.tb||0)+(UQ(s)==='kurt'&&att.hp<other(att).hp?3:0);return b+(att.mod.redBone&&att.hp<10&&s.v+b<10?1:0)}
+function swordBonus(att,s){const b=M(att,'swordBonus')+(SP(s)==='fast'?M(att,'fastBonus'):0)+(att.tBonus||0)+(s.tb||0)+(att.fl&&att.fl.tug?1:0)+(UQ(s)==='kurt'&&att.hp<other(att).hp?3:0);return b+(att.mod.redBone&&att.hp<10&&s.v+b<10?1:0)}
 function effSv(def,s,sv){if(sv==null)sv=shieldVal(def);if(UQ(s)==='delici')sv=Math.floor(sv/2);if(fl(owner(s)).karaalev)sv=Math.floor(sv/2);return sv}
 const canComb2=(a,b)=>a.u!=='kaya'&&b.u!=='kaya'&&(a.plus||b.plus);
 const shieldVal=p=>p.shield?shieldRaw(p)+M(p,'shieldBonus'):0;
@@ -2561,6 +2571,12 @@ function playerHTML(p,pos){
   </div>`;
 }
 const CRACK_SVG='<div class="crk"><svg viewBox="0 0 100 140" preserveAspectRatio="none"><g class="s1"><path class="d" d="M58 0L54 18L61 30L55 46"/><path class="l" d="M59 1L55 18L62 30L56 46"/></g><g class="s2"><path class="d" d="M55 46L44 58L47 74L36 88M61 30L76 38L84 52"/><path class="l" d="M56 47L45 58L48 74M62 31L77 38"/></g><g class="s3"><path class="d" d="M47 74L60 92L56 110L66 128M36 88L18 96L10 112M84 52L98 60M44 58L26 50L14 56"/><path class="l" d="M48 75L61 92L57 110M37 89L19 97"/></g><g class="s4"><path class="d" d="M60 92L80 100L92 118M56 110L40 120L34 140M18 96L4 92M26 50L22 34L8 28M76 38L88 22L100 18"/><path class="l" d="M61 93L81 100M57 111L41 120"/></g></svg></div>';
+// saha kartları: tuzak sahibinden başkasına kapalı görünür (kapanırken açılır)
+const acikM=(p,c)=>c.type!=='trap'||!!c.ac||isViewer(p);
+const GOZ_SVG='<div class="tag giz"><svg viewBox="0 0 24 24"><path d="M2 12s4-6 10-6 10 6 10 6-4 6-10 6S2 12 2 12zM4 20L20 4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>';
+const sahaHTML=p=>p.trap||p.tug?`<div class="saha"><div>${p.tug?cardHTML(p.tug,{size:'stack',cls:'tugk'}):''}</div><div>${p.trap?cardHTML(p.trap,{face:acikM(p,p.trap),size:'stack',tags:isViewer(p)&&!p.trap.ac?GOZ_SVG:''}):''}</div></div>`:'';
+// sahadaki yerin ölçüsü (kart henüz yokken de)
+function sahaR(p,k){const r=rectOf((p.idx===G.me?$('#rbot'):$('#rtop')).querySelector('.shieldzone'));return{x:r.x+r.w-(k==='trap'?92:184),y:r.y+r.h/2-63,w:84,h:126}}
 function rowHTML(p){
  let sh='';
  if(p.shield){
@@ -2572,14 +2588,14 @@ function rowHTML(p){
  } else sh=`<div class="shieldslot">Kalkan yok</div>`;
  const pre=(UI.mode==='play'&&UI.player===p&&isViewer(p))?UI.playSel.map((id,k)=>{const c=p.hand.find(x=>x.id===id);return c?cardHTML(c,{size:'board',cls:'clickable picked',tags:`<div class="tag ord">${k+1}</div>`}):''}).join(''):'';
  const pl=pre+p.played.map(c=>{
-   const face=G.revealed||isViewer(p);
+   const face=c.type==='trap'?acikM(p,c):G.revealed||isViewer(p);
    let cls='';
    if(UI.mode==='defend'&&UI.elig&&UI.elig.includes(c)) cls=UI.sel===c?'sel':'elig';
    if(G.kgz&&G.kgz.has(c.id)) cls+=' kgiz';
    return cardHTML(c,{face,size:'board',cls,...(G.revealed?{val:kGor(p,c)}:{})});
  }).join('');
  return `<div class="zlabel" style="left:14px">${p.name} · Kalkan bölgesi</div><div class="zlabel" style="left:600px">Oynanan kartlar</div>
-  <div class="shieldzone">${sh}</div><div class="playzone">${pl||'<span class="empty">—</span>'}</div>`;
+  <div class="shieldzone">${sh}${sahaHTML(p)}</div><div class="playzone">${pl||'<span class="empty">—</span>'}</div>`;
 }
 let PANEL={title:'',text:'',btns:[]};
 // Android (APK) sürümü: kopru_mobil.js window.EVU_MOBIL'i açar. Masaüstü ve web bu bloklardan etkilenmez
@@ -3417,6 +3433,7 @@ function aiScore(p,c){
  if(c.type==='shield') return !p.shield?c.v*1.3:(c.plus&&p.shield.cards.length===1&&shieldRaw(p)+c.v<=SHIELD_MAX?c.v+3:Math.max(.5,c.v-sv+(st>2?2:0)));
  if(c.type==='heal') return p.hp<=24?c.v*1.4:(p.maxHp-p.hp>=c.v?c.v*.6:.3);
  if(c.type==='hammer') return st?3+Math.min(c.v,st):.4;
+ if(SAHA(c)){const e=c.type==='trap'?p.trap:p.tug;return e?Math.max(.4,c.v-e.v):3+c.v*.8}
  return 1;
 }
 // senaryoda ölünen kat: rakip her kararını q olasılıkla daha düşük bir seviyeyle verir (scnCfg, mix.her)
@@ -3505,6 +3522,7 @@ function aiChoosePlay(p){
  if(heals.length&&p.hp<=26&&pick.length<playMax(p)) take(heals[0]);
  const hams=h.filter(c=>c.type==='hammer').sort((a,b)=>b.v-a.v);
  if(hams.length&&st.length&&(top.v<=4||st.length>=3)&&pick.length<playMax(p)&&!pick.some(c=>c.type==='shield')) take(hams[0]);
+ for(const c of h.filter(c=>SAHA(c)&&!(c.type==='trap'?p.trap:p.tug)))if(pick.length<playMax(p)&&!pick.some(x=>x.type===c.type))take(c);
  const swords=h.filter(c=>c.type==='sword').sort((a,b)=>aiScore(p,b)-aiScore(p,a));
  while(pick.length<playMax(p)&&swords.length) take(swords.shift());
  if(pick.length<playMax(p)&&heals.length>1&&p.hp+heals[1].v<=p.maxHp) {const c=heals.find(x=>!pick.includes(x));if(c)take(c)}
@@ -3547,7 +3565,7 @@ function planDef(st,swords){
  for(const ord of orders){
   const n=ord.length;
   for(let m=0;m<(1<<n);m++){
-   let hp=st.hp,ex=st.ex,sv=st.sv,raw=st.raw,top=st.top,dmg=0,broke=false,ok=true,red=st.red||0;
+   let hp=st.hp,ex=st.ex,sv=st.sv,raw=st.raw,top=st.top,dmg=0,broke=false,ok=true,red=st.red||0,dus=false;
    for(let i=0;i<n;i++){
     const s=ord[i],useS=(m>>i)&1,att=owner(s),bonus=swordBonus(att,s),u=UQ(s);
     let d;
@@ -3561,17 +3579,17 @@ function planDef(st,swords){
       else{ex=false;sv=0;raw=0;top=null;broke=true}
      } else top=s.v;
     } else {d=s.v+bonus+(isRep(s)?REP_DMG:0);if(s.dbl)d=Math.floor(d*1.5)}
-    const r=Math.min(red,d);red-=r;dmg+=d-r;
+    const r=Math.min(red,d);red-=r;dmg+=d-r;if(st.tug&&d-r>=st.tug)dus=true;
    }
    if(!ok) continue;
    const fv=ex?raw*SHV*(top==null?1:Math.max(0,top-1)/9):0;
-   let cost=dmg-fv+(hp-dmg<=0?100:0);
-   if(!best||cost<best.cost) best={cost,dmg,broke,first:{sword:ord[0],mode:(m&1)?'shield':'health'}};
+   let cost=dmg-fv+(hp-dmg<=0?100:0)+(dus?2.5:0);
+   if(!best||cost<best.cost) best={cost,dmg,broke,tug:dus,first:{sword:ord[0],mode:(m&1)?'shield':'health'}};
   }
  }
  return best;
 }
-function defState(p){const t=topSword(p);return{hp:p.hp,ex:!!p.shield,sv:shieldVal(p),raw:shieldRaw(p),top:t?t.v:null,ruz:hasU(p,'ruzgar'),kaya:hasU(p,'kaya'),dag:!!fl(p).dag,red:p.redLeft||0}}
+function defState(p){const t=topSword(p);return{hp:p.hp,ex:!!p.shield,sv:shieldVal(p),raw:shieldRaw(p),top:t?t.v:null,ruz:hasU(p,'ruzgar'),kaya:hasU(p,'kaya'),dag:!!fl(p).dag,red:p.redLeft||0,tug:p.tug?p.tug.v:0}}
 function hardDef(def,rem){return planDef(defState(def),rem).first}
 function subsets(a,k){const r=[[]];for(const x of a){const L=r.length;for(let i=0;i<L;i++)if(r[i].length<k)r.push(r[i].concat([x]))}return r}
 function evalPlay(p,set){
@@ -3587,7 +3605,9 @@ function evalPlay(p,set){
  for(const c of set.filter(c=>c.type==='heal')){const g=Math.max(0,Math.min(Math.ceil(c.v*M(p,'healMult')),p.maxHp-p.hp));sc+=g*(p.hp<=12?1.5:p.hp<=22?1:.45)-(g<c.v*.5?1.5:0)}
  for(const c of set.filter(c=>c.type==='hammer')){const n=Math.min(c.v+M(p,'hammerBonus'),stack.length);sc+=n?n*2.2+(stack.length&&stack[stack.length-1]<=4?1.5:0):-2;stack.splice(stack.length-n,n)}
  const sw=set.filter(c=>c.type==='sword');
- if(sw.length){const pl=planDef(defState(o),sw);sc+=pl.dmg+(pl.broke?4:0);if(pl.dmg>=o.hp)sc+=60;}
+ let tug=!!p.tug;
+ for(const c of set)if(SAHA(c)){const e=c.type==='trap'?p.trap:p.tug;sc+=e?(c.v-e.v)*.5-1:c.type==='trap'?c.v*.7:1.2+c.v*.75;if(c.type==='banner')tug=true}
+ if(sw.length){const f0=p.fl;if(tug)p.fl={...f0,tug:1};const pl=planDef(defState(o),sw);p.fl=f0;sc+=pl.dmg+(pl.broke?4:0)+(pl.tug?3:0);if(pl.dmg>=o.hp)sc+=60;if(o.trap&&sw.length>1&&pl.dmg<o.hp)sc-=4.5*(p.hp<=6?2.5:1)}
  return sc-set.length*.15;
 }
 
@@ -3604,6 +3624,7 @@ async function legRun(base,meIdx,seed,prep,depth){const real=G,realF=FAST,R0=Mat
   const me=G.players[meIdx],op=G.players[1-meIdx];
   // gizli bilgiyi tahmin et: rakibin eli + destesi karıştırılıp yeniden dağıtılır, kendi destemiz karıştırılır
   if(op.played&&op.played.length){op.hand.push(...op.played);op.played=[]}
+  if(op.trap)op.trap.v=MUQ.tuzak.vals[Math.random()*4|0]; // kapalı tuzağın değeri bilinmez
   const need=G.hs&&(op.hand.length+op.reserve.length)<=G.hs[op.idx]?drawN(op):0;
   const pool=shuffle([...op.hand,...op.deck]),hn=Math.min(pool.length,op.hand.length+need);op.hand=pool.slice(0,hn);op.deck=pool.slice(hn);shuffle(me.deck);
   if(me.played&&me.played.length){me.hand.push(...me.played);me.played=[]}
@@ -3827,8 +3848,9 @@ async function resolveTurn(){
  await tutSay('reveal');
  G.tdmg=[0,0];
  for(const p of G.players) for(const c of p.played){delete c.tb;delete c.tFast;delete c.dbl}
- G.nosp=[false,false];G.hpHit=[false,false];
+ G.nosp=[false,false];G.hpHit=[false,false];G.ks=G.players.map(p=>G.cfg.xm==='kurultay'?0:p.played.filter(c=>c.type==='sword').length); // bugün açılan kılıç sayısı (tuzak için)
  G.vb=G.cfg.xm!=='kurultay';if(!FAST&&G.vb){const D=G.players.some(p=>p.played.some(c=>kGor(p,c)!==kBaz(c)));render();if(D){sfx.shieldUp();await sleep(850)}} // artan değerler kartın üzerinde görünür
+ for(const p of G.players)if(p.tug)await tugVer(p);
  for(const p of G.players) if(p.armed){abSpend(p,p.armed);await banner(p,p.armed);applyReveal(p,p.armed);render()}
  const KU=G.cfg.xm==='kurultay';
  for(const [type,title] of KU?[]:[['shield','Kalkanlar'],['heal','Sağlık'],['hammer','Çekiçler']]){
@@ -3844,6 +3866,7 @@ async function resolveTurn(){
    }
   }
  }
+ if(!KU)for(const p of G.players)for(const c of p.played.filter(x=>SAHA(x))){setPanel('Saha Kartları',c.type==='trap'?`${pname(p)} sahaya kapalı bir tuzak kuruyor.`:`${pname(p)}: ${cdesc(c)}`);await resolveSaha(p,c);await sleep(200)}
  for(const p of G.players) if(fl(p).duvar&&p.shield){const n=Math.min(fl(p).duvar,SHIELD_MAX-shieldRaw(p));if(n>0){p.shield.cards[0].dv=(p.shield.cards[0].dv||0)+n;log(`🛡 ${ek(pname(p),'in')} Kalkan Duvarı: kalkan +${n} → ${shieldVal(p)}.`);await update(400)}}
  for(const p of G.players) if(p.armed==='veil'){
   const o=other(p),sw=o.played.filter(x=>x.type==='sword').sort((a,b)=>b.v-a.v)[0];
@@ -3851,6 +3874,7 @@ async function resolveTurn(){
    G.st.veilMax[p.idx]=Math.max(G.st.veilMax[p.idx],sw.v);removeFrom(o.played,sw);o.discard.push(sw);log(`${ek(pname(p),'in')} Gök Perdesi ${ek(o.name,'in')} ${sw.v} kılıcını etkisiz kıldı.`);await update(600)}
  }
  dayPhase('gece');
+ if(!KU)for(const p of G.players)await kapanBak(p);
  if(KU) await resolveKurultay();
  else for(const def of G.players){
   const att=other(def);const sw=att.played.filter(x=>x.type==='sword');
@@ -3868,6 +3892,30 @@ async function resolveTurn(){
  G.players.forEach(p=>{p.armed=null;p.fl={};p.tBonus=0;p.extraPlay=0;p.redLeft=0});G.nosp=[false,false];
  G.revealed=false;G.vb=false; if(G.mode!=='hot') G.viewer=G.me; UI={}; render();
 }
+/* saha kartları: tuzak (p.trap) kapalı bekler, tuğ (p.tug) kılıçlara +1 verir. Tuğun artışı gün başında alınır (fl.tug), gün içinde düşse de o gün sürer */
+const SAHA=c=>c.type==='trap'||c.type==='banner';
+async function resolveSaha(p,c){const k=c.type==='trap'?'trap':'tug',old=p[k];
+ if(k==='trap'){removeFrom(p.played,c);p.trap=c;if(old)p.discard.push(old);log(`🪤 ${pname(p)} sahaya kapalı bir tuzak kurdu.${old?' Eski tuzağı ıskartaya gitti.':''}`);if(!FAST){sfx.card();await update(520)}return}
+ await emblem(c);if(!FAST)await sahaFx(p,c,'tugDik',sahaR(p,'tug'));
+ removeFrom(p.played,c);p.tug=c;if(old)p.discard.push(old);log(`🚩 ${pname(p)} ${c.v} dayanıklılıkta tuğ dikti: kılıçları +1.`);
+ if(!FAST){sfx.shieldUp();await update(380)}await tugVer(p)}
+// tuğdan kılıçlara ışık gider, sonra sayıları artar
+async function tugVer(p){if(fl(p).tug)return;if(!FAST&&!ANK()){const t=document.querySelector(`#stage [data-cid="${p.tug.id}"]`),L=G.kgz?[]:p.played.filter(c=>c.type==='sword').map(c=>document.querySelector(`#stage .playzone [data-cid="${c.id}"]`)).filter(Boolean);
+  if(t&&L.length){const a=rectOf(t);t.animate([{transform:'none'},{transform:'scale(1.16) rotate(-3deg)',filter:'brightness(1.5)',offset:.3},{transform:'scale(1.08) rotate(3deg)',offset:.6},{transform:'none'}],{duration:760*SPD()});isikYolla([a.x+a.w/2,a.y+a.h*.25],L.map(e=>{const r=rectOf(e);return[r.x+r.w/2,r.y+r.h/2]}),620*SPD());sfx.abBlue&&sfx.abBlue();await sleep(620)}}
+ fl(p).tug=1;if(!FAST){render();if(p.played.some(c=>c.type==='sword')&&!G.kgz)await sleep(520)}}
+function isikYolla(A,L,ms){fxAdd(ms+260,(x,t)=>{const T=t*(ms+260)/ms;x.globalCompositeOperation='lighter';L.forEach((B,i)=>{const X=(A[0]+B[0])/2,Y=Math.min(A[1],B[1])-90-i*26;for(let n=0;n<20;n++){const u=Math.min(1,T)-n*.026;if(u<0||T>=1&&n)continue;const v=u*u*(3-2*u),px=(1-v)*(1-v)*A[0]+2*v*(1-v)*X+v*v*B[0],py=(1-v)*(1-v)*A[1]+2*v*(1-v)*Y+v*v*B[1],r=(T>=1?90*(1+(T-1)*4):30)*(1-n/24),a=(T>=1?Math.max(0,1-(T-1)*ms/260):1)*(1-n/20)*.75,g=x.createRadialGradient(px,py,0,px,py,r);g.addColorStop(0,`rgba(255,248,214,${a})`);g.addColorStop(.35,`rgba(255,200,90,${a*.5})`);g.addColorStop(1,'rgba(255,150,30,0)');x.fillStyle=g;x.fillRect(px-r,py-r,2*r,2*r)}})})}
+// rakip bugün 2 ya da daha çok kılıç açtıysa tuzak kapanır
+async function kapanBak(p){const c=p.trap,o=other(p);if(!c||!G.ks||G.ks[o.idx]<2)return;
+ c.ac=true;setPanel('Tuzak Kapanıyor!',`${pname(o)} aynı gün ${G.ks[o.idx]} kılıç açtı.`);if(!FAST){sfx.reveal();await update(620);await sleep(250)}
+ const d=redDmg(o,c.v);let v=false;if(!FAST){const e=portraitEl(o);v=await sahaFx(p,c,'kapan',rectOf(e));if(!v){await emblem(c);burst(e,'shard',20)}sfx.zincir&&sfx.zincir();sfx.clang();shake(true)}
+ if(d>0&&o.hp-d<=0&&o.hp>0)G.st.lastKill={att:p.idx,sp:null,v:c.v,d,turn:G.turn,u:c.u,t:'trap'};
+ G.st.dealt[p.idx]+=d;G.st.taken[o.idx]+=d;if(!FAST){hitFx(portraitEl(o),{dmg:d,up:o.idx===G.me});sfx.hit()}damage(o,d,true);
+ log(`🪤 Tuzak kapandı! ${pname(o)} aynı gün ${G.ks[o.idx]} kılıç açtığı için ${d} hasar aldı.`);
+ if(!FAST)await sleep(700);delete c.ac;p.trap=null;p.discard.push(c);if(!FAST)await update(420)}
+// tek kılıç sağlığa tuğun değeri kadar hasar verdiyse tuğ düşer
+async function tugBak(p,d){const c=p.tug;if(!c||d<c.v)return;log(`🚩 ${ek(pname(p),'in')} tuğu düştü (${d} hasar, dayanıklılık ${c.v}).`);
+ if(!FAST){const e=document.querySelector(`#stage [data-cid="${c.id}"]`);const v=e&&await sahaFx(p,c,'tugYik',rectOf(e));sfx.shatter();if(!v)burst(e,'shard',16)}
+ p.tug=null;p.discard.push(c);if(!FAST)await update(420)}
 async function resolveShield(p,c){
  removeFrom(p.played,c);
  c.dv=0;c.gr=0;c.refl=false;if(fl(p).ugur){c.dv=-Math.min(2,c.v-1);log(`👁 Uğursuzluk: ${ek(pname(p),'in')} kalkanı ${cv(c)} değerle giriyor.`)}
@@ -4020,6 +4068,7 @@ async function applyHit0(def,att,s,mode){
    log(`💥 ${ek(pname(def),'in')} kalkanı KIRILDI!${UQ(s)==='parca'?' (Parçalayıcı)':' (sıralama bozuldu)'} Kalkan oyun dışı, kılıçlar sahiplerinin ıskartasına.`);
    await update(600);
   } else render();
+  await tugBak(def,dS);
  } else {
   await flySword(s,portraitEl(def),'health');
   sendAway(s,false);
@@ -4036,7 +4085,7 @@ async function applyHit0(def,att,s,mode){
    if(u==='gece'){const g=Math.floor(dH/2),b=att.hp;att.hp=canEk(att,g);if(att.hp>b){G.st.healed[att.idx]+=att.hp-b;log(`🦇 Gece Pençesi: ${pname(att)} ${att.hp-b} sağlık emdi.`)}}
   }
   log(`${ek(pname(att),'in')} ${s.v} kılıcı doğrudan isabet etti → ${pv.dmgH} hasar${isRep(s)?` (+${REP_DMG} tekrar saldırı)`:''}${s.sp==='lethal'?' · ölümcül darbe kartı oyun dışı':''}.`);
-  await sleep(650);
+  await sleep(650);await tugBak(def,dH);
  }
 }
 function trackHit(att,def,s,d){
@@ -4071,7 +4120,7 @@ function hpGraph(){if(!OPT.graph)return '';const H=G.hist;if(!H||H.length<2)retu
  const X=i=>P+i*(W-2*P)/(H.length-1),Y=v=>18+(mx-v)*(Hh-44)/(mx-mn);
  const line=(j,col)=>`<polyline points="${H.map((h,i)=>X(i).toFixed(1)+','+Y(h[j]).toFixed(1)).join(' ')}" stroke="${col}" stroke-width="3.2"/>`;
  const k=G.st.lastKill,b=G.st.bigHit;let dec='',seal='';
- if(k&&k.v!=null){dec=`<b>Belirleyici hamle:</b> ${k.turn}. günde ${ek(G.players[k.att].name,'in')} ${TNAME.sword} ${k.v}${k.sp?` (${SPNAME[k.sp]})`:''} darbesi ${k.d} hasarla son vuruşu yaptı.`;
+ if(k&&k.v!=null){dec=`<b>Belirleyici hamle:</b> ${k.turn}. günde ${ek(G.players[k.att].name,'in')} ${TNAME[k.t||'sword']} ${k.v}${k.sp?` (${SPNAME[k.sp]})`:''} darbesi ${k.d} hasarla son vuruşu yaptı.`;
   const ti=Math.min(H.length-1,k.turn),def=1-k.att;const red=G.players[k.att].side==='red';seal=`<g transform="translate(${X(ti).toFixed(1)} ${Math.max(16,Y(H[ti][def])-16).toFixed(1)})"><circle r="12" fill="${red?'#9a1c10':'#1c4a9a'}" stroke="${red?'#5a0a06':'#0a2050'}" stroke-width="2"/><circle r="8" fill="none" stroke="${red?'#e8a080':'#9fc8ff'}" stroke-width="1" opacity=".7"/><path d="M0 -5 L1.5 -1.5 5 0 1.5 1.5 0 5 -1.5 1.5 -5 0 -1.5 -1.5Z" fill="#ffd56a"/></g>`}
  else if(b)dec=`<b>En sert vuruş:</b> ${b.turn}. günde ${ek(G.players[b.att].name,'in')} ${TNAME.sword} ${b.v} darbesi, ${b.d} hasar.`;
  const step=Math.ceil(H.length/12);
@@ -4147,7 +4196,8 @@ async function endGame(dead){
 }
 
 /* ---------------- emblem (kart oynanınca ortadaki simge) ---------------- */
-const EMSND={sword:'emSword',shield:'emShield',heal:'emHeal',hammer:'emHammer'};
+const EMSND={sword:'emSword',shield:'emShield',heal:'emHeal',hammer:'emHammer',trap:'emHammer',banner:'emShield'};
+const icImg=t=>'data:image/svg+xml,'+encodeURIComponent(ICON[t].replace('<svg','<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" fill="#ffd56a"'));
 const HEART_SVG='data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 110"><defs><radialGradient id="h" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#ff9a9a"/><stop offset=".35" stop-color="#e0283a"/><stop offset="1" stop-color="#6a0612"/></radialGradient><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1b8"/><stop offset=".5" stop-color="#e0b250"/><stop offset="1" stop-color="#8a5a16"/></linearGradient></defs><path d="M60 104C24 80 6 60 6 36 6 18 20 6 36 6c11 0 19 6 24 15C65 12 73 6 84 6c16 0 30 12 30 30 0 24-18 44-54 68z" fill="url(#h)" stroke="url(#g)" stroke-width="6" stroke-linejoin="round"/><ellipse cx="38" cy="32" rx="14" ry="9" fill="#fff" opacity=".45" transform="rotate(-25 38 32)"/></svg>');
 async function emblem(c){if(!ANK()&&c.type!=='sword'&&b3Ok()&&!(c.type==='heal'&&owner(c).hp>=owner(c).maxHp)){await sleep(200);return} // 3B nesne karttan çıkar, düz amblem gerekmez
  
@@ -4155,7 +4205,7 @@ async function emblem(c){if(!ANK()&&c.type!=='sword'&&b3Ok()&&!(c.type==='heal'&
  const el=document.querySelector(`#stage [data-cid="${c.id}"]`);
  const r=el?rectOf(el):{x:620,y:330,w:0,h:0};
  const d=document.createElement('div');d.className='emblem '+(c.fac||c.side);
- d.innerHTML=`<img src="${ART['em_'+(c.fac||c.side)+'_'+(c.type==='heal'?'heart':c.type)]}">`;
+ d.innerHTML=`<img src="${SAHA(c)?icImg(c.type):ART['em_'+(c.fac||c.side)+'_'+(c.type==='heal'?'heart':c.type)]}">`;
  d.style.left=(r.x+r.w/2)+'px';d.style.top=(r.y+r.h/2)+'px';
  $('#fx').appendChild(d);
  sfx[EMSND[c.type]]();
@@ -4171,7 +4221,9 @@ async function emblem(c){if(!ANK()&&c.type!=='sword'&&b3Ok()&&!(c.type==='heal'&
 const TDESC={sword:'Rakibe hasar verir. Kalkanla karşılanırsa hasar = kılıç − kalkan (eksiye düşmez).',
  shield:'Gelen kılıç hasarını değeri kadar azaltır. Üstüne konan kılıçlar büyükten küçüğe dizilmeli; sıra bozulursa kalkan kırılır.',
  heal:'Sağlığını değeri kadar artırır (en fazla 39). Kullanılınca oyun dışı kalır.',
- hammer:'Kalkanının üstünden değeri kadar rakip kılıcını söker. Çekiç ve sökülen kılıçlar oyun dışı kalır.'};
+ hammer:'Kalkanının üstünden değeri kadar rakip kılıcını söker. Çekiç ve sökülen kılıçlar oyun dışı kalır.',
+ trap:'Saha kartı: kapalı kalır ve günlerce bekler. Sahada en fazla 1 tuzağın olur; yenisi eskisini ıskartaya atar.',
+ banner:'Saha kartı: dikilince günlerce durur. Sahada en fazla 1 tuğun olur; yenisi eskisini ıskartaya atar.'};
 const SPDESC={fast:'Kalkanla durdurulamaz. Hasar doğrudan sağlıktan düşer.',
  pierce:'Aynı günde açılan başka kılıçlar varsa onlardan önce çözülür. Birden fazlaysa sırayı savunan oyuncu seçer.',
  repeat:'Cana isabet ederse +2 hasar verir.',
@@ -4180,7 +4232,7 @@ const SPDESC={fast:'Kalkanla durdurulamaz. Hasar doğrudan sağlıktan düşer.'
 function findAny(id){
  if(DKV[id]&&(!$('#rules').classList.contains('hidden')||(!G||$('#menu')&&!$('#menu').classList.contains('hidden')))) return DKV[id];
  for(const p of G?G.players:[]){
-  const zs=[p.hand,p.reserve,p.played,p.deck,p.discard,p.out];
+  const zs=[p.hand,p.reserve,p.played,p.deck,p.discard,p.out,[p.trap,p.tug].filter(Boolean)];
   if(p.shield) zs.push(p.shield.cards,p.shield.swords);
   for(const z of zs) for(const c of z) if(c.id===id) return c;
  }
@@ -4675,7 +4727,7 @@ const MENU={
   let body='';
   if(tab==='ch')body=heroes.map(sd=>{const L=[...RESCUE[sd==='red'?'sky':'under'],EFENDI_OF[sd==='red'?'sky':'under']];return `<div class="mkh ${sd}">${sd==='red'?'Yeraltı':'Gök'} tanrıları</div>`+L.map(g=>{const own=isUnlocked(g);return `<div class="mkc ${own?'own':''}" data-chtip="${g}"><div class="mkp ${sd}" style="background-image:url(&quot;${charPic(g)}&quot;)">${own?'':prcHTML(g)}</div><b>${CHARS[g].name}</b>${own||CHARS[g].master?'':`<span class="prn">${(t.pr[g]||[]).length} / 4 parça</span>`}${buy('ch',g,MKT.ch(g),own)}</div>`}).join('')}).join('');
   if(tab==='gc'){DKV={};body=heroes.map(sd=>`<div class="mkh ${sd}">${sd==='red'?'Yeraltı':'Gök'} kartları <small>Aldığın kartın dört değeri de çevrimiçi destende kullanılabilir.</small></div>`+RESCUE[sd==='red'?'sky':'under'].map(g=>{const uk=GODUQ[g],u=UNQ[uk],id='mg'+uk,c={id,side:sd,type:u.type,v:u.vals[3],sp:u.sp||null,u:uk};DKV[id]=c;return `<div class="mkc ${godCardOwn(g)?'own':''}">${cardHTML(c,{size:'small'})}<b>${u.name}</b><span>${CHARS[g].name} · ${u.vals.join(' · ')}</span>${buy('gc',g,MKT.gc(g),godCardOwn(g))}</div>`}).join('')).join('')}
-  if(tab==='mc'){DKV={};const sd=MS.mkSd=MS.mkSd||'red';body=`<div class="mkh ${sd}">Market'e özel kartlar <span class="mksd">${['red','blue'].map(s=>`<button class="${s} ${s===sd?'on':''}" data-act="m-mk-sd-${s}">${s==='red'?'Yeraltı':'Gök'} yüzü</button>`).join('')}</span><small>Aldığın değer iki tarafın da çevrimiçi destesinde kullanılır. Özel kart sayılır.</small></div>`+Object.entries(MUQ).map(([k,u])=>{const v=MS.mkV&&MS.mkV[k]||u.vals[3],c={id:'mk'+k,side:sd,type:u.type,v,sp:null,u:k};DKV[c.id]=c;return `<div class="mkx"><div class="mkxc" data-act="m-mk-z-${k}">${cardHTML(c,{size:'small'})}</div><div class="mkxt"><b>${u.name}</b><em>${TNAME[u.type]}</em><p>${u.desc}</p><div class="mkxv">${u.vals.map(v=>`<div><i>${v}</i>${buy('mc',k+v,mcPrice(k,v),t.mc.includes(k+v),'Var')}</div>`).join('')}</div></div></div>`}).join('')}
+  if(tab==='mc'){DKV={};const sd=MS.mkSd=MS.mkSd||'red';body=`<div class="mkh ${sd}">Market'e özel kartlar <span class="mksd">${['red','blue'].map(s=>`<button class="${s} ${s===sd?'on':''}" data-act="m-mk-sd-${s}">${s==='red'?'Yeraltı':'Gök'} yüzü</button>`).join('')}</span><small>Aldığın değer iki tarafın da çevrimiçi destesinde kullanılır. Özel kart sayılır.</small></div>`+Object.entries(MUQ).map(([k,u])=>{const v=MS.mkV&&MS.mkV[k]||u.vals[3],c={id:'mk'+k,side:sd,type:u.type,v,sp:null,u:k};DKV[c.id]=c;return `<div class="mkx"><div class="mkxc" data-act="m-mk-z-${k}">${cardHTML(c,{size:'small'})}</div><div class="mkxt"><b>${u.name}</b><em>${u.type==='trap'||u.type==='banner'?'Saha kartı':TNAME[u.type]}</em><p>${u.desc}</p><div class="mkxv">${u.vals.map(v=>`<div><i>${v}</i>${buy('mc',k+v,mcPrice(k,v),t.mc.includes(k+v),'Var')}</div>`).join('')}</div></div></div>`}).join('')}
   if(tab==='ab'){const HL=heroList();if(!HL.includes(MS.mkHero))MS.mkHero=HL.includes(MS.onChar)?MS.onChar:HL[0];const h=MS.mkHero,sd=CHARS[h].side,own=t.ab[h]||[];
    body=`<div class="mkheroes">${HL.map(g=>`<div class="mkhp ${CHARS[g].side} ${g===h?'on':''}" data-act="m-mk-h-${g}" title="${CHARS[g].name}" style="background-image:url(&quot;${charPic(g)}&quot;)"></div>`).join('')}</div><div class="mkh ${sd}">${CHARS[h].name} <small>Çevrimiçi maçlarda ${CHARS[h].name} ile hazır olur; maç öncesi seçersin (en fazla 5 yetenek). Maçta kullanınca biter, kullanmazsan sana kalır.</small></div>`+abPool(sd).map(a=>`<div class="sab"><div class="ab ${sd}" style="width:46px;height:46px;flex:none" data-ab="${sd}:${a.key}">${AB_SVG[a.key]}</div><div class="t"><b>${a.name}</b> <span class="o">${a.god?CHARS[a.god].name:(sd==='red'?'Erlik':'Ülgen')} · ${a.kind==='instant'?'Anlık':'Gizli'}</span><div>${a.desc}</div></div>${abKeys(h).includes(a.key)?'<div class="mkown">Kendi yeteneği</div>':buy('ab',a.key,MKT.ab(a),own.includes(a.key),'Hazır')}</div>`).join('')}
   if(tab==='bk')body=heroes.map(sd=>`<div class="mkh ${sd}">${sd==='red'?'Yeraltı':'Gök'} kart arkaları <small>Ortadaki simge, oynadığın tanrıya göre değişir. Çevrimiçi › Profil'den de seçebilirsin.</small></div>`+[null,...BK_M.map(m=>bkKey(m,sd))].map(k=>{const own=!k||t.bk.includes(k),on=backSel(sd)===k;
@@ -5178,11 +5230,11 @@ function masterPool(side,allow=MDALLOW){const seen={},out=[];
  [...DECK,...DECK_ASYM[side]].forEach(add);
  for(const [k,u] of Object.entries(UNQ)) if(CHARS[u.god].side===side&&(!allow||allow.has(u.god))) u.vals.forEach(v=>add([u.type,v,u.sp||null,0,k]));
  if(allow?allow.mc:MDALLOW&&MDALLOW.mc)for(const [k,u] of Object.entries(MUQ))u.vals.forEach(v=>{if(!allow||mcOwn(k,v))add([u.type,v,null,0,k])});
- const ord={sword:0,shield:1,heal:2,hammer:3};return out.sort((a,b)=>a[1]-b[1]||ord[a[0]]-ord[b[0]]||(a[3]?1:0)-(b[3]?1:0)||String(a[2]).localeCompare(String(b[2]))||String(a[3]).localeCompare(String(b[3])))}
+ const ord={sword:0,shield:1,heal:2,hammer:3,trap:4,banner:5};return out.sort((a,b)=>a[1]-b[1]||ord[a[0]]-ord[b[0]]||(a[3]?1:0)-(b[3]?1:0)||String(a[2]).localeCompare(String(b[2]))||String(a[3]).localeCompare(String(b[3])))}
 // standart destede her değerden kaç kart varsa özel destede de o kadar olmalı
 const VREQ0=(()=>{const r={};DECK.forEach(e=>r[e[1]]=(r[e[1]]||0)+e[3]);return r})();
 // tür sınırları: kalkan, sağlık ve çekiç standart destedekinden fazla olamaz; özellikli kılıç sayısı da standart destedekini geçemez
-const isSpS=e=>e[0]==='sword'&&((e[2]&&e[2]!=='plus')||!!e[4]);
+const isSpS=e=>e[0]==='trap'||e[0]==='banner'||e[0]==='sword'&&((e[2]&&e[2]!=='plus')||!!e[4]); // tuzak ve tuğ özel kart sayılır
 const TLIM0=(()=>{const r={shield:0,heal:0,hammer:0,sp:0};DECK.forEach(e=>{if(r[e[0]]!=null)r[e[0]]+=e[3];if(isSpS(e))r.sp+=e[3]});return r})();
 // deste sınırları bir "referans" desteye göre: Efendiler için standart deste, çevrimiçi tanrılar için kendi asimetrik destesi
 let VREQ=VREQ0,TLIM=TLIM0,REFD=null;
@@ -5190,7 +5242,7 @@ function setRef(ref){REFD=ref||null;if(!ref){VREQ=VREQ0;TLIM=TLIM0;return}const 
 // aynı karttan en fazla MASTER_MAX; referans destede daha fazlası varsa o kadar
 function capOf(type,v,sp,uq){if(!REFD)return MASTER_MAX;const f=REFD.find(x=>x[0]===type&&x[1]===v&&(x[2]||null)===(sp||null)&&(x[4]||null)===(uq||null));return Math.max(MASTER_MAX,f?f[3]:0)}
 function deckValidRef(d,ref){const s=REFD;setRef(ref);const r=deckValid(d);setRef(s);return r}
-function deckTypes(d){const r={sword:0,shield:0,heal:0,hammer:0,sp:0};d.forEach(e=>{r[e[0]]+=e[3];if(isSpS(e))r.sp+=e[3]});return r}
+function deckTypes(d){const r={sword:0,shield:0,heal:0,hammer:0,sp:0};d.forEach(e=>{if(r[e[0]]!=null)r[e[0]]+=e[3];if(isSpS(e))r.sp+=e[3]});return r}
 const typesOk=t=>t.shield<=TLIM.shield&&t.heal<=TLIM.heal&&t.hammer<=TLIM.hammer&&t.sp<=TLIM.sp;
 const sameE=(x,e)=>x[0]===e[0]&&x[1]===e[1]&&x[2]===e[2]&&(x[4]||null)===(e[3]||null);
 function deckValid(d){if(!d)return false;const c={};for(const e of d){if(e[3]>capOf(e[0],e[1],e[2],e[4]))return false;c[e[1]]=(c[e[1]]||0)+e[3]}
@@ -5204,12 +5256,12 @@ const mdkOk=()=>Object.keys(VREQ).every(v=>mdkVal(+v)===VREQ[v])&&masterPool(MS.
 // ---- deste düzenleyici durumu: süzgeçler, büyütülen kart, değiştirme ----
 let MDU=null;
 const mdNew=()=>({v:0,t:'all',s:'all',z:null,sw:null,base:JSON.stringify(MDK)});
-const MD_T=[['all','Hepsi'],['sword','Kılıç'],['shield','Kalkan'],['heal','Sağlık'],['hammer','Çekiç']];
+const MD_T=[['all','Hepsi'],['sword','Kılıç'],['shield','Kalkan'],['heal','Sağlık'],['hammer','Çekiç'],['trap','Tuzak'],['banner','Tuğ']];
 const MD_S=[['all','Hepsi'],['none','Özelliksiz'],['fast','Hızlı'],['pierce','Kalkan delen'],['repeat','Tekrar'],['lethal','Ölümcül'],['plus','Birleşebilir'],['god','Tanrı kartı'],['mkt','Market kartı']];
 const mdSp=e=>e[3]?(UNQ[e[3]].mk?'mkt':'god'):e[2]||'none';
 const mdSpS=e=>isSpS([e[0],e[1],e[2],1,e[3]]);
 // destedeki bölümler
-const MD_G=[['ps','Özelliksiz kılıç',e=>e[0]==='sword'&&!mdSpS(e)],['ss','Özellikli kılıç',mdSpS],['sh','Kalkan',e=>e[0]==='shield'],['he','Sağlık',e=>e[0]==='heal'],['ha','Çekiç',e=>e[0]==='hammer']];
+const MD_G=[['ps','Özelliksiz kılıç',e=>e[0]==='sword'&&!mdSpS(e)],['ss','Özel kart',mdSpS],['sh','Kalkan',e=>e[0]==='shield'],['he','Sağlık',e=>e[0]==='heal'],['ha','Çekiç',e=>e[0]==='hammer']];
 const mdReq=()=>Object.values(VREQ).reduce((a,b)=>a+b,0);
 // bölümün hedefi: sınırlı türlerde en fazla, özelliksiz kılıçta en az
 const mdGoal=k=>k==='ss'?TLIM.sp:k==='sh'?TLIM.shield:k==='he'?TLIM.heal:k==='ha'?TLIM.hammer:mdReq()-TLIM.sp-TLIM.shield-TLIM.heal-TLIM.hammer;
@@ -5219,7 +5271,7 @@ function mdIssues(){const P=masterPool(MS.mdSide),out=[],tot=mdkTotal(),rq=mdReq
  if(tot!==rq)out.push([Math.abs(tot-rq),tot<rq?`Destede ${tot} kart var; <b>${rq-tot} kart daha</b> eklemelisin.`:`Destede ${tot} kart var; <b>${tot-rq} kart</b> çıkarmalısın.`,null]);
  for(const v of [...new Set([...Object.keys(VREQ),...P.map(e=>e[1])].map(Number))].sort((a,b)=>a-b)){const n=mdkVal(v),q=VREQ[v]||0;
   if(n!==q)out.push([Math.abs(n-q),`<b>${v} değerindeki</b> kart ${n>q?'fazla':'eksik'}: ${n} var, ${q} olmalı.`,'v-'+v])}
- for(const [k,nm,ty] of [['shield','Kalkan','t-shield'],['heal','Sağlık kartı','t-heal'],['hammer','Çekiç','t-hammer'],['sp','Özellikli kılıç','t-sword']])if(t[k]>TLIM[k])out.push([t[k]-TLIM[k],`<b>${nm}</b> sayısı fazla: ${t[k]} var, en fazla ${TLIM[k]} olabilir.`,ty]);
+ for(const [k,nm,ty] of [['shield','Kalkan','t-shield'],['heal','Sağlık kartı','t-heal'],['hammer','Çekiç','t-hammer'],['sp','Özel kart','t-sword']])if(t[k]>TLIM[k])out.push([t[k]-TLIM[k],`<b>${nm}</b> sayısı fazla: ${t[k]} var, en fazla ${TLIM[k]} olabilir.`,ty]);
  return out}
 const mdBad=()=>mdIssues().reduce((a,i)=>a+i[0],0);
 // out kartı yerine inn kartı konabilir mi? Kural: deste değişimden sonra öncekinden daha hatalı olmamalı
@@ -5261,7 +5313,7 @@ function aiRandomDeck(side){
 
 function showDeck(side){
  const spec=CHARS[MS.chars[side]]&&CHARS[MS.chars[side]].master?masterDeck(side):MS.mode==='asym'?godDeck(side,MS.chars[side]):DECK;DKV={};let i=0;
- const groups=['sword','shield','heal','hammer'].map(t=>{const rows=spec.filter(e=>e[0]===t);const n=rows.reduce((a,e)=>a+e[3],0);
+ const groups=['sword','shield','heal','hammer','trap','banner'].filter(t=>!/trap|banner/.test(t)||spec.some(e=>e[0]===t)).map(t=>{const rows=spec.filter(e=>e[0]===t);const n=rows.reduce((a,e)=>a+e[3],0);
   return `<div><h3 style="margin:0 0 6px">${TNAME[t]} <span style="opacity:.7;font-size:15px">(${n} kart)</span></h3><div class="deckrow">${rows.map(([ty,v,sp,cnt,u])=>{const id='dk'+(i++);const c={id,side,type:ty,v,sp:sp==='plus'?null:sp,plus:sp==='plus',u:u||null};DKV[id]=c;
    return `<div class="dc">${cardHTML(c,{size:'small'})}${cnt>1?`<span class="cnt">×${cnt}</span>`:''}</div>`}).join('')}</div></div>`}).join('');
  const total=spec.reduce((a,e)=>a+e[3],0);
@@ -5786,6 +5838,10 @@ async function flySword(c,target,mode){
 // kartın resim anahtarı (kart yüzü ve 3B nesnesi aynı resmi kullanır)
 const kartAd=c=>{const F=c.fac||c.side,mk=c.u&&UNQ[c.u].mk;return mk?'uq_'+c.u+'_'+F:c.u&&ART['uq_'+c.u]?'uq_'+c.u:c.sp&&ART['sp_'+c.sp+'_'+F]?'sp_'+c.sp+'_'+F:c.plus&&ART['sp_plus_'+F]?'sp_plus_'+F:F+'_'+(c.type==='heal'?'heart':c.type)};
 const kartIm=el=>{const i=el&&el.querySelector('img.art');return i&&i.complete&&i.naturalWidth?i:null};
+// saha kartlarının 3B sahnesi: tugDik (karttan çıkıp sahaya dikilir), tugYik (devrilir), kapan (rakip portresinin üstünde kapanır)
+async function sahaFx(p,c,tip,R){if(FAST||ANK()||!b3Ok())return false;const el=document.querySelector(`#stage [data-cid="${c.id}"]`),im=kartIm(el);if(!im)return false;const a=rectOf(el),HT={tugDik:1.05,kapan:1.15,tugYik:.75}[tip]*SPD();
+ if(!B3[tip]([a.x+a.w/2,a.y+a.h/2],R,{red:(c.fac||c.side)==='red',ad:kartAd(c),img:im},HT))return false;
+ el.animate(tip==='tugYik'?[{opacity:1},{opacity:0,offset:.15},{opacity:0}]:[{transform:'none',filter:'none'},{transform:'scale(1.1)',filter:'brightness(1.7)',offset:.3},{transform:'scale(1)',filter:'brightness(.75)'}],{duration:HT*1000,easing:'ease-out',fill:tip==='tugYik'?'forwards':'none'});await rawSleep(HT*1000);if(ABORT)throw new Abort();return true}
 async function kartFx(p,c,tip,n){if(FAST||ANK()||!b3Ok())return;const el=document.querySelector(`#stage [data-cid="${c.id}"]`),h=tip==='sifa'?portraitEl(p):shieldEl(p);if(!el||!h)return;
  const im=kartIm(el),F=c.fac||c.side,o={red:F==='red',n:n||0,ad:kartAd(c),img:im};let R=rectOf(h);
  if(tip==='zincirle'){const e=p.shield.cards[0],k=document.querySelector(`#stage [data-cid="${e.id}"]`),i=kartIm(k);if(im&&i){o.eski={ad:kartAd(e),img:i};R=rectOf(k)}else tip='kur'}
@@ -6349,6 +6405,7 @@ function kismetAuto(){if(!PROFS||!tutDone())return;const st=kState();if(st.done)
 /* ================= YENİ SÜRÜM PENCERESİ VE DEĞİŞİKLİK GÜNLÜĞÜ ================= */
 // En yeni sürüm en üstte. Her güncellemede buraya yeni sürümün maddeleri eklenir; oyun açılışta bu sürümün maddelerini bir kez gösterir.
 const CHANGELOG=[
+ ['1.21.0-beta',['Yeni Market kartı: Tuzak. Sahada kapalı bekler. Rakibin aynı gün 2 ya da daha çok kılıç açarsa kapan portresinin üstüne kapanır ve kartın değeri kadar hasar verir. Kalkan durdurmaz.','Yeni Market kartı: Tuğ. Sahaya dikilir, durduğu sürece bütün kılıçların +1 hasar verir. Tek bir kılıç sağlığına tuğun değeri kadar ya da daha çok hasar verirse düşer.','Market kartları artık sandıktan da çıkıyor: Destansı sandıkta %10, Efsanevi sandıkta %15. Kart sende varsa yerine Tamga gelir.','Kartların gücü değişince üzerindeki sayı da değişiyor: artan yeşil, azalan kırmızı. Etki bitince sayı eski hâline döner.','Birleşen kalkanlar tek kart oluyor ve toplam değerini üzerinde gösteriyor. Alttaki “Kalkan” yazısı kalktı.','Senaryoda kartları güçlü olan tanrılar da kartlarını normal oynuyor; kartlar açılınca sayının arttığını görürsün.','Kurallar kitabına Market kartları sayfası eklendi.']],
  ['1.20.0-beta',['Kartların sol köşesi yenilendi: rün sayının hemen altında kartın türü (kılıç, kalkan, şifa, çekiç) simgeyle görünüyor. Kartlar üst üste gelince de ne olduğunu anlarsın.','Telefon görünümü baştan düzenlendi: yazılar ve düğmeler büyüdü, menüler ekranın boş kenarlarını kullanıyor. Market ve Satıg\'da sekmeler sola geçti.','Maçta deste, ıskarta ve rezerve kartları büyüdü, altlarında altın simgeler var. Simgeye dokununca ne olduğunu söyler. Oyun dışı destesi kaldırıldı.','Günlük Kısmet\'e üst üste 14 gün gelirsen sandıktan 100 Tamga\'nın yanında bir tanrı parçası da çıkıyor. Hep sende olmayan bir parça gelir; 4 parça bir karakter açar.','Boş ya da bozuk bir kayıt dosyası yüklenince ilerlemen artık silinmiyor. Zararlı dosyalar hiç açılmıyor.','Videolar sıkıştırıldı: oyun dosyası epey küçüldü.']],
  ['1.19.0-beta',['Satıg\'a “Kart öner” düğmesi geldi: desteni ve kesendeki Yarmak\'ı inceleyip sana en yararlı 3 kartı, nedeniyle birlikte gösterir.','Senaryoda ölünce artık bu sefer kaçıncı kata vardığını, rekorunu ve kesendeki Yarmak\'ı görürsün. Rekor kırarsan kutlanır.','Bir kahramanla 9 katı bitirdiysen, onunla yeniden yola çıktığında bütün rakipler bir üst zorlukta oynar. Yola çıkarken uyarılırsın.','Maçı bitiren son vuruş ağır çekimde gelir, kamera düşen tarafa yaklaşır.','Sağlığa gelen her hasarda portre titrer; hasar büyüdükçe daha sert.','Ayarlar › Yazı boyutu artık menü yazılarında da çalışıyor.','Düzeltme: telefonda “Büyük” yazı seçeneği maçtaki yazıları büyüteceğine küçültüyordu.','Düzeltme: senaryoda sağlığı 39\'dan yüksek başlayan rakip iyileşince sağlığı artacağına 39\'a düşüyordu.']],
  ['1.18.0-beta',['Senaryo baştan dengelendi: yol artık daha uzun ve zor. Öleceksin, güçlenip geri döneceksin; her karakterin yolculuğu birbirine yakın zorlukta.','Senaryoda öldüğün kat bir sonraki gelişinde biraz kolaylaşır: rakip bazı kararlarını daha acemice verir. Katı geçince rakip yine tam gücüne döner.','Asimetrik modda bütün karakterlerin başlangıç sağlığı yeniden ayarlandı. Erlik ve Karşıt daha az, Temir ve Badış daha çok sağlıkla başlıyor.','Satıg\'da kalkanlara artık özellik eklenmiyor; Yarmak\'ın boşa gitmesin.','Senaryo haritasında rakibin sağlığı, zorluğu ve kart gücü yazmıyor. Rakibini savaşarak tanı.','Düzeltme: Efendi Ülgen ve Efendi Erlik\'in kart gücü ayarı maça hiç yansımıyordu.']],
@@ -6652,6 +6709,7 @@ function rulesPages(){
  const uc=Object.entries(UNQ);
  const ucRow=([k,u])=>{const side=CHARS[u.god].side;return `<div><span class="spbig rbi" style="background:radial-gradient(circle at 40% 35%,#fff1b8,#d9a440 60%,#8a5a14)"><svg viewBox="0 0 100 100" fill="#3a2208" stroke="#3a2208">${EMB[CHARS[u.god].emb]}</svg></span>
   <span><b>${u.name}</b> <i>· ${CHARS[u.god].name} · ${TNAME[u.type]} ${u.vals.join('·')}${u.sp?' · '+SPNAME[u.sp]:''}</i><br>${u.desc}</span></div>`};
+ add('Market kartları',`<h3>Market kartları</h3><p class="rnote">Market'ten Tamga ile alınır, bazen sandıktan çıkar; yalnız çevrimiçi destede kullanılır. Tuzak ve Tuğ <b>saha kartıdır</b>: çekiçten sonra, kılıçtan önce sahaya konur ve orada kalır.</p><div class="rlist">${Object.entries(MUQ).map(([k,u])=>`<div><span class="spbig rbi" style="background:radial-gradient(circle at 40% 35%,#fff1b8,#d9a440 60%,#8a5a14)"><svg viewBox="0 0 100 100" fill="#3a2208" stroke="#3a2208">${MUQ_EMB[k]}</svg></span><span><b>${u.name}</b> <i>· ${TNAME[u.type]===u.name?'Saha kartı':TNAME[u.type]} ${u.vals.join('·')}</i><br>${u.desc}</span></div>`).join('')}</div>`);
  for(let k=0;k<uc.length;k+=8) add('Tanrı kartları',(k===0?`<h3>Tanrı kartları</h3><p class="rnote">Her tanrının kendine has kartı; yalnızca Asimetrik modda ve Senaryoda destelerde yer alır.</p>`:'')+`<div class="rlist">${uc.slice(k,k+8).map(ucRow).join('')}</div>`);
  add('Senaryo',`<h3>Senaryo modu</h3><ul><li>Erlik ile Göğün 9 Katı'na yüksel ya da Ülgen ile Yeraltının 9 Katı'na in. Yeraltının katları -1'den -9'a doğru sayılır.</li>
   <li>Her katın kendine has bir kuralı vardır; son katta Efendi seni bekler.</li><li>Her galibiyette katına göre <b>Yarmak</b> kazanırsın (1. katta 30, her katta +5), kalan sağlığının yarısı kadar da bonus (en fazla 15); kaybedersen 10 teselli.</li>
@@ -7338,12 +7396,13 @@ function sandikIci(tier,h){const t=tmgGet(),GD=[...RESCUE.sky,...RESCUE.under],P
  const Y=n=>{runOf(h).pts+=n;return{k:'yarmak',ad:`+${n} Yarmak`,alt:`${CHARS[h].name} · senaryo kesesi`}},T=(n,not)=>{t.n+=n;return{k:'tamga',ad:`+${n} Tamga`,alt:not||''}};
  const arka=()=>{const L=['red','blue'].flatMap(s=>BK_M.map(m=>bkKey(m,s))).filter(k=>ART[k]),k=L[Math.random()*L.length|0];if(t.bk.includes(k))return T(250,`${bkName(k)} kart arkası sende var`);t.bk.push(k);return{k:'arka',img:ART[k],ad:bkName(k),alt:'Kart arkası'}};
  const set=()=>{const g=ters(MKT.gc),u=UNQ[GODUQ[g]];if(isUnlocked(g)||t.gc.includes(g))return T(Math.round(MKT.gc(g)/2),`${u.name} kartları sende var`);t.gc.push(g);return{k:'set',img:[0,1,2,3].map(()=>ART['uq_'+GODUQ[g]]),ad:u.name,alt:`${CHARS[g].name} kart seti`}};
+ const mkt=()=>{const L=Object.entries(MUQ).flatMap(([k,u])=>u.vals.map(v=>[k,v])),[k,v]=sndSec(L.map(e=>[e,1/mcPrice(...e)])),u=UNQ[k];if(t.mc.includes(k+v))return T(Math.round(mcPrice(k,v)/2),`${u.name} ${v} sende var`);t.mc.push(k+v);return{k:'arka',img:ART['uq_'+k+'_'+hs],on:ART[hs+'_sword'],ad:`${u.name} ${v}`,alt:'Market kartı'}};
  const yet=()=>{const L=ABALL.filter(a=>a.god&&a.god!==h&&CHARS[a.god].side===hs&&!abKeys(h).includes(a.key)),a=sndSec(L.map(a=>[a,1/MKT.ab(a)])),q=t.ab[h]=t.ab[h]||[];if(q.includes(a.key))return T(Math.round(MKT.ab(a)/2),`${a.name} sende hazır`);q.push(a.key);return{k:'yetenek',side:hs,img:abSig(a.key,'#ffe9b0').src,ad:a.name,alt:`${CHARS[h].name} için 1 maçlık yetenek`}};
  const parca=()=>{const g=sndSec(GD.map(g=>[g,((t.pr[g]||[]).length&&!isUnlocked(g)?14:1)/MKT.ch(g)])),n=Math.random()*4|0,L=t.pr[g]=t.pr[g]||[],v=[...L];if(isUnlocked(g)||L.includes(n)){if(!L.length)delete t.pr[g];return T(Math.round(MKT.ch(g)/8),isUnlocked(g)?`${CHARS[g].name} zaten açık`:`Bu ${CHARS[g].name} parçası sende var`)}L.push(n);const tam=L.length===4;if(tam&&!t.ch.includes(g))t.ch.push(g);return{k:'parca',img:charPic(g),n,var:v,ad:tam?`${CHARS[g].name} açıldı!`:`${CHARS[g].name} parçası`,alt:tam?'4 parça tamam':`${L.length} / 4 parça`,tam:tam&&g}};
  if(tier==='siradan')P.push(Math.random()<.8?Y(sndSec(O_YR)):T(sndSec(O_TS)));
  else if(tier==='ender')P.push(Y(sndSec(O_YR.slice(0,3))),Math.random()<.08?arka():T(sndSec(O_TE)));
- else if(tier==='destansi')P.push(Y(sndSec(O_YR.slice(0,3))),T(sndSec(O_TE.slice(0,3))),sndSec([[arka,36],[yet,16],[parca,42],[set,6]])());
- else P.push(sndSec([[()=>Y(100),35],[()=>Y(150),20],[()=>T(15),27],[()=>T(25),18]])(),arka(),sndSec([[parca,55],[yet,20],[set,25]])());
+ else if(tier==='destansi')P.push(Y(sndSec(O_YR.slice(0,3))),T(sndSec(O_TE.slice(0,3))),sndSec([[arka,26],[mkt,10],[yet,16],[parca,42],[set,6]])());
+ else P.push(sndSec([[()=>Y(100),35],[()=>Y(150),20],[()=>T(15),27],[()=>T(25),18]])(),Math.random()<.15?mkt():arka(),sndSec([[parca,55],[yet,20],[set,25]])());
  lsSet('evu_tamga',t);bkReset();saveAll();return P}
 // dereceli galibiyette çağrılır; hak varsa sandığı döndürür
 function sandikHak(h){const n=sndBugun();if(n>=SND_GUN)return null;const t=tmgGet();t.sd={d:kDay(),n:n+1};lsSet('evu_tamga',t);const tier=sndSec(SND_S);return{tier,no:n+1,P:sandikIci(tier,h)}}
@@ -7352,7 +7411,7 @@ function sandikAc(S,bitti){const old=$('#sandik');if(old)old.remove();const o=do
  if(!b3Ok())return duz();try{kpt=B3.sandik(o,{tier:S.tier,no:S.no,prizes:S.P,baslik:S.baslik,alt:S.alt,pr:Math.min((devicePixelRatio||1)*stageScale(),MOBIL?1:1.5),ses:k=>{const f=sfx[{dus:'shatter',ac:'chime',odul:'purse'}[k]];f&&f()}},bit)}catch(e){console.warn('sandik',e);o.innerHTML='';duz()}}
 const sndKutu=()=>{const n=sndBugun();return `<span class="sndk" data-act="m-sandik">${[0,1,2].map(i=>`<i class="${i<n?'var':''}"><img src="${ART.sandik_efsanevi}" alt="">${i<n?'<u>✓</u>':''}</i>`).join('')}<em>Bugünün sandıkları ${n} / 3</em></span>`};
 function sandikBilgi(){sfx.click();const R=(k,L)=>`<div class="snr" style="--g:${SND_C[k]}"><img src="${ART['sandik_'+k]}" alt=""><div><b>${SND_AD[k]} <em>%${SND_S.find(e=>e[0]===k)[1]}</em></b>${L.map(l=>`<span>${l}</span>`).join('')}</div></div>`;
- rbody().innerHTML=`<h2 class="gold">Ödül sandıkları</h2><p>Her gün ilk 3 dereceli galibiyetin birer sandık verir.</p><div class="sng">${R('siradan',['%80: 20–150 Yarmak','%20: 5–25 Tamga'])}${R('ender',['20–60 Yarmak','%92: 20–70 Tamga · %8: kart arkası'])}${R('destansi',['20–60 Yarmak ve 20–45 Tamga','%42 karakter parçası · %36 kart arkası','%16 yetenek · %6 tanrı kart seti'])}${R('efsanevi',['100–150 Yarmak ya da 15–25 Tamga','Kesin kart arkası','%55 karakter parçası · %25 kart seti · %20 yetenek'])}</div><p class="o">Bir karakterin 4 parçası tamamlanınca karakter açılır. Sende olan bir ödül çıkarsa yerine Tamga alırsın.</p><button class="btn" data-act="close-rules">Tamam</button>`;$('#rules').classList.remove('hidden')}
+ rbody().innerHTML=`<h2 class="gold">Ödül sandıkları</h2><p>Her gün ilk 3 dereceli galibiyetin birer sandık verir.</p><div class="sng">${R('siradan',['%80: 20–150 Yarmak','%20: 5–25 Tamga'])}${R('ender',['20–60 Yarmak','%92: 20–70 Tamga · %8: kart arkası'])}${R('destansi',['20–60 Yarmak ve 20–45 Tamga','%42 karakter parçası · %26 kart arkası','%16 yetenek · %10 market kartı · %6 tanrı kart seti'])}${R('efsanevi',['100–150 Yarmak ya da 15–25 Tamga','%85 kart arkası · %15 market kartı','%55 karakter parçası · %25 kart seti · %20 yetenek'])}</div><p class="o">Bir karakterin 4 parçası tamamlanınca karakter açılır. Sende olan bir ödül çıkarsa yerine Tamga alırsın.</p><button class="btn" data-act="close-rules">Tamam</button>`;$('#rules').classList.remove('hidden')}
 /* ---- Market vitrini: kart arkası ve tamga elde çevrilir ---- */
 const mk3HTML=k=>`<div class="spmodal" data-act="m-mk-3x"><div class="mk3 panelbox" data-act="m-noop"><div class="mk3c" data-k="${k}"></div><b>${k==='tamga'?'Tamga':bkName(k)}</b><span>${k==='tamga'?'Market\'in parası':bkSub(k)+' · '+(bkSd(k)==='red'?'Yeraltı':'Gök')}</span><em>Parmağınla çevir</em><button class="btn ghost" data-act="m-mk-3x">Kapat</button></div></div>`;
 function mk3Kur(){const b=document.querySelector('.mk3c');if(!b||b.firstChild)return;const k=b.dataset.k,sd=k==='tamga'?'':bkSd(k);if(b3Ok())try{return B3.vitrin(b,k==='tamga'?{k:'tamga'}:{k:'arka',img:ART[k],on:ART[sd+'_sword']})}catch(e){b.innerHTML=''}b.innerHTML=k==='tamga'?tmgIc(220):`<img src="${ART[k]}" alt="">`}
@@ -7382,6 +7441,10 @@ void main(){vec2 p=u;vec2 q=vec2(p.x,p.y*1.5);
   b=zem(bp+fl*.014);vec2 g=q-vec2(.5,.72)-D*.02;float a=atan(g.y,g.x);b+=C*smoothstep(.62,.95,n(vec2(a*3.+T*.22,2.))*.6+n(vec2(a*7.-T*.3,6.))*.4)*.55*exp(-length(g)*.7);b+=mix(vec3(1.,.7,.6),vec3(.9,.98,1.),S)*(toz(q,11.,vec2(.16,-.22),.12)*1.2+toz(q+7.,19.,vec2(-.12,-.3),.13));}
  else if(K<4.5){ // Bengü: damar gibi atan ışık, yükselen taş tozu
   b=zem(bp+fl*vec2(.03,.02));float d=length((q-vec2(.5,.72))*vec2(1.,.8));b+=C*(.22+.20*sin(T*1.8))*exp(-pow((d-.40)*5.,2.))*(.4+fb(q*4.-T*.3));b+=C*smoothstep(.5,.95,fb(vec2(q.x*3.+T*.12,q.y*1.2-T*.05)))*.25*smoothstep(.75,.1,p.y);b+=mix(vec3(1.,.55,.25),vec3(.7,.95,1.),S)*toz(q,14.,vec2(.05,.9),.14);}
+ else if(K>6.5){ // Tuğ: rüzgârda yalazlanan ışık, savrulan tüy ve kıvılcım
+  b=zem(bp+fl*vec2(.030,.05)+vec2(sin(T*.8+p.y*6.)*.010,0.));vec2 g=q-vec2(.5,.45)-D*.02;b+=C*(.30+.14*sin(T*2.2))*exp(-dot(g*vec2(1.7,1.),g*vec2(1.7,1.))*5.)*(.35+fb(vec2(q.x*5.,q.y*3.+T*.9)));b+=mix(vec3(1.,.55,.22),vec3(.8,.96,1.),S)*(toz(q,14.,vec2(-.7,.5),.13)*1.1+toz(q+5.,24.,vec2(-1.,.7),.15)*.7);}
+ else if(K>5.5){ // Tuzak: çenelerin içinde nabız gibi atan kor / buz ışığı, yükselen kıvılcım
+  b=zem(bp+fl*vec2(.022,.018));vec2 g=(q-vec2(.5,.72)-D*.02)*vec2(1.,.82);float d=length(g),n1=.5+.5*sin(T*2.6);b+=C*(.16+.30*n1*n1)*smoothstep(.36,.05,d)*(.35+fb(q*5.-vec2(0.,T*.6)));b+=mix(vec3(1.,.5,.18),vec3(.75,.96,1.),S)*toz(q,16.,vec2(.05,S>.5?.5:1.3),.14)*smoothstep(.62,.2,d)*1.4;}
  else{b=zem(bp+fl*.03);float d=length(q-vec2(.5,.74));b+=C*(.16+.12*sin(T*2.))*exp(-d*3.)*(.5+fb(q*4.-vec2(0.,T*.5)));b+=mix(vec3(1.,.6,.25),vec3(.8,.98,1.),S)*(toz(q,13.,vec2(.1,.8),.13)*1.3+toz(q+3.,23.,vec2(-.1,1.1),.15));}
  vec4 m=texture2D(M,u);vec2 i=D*vec2(.020,.015),e=u+i+vec2(0.,sin(T*1.3)*.0035);float it=texture2D(M,e).r;
  float sh=0.;for(int k=0;k<4;k++){float a=float(k)*1.57;sh+=texture2D(M,e+vec2(.022,-.018)+D*.022+vec2(cos(a),sin(a))*.011).r;}sh*=.25;
@@ -7391,7 +7454,7 @@ void main(){vec2 p=u;vec2 q=vec2(p.x,p.y*1.5);
  vec3 N=normalize(vec3(-gx*2.2,gy*2.2,1.)),L=normalize(vec3(D.x*1.1+.25*sin(T*.7),-D.y*1.1+.55,.85));float sp=pow(max(dot(N,normalize(L+vec3(0.,0.,1.))),0.),26.);
  float bnt=exp(-pow((e.x+e.y*.45-.72-D.x*.75-sin(T*.55)*.75)*9.,2.));I=I*(1.+.10*D.x*(e.x-.5)*4.)+vec3(1.,.95,.85)*(sp*.16+bnt*.26*(.25+dot(I,w)));
  c=mix(c,I,it);c+=vec3(1.,.9,.7)*bnt*.10*m.g*(1.-it);gl_FragColor=vec4(c,1.);}`;
-let PKE=null,PKR=0;const PKI={kunay:0,kurt:1,yada:2,ayna:3,bengu:4,turna:5};
+let PKE=null,PKR=0;const PKI={kunay:0,kurt:1,yada:2,ayna:3,bengu:4,turna:5,tuzak:6,tug:7};
 function pkHTML(k){if(FAST||!OPT.bgAnim)return'';pkGo();return `<canvas class="pk" data-pk="${k}"></canvas>`}
 function pkInit(){if(PKE!==null)return PKE;PKE=false;try{const c=document.createElement('canvas');c.width=240;c.height=360;const g=c.getContext('webgl',{alpha:false,antialias:false,depth:false,preserveDrawingBuffer:true});if(!g)return PKE;const p=g.createProgram();
   for(const [t,s] of [[g.VERTEX_SHADER,'attribute vec2 a;varying vec2 u;void main(){u=vec2(a.x*.5+.5,.5-a.y*.5);gl_Position=vec4(a,0.,1.);}'],[g.FRAGMENT_SHADER,PK_FS]]){const h=g.createShader(t);g.shaderSource(h,s);g.compileShader(h);if(!g.getShaderParameter(h,g.COMPILE_STATUS)){console.warn('pk',g.getShaderInfoLog(h));return PKE}g.attachShader(p,h)}
@@ -7543,7 +7606,7 @@ async function kurKar(order){
  const EL=order.map(c=>document.querySelector(`#stage .playzone .card[data-cid="${c.id}"]`));if(EL.some(e=>!e))return null;
  const R0=EL.map(rectOf),A=rectOf($('#rtop')),B=rectOf($('#rbot')),Z=rectOf($('#rbot .playzone')),cx=Z.x+Z.w/2,cy=(A.y+B.y+B.h)/2,k=SPD(),N=order.length;
  const box=document.createElement('div');box.id='kurd';$('#stage').appendChild(box);
- const D=order.map((c,i)=>{const r=R0[i],d=document.createElement('div');d.className='kk';d.style.cssText=`left:${r.x}px;top:${r.y}px;width:${r.w}px;height:${r.h}px`;d.innerHTML=cardHTML(c,{size:'board'})+cardHTML(c,{size:'board',face:false});d.querySelectorAll('[data-cid]').forEach(e=>e.removeAttribute('data-cid'));box.appendChild(d);return{c,d,r,w:r.w,h:r.h}});
+ const D=order.map((c,i)=>{const r=R0[i],d=document.createElement('div');d.className='kk';d.style.cssText=`left:${r.x}px;top:${r.y}px;width:${r.w}px;height:${r.h}px`;d.innerHTML=cardHTML(c,{size:'board',face:acikM(owner(c),c)})+cardHTML(c,{size:'board',face:false});d.querySelectorAll('[data-cid]').forEach(e=>e.removeAttribute('data-cid'));box.appendChild(d);return{c,d,r,w:r.w,h:r.h}});
  // destedeki yer: 0 en üst; x,y sahne ölçüsünde, dönüş ve büyüklük
  const yer=(o,x,y,rz,ry,s,z=0)=>`perspective(1100px) translate(${x-o.r.x-o.w/2}px,${y-o.r.y-o.h/2}px) translateZ(${z}px) rotate(${rz}deg) rotateY(${ry}deg) scale(${s})`;
  const git=(o,to,ms,delay=0,mid)=>{const f=o.t||yer(o,o.r.x+o.w/2,o.r.y+o.h/2,0,0,1);o.t=to;return o.d.animate(mid?[{transform:f},{transform:mid,offset:.5},{transform:to}]:[{transform:f},{transform:to}],{duration:ms*k,delay:delay*k,easing:'ease-in-out',fill:'both'})};
@@ -7575,8 +7638,9 @@ async function resolveKurultay(){
   for(const c of order){n++;const p=owner(c);if(!FAST&&G.kgz)setPanel(PANEL.title=`Kurultay ${n}/${order.length}`,'Sıradaki kart açılıyor…');
    if(K)await K.ac(c);else if(G.kgz&&G.kgz.delete(c.id)){render();await sleep(350)}
    if(!p.played.includes(c))continue;
-   setPanel(`Kurultay ${n}/${order.length}`,`${pname(p)}: ${cdesc(c)}`);
-   if(c.type==='sword')await defend(other(p),p,[c]);
+   setPanel(`Kurultay ${n}/${order.length}`,`${pname(p)}: ${c.type==='trap'?'kapalı bir tuzak':cdesc(c)}`);
+   if(c.type==='sword'){G.ks[p.idx]++;await kapanBak(other(p));await defend(other(p),p,[c])}
+   else if(SAHA(c)){await resolveSaha(p,c);await kapanBak(p)}
    else{await emblem(c);
     if(c.type==='shield')await resolveShield(p,c);if(c.type==='heal')await resolveHeal(p,c);if(c.type==='hammer')await resolveHammer(p,c)}
    await sleep(250)}

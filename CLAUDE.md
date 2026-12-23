@@ -97,8 +97,12 @@ python3 build.py --apk      # Erlik vs Ulgen.apk  (Java + Android SDK /opt/asdk)
 - **Maç tekrarı**: `render()` her tahta değişiminde `recFrame()` ile kare saklar (`G.rec`, kayda yazılmaz); `rpRun` bunları `update` kaydırmasıyla, efektsiz oynatır. `RP` doluyken efekt çağıran yeni kod çalışmamalı.
 - **Ödül sandıkları**: günün ilk 3 dereceli galibiyeti (`tmg.sd`), oranlar `SND_*`, ödül `sandikIci` anında verilir, `sandikAc` yalnız gösterir. Ekonomi denemesi `node araclar/ekonomi/osim.js`
   (oranlar orada `oran.js` içinde ayrı durur; değişirse ikisi birlikte değişir). Karakter parçası: `tmg.pr`, 4 parça = karakter.
-- **Market kartları** (`MUQ`): 6 kart, değer başına ayrı satılır (`tmg.mc`), **özel kart sayılır ve özel kart limitine dahildir**, tek kopya kuralı yok. Resimler iki katman + derinlik, paralaks `pkHTML/PK_FS`.
+- **Market kartları** (`MUQ`): 8 kart, değer başına ayrı satılır (`tmg.mc`), **özel kart sayılır ve özel kart limitine dahildir**, tek kopya kuralı yok. Resimler iki katman + derinlik, paralaks `pkHTML/PK_FS`.
   Denge: `node araclar/sim/mkt.js 100 hard turna`. Turna Tüyü yalnız sağlığın rakibinden azsa kart çektirir (yoksa Gök %64 kazanıyordu).
+- **Saha kartları** (`SAHA(c)`): Tuzak (`type:'trap'`, `p.trap`) ve Tuğ (`type:'banner'`, `p.tug`); oyuncu başına birer tane, yenisi eskisini ıskartaya atar. Sıra: çekiçten sonra `resolveSaha`, sonra `kapanBak`, sonra kılıçlar. `G.ks` = o gün açılan kılıç sayısı.
+  Tuğun +1'i `fl(p).tug` ile gün başında alınır (`tugVer`), tuğ gün içinde düşse de o gün sürer; düşme `tugBak`. Rakibin tuzağı hep kapalı çizilir (`acikM`). 3B: `tugDik, tugYik, kapan` (çağıran `sahaFx`); kapan çeneleri `kontur.json` `_orta/_ust/_alt`, delikli dış hat `|` ile ayrılır.
+  Yeni kart türü eklenince `araclar/sim/hizli.js` de tanımalı, yoksa simülasyonda kart hiç oynanmaz (1.21'de oldu). Ölçüm (300 maç, 4 kopya, temel %41 / %61): Tuzak %46 / %70, Tuğ %35 / %55; 2 kopya Tuzak %41 / %62.
+- **Sandıktan Market kartı**: Destansı %10, Efsanevi %15 (kart arkasının payından); günde 3 sandıkla ayda ~1,06 kart.
 - **Animasyon hızı** `OPT.speed`: `normal|fast|off`. `ANK()` = Kapalı; yeni efekt yazan her işlev başta `ANK()` ise dönmeli. Gömülü resimler açılışta blob adresine çevrilir (`artBlob`), yoksa her `render` 1,4 MB metin işler.
 - **Kurultay**: `kurKar(order)` kartları ortada karar, `ac(c)` sıradakini açar; `G.kgz` = hâlâ destede olan kart kimlikleri (yerinde görünmez, `kgiz`).
 - **Yetenekte kart nesnesi**: `boyut.js` `kartG(ad,s)` kartın kendi 3B parçasını verir (Kalkan Duvarı, Karanlık Ordu). Zafer videosunu sola kaydırma: `VZKAY` (yüzde). `#endbtns`, `#endv` silinmeden önce `#end .box` içine geri taşınır.

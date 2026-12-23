@@ -1,7 +1,7 @@
 /* ---------- kart nesneleri: her kartın kendi çizimindeki parça kalınlaştırılıp 3B nesne olur, çevresinde kartına özgü efekt döner ----------
    dış hatlar kutuphane/kontur.json (500x750 kart karesi, nokta başına 3+3 hane); art/kat_*.jpg arka katman, art/gokturk.webp harfler */
 const kartN=(()=>{const X=THREE,R=Math.random,NZ=MOBIL?.55:1,ZT={value:0},ADD={blending:X.CustomBlending,blendSrc:204,blendDst:201,blendSrcAlpha:200,blendDstAlpha:201}; // saydam tuvalde toplamalı karışım: rengi ekler, saydamlığa dokunmaz
-const P={red:{g:'#ff5a1c',g2:'#ffd08a',ad:[11, 5, 3]},blue:{g:'#48bcff',g2:'#dff6ff',ad:[12, 7, 11, 0]}},SOZ={"kilic": [10, 0, 4, 0, 8], "cekic": [8, 3, 8], "kalkan": [9, 4, 9, 6], "kalp": [1, 2]};
+const P={red:{g:'#ff5a1c',g2:'#ffd08a',ad:[11, 5, 3]},blue:{g:'#48bcff',g2:'#dff6ff',ad:[12, 7, 11, 0]}},SOZ={"kilic": [10, 0, 4, 0, 8], "cekic": [8, 3, 8], "kalkan": [9, 4, 9, 6], "kalp": [1, 2], "tuzak": [13, 14, 15, 9], "tug": [13, 14, 16]};
 const K3=/*KONTUR*/{},coz=s=>{const L=[];for(let i=0;i<s.length;i+=6)L.push([+s.substr(i,3),+s.substr(i+3,3)]);return L};
 let metalB0=null;const metal=()=>metalB0||(metalB0=dokuMetal(R),metalB0.kal=1,metalB0);
 const M=(c,ro,me,x={})=>new X.MeshPhysicalMaterial({color:c,roughness:ro,metalness:me,transparent:true,...x});
@@ -37,7 +37,7 @@ const FX={
  damla(G,c,L){for(const [x,y,z,s]of L){const e=O(new X.SphereGeometry(.1,14,12),M(c,.05,0,{transparent:true,opacity:.9,emissive:c,emissiveIntensity:.35,clearcoat:1}),[x,y,z],[0,0,0],G);e.scale.set(s,s*1.45,s)}},
 };
 const Y=y=>(400-y)*.0078,XX=x=>(x-250)*.0078; // kart birimi -> model
-const GE={},geo=(k,L,d=.2)=>{if(GE[k])return GE[k];const g=ek(sh(L.map(p=>[XX(p[0]),Y(p[1])])),d,.045,MOBIL?2:3),q=g.attributes.position,u=g.attributes.uv;for(let i=0;i<q.count;i++)u.setXY(i,(q.getX(i)/.0078+250)/500,1-(400-q.getY(i)/.0078)/750);g.kal=1;return GE[k]=g};
+const GE={},geo=(k,L,d=.2,DL=[])=>{if(GE[k])return GE[k];const S=sh(L.map(p=>[XX(p[0]),Y(p[1])]));for(const h of DL)S.holes.push(sh(h.map(p=>[XX(p[0]),Y(p[1])])));const g=ek(S,d,DL.length?.03:.045,MOBIL?2:3),q=g.attributes.position,u=g.attributes.uv;for(let i=0;i<q.count;i++)u.setXY(i,(q.getX(i)/.0078+250)/500,1-(400-q.getY(i)/.0078)/750);g.kal=1;return GE[k]=g};
 const parca=(g,t,o={})=>new X.Mesh(g,[M(o.renk||'#d0d0d0',.5,.45,{map:t,bumpMap:t,bumpScale:3,emissive:o.em||'#ffffff',emissiveMap:t,emissiveIntensity:o.ei??.42,envMapIntensity:.6,...(o.hay?{opacity:o.hay,depthWrite:false}:{})}),o.yan||gold()]);
 // kartın arka resmi (nesnesi silinmiş hali), kenarı yumuşak
 function arka(ad,cx,cy,rx,ry,o={}){const W=384,H=Math.round(W*ry/rx),k='a'+ad;let t=DK[k];if(!t){const c=cnv(W,H,()=>{}),im=new Image();t=DK[k]=tex(c);t.kal=1;im.onload=()=>{const g=c.getContext('2d'),k=im.width/500;g.drawImage(im,(cx-rx)*k,(cy-ry)*k,2*rx*k,2*ry*k,0,0,W,H);g.globalCompositeOperation='destination-in';g.scale(W/2,H/2);const q=g.createRadialGradient(1,1,o.ic??.55,1,1,1);q.addColorStop(0,'#fff');q.addColorStop(1,'#fff0');g.fillStyle=q;g.fillRect(0,0,2,2);t.needsUpdate=true};im.src=ART['kat_'+ad]||''}
@@ -70,26 +70,30 @@ const ET={
  kunay:G=>{FX.alev(G,[[-.32,-.4,.6],[-.3,-1.0,.65],[-.26,-1.6,.55]]);const L=[];for(let i=0;i<24;i++){const a=i/24*6.283,q=i%2?.24:.42;L.push([Math.cos(a)*q-1.15,Math.sin(a)*q+1.55])}O(ek(sh(L),.06,.03),M('#ffb030',.25,1,{emissive:'#ff9a10',emissiveIntensity:.6}),[0,0,-.1],[0,0,0],G);const A=[];for(let i=0;i<=20;i++){const a=-1.9+i/20*3.8;A.push([Math.cos(a)*.38+1.1,Math.sin(a)*.38+1.55])}for(let i=20;i>=0;i--){const a=-1.75+i/20*3.5;A.push([Math.cos(a)*.31+.98,Math.sin(a)*.34+1.55])}O(ek(sh(A),.06,.02),M('#dfe8f8',.2,1,{emissive:'#7a98d0',emissiveIntensity:.5}),[0,0,-.1],[0,0,0],G);FX.yildiz(G,'#dce8ff',9,1.1,1.9)},
  kurt:(G,c)=>{const k=c==='red'?'#ff2a28':'#9ae4ff';if(c==='red')for(let i=0;i<4;i++){const m=parl(64,256,.16,1.7,(g,w,h)=>{g.fillStyle='#000';g.fillRect(0,0,w,h);g.fillStyle='#ff3a30';g.shadowColor='#ff2020';g.shadowBlur=12;g.beginPath();g.moveTo(32,4);g.quadraticCurveTo(52,h/2,32,h-4);g.quadraticCurveTo(24,h/2,32,4);g.fill()});m.position.set(-.55+i*.38,-.75+i*.1,-.2);m.rotation.z=-.65;G.add(m)}else FX.yildiz(G,'#dff6ff',14,1.4,1.9);FX.kiv(G,k,12,1.2,1.9)},
  turna:(G,c)=>{FX.yaprak(G,10,1.9,2,c==='red'?['#ff6a20','#c02810','#ffb040']:['#f4fbff','#bfe4ff','#ffffff']);FX.kiv(G,c==='red'?'#ff8a30':'#9ae8ff',14,1.9,2.1)},
+ tuzak:(G,c)=>{const k=c==='red'?'#ff5a1c':'#7fdcff';FX.taslar(G,9,1.75,2.05,c==='red'?'#4a3c3a':'#8f9db0');FX.kiv(G,k,20,1.6,1.9);const s=isik(k,2.6,.55);s.position.set(0,0,-.3);G.add(s)},
+ tug:(G,c)=>{const k=c==='red'?'#ff7a20':'#9ae8ff';FX.sarmal(G,c==='red'?'#ff4a18':'#7fd8ff',{r:1.15,k:.05,tur:1.5,h:3.4,y:-.2,o:.6,n:2});FX.kiv(G,k,18,1.3,2.2)},
  yada:(G,c)=>{const k=c==='red'?'#ff3038':'#6ad0ff';FX.simsek(G,k,[1.3,2.5,.2],[.1,.9,.3],7,.3);FX.simsek(G,k,[-.35,.6,.35],[.1,-2.2,.35],10,.42);for(let i=0;i<26;i++){const x=(R()-.5)*2.8,y=(R()-.5)*4.6,z=(R()-.5)*1.4;const e=cizgi([[x,y,z],[x-.06,y-.28,z]],.007,c==='red'?'#c88088':'#9cc8e8');G.add(e)}},
 };
 const AR={bakis:[250,205,95,52],mizrak:[250,265,150,150,{ic:.6}],pence:[250,370,190,150],kurt_blue:[243,385,128,165],kurt_red:[250,355,128,150]};
-const HR={sword:[1.25,.3],shield:[2.05,-.1],heal:[2.05,-.05],hammer:[1.75,1.5]};
+const HR={sword:[1.25,.3],shield:[2.05,-.1],heal:[2.05,-.05],hammer:[1.75,1.5],tuzak:[2.0,-.1],tug:[1.45,.6]};
 const BKA=/^uq_(kayan|ruzgar|pence|kaya|aysuyu|mizrak|delici|balta)$/;
 const taraf=n=>/_red|^red/.test(n)||!/_blue|^blue/.test(n)&&!BKA.test(n)?'red':'blue';
 const TXK={},resT=(n,im)=>{const e=TXK[n];if(e&&e.im===im)return e.t;const t=new X.Texture(im);t.colorSpace=X.SRGBColorSpace;t.anisotropy=8;t.kal=1;t.needsUpdate=true;if(e)e.t.dispose();TXK[n]={im,t};return t};
 // n: resim anahtarı, im: yüklenmiş resim. Dönen: {G, tip, uc (orta noktadan en alta uzaklık), t(sn), sol(0..1)}
-function kur(n,im,o={}){const KD=K3[n];if(!KD||!im||!im.naturalWidth)return null;const f=taraf(n),k=n.replace(/^(sp|uq)_/,'').replace(/_(red|blue)$/,''),L=coz(KD[0]),p=P[f],t=resT(n,im),G=new X.Group(),F=new X.Group();
- const tip=/shield|plus|ruzgar|kaya$|demir|ayna|bengu/.test(n)?'shield':/heart|aysuyu|turna/.test(n)?'heal':/hammer/.test(n)?'hammer':'sword';
- G.add(parca(geo(n,L),t));let h=null;
+function kur(n,im,o={}){const KD=K3[n];if(!KD||!im||!im.naturalWidth)return null;const f=taraf(n),k=n.replace(/^(sp|uq)_/,'').replace(/_(red|blue)$/,''),[L,...DL]=KD[0].split('|').map(coz),p=P[f],t=resT(n,im),G=new X.Group(),F=new X.Group();
+ const tip=k==='tuzak'||k==='tug'?k:/shield|plus|ruzgar|kaya$|demir|ayna|bengu/.test(n)?'shield':/heart|aysuyu|turna/.test(n)?'heal':/hammer/.test(n)?'hammer':'sword';
+ G.add(parca(geo(n,L,.2,DL),t));let h=null;
  if(!o.sade){G.add(F);
  if(k==='repeat'){const g=parca(geo(n,L),t,{renk:'#ff8a30',em:'#ff7a18',ei:1.0,hay:.62,yan:new X.MeshBasicMaterial({color:'#ff9030',transparent:true,opacity:.5,depthWrite:false})});g.position.set(.62,-.12,-.4);g.rotation.z=-.17;G.add(g);G.golge=g}
  KD.slice(1).forEach((s0,i)=>{const q=coz(s0),s=i?1:-1,e=parca(geo(n+i,q,.12),t,{yan:M('#6a6258',.5,.6)}),cx=XX(q.reduce((a,b)=>a+b[0],0)/q.length),cy=Y(q.reduce((a,b)=>a+b[1],0)/q.length),H=new X.Group();e.position.set(-cx,-cy,0);H.add(e);H.position.set(cx+s*.16,cy-.04,-.12);H.rotation.set(.1,s*.35,-s*.22);G.add(H)});
  const kk=AR[k]?k:k+'_'+f;if(AR[kk])G.add(arka(kk,...AR[kk]));
  const i=isik({balta:'#ff7a28',kor:'#ff6a18',mizrak:'#ffb838',dis:'#58c828',lethal:'#a030d8',gece:'#d01424'}[k]||p.g,5.4,.4);i.position.z=-.75;G.add(i);if(ET[k])ET[k](F,f);
- h=halka(f,HR[tip][0],{sword:'kilic',shield:'kalkan',heal:'kalp',hammer:'cekic'}[tip],.4);h.position.y=HR[tip][1];h.rotation.set(.36,.3,.1);G.add(h)}
+ h=halka(f,HR[tip][0],{sword:'kilic',shield:'kalkan',heal:'kalp',hammer:'cekic',tuzak:'tuzak',tug:'tug'}[tip],.4);h.position.y=HR[tip][1];h.rotation.set(.36,.3,.1);G.add(h)}
  const mt=[];G.traverse(e=>{for(const m of[].concat(e.material||[]))mt.push([m,m.uniforms?m.uniforms.O.value:m.opacity])});
  const tk=F.children.filter(e=>e.isMesh&&e.position.lengthSq()>.05).map(e=>[e,e.position.clone(),R()*6.28,.05+R()*.09]);
  return{G,tip,f,uc:(Math.max(...L.map(q=>q[1]))-400)*.0078,L,t(z){ZT.value=z;if(h)h.don.rotation.y=z*1.9;for(const [e,p,a,g]of tk){e.position.y=p.y+Math.sin(z*3.2+a)*g;e.position.x=p.x+Math.cos(z*2.5+a)*g*.6}if(G.golge)G.golge.position.x=.62+Math.sin(z*7)*.10},sol(k){for(const [m,b]of mt)if(m.uniforms)m.uniforms.O.value=b*k;else m.opacity=b*k}}}
 /* zincir: n halka, a'dan b'ye; ac 0..1 uzama */
 const zincir=(G,n,r=.115)=>{const m=M('#d8a040',.3,1,{bumpMap:metal(),bumpScale:2}),g=new X.TorusGeometry(r,r*.3,6,14);g.scale(1.38,.85,1);const L=[...Array(n)].map(()=>{const e=new X.Mesh(g,m);G.add(e);return e}),U=new X.Vector3(1,0,0),v=new X.Vector3();return{m,L,ger(a,b,sark,ac=1){const d=v.copy(b).sub(a),l=d.length(),ad=r*1.62,k=Math.min(n,Math.ceil(l*ac/ad));d.normalize();L.forEach((e,i)=>{e.visible=i<k;if(!e.visible)return;const u=(i+.5)*ad/Math.max(l,.01);e.position.copy(a).addScaledVector(d,(i+.5)*ad);e.position.y-=sark*4*u*(1-u);e.quaternion.setFromUnitVectors(U,d);e.rotateX(i%2?Math.PI/2:.15)})}}};
-return{kur,zincir,halka,isik,XX,Y,var:n=>!!K3[n]}})();
+// kapan üç parça: orta levha, üst ve alt çene (ayrı ayrı oynar)
+function kapan(n,im){if(!K3[n+'_ust']||!im)return null;const t=resT(n,im),G=new X.Group(),C={},mt=[];for(const k of['orta','ust','alt']){const[L,...DL]=K3[n+'_'+k][0].split('|').map(coz),e=parca(geo(n+k,L,k==='orta'?.16:.26,DL),t);e.material.forEach(m=>mt.push(m));G.add(e);C[k]=e}return{G,...C,sol:k=>mt.forEach(m=>m.opacity=k)}}
+return{kur,kapan,zincir,halka,isik,XX,Y,var:n=>!!K3[n]}})();

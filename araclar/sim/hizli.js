@@ -5,7 +5,7 @@ const planDefEski=planDef;
  const ords=(a,b,c)=>{const k=a*100+b*10+c;if(PC[k])return PC[k];const r=[];for(const x of perm(a))for(const y of perm(b))for(const z of perm(c))r.push(Int8Array.from([...x,...y.map(i=>i+a),...z.map(i=>i+a+b)]));return PC[k]=r};
  const M_=8,V=new Float64Array(M_),B=new Float64Array(M_),H=new Float64Array(M_),F=new Int32Array(M_); // F: 1 hızlı 2 ağır 4 delici 8 kara alev 16 kor 32 mızrak 64 parça 128 çift
  const hizli=function(st,swords){
-  const A=[],O=[],G_=[];for(const s of swords){if(UQ(s)==='agir')G_.push(s);else if(SP(s)==='pierce')A.push(s);else O.push(s)}
+  if(st.tug)return planDefEski(st,swords);const A=[],O=[],G_=[];for(const s of swords){if(UQ(s)==='agir')G_.push(s);else if(SP(s)==='pierce')A.push(s);else O.push(s)}
   const S=A.concat(O,G_),n=S.length;if(!n)return planDefEski(st,swords);
   for(let i=0;i<n;i++){const s=S[i],att=owner(s),u=UQ(s);const b=swordBonus(att,s);V[i]=s.v;B[i]=s.v+b;let d=s.v+b+(isRep(s)?REP_DMG:0);if(s.dbl)d=Math.floor(d*1.5);H[i]=d;
    F[i]=(isFast(s)?1:0)|(u==='agir'?2:0)|(u==='delici'?4:0)|(fl(att).karaalev?8:0)|(u==='kor'?16:0)|(u==='mizrak'?32:0)|(u==='parca'?64:0)|(s.dbl?128:0)}
@@ -36,7 +36,7 @@ const evalPlayEski=evalPlay,hardPlayEski=hardPlay,legendManageEski=legendManage;
 {let K=null;
  const kur=p=>{const o=other(p);return{p,o,ds:defState(o),ohp:o.hp,ex:!!p.shield,sv:shieldVal(p),raw:shieldRaw(p),st:p.shield?p.shield.swords.map(c=>c.v):[],sb:M(p,'shieldBonus'),danger:p.hp<=12?1.5:p.hp<=20?1.2:1,
   comb:!!(p.shield&&p.shield.cards.length===1&&p.shield.cards[0].plus),hm:M(p,'healMult'),hb:M(p,'hammerBonus'),dh:p.hp<=12?1.5:p.hp<=22?1:.45,m:new Map()}};
- const hz=function(p,set){if(!K||K.p!==p)return evalPlayEski(p,set);const k=K;let sc=0,ex=k.ex,sv=k.sv,raw=k.raw,nst=k.st.length;const L=set.length,raw0=k.raw;let ns=0,key='';
+ const hz=function(p,set){if(!K||K.p!==p||p.trap||p.tug||K.o.trap||K.o.tug||set.some(c=>c.type==='trap'||c.type==='banner'))return evalPlayEski(p,set);const k=K;let sc=0,ex=k.ex,sv=k.sv,raw=k.raw,nst=k.st.length;const L=set.length,raw0=k.raw;let ns=0,key='';
   for(let i=0;i<L;i++){const c=set[i];if(c.type==='shield'){const v=c.v;
     if(!ex){sc+=v*1.6*k.danger;ex=true;sv=v+k.sb;raw=v}
     else if(raw+v<=SHIELD_MAX&&(c.plus||k.comb)&&raw===raw0){sc+=v*1.4*k.danger;sv+=v;raw+=v}
