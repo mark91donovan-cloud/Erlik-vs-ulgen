@@ -4,5 +4,5 @@ let n=0,f=0;global.__kars=(st,sw)=>{const a=H.eski(st,sw),b=H.yeni(st,sw);n++;if
 global.__setPlan(global.__kars);
 const ev=global.__evDene();
 (async()=>{const R=['erlik','temir','yabas','badis','komur','kistey','singay','matir','karas'],B=['ulgen','pura','karsit','karakus','katay','ayata','gunana','mergen','kizagan'];
- for(let i=0;i<9;i++)for(let j=0;j<9;j++)await simulate(3,{mode:'asym',events:false,abFor:{red:true,blue:true},chars:{red:R[i],blue:B[j]},diff:{red:'hard',blue:'hard'}});
+ for(let i=0;i<9;i++)for(let j=0;j<9;j++)await simulate(+process.argv[2]||3,{mode:'asym',events:false,abFor:{red:true,blue:true},chars:{red:R[i],blue:B[j]},diff:{red:'hard',blue:'hard'}});
  await simulate(4,{mode:'asym',events:true,abFor:{red:true,blue:true},chars:{red:'erlik',blue:'ulgen'},diff:{red:'legend',blue:'legend'}});console.log('planDef',n,'fark',f,'evalPlay',ev());f+=ev()[1];process.exit(f?1:0)})();

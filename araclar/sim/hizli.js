@@ -4,13 +4,13 @@ const planDefEski=planDef;
 {const PC={},perm=n=>{const r=[],f=(a,b)=>{if(!b.length)return void r.push(a);b.forEach((x,i)=>f(a.concat(x),b.slice(0,i).concat(b.slice(i+1))))};f([],[...Array(n).keys()]);return r};
  const ords=(a,b,c)=>{const k=a*100+b*10+c;if(PC[k])return PC[k];const r=[];for(const x of perm(a))for(const y of perm(b))for(const z of perm(c))r.push(Int8Array.from([...x,...y.map(i=>i+a),...z.map(i=>i+a+b)]));return PC[k]=r};
  const M_=8,V=new Float64Array(M_),B=new Float64Array(M_),H=new Float64Array(M_),F=new Int32Array(M_); // F: 1 hızlı 2 ağır 4 delici 8 kara alev 16 kor 32 mızrak 64 parça 128 çift
- const hizli=function(st,swords){
-  if(st.tug)return planDefEski(st,swords);const A=[],O=[],G_=[];for(const s of swords){if(UQ(s)==='agir')G_.push(s);else if(SP(s)==='pierce')A.push(s);else O.push(s)}
+ const hizli=function(st,swords,tek){
+  if(st.tug||tek)return planDefEski(st,swords,tek);const A=[],O=[],G_=[];for(const s of swords){if(UQ(s)==='agir')G_.push(s);else if(SP(s)==='pierce')A.push(s);else O.push(s)}
   const S=A.concat(O,G_),n=S.length;if(!n)return planDefEski(st,swords);
   for(let i=0;i<n;i++){const s=S[i],att=owner(s),u=UQ(s);const b=swordBonus(att,s);V[i]=s.v;B[i]=s.v+b;let d=s.v+b+(isRep(s)?REP_DMG:0);if(s.dbl)d=Math.floor(d*1.5);H[i]=d;
    F[i]=(isFast(s)?1:0)|(u==='agir'?2:0)|(u==='delici'?4:0)|(fl(att).karaalev?8:0)|(u==='kor'?16:0)|(u==='mizrak'?32:0)|(u==='parca'?64:0)|(s.dbl?128:0)}
   const hp=st.hp,ex0=!!st.ex,sv0=st.sv,raw0=st.raw,top0=st.top==null?-1:st.top,red0=st.red||0,ruz=!!st.ruz,kaya=!!st.kaya,dag=!!st.dag,shv=SHV,kmin=TUNE.korMin;
-  let bc=Infinity,bd=0,bb=false,bi=-1,bm=0;const L=ords(A.length,O.length,G_.length),mm=1<<n;
+  let bc=Infinity,bd=0,bb=false,bi=-1,bm=0,bo=null;const L=ords(A.length,O.length,G_.length),mm=1<<n;
   for(let q=0;q<L.length;q++){const ord=L[q];
    for(let m=0;m<mm;m++){if(m&&!ex0)break;
     let ex=ex0,sv=sv0,raw=raw0,top=top0,dmg=0,broke=false,ok=true,red=red0;
@@ -25,8 +25,8 @@ const planDefEski=planDef;
      const r=red<d?red:d;red-=r;dmg+=d-r}
     if(!ok)continue;
     const fv=ex?raw*shv*(top===-1?1:Math.max(0,top-1)/9):0,cost=dmg-fv+(hp-dmg<=0?100:0);
-    if(cost<bc){bc=cost;bd=dmg;bb=broke;bi=ord[0];bm=m&1}}}
-  return{cost:bc,dmg:bd,broke:bb,first:{sword:S[bi],mode:bm?'shield':'health'}}};
+    if(cost<bc){bc=cost;bd=dmg;bb=broke;bi=ord[0];bm=m;bo=ord}}}
+  return{cost:bc,dmg:bd,broke:bb,first:{sword:S[bi],mode:bm&1?'shield':'health'},m:bm,get ord(){return Array.from(bo,i=>S[i])}}};
  if(!process.env.EVU_YAVAS&&STRICT_ORDER)planDef=hizli;
  global.__hizli={eski:planDefEski,yeni:hizli};
 }
@@ -46,7 +46,9 @@ const evalPlayEski=evalPlay,hardPlayEski=hardPlay,legendManageEski=legendManage;
   for(let i=0;i<L;i++){const c=set[i];if(c.type==='hammer'){const n=Math.min(c.v+k.hb,nst);sc+=n?n*2.2+(nst&&k.st[nst-1]<=4?1.5:0):-2;if(n>0)nst-=n}}
   if(ns){let r=k.m.get(key);if(!r){const pl=planDef(k.ds,set.filter(c=>c.type==='sword'));r=[pl.dmg+(pl.broke?4:0),pl.dmg>=k.ohp];k.m.set(key,r)}sc+=r[0];if(r[1])sc+=60}
   return sc-L*.15};
- const sar=f=>function(p){const K0=K;K=kur(p);try{return f(p)}finally{K=K0}};
+ const sar=f=>function(p,x){const K0=K;K=kur(p);try{return f(p,x)}finally{K=K0}};
  if(!process.env.EVU_YAVAS){evalPlay=hz;hardPlay=sar(hardPlayEski);legendManage=sar(legendManageEski)}
  let fN=0,fF=0;global.__evDene=()=>{evalPlay=(p,set)=>{const a=evalPlayEski(p,set),b=hz(p,set);fN++;if(Math.abs(a-b)>1e-9&&fF++<3)console.log('EV FARK',a,b,JSON.stringify([p.shield,set]));return a};return()=>[fN,fF]};
 }
+
+global.__e=k=>eval(k); // sınamalar oyunun iç işlevlerine buradan erişir
