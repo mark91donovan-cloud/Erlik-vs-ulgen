@@ -1290,6 +1290,7 @@ html,body,*{-webkit-tap-highlight-color:transparent}
 .dcbox .box{width:520px;padding:26px 30px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
 .dcbox .dci{font-size:44px;color:#ffb04a}.dcbox p{font-size:17px}.dcbox .dcn{font-size:64px;font-weight:bold;color:#ffd56a;font-variant-numeric:tabular-nums}.dcbox .dct{font-size:14px;opacity:.8}
 .kbub{position:absolute;left:24px;bottom:24px;z-index:30;width:560px;display:flex;gap:14px;padding:14px 16px;border-radius:16px;border:2px solid #c99a45;background:linear-gradient(180deg,rgba(40,28,16,.96),rgba(18,12,8,.96));box-shadow:0 12px 30px rgba(0,0,0,.6);animation:mmIn .4s cubic-bezier(.2,1.3,.4,1)}
+.mob .ktoast.ust{top:10px!important;bottom:auto!important;left:0!important;right:0!important;margin:0 auto!important} /* telefonda turnuva düğmelerini kapatmasın */
 .kbub.out{animation:rfOut .3s forwards}
 .kbub .kpic{width:90px;height:90px;flex:none;border-radius:50%;background-size:cover;background-position:center 20%;border:2px solid #e8c26a}
 .kbub .kbody{display:flex;flex-direction:column;gap:6px;flex:1}.kbub b{color:#ffd56a;font-size:16px}.kbub p{margin:0;font-size:15.5px;line-height:1.45}
@@ -2330,7 +2331,7 @@ const ICON={
  banner:'<svg class="ti" viewBox="0 0 24 24"><path d="M11.1 8.5h1.8V23h-1.8zM7.6 1.2a4.5 4.5 0 0 0 8.8 0 4.6 4.6 0 0 1-3.5 3.1V8h-1.8V4.3a4.6 4.6 0 0 1-3.5-3.1zM10.4 9C6.6 9.4 4 12 4.2 15.6c.1 1.7.8 3 .4 5 2.8-1.5 4.4-3.7 4.5-6.2.1-2 .5-3.3 1.3-4zM13.6 9c3.8.4 6.4 3 6.2 6.6-.1 1.7-.8 3-.4 5-2.8-1.5-4.4-3.7-4.5-6.2-.1-2-.5-3.3-1.3-4z"/></svg>'};
 
 /* ---------------- ses ---------------- */
-const VERSION='1.24.2-beta';
+const VERSION='1.24.3-beta';
 const OPT_DEF={music:.3,sfx:.8,speed:'normal',bgAnim:true,hand:'row',fsStart:true,talk:true,voice:.9,fit:'contain',tab:'genel',defDiff:'ask',defEv:'ask',evFix:null,confirmPlay:false,autoDef:'ask',vol:1,vfx:true,fsz:'normal',logShow:true,shake:true,vib:true,graph:true,subs:true,lang:'tr'};
 let OPT=Object.assign(JSON.parse(JSON.stringify(OPT_DEF)),(()=>{try{return JSON.parse(localStorage.getItem('evu_opt')||'{}')}catch(e){return{}}})());
 if(OPT.defDiff==='easy')OPT.defDiff='normal';
@@ -4824,13 +4825,17 @@ const MENU={
    <div class="twinfo"><b>${CHARS[run.hero].name}</b> · Sağlık <b style="color:#ff8a8a">${run.hp}</b> <i>·</i> <span>Sıradaki: <b>${nf}. dal</b>, ${towerFoeTxt(nf)}</span> <i>·</i> <span>En yüksek: ${T.best}. dal</span>${run.floor?` <i>·</i> <span class="twpot">Biriken: <b>${twPot(run.floor)}</b> ${coin(24)}</span>`:''}</div>
    <div class="vbtns" style="flex-direction:row"><button class="btn red" data-act="m-tw-fight">${nf}. Dala Çık</button><button class="btn ghost" data-act="m-tw-quit">Tırmanışı bırak${run.floor?` · ${twPot(run.floor)} ${coin(24)} al`:''}</button><button class="btn ghost" data-act="m-back">Geri</button></div></div>`},
  cup:()=>{const C=lsGet('evu_cup',null);
-  if(!C||C.done&&MS.cupNew){const two=MS.kind==='2p',L=heroList(),pk=MS.cupPick||[];const need=two?2:1,cur=pk.length;
+  if(C&&!C.done&&MS.cupSt==='ask')return `<div class="scr"><h2 class="gold">Boy Savaşı</h2><div class="lead">Yarım kalan bir turnuvan var.</div>
+   <div class="roster" style="gap:18px">${C.humans.map(h=>`<div class="rc on" data-chtip="${h}" style="width:120px;height:120px;background-image:url(&quot;${charPic(h)}&quot;)"></div>`).join('')}</div>
+   <div class="twinfo">${cupInfo(C)}</div>
+   <div class="vbtns" style="flex-direction:row;width:auto;justify-content:center"><button class="btn red" data-act="m-cup-cont">${ekIle(C.humans.map(h=>CHARS[h].name).join(' ve '))} devam et</button><button class="btn ghost" data-act="m-cup-pick">Yeni yiğit seç</button><button class="btn ghost" data-act="m-back">Geri</button></div></div>`;
+  if(!C||C.done&&MS.cupNew||MS.cupSt==='new'){const two=MS.kind==='2p',L=heroList(),pk=MS.cupPick||[];const need=two?2:1,cur=pk.length;
    return `<div class="scr"><h2 class="gold">Boy Savaşı</h2><div class="lead">Sekiz boyun yiğidi eleme usulü karşılaşır. ${two?'İki oyuncu ayrı ayrı yiğit seçer; karşılaşırlarsa sıra değişirken ekran kararır.':'Kahramanını seç ve finale kadar çık.'} Boy Savaşı'nda aynı taraftan iki yiğit de karşılaşabilir: ikisi de kendi destesiyle dövüşür.${two?'':` Her galibiyet, yiğidinin senaryo kesesine ${CUR} koyar (${CUP_PAY.join(' · ')}).`}</div>
    <div class="lead" style="font-size:18px;color:#ffd56a">${cur<need?(two?`${cur+1}. Oyuncu yiğidini seçsin`:'Yiğidini seç'):'Hazır!'}</div>
    <div class="roster wide">${L.map(r=>`<div class="rc ${pk.includes(r)?'on':''}" data-act="m-cup-h-${r}" data-chtip="${r}" style="background-image:url(&quot;${charPic(r)}&quot;)">${pk.indexOf(r)>=0&&two?`<em class="pnum">${pk.indexOf(r)+1}</em>`:''}</div>`).join('')}</div>
-   <div class="vbtns" style="flex-direction:row">${cur>=need?'<button class="btn red" data-act="m-cup-start">Turnuvayı Başlat</button>':''}${cur?'<button class="btn ghost" data-act="m-cup-clear">Seçimi temizle</button>':''}<button class="btn ghost" data-act="m-back">Geri</button></div></div>`}
+   <div class="vbtns" style="flex-direction:row;width:auto;justify-content:center">${cur>=need?'<button class="btn red" data-act="m-cup-start">Turnuvayı Başlat</button>':''}${cur?'<button class="btn ghost" data-act="m-cup-clear">Seçimi temizle</button>':''}<button class="btn ghost" data-act="m-back">Geri</button></div></div>`}
   return `<div class="scr" style="gap:10px"><h2 class="gold">Boy Savaşı</h2>${cupView(C)}<div class="twinfo">${cupInfo(C)}</div>
-   <div class="vbtns" style="flex-direction:row">${C.done?'<button class="btn red" data-act="m-cup-new">Yeni turnuva</button>':`<button class="btn red" data-act="m-cup-next">${cupNextLabel(C)}</button><button class="btn ghost" data-act="m-cup-quit">Turnuvadan çekil</button>`}<button class="btn ghost" data-act="m-back">Geri</button></div></div>`},
+   <div class="vbtns" style="flex-direction:row;width:auto;justify-content:center">${C.done?'<button class="btn red" data-act="m-cup-new">Yeni turnuva</button>':`<button class="btn red" data-act="m-cup-next">${cupNextLabel(C)}</button><button class="btn ghost" data-act="m-cup-quit">Turnuvadan çekil</button>`}<button class="btn ghost" data-act="m-back">Geri</button></div></div>`},
  camp:()=>{const P=campData();return `<div class="scr"><h2 class="gold">Çağlar Seferi</h2><div class="lead">Her çağda Kolay, Normal ve Zor rakipleri sırayla yen. Üçünü de geçtiğin çağ, Gün Olayları'nda seçilebilir olur. Savaş alanı her çağda başka bir havaya bürünür.</div>
   <div class="campgrid">${AGES.filter(a=>a.ev).map(A=>{const n=P[A.key]||0;return `<div class="campcard ${n>=3?'done':''}" style="--c:${A.col}" ${n<3?`data-act="m-camp-${A.key}"`:''}><div class="cgr" style="background-image:url(&quot;${ART['cag_'+A.key]}&quot;)"></div>
    <b>${A.name}</b><span>${A.desc}</span><div class="aev">${A.ev.map(k=>{const e=EVENTS.find(x=>x.key===k);return `<span>${ART['olay_'+e.key]?evIc(e):`<i style="background:${e.col}"></i>`}${e.name}</span>`}).join('')}</div>
@@ -6616,6 +6621,7 @@ function kismetAuto(){if(!PROFS||!tutDone())return;const st=kState();if(st.done)
 /* ================= YENİ SÜRÜM PENCERESİ VE DEĞİŞİKLİK GÜNLÜĞÜ ================= */
 // En yeni sürüm en üstte. Her güncellemede buraya yeni sürümün maddeleri eklenir; oyun açılışta bu sürümün maddelerini bir kez gösterir.
 const CHANGELOG=[
+ ['1.24.3-beta',['Boy Savaşı: yarım kalan turnuvan varsa önce soruyor. İstersen aynı yiğitle devam et, istersen yeni yiğit seç.','Boy Savaşı’nda Dede Korkut artık telefonda düğmelerin üstünü kapatmıyor.']],
  ['1.24.2-beta',['Çevrimiçi maçta karakterin artık sen ifade seçmeden kendi kendine konuşmuyor.','Telefonda ana rozet ile tanrı adı dakikada bir yer değiştiriyor; ikisi de görünüyor.']],
  ['1.24.1-beta',['Telefonda çevrimiçi maçta ana rozetin geri geldi: portrenin altında, adının ve ELO’nun üstünde.']],
  ['1.24.0-beta',['Çevrimiçi deste ekranında “Kart öner”: destendeki eksiklere ve sınırlara bakar, üç kart gösterir. Birini seç, destene eklensin, yenileri gelsin.','“Desteyi boşalt” düğmesi: desteni tek dokunuşla sıfırla. Yanlışlıkla bastıysan “Geri al” var.','Maç analizinde açıklamalar artık oynatıcının arkasında kalmıyor.','Telefonda çevrimdışı maçta oyuncu adının tanrı adının üstüne binmesi düzeltildi.']],
@@ -7793,12 +7799,13 @@ function xmTell(k){const el=document.querySelector('.kbub');if(el)el.remove();if
  $('#menu').appendChild(d);voiceStop();setTimeout(()=>voicePlay('korkut_xm_'+k,'korkut'),250);
  d.querySelector('#kok').onclick=e=>{e.stopPropagation();if(d.querySelector('#kskip').checked){const S=lsGet('evu_xmskip',{});S[k]=1;lsSet('evu_xmskip',S)}voiceStop();d.classList.add('out');setTimeout(()=>d.remove(),300)};
  d.querySelector('#kskip').onclick=e=>e.stopPropagation()}
-function xmAct(a){
+function xmAct(a){{const o=document.querySelector('.ktoast');if(o)o.remove()}
  const one=MS.kind!=='2p';
- if(XM[a])setTimeout(()=>xmTell(a),60);
+ if(XM[a])setTimeout(()=>{if(!(a==='cup'&&MS.cupSt==='ask'))xmTell(a)},60);
  if(XM[a]){MS.xm=a;MS.modeScn=false;MS.mode='asym';if(MS.kind==='scn')MS.kind='1p';saveAll();
   if(a==='daily'||a==='tower'||a==='camp')return showMenu(a);
-  if(a==='cup'){MS.cupPick=[];MS.cupNew=true;return showMenu('cup')}
+  if(a==='cup'){MS.cupPick=[];MS.cupNew=true;MS.cupSt='';const C=lsGet('evu_cup',null); // yarım turnuva: yiğidi duruyorsa sor, elendiyse kapat
+   if(C&&!C.done){if(cupAlive(C).length)MS.cupSt='ask';else lsSet('evu_cup',null)}return showMenu('cup')}
   if(a==='kurultay'&&MS.events&&OPT.defEv==='ask'&&!ageOf(MS.age).ev)return showMenu('events');
   return showMenu('chars')}
 }
@@ -7996,6 +8003,7 @@ function cupNext(C){const R=cupRounds(C);for(let r=0;r<3;r++){const P=R[r],L=[];
 // yapay zekâ maçlarında kazanan, bir sonraki turda karşısına çıkacağı yiğitle zıt taraftan olacak şekilde belirlenir
 function cupAiWin(C,n){if(n.r<2){const sib=(C.res[n.r]||[])[n.m^1];if(sib){const ok=[n.a,n.b].filter(x=>CHARS[x].side!==CHARS[sib].side);if(ok.length===1)return ok[0]}}return Math.random()<.5?n.a:n.b}
 const cupHum=(C,id)=>C.humans.indexOf(id);
+const cupAlive=C=>{const R=cupRounds(C);return C.humans.filter(id=>!C.res.some((rr,r)=>rr&&R[r].some((x,i)=>x===id&&rr[i>>1]&&rr[i>>1]!==id)))}; // hâlâ elenmemiş yiğitlerin
 function cupNextLabel(C){const n=cupNext(C);if(!n)return 'Sonuç';const h=cupHum(C,n.a)>=0||cupHum(C,n.b)>=0;return h?`${CUP_RN[n.r]}: Savaşa gir`:`${CUP_RN[n.r]}: Sonucu gör`}
 function cupInfo(C){if(C.done){const w=cupRounds(C)[3][0];return `🏆 Kupa: <b style="color:#ffd56a">${CHARS[w].name}</b>${cupHum(C,w)>=0?` · ${C.humans.length>1?(cupHum(C,w)+1)+'. Oyuncu':'Sen'} kazandın!`:''}`}
  const n=cupNext(C);if(!n)return '';return `Sıradaki: ${CUP_RN[n.r]} · <b>${CHARS[n.a].name}</b> vs <b>${CHARS[n.b].name}</b>${C.humans.length===1&&(cupHum(C,n.a)>=0||cupHum(C,n.b)>=0)?` · <span class="twpot">Ödül: <b>+${CUP_PAY[n.r]}</b> ${coin(22)}</span>`:''}`}
@@ -8008,7 +8016,7 @@ function cupView(C){const R=cupRounds(C),nx=cupNext(C),W=[190,190,190,190],X=[0,
  return `<div class="cupv">${['Çeyrek final','Yarı final','Final','Kupa'].map((t,i)=>`<div class="cph" style="left:${X[i]}px">${t}</div>`).join('')}<div class="cupb">${H}</div></div>`}
 // aynı taraftan iki yiğit: biri öbür koltuğa oturur ama kendi tarafının destesi ve görünümüyle dövüşür
 function cupSides(a,b){const sa=CHARS[a].side,sb=sa==='red'?'blue':'red';const fac={};if(CHARS[b].side!==sb)fac[sb]=CHARS[b].side;return {chars:{[sa]:a,[sb]:b},fac}}
-function cupAnnounce(){const C=lsGet('evu_cup',null);if(!C||C.done||C.humans.length!==1)return;const n=cupNext(C);if(!n||cupHum(C,n.a)<0&&cupHum(C,n.b)<0)return;C.said=C.said||{};if(C.said[n.r])return;C.said[n.r]=1;lsSet('evu_cup',C);korkSay(['korkut_boy_ceyrek','korkut_boy_yari','korkut_boy_final'][n.r],700)}
+function cupAnnounce(){const C=lsGet('evu_cup',null);if(!C||C.done||C.humans.length!==1||MS.cupSt)return;const n=cupNext(C);if(!n||cupHum(C,n.a)<0&&cupHum(C,n.b)<0)return;C.said=C.said||{};if(C.said[n.r])return;C.said[n.r]=1;lsSet('evu_cup',C);korkSay(['korkut_boy_ceyrek','korkut_boy_yari','korkut_boy_final'][n.r],700)}
 function cupPlay(){const C=lsGet('evu_cup',null);if(!C||C.done)return;const n=cupNext(C);if(!n){C.done=true;lsSet('evu_cup',C);return showMenu('cup',false)}
  const ha=cupHum(C,n.a)>=0,hb=cupHum(C,n.b)>=0;
  if(!ha&&!hb){(C.res[n.r]=C.res[n.r]||[])[n.m]=Math.random()<.5?n.a:n.b;sfx.slash&&sfx.slash();if(n.r===2)C.done=true;lsSet('evu_cup',C);showMenu('cup',false);
@@ -8021,14 +8029,15 @@ function cupPlay(){const C=lsGet('evu_cup',null);if(!C||C.done)return;const n=cu
 function cupAct(a){
  if(a.startsWith('h-')){const id=a.slice(2),two=MS.kind==='2p',pk=MS.cupPick=MS.cupPick||[];const i=pk.indexOf(id);if(i>=0)pk.splice(i,1);else if(pk.length<(two?2:1))pk.push(id);else if(!two)pk[0]=id;voicePlay(id+'_secim',id);return showMenu('cup',false)}
  if(a==='clear'){MS.cupPick=[];return showMenu('cup',false)}
+ if(a==='cont'||a==='pick'){MS.cupSt=a==='pick'?'new':'';return showMenu('cup',false)} // eski turnuva, yenisi başlayana dek silinmez
  if(a==='start'){const pk=MS.cupPick||[];const pool=sd=>shuffle(Object.keys(CHARS).filter(id=>!CHARS[id].master&&!pk.includes(id)&&CHARS[id].side===sd));
   const R=pool('red'),B=pool('blue');const pairs=[];
   for(const h of pk){const opp=CHARS[h].side==='red'?B.pop():R.pop();pairs.push([h,opp])}
   while(pairs.length<4)pairs.push([R.pop(),B.pop()]);
   let order;if(pk.length>1){const mid=shuffle(pairs.slice(2));order=[pairs[0],...mid,[pairs[1][1],pairs[1][0]]]}else{order=shuffle(pairs).map(p=>Math.random()<.5?p:[p[1],p[0]])}
-  lsSet('evu_cup',{humans:[...pk],slots:order.flat(),res:[],done:false,two:pk.length>1});MS.cupNew=false;sfx.reveal();return showMenu('cup',false)}
+  lsSet('evu_cup',{humans:[...pk],slots:order.flat(),res:[],done:false,two:pk.length>1});MS.cupNew=false;MS.cupSt='';sfx.reveal();return showMenu('cup',false)}
  if(a==='next')return cupPlay();
- if(a==='quit'||a==='new'){if(a==='quit'){const C=lsGet('evu_cup',null);if(C){C.done=true;C.quit=true;lsSet('evu_cup',C)}}MS.cupPick=[];MS.cupNew=true;lsSet('evu_cup',null);return showMenu('cup',false)}
+ if(a==='quit'||a==='new'){if(a==='quit'){const C=lsGet('evu_cup',null);if(C){C.done=true;C.quit=true;lsSet('evu_cup',C)}}MS.cupPick=[];MS.cupNew=true;MS.cupSt='';lsSet('evu_cup',null);return showMenu('cup',false)}
 }
 /* --- Çağlar Seferi --- */
 const campData=()=>Object.assign({kara:0,demir:0,ak:0,goc:0},lsGet('evu_camp',{}));
@@ -8058,7 +8067,7 @@ function xmResult(won,draw,winner){const cfg=G.cfg,k=cfg.xm,out={msg:'',btns:nul
    lsSet('evu_tower',T);STATS.towerBest=T.best}out.btns=back(won?'Ak Kayın\'a dön':'Ak Kayın')}
  if(k==='cup'){const C=lsGet('evu_cup',null);if(C&&!C.done){const n=cfg.cup,ch=cfg.chars;if(won&&!draw&&cfg.human!=='both'){const y=CUP_PAY[n.r],h=winner.charId;runOf(h).pts+=y;out.gain=y;out.gm=` +${y} ${CUR}, ${ek(CHARS[h].name,'in')} senaryo kesesinde (toplam ${runOf(h).pts}).`}const wid=draw?(Math.random()<.5?ch.red:ch.blue):winner.charId;(C.res[n.r]=C.res[n.r]||[])[n.m]=wid;
    if(n.r===2){C.done=true;if(cupHum(C,wid)>=0&&C.humans.length===1){POST_VID={v:'kupa',t:'Batur '+profName()+' boy beyi oldu'}}if(cupHum(C,wid)>=0&&C.humans.length===1)destanAdd(`sekiz boyun yiğidi arasından ${ekIle(CHARS[wid].name)} kupayı kaldırdı ve boy beyi oldu.`);if(cupHum(C,wid)>=0)grant('cup_win');if(C.humans.length>1&&cupHum(C,ch.red)>=0&&cupHum(C,ch.blue)>=0)grant('cup_friends')}
-   const alive=C.humans.filter(id=>!C.res.some((rr,r)=>rr&&cupRounds(C)[r].some((x,i)=>x===id&&rr[i>>1]&&rr[i>>1]!==id)));
+   const alive=cupAlive(C);
    lsSet('evu_cup',C);out.msg=n.r===2?(cupHum(C,wid)>=0?`${CHARS[wid].name} Boy Savaşı'nın kupasını kaldırdı!`:`Kupa ${CHARS[wid].name}'e gitti.`):`${CUP_RN[n.r]} tamamlandı.${alive.length?'':' Turnuvada yiğidin kalmadı.'}`}
   if(out.gm)out.msg+=out.gm;out.btns=back('Turnuvaya dön')}
  if(k==='camp'){const P=campData(),a=cfg.camp,ix=['normal','hard','legend'].indexOf(diffKey(other(G.players[G.me])));
@@ -8092,7 +8101,7 @@ const KSAY={
  korkut_profil:"Hoş geldin, yiğit. Ben Dede Korkut'um, destanları ben yazarım. Söyle bakalım, adın ne?"};
 const KSAY_LAST={};let KTST=null;
 function korkSay(k,delay=0){if(FAST||!KSAY[k])return;setTimeout(()=>{const o=document.querySelector('.ktoast');if(o)o.remove();
- const d=document.createElement('div');d.className='ktoast';d.innerHTML=`<div class="kpic" style="background-image:url(&quot;${ART.korkut}&quot;)"></div><div><b>Dede Korkut</b><p>${KSAY[k]}</p></div>`;
+ const d=document.createElement('div');d.className='ktoast'+(/^korkut_boy_/.test(k)?' ust':'');d.innerHTML=`<div class="kpic" style="background-image:url(&quot;${ART.korkut}&quot;)"></div><div><b>Dede Korkut</b><p>${KSAY[k]}</p></div>`;
  d.onclick=()=>{voiceStop();d.classList.add('out');setTimeout(()=>d.remove(),300)};document.body.appendChild(d);
  Promise.resolve(voicePlay(k,'korkut')).then(du=>{clearTimeout(KTST);KTST=setTimeout(()=>{d.classList.add('out');setTimeout(()=>d.remove(),300)},Math.max(5500,(du||0)*1000+1200))})},delay)}
 const korkPick=(base,n)=>base+'_'+(1+(Math.random()*n|0));
