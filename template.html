@@ -1886,9 +1886,9 @@ lv-b.altin lv-z{height:100%;top:0;background:linear-gradient(112deg,transparent 
 .mob .mkt2 .mkhp{width:96px;height:96px}
 #kismet .kprc{font-size:15px;color:#ffe9b8}.mob #kismet .kprc{font-size:21px;line-height:1.1}.mob #kismet .kb{zoom:1.25;padding:16px 32px;max-height:690px;box-sizing:border-box}.mob #kismet .ksub,.mob #kismet .kst span,.mob #kismet .knote{font-size:21px;opacity:.95}.mob #kismet .kd .dn{font-size:20px;letter-spacing:0;opacity:1}.mob #kismet .kst{margin-bottom:12px}.mob #kismet .btn{min-height:72px}
 .mob .scr.stg2{grid-template:100px auto 1fr/330px 1fr}.stg2>*{grid-column:2}.mob .stg2>.seg{grid-column:1;grid-row:2/span 2}
-.mob .stg2 .shopgrid{width:auto;max-height:none;height:760px;padding:0 6px;grid-template-columns:repeat(6,minmax(0,1fr));align-content:start}.mob .stg2 .shopgrid.f1{height:680px}.mob .stg2 .shopgrid.f2{height:600px}.mob .stg2 .shopgrid.abs{grid-template-columns:1fr 1fr}
+.mob .stg2 .shopgrid{width:auto;max-height:none;height:760px;padding:0 6px;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));align-content:start}.mob .stg2 .shopgrid.f1{height:680px}.mob .stg2 .shopgrid.f2{height:600px}.mob .stg2 .shopgrid.abs{grid-template-columns:1fr 1fr}
 .mob .stg2 .sfil{width:auto;gap:12px}.mob .stg2 .sfil button{font-size:27px;min-height:70px;border-radius:35px}.mob .stg2 .sfil button em{font-size:27px}
-.mob .stg2 .sgh{font-size:27px}.mob .stg2 .st .btn{width:100%;min-width:0;white-space:nowrap;padding:0 4px;box-sizing:border-box}.mob .stg2 .st .btn.buy{font-size:30px}.mob .stg2 .st .btn.buy.uz{font-size:27px;gap:2px}.mob .stg2 .st .btn.buy.uz i{gap:8px;font-size:29px}.mob .stg2 .st .btn.buy.uz svg{width:36px;height:36px}.mob .stg2 .wallet{font-size:34px;height:80px;box-sizing:border-box}.mob .stg2 .onb{font-size:31px;height:80px;padding:0 26px}
+.mob .stg2 .sgh{font-size:27px}.mob .stg2 .st .btn{width:100%;min-width:0;white-space:nowrap;padding:0 4px;box-sizing:border-box}.mob .stg2 .st .btn.buy{font-size:30px;gap:6px}.mob .stg2 .st .btn.buy.uz{font-size:27px;gap:2px}.mob .stg2 .st .btn.buy.uz i{gap:8px;font-size:29px}.mob .stg2 .st .btn.buy.uz svg{width:36px;height:36px}.mob .stg2 .wallet{font-size:34px;height:80px;box-sizing:border-box}.mob .stg2 .onb{font-size:31px;height:80px;padding:0 26px}
 /* öteki telefon menüleri */
 .mob .otabs,.mob .opanel,.mob .obar{width:1560px!important;box-sizing:border-box}.mob .opanel{height:600px}.mob .otabs button{font-size:27px;min-height:88px;padding:6px}
 .mob .otile{gap:8px;padding:14px 16px}.mob .otile b{font-size:30px}.mob .otile span{font-size:26px;opacity:.85}.mob .otile .seg button,.mob .otile .oc .btn{font-size:27px!important;min-height:78px;padding:6px 10px!important}.mob .otile input[type=range]{height:60px}
@@ -2321,7 +2321,7 @@ const ICON={
  banner:'<svg class="ti" viewBox="0 0 24 24"><path d="M11.1 8.5h1.8V23h-1.8zM7.6 1.2a4.5 4.5 0 0 0 8.8 0 4.6 4.6 0 0 1-3.5 3.1V8h-1.8V4.3a4.6 4.6 0 0 1-3.5-3.1zM10.4 9C6.6 9.4 4 12 4.2 15.6c.1 1.7.8 3 .4 5 2.8-1.5 4.4-3.7 4.5-6.2.1-2 .5-3.3 1.3-4zM13.6 9c3.8.4 6.4 3 6.2 6.6-.1 1.7-.8 3-.4 5-2.8-1.5-4.4-3.7-4.5-6.2-.1-2-.5-3.3-1.3-4z"/></svg>'};
 
 /* ---------------- ses ---------------- */
-const VERSION='1.23.1-beta';
+const VERSION='1.23.2-beta';
 const OPT_DEF={music:.3,sfx:.8,speed:'normal',bgAnim:true,hand:'row',fsStart:true,talk:true,voice:.9,fit:'contain',tab:'genel',defDiff:'ask',defEv:'ask',evFix:null,confirmPlay:false,autoDef:'ask',vol:1,vfx:true,fsz:'normal',logShow:true,shake:true,vib:true,graph:true,subs:true,lang:'tr'};
 let OPT=Object.assign(JSON.parse(JSON.stringify(OPT_DEF)),(()=>{try{return JSON.parse(localStorage.getItem('evu_opt')||'{}')}catch(e){return{}}})());
 if(OPT.defDiff==='easy')OPT.defDiff='normal';
@@ -6574,6 +6574,7 @@ function kismetAuto(){if(!PROFS||!tutDone())return;const st=kState();if(st.done)
 /* ================= YENİ SÜRÜM PENCERESİ VE DEĞİŞİKLİK GÜNLÜĞÜ ================= */
 // En yeni sürüm en üstte. Her güncellemede buraya yeni sürümün maddeleri eklenir; oyun açılışta bu sürümün maddelerini bir kez gösterir.
 const CHANGELOG=[
+ ['1.23.2-beta',['Satıg’da “Çıkar” ve “Ölümcülü sil” yazıları tablet, katlanır ve geniş ekranlı telefonlarda da düğmenin içinde kalıyor.']],
  ['1.23.1-beta',['Telefonda kart çekme, kart oynama ve savaş animasyonları daha akıcı.','Satıg’da “Özellik” ve “Ölümcülü sil” düğmelerinde yazı ve Yarmak sembolü artık her telefonda görünüyor.','Çekilen kart telefonda destenin yanından değil, tam üstünden çıkıyor.']],
  ['1.23.0-beta',['Maç Analizi geldi: maç bitince “İzle ve analiz et”e, sonra “Analiz et”e bas. Robot her kararını inceler: Parlak, İyi, Eksik, Hata ya da Büyük hata. Seni yalnız o an bildiklerinle yargılar, rakibin kapalı kartı için hata yazmaz.','Kazanma şansın gün gün grafikte görünür. Bir işarete dokun, o ana git: ne yaptığını, daha iyisini ve nedenini oku. “Daha iyisini göster” doğru hamleyi tahtada oynatır.','Analizin sonunda doğruluk yüzdeni ve o maçtan çıkaracağın tek dersi görürsün. Ücretsizdir; aynı aygıtta iki kişi oynanan maçlar dışında her modda çalışır.','Açılış ekranındaki rün çemberi ve çarpışan simgeler artık takılmadan akıyor.']],
  ['1.22.0-beta',['Çevrimiçi rakipler artık Market kartı da oynuyor. Lig yükseldikçe daha sık: Bronz\'da 20 rakipten 1\'i, Efsanevi\'de 10 rakipten 7\'si. Rakibin kapalı tuzağına dikkat et!','Çevrimiçi rakipler artık kendi tarafındaki her tanrının kartını destesine alabiliyor. Lig yükseldikçe hem olasılık hem kart sayısı artıyor. Erlik ve Ülgen bunu Platin\'den sonra yapıyor.']],

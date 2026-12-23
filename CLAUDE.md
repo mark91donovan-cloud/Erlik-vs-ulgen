@@ -128,6 +128,7 @@ python3 build.py --apk      # Erlik vs Ulgen.apk  (Java + Android SDK /opt/asdk)
 
 - **Telefon düzeni** (1.20): sahne 2000×900 birim, 12 piksel = 26–27 birim, 44 piksel = 96 birim. `telSig(scr)` (yalnız telefon) her menüyü sığdığı kadar büyütür (`zoom`), yazıları en az 26 birim yapar; çakışma ya da taşma olursa bir adım küçüğünü dener.
   Kendi düzeni olanlar `TEL_YOK`'ta (Market `.mkt2`, Satıg `.mkt2.stg2`, harita, ana menü, deste ekranı). Telefonda sağ paneldeki kısa kutular `bzt`; deste simgeleri `.plb` (adı `PLB`).
+  Sahne genişliği ekran oranına göre 1600–2100 birimdir (tablet, katlanır, 16:9 = 1600): telefon arayüzü değişince 1024×768 ve 740×416'da da bak.
 - **Kart köşesi**: `.val` içinde rün sayı (`Runik`) + tür simgesi (`ICON`); 10 için `.iki`. Zemininde silik rün dokusu (`.val::before`). Özellik rozeti `.spb` onun altında.
 - **Kartta değişen sayı**: hesap hep `c.v`/`cv` ile yapılır; ekrandaki sayı `kGor` (oynanan kart, `G.vb` açıkken), `shieldVal` (kalkan) ve `kNe` (büyütme penceresi). Değişimi `degerIz` canlandırır, yeşil artan, kırmızı azalan. Yığındaki kılıç basılı sayıya döner (sıra kuralı onunla).
   Birleşik kalkan tek kart çizilir (`kUst`), "Kalkan: xx" yazısı yok. Kat gücü (`FLOOR_RED` eksi) karta `bs` olarak yazılır: açılana kadar 1 düşük görünür.
