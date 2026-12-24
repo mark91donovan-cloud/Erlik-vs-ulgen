@@ -1211,7 +1211,7 @@ html,body,*{-webkit-tap-highlight-color:transparent}
 .onsz{position:absolute;right:22px;top:16px;z-index:5;text-align:right;padding:10px 20px;border-radius:16px;border:1px solid rgba(201,154,69,.55);background:rgba(0,0,0,.45)}
 .onsz small{display:block;font-size:15px;opacity:.8}.onsz b{font-size:22px;color:#ffd56a}
 .onmain .onstat{font-size:19px;margin-top:-4px}
-.onmain .pcard{width:370px;height:360px}.onmain .pcard b{font-size:34px}.onmain .pcard span{font-size:18px}
+.onmain .pcard .byad{font-style:normal;font-size:20px;line-height:1.2;color:#d8c6a0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:-8px}.onmain .pcard{width:370px;height:360px}.onmain .pcard b{font-size:34px}.onmain .pcard span{font-size:18px}
 .pcard .pi svg.swic{width:140px;height:140px;fill:initial;stroke:initial;filter:drop-shadow(0 0 10px rgba(232,194,106,.4))}
 .onhub{position:absolute;right:30px;top:190px;z-index:5;display:flex;flex-direction:column;gap:14px;width:270px}
 .ohb{display:flex;align-items:center;gap:14px;padding:12px 16px;border-radius:14px;border:2px solid #6d5430;background:radial-gradient(ellipse at 30% 30%,rgba(90,62,30,.5),rgba(20,13,9,.92) 75%);cursor:pointer;transition:transform .15s,border-color .15s}
@@ -2456,7 +2456,7 @@ const ICON={
  banner:'<svg class="ti" viewBox="0 0 24 24"><path d="M11.1 8.5h1.8V23h-1.8zM7.6 1.2a4.5 4.5 0 0 0 8.8 0 4.6 4.6 0 0 1-3.5 3.1V8h-1.8V4.3a4.6 4.6 0 0 1-3.5-3.1zM10.4 9C6.6 9.4 4 12 4.2 15.6c.1 1.7.8 3 .4 5 2.8-1.5 4.4-3.7 4.5-6.2.1-2 .5-3.3 1.3-4zM13.6 9c3.8.4 6.4 3 6.2 6.6-.1 1.7-.8 3-.4 5-2.8-1.5-4.4-3.7-4.5-6.2-.1-2-.5-3.3-1.3-4z"/></svg>'};
 
 /* ---------------- ses ---------------- */
-const VERSION='1.32.3-beta';
+const VERSION='1.32.4-beta';
 const OPT_DEF={music:.3,sfx:.8,speed:'normal',bgAnim:true,hand:'row',fsStart:true,talk:true,voice:.9,fit:'contain',tab:'genel',defDiff:'ask',defEv:'ask',evFix:null,confirmPlay:false,autoDef:'ask',vol:1,vfx:true,fsz:'normal',logShow:true,shake:true,vib:true,graph:true,subs:true,lang:'tr'};
 let OPT=Object.assign(JSON.parse(JSON.stringify(OPT_DEF)),(()=>{try{return JSON.parse(localStorage.getItem('evu_opt')||'{}')}catch(e){return{}}})());
 if(OPT.defDiff==='easy')OPT.defDiff='normal';
@@ -5027,7 +5027,7 @@ const MENU={
   <div class="pcards">
    <div class="pcard" data-act="m-on-casual"><div class="pi">${SWORDS_IC}</div><b>Hızlı Maç</b><span>Derecen etkilenmez. Rastgele bir rakiple asimetrik destelerle hemen savaşa gir.</span></div>
    <div class="pcard rk" data-act="m-on-ranked"><div class="pi">${rankBadge(d,130,true)}</div><b>Dereceli</b><span>Kazandıkça ELO puanın artar, derece atlarsın. Günün ilk galibiyeti +10 ELO, galibiyet serisi bonusu.</span>${sndKutu()}</div>
-   <div class="pcard" data-act="m-by-git-boy"><div class="pi">${arma((boyE().b||{}).s||{z:'#9c1f1a',c:'#e8b84a',k:'kurt',r:'#fff3d0'},150)}</div><b>${boyE().b?esc(boyE().b.ad):'Boy Savaşları'}</b><span>${boyE().b?'Otağını büyüt, Ortak Efendi\'ye ve rakip kaleye saldır.':'Bir boya katıl ya da kendi boyunu kur. Birlikte savaşın.'}</span></div>
+   <div class="pcard" data-act="m-by-git-boy"><div class="pi">${boyE().b?arma(boyE().b.s,150):KURT_IC}</div><b>Boy Savaşları</b>${boyE().b?`<em class="byad">${esc(boyE().b.ad)}</em>`:''}<span>${boyE().b?'Otağını büyüt, Ortak Efendi\'ye ve rakip kaleye saldır.':'Bir boya katıl ya da kendi boyunu kur. Birlikte savaşın.'}</span></div>
   </div>
   <div class="ranklad">${RANK_TIERS.map((t,i)=>`<div class="${divOf(RK.elo)>=i*3?'on':''}" title="${t.n}">${rankBadge(i===5?15:i*3+2,46,'lig')}<span>${t.n}</span></div>`).join('')}</div>
   <div class="vbtns"><button class="btn ghost" data-act="m-back">Geri</button></div></div>
@@ -6802,6 +6802,7 @@ function kismetAuto(){if(!PROFS||!tutDone())return;const st=kState();if(st.done)
 /* ================= YENİ SÜRÜM PENCERESİ VE DEĞİŞİKLİK GÜNLÜĞÜ ================= */
 // En yeni sürüm en üstte. Her güncellemede buraya yeni sürümün maddeleri eklenir; oyun açılışta bu sürümün maddelerini bir kez gösterir.
 const CHANGELOG=[
+ ['1.32.4-beta',['Çevrimiçi ekranındaki düğmede artık hep Boy Savaşları yazıyor. Boyun varsa adı altında, arması üstünde görünür. Boyun yoksa çizgi kurt simgesi çıkar.']],
  ['1.32.3-beta',['Çevrimiçi ekranında profil kutusu artık uzayıp Hızlı Maç düğmesinin üstüne binmiyor.']],
  ['1.32.2-beta',['Otağ Çarşısı’ndaki Sandık eşyasının adı artık Hazine Sandığı. Gücü ve fiyatı aynı.']],
  ['1.32.1-beta',['Boy ekranındaki “Bağış yap” kutusunun adı artık Otağ Sandığı: hem boya bağış yapar hem hazineden Yarmak toplarsın.']],
@@ -7709,7 +7710,7 @@ const bySmg=k=>{const i=BOY_SIM.indexOf(k);return `<u style="background-image:ur
 // Dokuz Kat Kuşatması simgesi: üç yol, üçer kat = dokuz katlı altın kale
 const KUS_IC=(()=>{const kule=(x,y,w,n)=>{let s='';for(let i=0;i<n;i++){const W=w-i*5,h=17,Y=y-i*20;s+=`<path d="M${x-W/2} ${Y}v-${h-4}h${W}v${h-4}z" fill="url(#kga)" stroke="#5a3608" stroke-width="1.6"/><path d="M${x-W/2-4} ${Y-h+4}l4.500 -6h${W-1}l4.500 6z" fill="url(#kgb)" stroke="#5a3608" stroke-width="1.600"/><path d="M${x-3} ${Y}v-5.500a3 3 0 0 1 6 0v5.500z" fill="#3a1c04"/>`}const T=y-(n-1)*20-23;return s+`<path d="M${x-(w-n*5)/2-3} ${T}q${(w-n*5)/2+3} -5 ${(w-n*5)/2+3} -17q0 12 ${(w-n*5)/2+3} 17z" fill="url(#kgb)" stroke="#5a3608" stroke-width="1.600"/><circle cx="${x}" cy="${T-19}" r="2.600" fill="#fff0b8"/>`};
  return `<svg class="kusic" viewBox="0 0 120 120"><defs><linearGradient id="kga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9a0"/><stop offset=".55" stop-color="#e0a83c"/><stop offset="1" stop-color="#9a6416"/></linearGradient><linearGradient id="kgb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3c0"/><stop offset=".5" stop-color="#f0bc4c"/><stop offset="1" stop-color="#a86d18"/></linearGradient><radialGradient id="kgc" cx=".5" cy=".35" r=".75"><stop offset="0" stop-color="#7a2a16"/><stop offset="1" stop-color="#1c0906"/></radialGradient></defs><circle cx="60" cy="60" r="57" fill="url(#kgc)" stroke="url(#kgb)" stroke-width="5"/><circle cx="60" cy="60" r="51" fill="none" stroke="#c99a45" stroke-width="1.200" stroke-dasharray="3 4"/><g stroke-linejoin="round">${kule(30,92,27,3)}${kule(90,92,27,3)}<path d="M14 92h92l-6 9H20z" fill="url(#kga)" stroke="#5a3608" stroke-width="1.600"/>${kule(60,92,36,3).replace(/^/,'<g transform="translate(60 92) scale(1.180) translate(-60 -92)">')}</g></g></svg>`})();
-const BOYKUR_IC='<svg viewBox="0 0 24 24"><path d="M3 20h18M5 20c.5-5 2.500-8.500 7-11 4.500 2.500 6.500 6 7 11M10 20v-4a2 2 0 0 1 4 0v4M12 9V2.500M12 3l5 1.500-5 2"/></svg>',BOYKAT_IC='<svg viewBox="0 0 24 24"><path d="M12 11.500a3.200 3.200 0 1 0 0-6.400 3.200 3.200 0 0 0 0 6.400M6 20c0-3.800 2.500-6.200 6-6.200s6 2.400 6 6.200M4.800 11.500a2.300 2.300 0 1 0 0-4.600M1.800 18c0-2.400 1-4 3-4.600M19.200 11.500a2.300 2.300 0 1 1 0-4.600M22.200 18c0-2.400-1-4-3-4.600"/></svg>';
+const BOYKUR_IC='<svg viewBox="0 0 24 24"><path d="M3 20h18M5 20c.5-5 2.500-8.500 7-11 4.500 2.500 6.500 6 7 11M10 20v-4a2 2 0 0 1 4 0v4M12 9V2.500M12 3l5 1.500-5 2"/></svg>',KURT_IC='<svg viewBox="0 0 24 24"><path stroke-linejoin="round" d="M12 5.21L15.4 5.69L20.25 1.32L19.93 8.93L21.87 13.62L19.2 14.02L19.44 17.01L16.69 17.01L15.24 20.41L12 23L8.76 20.41L7.31 17.01L4.56 17.01L4.8 14.02L2.13 13.62L4.07 8.93L3.75 1.32L8.6 5.69zM17.82 10.71L16.85 13.29L14.59 14.26L13.78 13.78L13.62 12.65zM6.18 10.71L7.15 13.29L9.41 14.26L10.22 13.78L10.38 12.65zM10.22 18.63L13.78 18.63L12 20.57z"/></svg>',BOYKAT_IC='<svg viewBox="0 0 24 24"><path d="M12 11.500a3.200 3.200 0 1 0 0-6.400 3.200 3.200 0 0 0 0 6.400M6 20c0-3.800 2.500-6.200 6-6.200s6 2.400 6 6.200M4.800 11.500a2.300 2.300 0 1 0 0-4.600M1.800 18c0-2.400 1-4 3-4.600M19.200 11.500a2.300 2.300 0 1 1 0-4.600M22.200 18c0-2.400-1-4-3-4.600"/></svg>';
 let OTC=null;
 const MENU_BOY={
  boyara:()=>boyAra(),
