@@ -2456,7 +2456,7 @@ const ICON={
  banner:'<svg class="ti" viewBox="0 0 24 24"><path d="M11.1 8.5h1.8V23h-1.8zM7.6 1.2a4.5 4.5 0 0 0 8.8 0 4.6 4.6 0 0 1-3.5 3.1V8h-1.8V4.3a4.6 4.6 0 0 1-3.5-3.1zM10.4 9C6.6 9.4 4 12 4.2 15.6c.1 1.7.8 3 .4 5 2.8-1.5 4.4-3.7 4.5-6.2.1-2 .5-3.3 1.3-4zM13.6 9c3.8.4 6.4 3 6.2 6.6-.1 1.7-.8 3-.4 5-2.8-1.5-4.4-3.7-4.5-6.2-.1-2-.5-3.3-1.3-4z"/></svg>'};
 
 /* ---------------- ses ---------------- */
-const VERSION='1.32.0-beta';
+const VERSION='1.32.1-beta';
 const OPT_DEF={music:.3,sfx:.8,speed:'normal',bgAnim:true,hand:'row',fsStart:true,talk:true,voice:.9,fit:'contain',tab:'genel',defDiff:'ask',defEv:'ask',evFix:null,confirmPlay:false,autoDef:'ask',vol:1,vfx:true,fsz:'normal',logShow:true,shake:true,vib:true,graph:true,subs:true,lang:'tr'};
 let OPT=Object.assign(JSON.parse(JSON.stringify(OPT_DEF)),(()=>{try{return JSON.parse(localStorage.getItem('evu_opt')||'{}')}catch(e){return{}}})());
 if(OPT.defDiff==='easy')OPT.defDiff='normal';
@@ -6802,6 +6802,7 @@ function kismetAuto(){if(!PROFS||!tutDone())return;const st=kState();if(st.done)
 /* ================= YENİ SÜRÜM PENCERESİ VE DEĞİŞİKLİK GÜNLÜĞÜ ================= */
 // En yeni sürüm en üstte. Her güncellemede buraya yeni sürümün maddeleri eklenir; oyun açılışta bu sürümün maddelerini bir kez gösterir.
 const CHANGELOG=[
+ ['1.32.1-beta',['Boy ekranındaki “Bağış yap” kutusunun adı artık Otağ Sandığı: hem boya bağış yapar hem hazineden Yarmak toplarsın.']],
  ['1.32.0-beta',['Otağ Çarşısı açıldı! Boy otağında Yarmak’la 8 eşya alabilirsin: Halı, Sandık, Ulu Ateş, Balbal, Savaş Davulu, Kımız Tulumu, Kartal Tüneği ve Dilek Ağacı.','Her eşyanın 3 seviyesi ve kendi gücü var. Aldıkların çadırının yanında üç boyutlu durur, süslemeleri sancağının renklerini alır.','Eşyalar senindir: boydan ayrılsan da seninle gelir.','Dokuz Kat Kuşatması: yaralı katlar artık saldırı yokken 10 dakikada 1 can kazanır. Düşen kat geri gelmez.','Kuşatma katlarının canı değişti: birinci kat 100, ikinci kat 200, en üst kat 300.']],
  ['1.31.1-beta',['Ok yeteneğinin sesi yenilendi: artık okun ıslığı da duyuluyor.']],
  ['1.31.0-beta',['Yeni kayıtlı sesler: vuruş, kalp atışı, ok ve deste karıştırma. Zincir sesi de yenilendi.','Dereceli maç sonunda ELO puanın değişince kısa bir kopuz sesi duyulur.']],
@@ -7718,7 +7719,7 @@ const MENU_BOY={
   return `<div class="bys byot"><div class="byotc" id="otagc"></div>${byBas(esc(b.ad))}
    <div class="byk byl"><div class="byid">${arma(b.s,MOBIL?128:104)}<div><b>${b.lv+1}. seviye</b><span>${o.n}</span><small>${b.uye.length+1} / ${o.u} üye</small></div></div>
     <button class="btn" data-act="m-by-git-boycar">Çarşı</button><button class="btn ghost" data-act="m-by-git-boyuye">Üyeler${b.own&&(b.bv||[]).length&&b.ks==='o'?` <u class="bysay">${b.bv.length}</u>`:''}</button>${b.own?'<button class="btn ghost" data-act="m-by-snc">Boyu düzenle</button>':''}<button class="btn ghost" data-act="m-by-ayr">Boydan ayrıl</button>${E.od.length?`<button class="btn red byod" data-act="m-by-od">Ödüllerini al (${E.od.length})</button>`:''}</div>
-   <div class="byk byrg ${MS.byBg?'ac':''}"><button class="bykasa" data-act="m-by-bgs">${coin(MOBIL?44:34)}<b>${fmtN(kasa())}</b><span>Bağış yap</span>${!MS.byBg&&topla?'<i class="nok"></i>':''}<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><div class="bygv">
+   <div class="byk byrg ${MS.byBg?'ac':''}"><button class="bykasa" data-act="m-by-bgs">${coin(MOBIL?44:34)}<b>${fmtN(kasa())}</b><span>Otağ Sandığı</span>${!MS.byBg&&topla?'<i class="nok"></i>':''}<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><div class="bygv">
     <h4>${y?`Sıradaki: ${y.n}`:'Otağ en büyük halinde'}</h4>${y?`<small class="s">${y.u} üye · ${y.y.join(' · ')}</small>`:''}${y?`${byBar(b.kese,y.m,'al')}<p>${fmtN(Math.floor(b.kese))} / ${fmtN(y.m)} Yarmak</p>${dol?(b.own?'<button class="btn red" data-act="m-by-buy">Otağı büyüt</button>':'<p>Kese doldu, Bey otağı büyütüyor.</p>'):`<div class="byb">${[25,100].map(n=>`<button class="btn" data-act="m-by-bag-${n}" ${kasa()<n?'disabled':''}>+${n}</button>`).join('')}<button class="btn" data-act="m-by-bag-0" ${kasa()<1?'disabled':''}>Hepsi</button></div><small class="s">Kasandan boy kesesine bağış</small>`}`:''}
     ${row('Hazine',`${hz} / ${hzm} Yarmak · ${hzDk(E)} dakikada ${o.hz}`,hz>=1?'<button class="btn" data-act="m-by-hz">Topla</button>':'<em>Birikiyor</em>')}${per}</div></div>
    <div class="byalt"><div class="byk bybk" data-act="m-by-git-boyef"><i style="background-image:url(&quot;${charPic(f.yan==='red'?'erlik_m':'ulgen_m')}&quot;)"></i><div><h4>Ortak Efendi</h4>${byBar(f.hp,f.max)}<span>${f.hp>0?`${fmtN(f.hp)} / ${fmtN(f.max)} · ${efHak(b)} hakkın var`:'Düştü! Pazartesi yenisi gelir'}</span></div></div>
