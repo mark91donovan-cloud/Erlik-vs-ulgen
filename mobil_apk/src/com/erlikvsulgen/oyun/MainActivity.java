@@ -1,11 +1,6 @@
 package com.erlikvsulgen.oyun;
 
 import android.app.Activity;
-import android.app.AlarmManager;
-import android.app.PendingIntent;
-import android.content.pm.PackageManager;
-import org.json.JSONArray;
-import org.json.JSONObject;
 import android.content.ContentValues;
 import android.content.Context;
 import android.content.Intent;
@@ -106,12 +101,9 @@ public class MainActivity extends Activity {
 
     /** Oyun sayfasının çağırdığı köprü */
     private class Kopru {
-        // bildirim izni (Android 13+ için çalışma anında istenir)
+        // bildirim açık mı? (izin verilmiş ve telefon ayarlarından kapatılmamış)
         @JavascriptInterface
-        public boolean bildirimIzni() {
-            if (Build.VERSION.SDK_INT < 33) return true;
-            return checkSelfPermission("android.permission.POST_NOTIFICATIONS") == PackageManager.PERMISSION_GRANTED;
-        }
+        public boolean bildirimIzni() { return Bildirim.acik(MainActivity.this); }
         @JavascriptInterface
         public void bildirimIzniIste() {
             if (Build.VERSION.SDK_INT < 33) return;
@@ -119,33 +111,24 @@ public class MainActivity extends Activity {
                 try { requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 77); } catch (Exception e) {}
             } });
         }
-        // oyunun verdiği listeye göre hatırlatmaları planlar: [{no, zaman(ms), baslik, metin}]; önceki planlar silinir
+        // telefonun bu oyuna ait bildirim ayarları (izin iki kez reddedilince Android bir daha sormaz)
         @JavascriptInterface
-        public void bildirimPlanla(String json) {
-            try {
-                AlarmManager am = (AlarmManager) getSystemService(Context.ALARM_SERVICE);
-                if (am == null) return;
-                for (int no = 1; no <= 8; no++) {
-                    Intent i = new Intent(MainActivity.this, Bildirim.class);
-                    PendingIntent pi = PendingIntent.getBroadcast(MainActivity.this, no, i, PendingIntent.FLAG_NO_CREATE | PendingIntent.FLAG_IMMUTABLE);
-                    if (pi != null) { am.cancel(pi); pi.cancel(); }
-                }
-                JSONArray a = new JSONArray(json);
-                long simdi = System.currentTimeMillis();
-                for (int k = 0; k < a.length(); k++) {
-                    JSONObject o = a.getJSONObject(k);
-                    long t = o.getLong("zaman");
-                    if (t <= simdi) continue;
-                    int no = o.getInt("no");
-                    Intent i = new Intent(MainActivity.this, Bildirim.class);
-                    i.putExtra("no", no);
-                    i.putExtra("baslik", o.getString("baslik"));
-                    i.putExtra("metin", o.getString("metin"));
-                    PendingIntent pi = PendingIntent.getBroadcast(MainActivity.this, no, i, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
-                    am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, t, pi);
-                }
-            } catch (Exception e) { /* planlanamadı */ }
+        public void bildirimAyar() {
+            runOnUiThread(new Runnable() { public void run() {
+                try {
+                    Intent i = new Intent(Build.VERSION.SDK_INT >= 26 ? "android.settings.APP_NOTIFICATION_SETTINGS" : "android.settings.APPLICATION_DETAILS_SETTINGS");
+                    if (Build.VERSION.SDK_INT >= 26) i.putExtra("android.provider.extra.APP_PACKAGE", getPackageName());
+                    else i.setData(Uri.parse("package:" + getPackageName()));
+                    startActivity(i);
+                } catch (Exception e) {}
+            } });
         }
+        // deneme: biri hemen, biri 1 dakika sonra (ikincisi planlama yolunu da sınar)
+        @JavascriptInterface
+        public void bildirimDene() { Bildirim.dene(MainActivity.this); }
+        // oyunun verdiği listeye göre hatırlatmaları planlar: [{no, zaman(ms), baslik, metin, savas}]; önceki planlar silinir
+        @JavascriptInterface
+        public void bildirimPlanla(String json) { Bildirim.planla(MainActivity.this, json); }
         // internet bağlantısı var mı? (WebView'de navigator.onLine hep true döner)
         @JavascriptInterface
         public boolean cevrimici() {

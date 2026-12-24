@@ -1,5 +1,6 @@
 package com.erlikvsulgen.oyun;
 
+import android.app.AlarmManager;
 import android.app.Notification;
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
@@ -11,26 +12,95 @@ import android.media.AudioAttributes;
 import android.net.Uri;
 import android.os.Build;
 
-/** Oyunun planladığı hatırlatmaları (günlük görev, sezon sonu, günlük kısmet) gösterir. */
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+/**
+ * Oyunun planladığı hatırlatmalar. Plan telefonda saklanır: telefon yeniden başlayınca ya da oyun güncellenince
+ * Android bütün alarmları siler, o zaman plan buradan yeniden kurulur.
+ */
 public class Bildirim extends BroadcastReceiver {
-    static final String KANAL = "evu_hatirlatma";
-    static final String KANAL_SESLI = "evu_hatirlatma_ses1";
+    static final String KANAL = "evu_hatirlatma_ses1";
+    static final String KANAL_SAVAS = "evu_savas_ses1";   // boy savaşları: ekranın üstünden iner
+    static final int EN_COK = 40, DENEME = 50;
+    static final long GEC = 3 * 3600000L;                 // telefon kapalıyken kaçan hatırlatma en çok 3 saat sonra gösterilir
+
+    static NotificationManager nm(Context c) { return (NotificationManager) c.getSystemService(Context.NOTIFICATION_SERVICE); }
+
+    static boolean acik(Context c) {
+        NotificationManager nm = nm(c);
+        return nm != null && nm.areNotificationsEnabled();
+    }
+
+    static PendingIntent alarm(Context c, int no, String baslik, String metin, boolean savas, int bayrak) {
+        Intent i = new Intent(c, Bildirim.class);
+        i.putExtra("no", no);
+        i.putExtra("baslik", baslik);
+        i.putExtra("metin", metin);
+        i.putExtra("savas", savas);
+        return PendingIntent.getBroadcast(c, no, i, bayrak | PendingIntent.FLAG_IMMUTABLE);
+    }
+
+    static void planla(Context c, String json) {
+        c.getSharedPreferences("bildirim", Context.MODE_PRIVATE).edit().putString("plan", json).apply();
+        kur(c, json, false);
+    }
+
+    static void kur(Context c, String json, boolean gecikenler) {
+        try {
+            AlarmManager am = (AlarmManager) c.getSystemService(Context.ALARM_SERVICE);
+            if (am == null) return;
+            for (int no = 1; no <= EN_COK; no++) {
+                PendingIntent pi = alarm(c, no, null, null, false, PendingIntent.FLAG_NO_CREATE);
+                if (pi != null) { am.cancel(pi); pi.cancel(); }
+            }
+            JSONArray a = new JSONArray(json);
+            long simdi = System.currentTimeMillis();
+            for (int k = 0; k < a.length(); k++) {
+                JSONObject o = a.getJSONObject(k);
+                long t = o.getLong("zaman");
+                int no = o.getInt("no");
+                if (no < 1 || no > EN_COK) continue;
+                String b = o.getString("baslik"), m = o.getString("metin");
+                boolean s = o.optBoolean("savas", false);
+                if (t > simdi) am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, t, alarm(c, no, b, m, s, PendingIntent.FLAG_UPDATE_CURRENT));
+                else if (gecikenler && simdi - t < GEC && t > son(c)) goster(c, no, b, m, s);
+            }
+        } catch (Exception e) { /* planlanamadı */ }
+    }
+
+    static long son(Context c) { return c.getSharedPreferences("bildirim", Context.MODE_PRIVATE).getLong("son", 0); }
+
+    static void dene(Context c) {
+        goster(c, DENEME, "Bildirimler çalışıyor", "Bir dakika içinde ikinci bir deneme daha gelecek. Oyunu kapatıp bekleyebilirsin.", false);
+        AlarmManager am = (AlarmManager) c.getSystemService(Context.ALARM_SERVICE);
+        if (am != null) am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, System.currentTimeMillis() + 60000,
+                alarm(c, DENEME + 1, "Zamanlı bildirim de çalışıyor", "Oyun kapalıyken de hatırlatmalar gelecek.", false, PendingIntent.FLAG_UPDATE_CURRENT));
+    }
 
     @Override
-    @SuppressWarnings("deprecation")
     public void onReceive(Context c, Intent i) {
-        NotificationManager nm = (NotificationManager) c.getSystemService(Context.NOTIFICATION_SERVICE);
+        String e = i.getAction();
+        if (Intent.ACTION_BOOT_COMPLETED.equals(e) || Intent.ACTION_MY_PACKAGE_REPLACED.equals(e)) {
+            kur(c, c.getSharedPreferences("bildirim", Context.MODE_PRIVATE).getString("plan", "[]"), true);
+            return;
+        }
+        if (i.getStringExtra("baslik") == null) return;
+        goster(c, i.getIntExtra("no", 1), i.getStringExtra("baslik"), i.getStringExtra("metin"), i.getBooleanExtra("savas", false));
+    }
+
+    @SuppressWarnings("deprecation")
+    static void goster(Context c, int no, String baslik, String metin, boolean savas) {
+        NotificationManager nm = nm(c);
         if (nm == null) return;
-        // Özel melodi: res/raw/bildirim.mp3 (ya da .ogg) varsa kullanılır, yoksa telefonun varsayılan sesi çalar.
-        // Android kanal sesini sonradan değiştirmez; bu yüzden melodili kanalın adı ayrıdır. Melodi değişirse KANAL_SESLI adını artır.
-        int ham = c.getResources().getIdentifier("bildirim", "raw", c.getPackageName());
-        Uri ses = ham == 0 ? null : Uri.parse("android.resource://" + c.getPackageName() + "/" + ham);
-        String kanal = ses == null ? KANAL : KANAL_SESLI;
+        // Ses: res/raw/bildirim.mp3. Android kanal sesini sonradan değiştirmez; ses değişirse kanal adlarını artır.
+        Uri ses = Uri.parse("android.resource://" + c.getPackageName() + "/" + R.raw.bildirim);
+        String kanal = savas ? KANAL_SAVAS : KANAL;
         if (Build.VERSION.SDK_INT >= 26 && nm.getNotificationChannel(kanal) == null) {
-            if (ses != null) nm.deleteNotificationChannel(KANAL);
-            NotificationChannel ch = new NotificationChannel(kanal, "Hatırlatmalar", NotificationManager.IMPORTANCE_DEFAULT);
-            ch.setDescription("Günlük görevler, sezon sonu ve günlük kısmet hatırlatmaları");
-            if (ses != null) ch.setSound(ses, new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_NOTIFICATION)
+            NotificationChannel ch = new NotificationChannel(kanal, savas ? "Boy savaşları" : "Hatırlatmalar",
+                    savas ? NotificationManager.IMPORTANCE_HIGH : NotificationManager.IMPORTANCE_DEFAULT);
+            ch.setDescription(savas ? "Akın, savunma ve kuşatma haberleri" : "Günlük sandık, kısmet ve sezon sonu hatırlatmaları");
+            ch.setSound(ses, new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_NOTIFICATION)
                     .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION).build());
             nm.createNotificationChannel(ch);
         }
@@ -38,13 +108,22 @@ public class Bildirim extends BroadcastReceiver {
         ac.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP);
         PendingIntent pi = PendingIntent.getActivity(c, 0, ac, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
         Notification.Builder b = Build.VERSION.SDK_INT >= 26 ? new Notification.Builder(c, kanal) : new Notification.Builder(c);
-        if (ses != null && Build.VERSION.SDK_INT < 26) b.setSound(ses);
-        b.setSmallIcon(R.mipmap.simge)
-         .setContentTitle(i.getStringExtra("baslik"))
-         .setContentText(i.getStringExtra("metin"))
-         .setStyle(new Notification.BigTextStyle().bigText(i.getStringExtra("metin")))
+        if (Build.VERSION.SDK_INT < 26) {
+            b.setSound(ses);
+            if (savas) b.setPriority(Notification.PRIORITY_HIGH);
+        }
+        b.setSmallIcon(R.drawable.bildirim)
+         .setColor(0xFFB5601A)
+         .setContentTitle(baslik)
+         .setContentText(metin)
+         .setStyle(new Notification.BigTextStyle().bigText(metin))
+         .setWhen(System.currentTimeMillis())
+         .setShowWhen(true)
          .setAutoCancel(true)
          .setContentIntent(pi);
-        try { nm.notify(i.getIntExtra("no", 1), b.build()); } catch (SecurityException e) { /* izin yok */ }
+        try {
+            nm.notify(no, b.build());
+            c.getSharedPreferences("bildirim", Context.MODE_PRIVATE).edit().putLong("son", System.currentTimeMillis()).apply();
+        } catch (SecurityException e) { /* izin yok */ }
     }
 }

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Bildirim çubuğu simgesi: tek renk (beyaz) kurt başı. Android burada renkli simgeyi düz bir kareye çevirir. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="68" android:viewportHeight="68">
+    <group android:translateX="2" android:translateY="2">
+        <path android:fillColor="#FFFFFFFF" android:pathData="M54.64 34.34L56.83 35.96L62.17 30.54L62.66 29.21L61.93 28.48L59.01 27.75L49.95 26.9L42.97 22.36L40.54 21.38L37.68 20.9L35.73 13.49L34.1 16.89L32.7 12.76L28.93 21.14L23.9 23.86L13.21 30.67L1.3 39.24L8.95 40.7L7.74 43.62L15.03 43.62L13.57 47.02L20.62 46.29L23.05 50.42L27.67 45.56L32.09 41.48L36.66 41.97L40.79 41.92L46.5 41.48L52.09 40.7L54.32 39.61L55.37 38.52L55.8 37.18L53.67 36.33L52.45 37.54L51.24 36.33L50.02 37.54L48.81 36.21L47.59 37.54L46.5 36.33L45.16 37.54L44.19 36.33L42.73 37.54L41.76 36.21L40.11 37.3L38.84 35.96L37.63 36.09L39.01 34.26L40.06 35.6L41.2 34.14L42.54 35.6L43.87 34.02L45.04 35.6L46.3 34.02L47.47 35.6L48.68 33.95L49.97 35.6L51.41 33.9L52.82 35.6z" />
+    </group>
+</vector>

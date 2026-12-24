@@ -20,6 +20,7 @@
     try {
       const ac = typeof AC !== 'undefined' ? AC : null;
       if (p) {
+        if (typeof notifSync === 'function') notifSync();
         duran = [...CAL].filter(m => !m.paused && !m.ended); duran.forEach(m => m.pause());
         if (ac && ac.state === 'running') ac.suspend();
       } else {
