@@ -167,4 +167,4 @@ python3 build.py --apk      # Erlik vs Ulgen.apk  (Java + Android SDK /opt/asdk)
 
 ## Bekleyen işler
 - `rh_satig_guclendir` seslendirmesi hâlâ "kılıç ve kalkanlara özellik" diyor olabilir; yazısı düzeltildi, ses yeniden kaydedilmeli.
-- Bozkır Haritası: Ozan harita ve asker taslağını seçecek; sonra oyuna konacak ve otağ sayfasının manzarası da aynı çizimle yenilenecek.
+- Bozkır Haritası: Ozan **savaş masası** haritasını ve **atlı akıncıyı** seçti (atlı `e:2.3`, boy renginde bölgeler, ince sis, belirgin yollar; `araclar/bozkir/yeni.sh` çizer). Bu taslağa onay gelince oyuna konacak, otağ sayfasının manzarası da aynı çizimle yenilenecek.
