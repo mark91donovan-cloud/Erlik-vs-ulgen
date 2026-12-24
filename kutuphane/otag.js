@@ -1,5 +1,5 @@
 /* Boy otağı: 6 seviyeli çadır, tuval üstünde canlı 3B sahne. boyut.js içine gömülür (B3.otag).
-   o: {l: seviye 0-5, sancak: boyun sancak tuvali, renk: {z,c,r} sancağın renkleri (yalnız süslemeler boyanır, keçe sabit), az: telefon (küçük doku), pr: piksel oranı}
+   o: {l: seviye 0-5, sancak: boyun sancak tuvali, renk: {z,c,r} sancağın renkleri (yalnız süslemeler boyanır, keçe sabit), az: telefon (küçük doku), pr: piksel oranı, esya: {anahtar: seviye 1-3}, vitrin: çarşı resimleri (esyalar.js)}
    Kamera çadırın çevresinde döner, manzara (halka) yerinde durur: sürükle = dön, iki parmak / tekerlek = uzaklık (0,5x–1,6x) */
 function otag(tuval,o){const X=THREE;
 let sd=7;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
@@ -77,13 +77,14 @@ function sahne(l){const S=new X.Scene();S.background=new X.Color('#1d1a3a');
  if(l===5){const d=direk(tx,1.1,1.25,1,5);d.position.set(0,y+s.H+s.rh+.9,0);d.children[0].visible=true}
  if(l===2||l===1)for(let i=0;i<(l===2?9:5);i++){const a=2.1+i*.22;const q=[Math.sin(a)*(R+1.5),0,Math.cos(a)*(R+1.5)],q2=[Math.sin(a+.22)*(R+1.5),0,Math.cos(a+.22)*(R+1.5)];V.add(cub(q,[q[0],.6,q[2]],.04,AH));V.add(cub([q[0],.45,q[2]],[q2[0],.45,q2[2]],.025,AH))}
  {const n=34,m=new X.InstancedMesh(new X.IcosahedronGeometry(.5,0),M('#7d7266',{flatShading:true}),n),q=new X.Matrix4(),e=new X.Quaternion();for(let i=0;i<n;i++){const a=rnd()*6.283,d=11+rnd()*26,k=.3+rnd()*1.1;q.compose(new X.Vector3(Math.sin(a)*d,k*.12,Math.cos(a)*d),e.setFromEuler(new X.Euler(rnd()*3,rnd()*6,0)),new X.Vector3(k*1.5,k*.8,k*1.2));m.setMatrixAt(i,q)}S.add(m)}
- V.rotation.y=-.2;S.add(V);return S}
+ esyaKoy(V,l,o.esya);V.rotation.y=-.2;S.add(V);return S}
 
+/*ESYALAR*/
  const l=o.l,r=new X.WebGLRenderer({canvas:tuval,antialias:true,preserveDrawingBuffer:!!o.kayit,powerPreference:'high-performance'});r.setPixelRatio(o.pr||1);r.shadowMap.enabled=true;r.shadowMap.type=X.PCFSoftShadowMap;r.toneMapping=X.ACESFilmicToneMapping;
- const S=sahne(l),c=new X.PerspectiveCamera(33,1,.2,260),z=[12.4,12.8,13.4,15,16.4,17.6][l];let raf=0,a=0,va=0,son=0,zm=1,eg=.25;const P=new Map();
+ const S=sahne(l),c=new X.PerspectiveCamera(33,1,.2,260),z=[12.4,12.8,13.4,15,16.4,17.6][l],ek=Object.values(o.esya||{}).some(x=>x);let raf=0,a=0,va=0,son=0,zm=1,eg=.25;const P=new Map();
  const boy=()=>{const w=tuval.clientWidth||600,h=tuval.clientHeight||400;r.setSize(w,h,false);c.aspect=w/h;c.fov=w/h<1.3?33*1.3/(w/h):33;c.setViewOffset(w,h,w*(o.kay||0),0,w,h);c.updateProjectionMatrix()};boy();
  const ciz=t=>{for(const f of BY)dalga(f,t);for(const q of AT){const u=q.userData,k=1+.16*Math.sin(t*9+u.f)+.08*Math.sin(t*17+u.f*3);q.scale.set(u.s*k,u.s*1.35*(2-k),1);q.position.x=u.x+Math.sin(t*6+u.f)*.02}for(const L of IS)L.intensity=L.userData.g*(1+.16*Math.sin(t*8+L.userData.f)+.09*Math.sin(t*19+L.userData.f));
-  const A=-a-(P.size||o.dur?0:Math.sin(t*.22)*.10),d=z/zm;c.position.set(Math.sin(A)*d,Math.max(1,d*eg),Math.cos(A)*d);c.lookAt(0,1.75,0);S.fog.near=d;S.fog.far=d+48;r.render(S,c)};
+  const A=-a-(P.size||o.dur?0:Math.sin(t*.22)*.10),d=z/zm*(ek?1.13*Math.max(1,2.08/c.aspect):1);c.position.set(Math.sin(A)*d,Math.max(1,d*eg),Math.cos(A)*d);c.lookAt(0,1.75,0);S.fog.near=d;S.fog.far=d+48;r.render(S,c)};
  r.shadowMap.autoUpdate=false;r.shadowMap.needsUpdate=true;
  const yak=k=>{zm=Math.max(.5,Math.min(1.6,zm*k));if(o.dur)ciz(0)};
  tuval.style.touchAction='none';tuval.onwheel=e=>{e.preventDefault();yak(Math.exp(-e.deltaY*.0012))};
