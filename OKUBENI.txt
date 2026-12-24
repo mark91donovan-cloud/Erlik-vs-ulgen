@@ -1,4 +1,4 @@
-Erlik vs Ulgen kaynak paketi (v1.34.0-beta)
+Erlik vs Ulgen kaynak paketi (v1.35.0-beta)
 
 - template.html: oyunun kaynak kodu
 - build.py: art/, voice/, runik.ttf ve caveat.ttf dosyalarini gomup "Erlik vs Ulgen.html" ve test surumunu uretir; Kut Bitig okumalari ve tanri replikleri ses/ klasorune ayrilir

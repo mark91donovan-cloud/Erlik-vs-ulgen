@@ -1,0 +1,22 @@
+<!DOCTYPE html><meta charset="utf-8">
+<body style="margin:0;background:#000"><div id="k"></div><script src="three.min.js"></script><script src="fig.js"></script><script src="harita.js"></script><script>
+// pisir: harita resmi, maske (R cati, B ortu/yol), kimlik (sehir no), yukseklikler, bayrak yerleri
+const KAM=[0,3,276,.10,.86],W=2808,H=1200;
+window.pis=async()=>{const M=await harita({w:W,h:H,tarz:'masa',yaw:.10,kam:KAM,hafta:4,dk:4096,pis:1,etiket:0,sahip:{},boylar:Array.from({length:8},()=>({renk:'#ffffff'})),kok:k});window.M=M;const {r,s,c}=M;const al=()=>r.domElement.toDataURL('image/png'),O={};M.ciz(0);O.renk=al();
+ r.toneMapping=0;r.outputColorSpace='srgb-linear';r.shadowMap.enabled=false;s.background=new T.Color(0,0,0);const eski=new Map(),bm=(R,G,B,x={})=>{const m=new T.MeshBasicMaterial({side:T.DoubleSide,...x});m.color.setRGB(R,G,B);return m};
+ const yk=ctx(tuv(2048,Math.round(2048*HZ/HX),(g,w,h)=>{const m=g.createImageData(w,h);for(let j=0;j<h;j++)for(let i=0;i<w;i++){const x=(i/w-.5)*HX,z=(j/h-.5)*HZ,q=(j*w+i)*4;m.data[q+2]=(1-ss(1.3,1.65,M.A.al(M.A.yd,x,z)))*255;m.data[q+3]=255}g.putImageData(m,0,0)}),0);
+ const uy=f=>s.traverse(o=>{if(o.isLight||!(o.isMesh||o.isSprite))return;if(!eski.has(o))eski.set(o,o.material);const y=f(o.userData.tip,o);if(o.isInstancedMesh)o.instanceColor=null;o.material=y;});
+ uy((t,o)=>t==='cati'?bm(1,0,1):t==='sehir'?bm(0,0,1):t==='agac'?bm(0,0,.55):t==='su'?bm(0,0,.4):t==='yer'?bm(1,1,1,{map:yk}):bm(0,0,.8));r.render(s,c);O.maske=al();
+ uy((t,o)=>t==='cati'?bm((o.userData.id+1)/16,0,0):bm(0,0,0));r.render(s,c);O.kimlik=al();
+ // yukseklik 151x109, 0..255 -> -3..36
+ const h8=new Uint8Array(151*109);for(let j=0;j<109;j++)for(let i=0;i<151;i++)h8[j*151+i]=Math.round(cl((M.A.h[j*2*301+i*2]+3)/39)*255);O.h=btoa(String.fromCharCode(...h8));
+ O.b=Object.fromEntries(M.NK.map(n=>[n,[...SEH[n].bay.map(v=>+v.toFixed(2)),+SEH[n].R.toFixed(2),+SEH[n].ust.toFixed(2)]]));O.s=Object.fromEntries(M.NK.map(n=>[n,[+SEH[n].x.toFixed(2),+SEH[n].z.toFixed(2)]]));O.kam=KAM;O.y=yolP.map(P=>P.filter((_,i)=>i%3===0).map(p=>p.map(v=>+v.toFixed(1))));O.yn=YOL;return O};
+// atli: 16 yon x 6 kare
+window.atl=async()=>{const N=16,K=6,S=128,r=new T.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});r.setSize(S*4,S*4);r.toneMapping=T.ACESFilmicToneMapping;const s=new T.Scene(),A0=AYAR.masa;s.add(new T.HemisphereLight(A0.ust,A0.yer,1.5));const g=new T.DirectionalLight(A0.gunes,3.8);g.position.set(...A0.yon);s.add(g);
+ const F=await figur('B','#ffffff'),y=atli(F,await dok('flag0.png'),{sy:0});s.add(y);const fl=y.userData.P.d.userData.f;fl.visible=false;const c=new T.PerspectiveCamera(1.0027,1,50,400),yaw=.10,eg=.86;c.position.set(Math.sin(yaw)*Math.cos(eg)*200,Math.sin(eg)*200+2.22,Math.cos(yaw)*Math.cos(eg)*200);c.lookAt(0,2.22,0);
+ const R=document.createElement('canvas');R.width=S*K;R.height=S*N;const x=R.getContext('2d'),Q=document.createElement('canvas');Q.width=R.width;Q.height=R.height;const qx=Q.getContext('2d');qx.fillRect(0,0,Q.width,Q.height);const uc=[];
+ const mk=await dok('B_m.png'),mm=new T.MeshBasicMaterial({map:mk}),es=new Map();
+ for(let n=0;n<N;n++)for(let k=0;k<K;k++){y.rotation.y=n/N*6.28318;y.userData.yuru(k/K*6.28318/5.2);y.updateMatrixWorld(true);r.toneMapping=T.ACESFilmicToneMapping;r.render(s,c);x.imageSmoothingQuality='high';x.drawImage(r.domElement,k*S,n*S,S,S);if(!k){const v=fl.getWorldPosition(new T.Vector3());uc.push(v.toArray().map(a=>+a.toFixed(2)))}
+  r.toneMapping=0;y.traverse(o=>{if(o.isMesh){es.set(o,o.material);o.material=o.material===F.mat?mm:new T.MeshBasicMaterial({color:'#000'})}});r.render(s,c);qx.drawImage(r.domElement,k*S,n*S,S,S);es.forEach((m,o)=>o.material=m)}
+ return{renk:R.toDataURL(),maske:Q.toDataURL(),uc}};
+window.OK=1</script></body>

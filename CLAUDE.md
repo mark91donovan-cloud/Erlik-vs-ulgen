@@ -134,7 +134,7 @@ python3 build.py --apk      # Erlik vs Ulgen.apk  (Java + Android SDK /opt/asdk)
 - Sesler: anlık üretilenler `sfx` tablosunda (testere/kare dalga atari gibi duyulur, kullanma); boya giriş ve otağ yükselmesi `sfx.davul`. `voice/ses_kese.mp3` (ödül), `mobil_apk/res/raw/bildirim.mp3` (bildirim).
 - **Kayıtlı efektler** (1.28): `efekt/ses_*.mp3`, ham kayıttan `python3 araclar/efekt/hazirla.py <klasör>` üretir (kırpar, düzeyi `H` tablosuna eşitler); build.py `/*EFEKT*/` olarak her sürüme gömer. Eşleme `EFM` (sfx adı → kayıt); kayıt yoksa eski üretilmiş ses çalar.
   Dip gürültülü kayıt için aynı betikte `SUZ` (süzgeç) ve `ESIK` (kırpma eşiği). `sfx.elo` dereceli maç bitince 1,5 sn sonra çalar (derece değişmediyse; değişince kendi kutlaması var).
-  Web sayfası sınırı 33.554.432 bayt, 1.32'de ~205 KB boş: yeni ses küçük olmalı. `voice/` konuşma içindir (`voicePlay` konuşmayı keser), efekt oraya konmaz.
+  Web sayfası sınırı 33.554.432 bayt, 1.35'te ~150 KB boş: yeni ses küçük olmalı. `voice/` konuşma içindir (`voicePlay` konuşmayı keser), efekt oraya konmaz.
 - Hata bildirim formu Web3Forms'a gider (anahtar template'te `BUG_KEY`).
 
 - **Telefon düzeni** (1.20): sahne 2000×900 birim, 12 piksel = 26–27 birim, 44 piksel = 96 birim. `telSig(scr)` (yalnız telefon) her menüyü sığdığı kadar büyütür (`zoom`), yazıları en az 26 birim yapar; çakışma ya da taşma olursa bir adım küçüğünü dener.
@@ -162,9 +162,11 @@ python3 build.py --apk      # Erlik vs Ulgen.apk  (Java + Android SDK /opt/asdk)
 - **Bozkır Haritası** (1.34, `Bozkır Haritası` bölümü; ekranlar `bozkir`, `bozak`; düğmeler `m-by-bz…` → `bzAct`): 4. seviye boya açık, dereceli sezonla (ay) birlikte başlar. Durum `b.bz`: `K` 8 boy (0 = biz), `S` şehirler (`o` sahip, `k` kubbe bitişi, `pt` sonraki puan), `A` akınlar (`D` savunmacılar, `P` yapay zekânın planlı maçları), `me` yerleştirilen tanrılar.
   Halkalar `bzP` (1–4), savunmacı `BZ_LIM` 7/9/13/15, nöbetçi zorluğu `BZ_ZOR`, akın vakti `bzPen` (04–08, 12–16, 20–24), yürüyüş `BZ_YUR` 10 dk, kubbe `BZ_KUB` 8 sa, kazanana dinlenme `BZ_DIN` 15 dk. Bir akını engelleyen her şey `bzNeden`'de.
   `bzIler` olayları zaman sırasıyla işler; rastgelelik **yalnız** `bzR(z)` ile (tohum kayıtta), çünkü `bzOnce` aynı kodu kopyada ileri oynatıp telefon bildirimini planlar. `Math.random` kullanılırsa yanlış haber gider. Alma oranı (yapay zekâ, 150 deneme): boydan %19–34, nöbetçiden %76 / 57 / 38 / 8 (halka sırasıyla).
-  Sezona geç katılan boya dış halkada bir şehir verilir, puanı o gün başlar. Savunma çağrısı `bzCagri` maçta da çıkar. Harita düz çizim (`bzHarita`): 3B taslaklar `araclar/bozkir/` (üç harita, üç asker; `figur.py` modelleri üretir), Ozan seçince oraya konacak.
+  Sezona geç katılan boya dış halkada bir şehir verilir, puanı o gün başlar. Savunma çağrısı `bzCagri` maçta da çıkar.
+  **Harita** (1.35): `kutuphane/bozkir.js` (`B3.bozkir`, `/*BOZKIR*/`), kurulum `bzKur`, etiketler `bz3H` + `bzYerles`. Yer, şehir ve ağaçlar tek resimdir (`art/boz_harita.webp`, maske `boz_maske`, atlı kareleri `boz_atli/boz_atlim`, konumlar `kutuphane/bozveri.json`); çatı rengi, bölge, sis, kubbe, bayrak ve atlı üstüne canlı çizilir.
+  Resimler `araclar/bozkir/` içinde üretilir: klasörün kopyasına `kutuphane/three.min.js` konur, `python3 pisir.py <resim> <js>` (harita, atlı) ve `python3 pan.py <resim>` (otağ manzarası `art/otag_manzara.webp`). Kamera ya da şehir yeri değişirse yeniden pişirilmeli, yoksa canlı katman kayar.
+  Tuval tektir (`BZC`), ekran yeniden yazılınca taşınır ve `bagla` ile yeni kutuya bağlanır. Boyların zemin rengi `bzSancak` ile ayrıştırılır. WebGL yoksa ya da `OPT.vfx===false` ise düz çizim (`bzDuz()`).
 - **Telefon bildirimleri** (1.34): `notifSync` (7 günlük plan, en çok 40) + `boyBildir`; `Bildirim.java` planı saklar, telefon açılınca ve güncellemede yeniden kurar. Simge tek renk vektör (`res/drawable/bildirim.xml`). Gece 00–08 savaş haberi yok. Kanal sesi değişirse kanal adını artır.
 
 ## Bekleyen işler
 - `rh_satig_guclendir` seslendirmesi hâlâ "kılıç ve kalkanlara özellik" diyor olabilir; yazısı düzeltildi, ses yeniden kaydedilmeli.
-- Bozkır Haritası: Ozan **savaş masası** haritasını ve **atlı akıncıyı** seçti (atlı `e:2.3`, boy renginde bölgeler, ince sis, belirgin yollar; `araclar/bozkir/yeni.sh` çizer). Bu taslağa onay gelince oyuna konacak, otağ sayfasının manzarası da aynı çizimle yenilenecek.
