@@ -2962,7 +2962,7 @@ const scnHeroes=()=>['erlik','ulgen',...unlockedChars().filter(id=>!['erlik','ul
 // senaryoya özel lütuf: simülasyonda zor kalan tanrıların kendi yeteneklerine her maç fazladan hak (1v1 dengesini bozmaz)
 const TAL_EVERY=3; // ölünce tılsım teklifi her 3. ölümde gelir
 // senaryoda çok hızlı biten kahramanlara rakip ek sağlığı (simülasyonla)
-const SCN_HERO_HP={erlik:23,temir:5,yabas:5,badis:10,komur:11,kistey:8,singay:6,matir:18,karas:20,ulgen:5,pura:7,karsit:27,karakus:6,katay:13,ayata:11,gunana:9,mergen:8,kizagan:2}; // 1.29.0: ortak kasadan 100 Yarmak çekilen yolculuk 5,4 denemeye inmişti; ortalama yeniden 6–7 olsun diye artırıldı. 1.18.0: rakibe ek sağlık; Zor yapay zekânın oynadığı yolculuklarla her kahraman ortalama 6–7 denemede bitirecek biçimde ayarlandı
+const SCN_HERO_HP={erlik:22,temir:4,yabas:4,badis:10,komur:11,kistey:7,singay:6,matir:17,karas:19,ulgen:4,pura:6,karsit:25,karakus:5,katay:13,ayata:7,gunana:8,mergen:6,kizagan:1}; // 1.29.0: ortak kasadan 100 Yarmak çekilen yolculuk 5,4 denemeye inmişti; ortalama yeniden 6–7 olsun diye artırıldı. 1.18.0: rakibe ek sağlık; Zor yapay zekânın oynadığı yolculuklarla her kahraman ortalama 6–7 denemede bitirecek biçimde ayarlandı
 const SCN_LUTUF={pura:{yolu:1},karsit:{savur:3,ters:2},kizagan:{nara:2,duvar:1},ayata:{dolunay:1},karas:{harac:1},matir:{solen:1},badis:{kemgoz:1},komur:{kul:1},karakus:{dalis:1},kistey:{kanemme:1}};
 const baseUses=(h,k)=>{const a=ABALL.find(x=>x.key===k);return abKeys(h).includes(k)?a.uses+((SCN_LUTUF[h]||{})[k]||0):0};
 // Türkçe ek: isimden sonra ünlü uyumuna göre 'in (ilgi), 'i (belirtme), 'e (yönelme) ekleri
