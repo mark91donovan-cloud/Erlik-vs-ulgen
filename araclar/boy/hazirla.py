@@ -5,7 +5,7 @@ import os;os.chdir(os.path.dirname(os.path.abspath(__file__)))
 import boya;from boya import *
 from concurrent.futures import ProcessPoolExecutor
 A='../../art/';GRI='#808080';SY='#000000';OL=1/1.5 # harita olceği: 255 = 1.5
-SIM='kurt koc kayi horns wings sun moon bow swords anvil flame bird mountain eye snake axe crown star claw bat'.split() # sıra template.html BOY_SIM ile aynı
+from tamga import T;SIM=list(T) # 21 Oğuz tamgası; sıra template.html BOY_SIM ile aynı, dizilim 7 sütun x 3 satır x 3 katman
 bos=Image.new('L',(400,400),0)
 def g1(a,r=4):return np.clip(kuw(np.repeat(np.clip(a*OL*255,0,255)[...,None],3,-1),r)[...,0],0,255)
 def renk(f):
@@ -27,8 +27,8 @@ if __name__=='__main__':
   yaz(*renk(sancak),(20,20,1080,660),(530,320),'boy_sancak.webp',80);yaz(*renk(arma),(10,10,590,590),(260,260),'boy_arma.webp',80)
   Z=176
   with ProcessPoolExecutor(4) as p:R=list(p.map(simge,SIM))
-  o=Image.new('L',(Z*5,Z*4*3))
+  o=Image.new('L',(Z*7,Z*3*3))
   for i,L in enumerate(R):
-    for j,a in enumerate(L):o.paste(Image.fromarray((np.clip(a,0,1)*255 if j==0 else g1(a)).astype('uint8')).resize((Z,Z),Image.LANCZOS),(i%5*Z,(i//5+j*4)*Z))
+    for j,a in enumerate(L):o.paste(Image.fromarray((np.clip(a,0,1)*255 if j==0 else g1(a)).astype('uint8')).resize((Z,Z),Image.LANCZOS),(i%7*Z,(i//7+j*3)*Z))
   o.save(A+'boy_simge.webp',quality=78,method=6);print('boy_simge.webp',o.size,os.path.getsize(A+'boy_simge.webp'))
   d=direk(1000,{});d=d.resize((78,600),Image.LANCZOS);d.save(A+'boy_direk.webp',quality=85,method=6);print('boy_direk.webp',os.path.getsize(A+'boy_direk.webp'))
