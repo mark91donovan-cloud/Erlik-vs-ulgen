@@ -2442,7 +2442,7 @@ const ICON={
  banner:'<svg class="ti" viewBox="0 0 24 24"><path d="M11.1 8.5h1.8V23h-1.8zM7.6 1.2a4.5 4.5 0 0 0 8.8 0 4.6 4.6 0 0 1-3.5 3.1V8h-1.8V4.3a4.6 4.6 0 0 1-3.5-3.1zM10.4 9C6.6 9.4 4 12 4.2 15.6c.1 1.7.8 3 .4 5 2.8-1.5 4.4-3.7 4.5-6.2.1-2 .5-3.3 1.3-4zM13.6 9c3.8.4 6.4 3 6.2 6.6-.1 1.7-.8 3-.4 5-2.8-1.5-4.4-3.7-4.5-6.2-.1-2-.5-3.3-1.3-4z"/></svg>'};
 
 /* ---------------- ses ---------------- */
-const VERSION='1.28.0-beta';
+const VERSION='1.29.0-beta';
 const OPT_DEF={music:.3,sfx:.8,speed:'normal',bgAnim:true,hand:'row',fsStart:true,talk:true,voice:.9,fit:'contain',tab:'genel',defDiff:'ask',defEv:'ask',evFix:null,confirmPlay:false,autoDef:'ask',vol:1,vfx:true,fsz:'normal',logShow:true,shake:true,vib:true,graph:true,subs:true,lang:'tr'};
 let OPT=Object.assign(JSON.parse(JSON.stringify(OPT_DEF)),(()=>{try{return JSON.parse(localStorage.getItem('evu_opt')||'{}')}catch(e){return{}}})());
 if(OPT.defDiff==='easy')OPT.defDiff='normal';
@@ -2962,7 +2962,7 @@ const scnHeroes=()=>['erlik','ulgen',...unlockedChars().filter(id=>!['erlik','ul
 // senaryoya özel lütuf: simülasyonda zor kalan tanrıların kendi yeteneklerine her maç fazladan hak (1v1 dengesini bozmaz)
 const TAL_EVERY=3; // ölünce tılsım teklifi her 3. ölümde gelir
 // senaryoda çok hızlı biten kahramanlara rakip ek sağlığı (simülasyonla)
-const SCN_HERO_HP={erlik:21,temir:3,yabas:3,badis:8,komur:9,kistey:6,singay:4,matir:16,karas:18,ulgen:3,pura:5,karsit:25,karakus:4,katay:11,ayata:9,gunana:7,mergen:6,kizagan:0}; // 1.29.0: ortak kasadan 100 Yarmak çekilen yolculuk 5,4 denemeye inmişti; ortalama yeniden 6–7 olsun diye artırıldı. 1.18.0: rakibe ek sağlık; Zor yapay zekânın oynadığı yolculuklarla her kahraman ortalama 6–7 denemede bitirecek biçimde ayarlandı
+const SCN_HERO_HP={erlik:23,temir:5,yabas:5,badis:10,komur:11,kistey:8,singay:6,matir:18,karas:20,ulgen:5,pura:7,karsit:27,karakus:6,katay:13,ayata:11,gunana:9,mergen:8,kizagan:2}; // 1.29.0: ortak kasadan 100 Yarmak çekilen yolculuk 5,4 denemeye inmişti; ortalama yeniden 6–7 olsun diye artırıldı. 1.18.0: rakibe ek sağlık; Zor yapay zekânın oynadığı yolculuklarla her kahraman ortalama 6–7 denemede bitirecek biçimde ayarlandı
 const SCN_LUTUF={pura:{yolu:1},karsit:{savur:3,ters:2},kizagan:{nara:2,duvar:1},ayata:{dolunay:1},karas:{harac:1},matir:{solen:1},badis:{kemgoz:1},komur:{kul:1},karakus:{dalis:1},kistey:{kanemme:1}};
 const baseUses=(h,k)=>{const a=ABALL.find(x=>x.key===k);return abKeys(h).includes(k)?a.uses+((SCN_LUTUF[h]||{})[k]||0):0};
 // Türkçe ek: isimden sonra ünlü uyumuna göre 'in (ilgi), 'i (belirtme), 'e (yönelme) ekleri
@@ -6789,6 +6789,7 @@ function kismetAuto(){if(!PROFS||!tutDone())return;const st=kState();if(st.done)
 /* ================= YENİ SÜRÜM PENCERESİ VE DEĞİŞİKLİK GÜNLÜĞÜ ================= */
 // En yeni sürüm en üstte. Her güncellemede buraya yeni sürümün maddeleri eklenir; oyun açılışta bu sürümün maddelerini bir kez gösterir.
 const CHANGELOG=[
+ ['1.29.0-beta',['Senaryo Modu’nda rakipler biraz daha dayanıklı: kasadan Yarmak çekmek yolu fazla kolaylaştırıyordu.','Yeni çıngırak sesi: Satıg’da alışverişte, yol olaylarında ve ödüllerde duyulur.']],
  ['1.28.0-beta',['22 yeni gerçek ses: kart, kılıç, kalkan, çekiç, kapan, zincir, şifa, zehir, kurt, kartal, tanrı yetenekleri, başarım, zafer ve yenilgi. Eski dijital seslerin yerine geçti.']],
  ['1.27.1-beta',['Senaryo Modu kutusundaki kuşlar artık kanat çırparak uçuyor: gökte üç kuş, yeraltında iki karga.']],
  ['1.27.0-beta',['Mod Seçimi yenilendi: modlar artık büyük kutu düğmelerde. Açıklama için kutuyu yukarı kaydır ya da fareyle üzerine gel.','Senaryo Modu’nun kutusu canlı: bir yanında gök, bir yanında yeraltı. Hareketi Ayarlar › Görüntü’deki “Hareketli arka plan” ile kapatabilirsin.']],
