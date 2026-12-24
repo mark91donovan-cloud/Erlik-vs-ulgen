@@ -3,7 +3,7 @@
 # Düzey: 150 Hz üstünde (telefon hoparlörünün verdiği yer) en gür 0,1 saniyenin dB değeri.
 import sys,os,subprocess,numpy as np
 H=dict(kutlama=-18,kayip=-20,sifa=-21,belir=-24,yetenek_yeralti=-21,yetenek_gok=-21,kalkan_kur=-21,basarim=-21,kurt=-21,kartal=-23,kemik=-20,zehir=-23,kart=-29,
- kart_cevir=-30,kilic=-21,savusturma=-19,kirilma=-15,cekic=-16,zincir=-24,kapan=-16,yarasa=-25,bileme=-27)
+ kart_cevir=-30,kilic=-21,savusturma=-19,kirilma=-15,cekic=-16,zincir=-24,kapan=-16,yarasa=-25,bileme=-27,cingirak=-27)
 SR=44100
 def oku(f,flt='anull'):
     return np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',f,'-af',flt,'-ar',str(SR),'-ac','1','-f','f32le','-'],capture_output=True,check=True).stdout,np.float32)
