@@ -819,11 +819,12 @@ body.fs-large #log{font-size:16px}body.fs-large #info{font-size:19px}body.fs-lar
 /* mod düğmeleri: açıklama fareyle üzerine gelince ya da yukarı kaydırınca (.acik) çıkar */
 .pcard,.xmcard{position:relative}.pcard .pi,.xmcard .pi{transform:scale(1.22);transition:transform .22s,margin .22s;margin:14px 0 18px}
 .pcard>span,.xmcard>span{max-height:0;opacity:0;overflow:hidden;transition:max-height .22s,opacity .2s;margin-top:-10px}
-.pcard.acik>span,.xmcard.acik>span{max-height:190px;opacity:.88;margin-top:0}.pcard.acik .pi,.xmcard.acik .pi{transform:none;margin:0}
-@media (hover:hover){html:not(.mob) .pcard:hover>span,html:not(.mob) .xmcard:hover>span{max-height:190px;opacity:.88;margin-top:0}html:not(.mob) .pcard:hover .pi,html:not(.mob) .xmcard:hover .pi{transform:none;margin:0}}
+.pcard.acik>span,.xmcard.acik>span{max-height:330px;opacity:.88;margin-top:0}.pcard.acik .pi,.xmcard.acik .pi{transform:none;margin:0}
+.pcard.acik>*,.xmcard.acik>*{flex-shrink:0}.pcard.kck .pi,.xmcard.kck .pi{zoom:.7}.mob .pcard.kck .pi,.mob .xmcard.kck .pi{zoom:.5}.mob .pcard.acik,.mob .xmcard.acik{padding-top:10px;padding-bottom:10px;gap:8px}.mob .pcard.acik>span,.mob .xmcard.acik>span{line-height:1.22;opacity:1}
 .mob .pcard::after,.mob .xmcard::after{content:'';position:absolute;left:50%;bottom:13px;width:15px;height:15px;margin-left:-8px;border:solid #c99a45;border-width:3px 0 0 3px;transform:rotate(45deg);opacity:.6}.mob .pcard.acik::after,.mob .xmcard.acik::after{display:none}
 .xmcard{min-height:200px;justify-content:center;box-sizing:border-box}
 .cbtn .cd{display:none}.cbtn.acik{position:relative;z-index:9;border-color:#e8c26a}.cbtn.acik .cd{display:block;position:absolute;left:-2px;right:-2px;top:calc(100% - 6px);box-sizing:border-box;padding:12px 24px 16px;border:2px solid #e8c26a;border-top:0;border-radius:0 0 14px 14px;background:#1a110b;box-shadow:0 14px 26px rgba(0,0,0,.7);font-size:26px;line-height:1.25;text-align:left;color:#e8d6ae}
+.cbtn.acik.ust .cd{top:auto;bottom:calc(100% - 6px);border:2px solid #e8c26a;border-bottom:0;border-radius:14px 14px 0 0;box-shadow:0 -14px 26px rgba(0,0,0,.7)}.acol,.acol *{transition:none!important}
 .evtog{display:flex;align-items:center;gap:12px;width:560px;padding:10px 16px;border-radius:12px;border:1px solid #5b4626;background:rgba(0,0,0,.28);cursor:pointer;margin-top:4px}
 .evtog:hover{border-color:#a8843f}
 .mrow{display:flex;align-items:center;gap:18px;margin-left:268px}
@@ -2422,7 +2423,7 @@ const ICON={
  banner:'<svg class="ti" viewBox="0 0 24 24"><path d="M11.1 8.5h1.8V23h-1.8zM7.6 1.2a4.5 4.5 0 0 0 8.8 0 4.6 4.6 0 0 1-3.5 3.1V8h-1.8V4.3a4.6 4.6 0 0 1-3.5-3.1zM10.4 9C6.6 9.4 4 12 4.2 15.6c.1 1.7.8 3 .4 5 2.8-1.5 4.4-3.7 4.5-6.2.1-2 .5-3.3 1.3-4zM13.6 9c3.8.4 6.4 3 6.2 6.6-.1 1.7-.8 3-.4 5-2.8-1.5-4.4-3.7-4.5-6.2-.1-2-.5-3.3-1.3-4z"/></svg>'};
 
 /* ---------------- ses ---------------- */
-const VERSION='1.26.0-beta';
+const VERSION='1.26.1-beta';
 const OPT_DEF={music:.3,sfx:.8,speed:'normal',bgAnim:true,hand:'row',fsStart:true,talk:true,voice:.9,fit:'contain',tab:'genel',defDiff:'ask',defEv:'ask',evFix:null,confirmPlay:false,autoDef:'ask',vol:1,vfx:true,fsz:'normal',logShow:true,shake:true,vib:true,graph:true,subs:true,lang:'tr'};
 let OPT=Object.assign(JSON.parse(JSON.stringify(OPT_DEF)),(()=>{try{return JSON.parse(localStorage.getItem('evu_opt')||'{}')}catch(e){return{}}})());
 if(OPT.defDiff==='easy')OPT.defDiff='normal';
@@ -2484,6 +2485,8 @@ const sfx={
  intro(){X.swish(.45,.55,-.9,-.1,.5);X.swish(.62,.55,.9,.1,.5);X.shieldHit(1.25,1.2);X.drum(1.5,.9);X.metal(1.52,660,.12,3,0,.5);
   X.whet(2.15,-.2);X.whet(2.6,.2);X.metal(3.05,1480,.08,2.4,0,.6)},
  logo(){X.drum(.3,.55);X.metal(.32,880,.07,1.6,0,.4);X.unsheath(.85,1.0,0);X.swish(1.7,.5,-.5,.5,.35);X.metal(2.6,1760,.09,2.6,0,.55)},
+ // boya giriş ve otağ yükselmesi: dum, dum-dum, DUM (telefon hoparlörü pes sesi veremediği için deri tınısı da eklenir)
+ davul(n=4){[[0,.75],[.42,.6],[.63,.65],[1.02,1]].slice(0,n).forEach(([t,v])=>{X.drum(t,v*.8);tone(210,.3,'sine',v*.34,t,118);tone(335,.16,'sine',v*.13,t,240);noise(.045,'bandpass',1500,650,v*.3,t,1)})},
  start(){X.unsheath(0,.45,0);X.metal(.42,1320,.1,2.2,0,.5);X.drum(.5,.7)},
 };
 
@@ -4867,11 +4870,23 @@ function steps(){
  return `<div class="stepdots">${s.map(x=>`<i class="${map[cur]===x?'on':''}">${x}</i>`).join('')}</div>`;
 }
 let SCN_STYLE='hero'; // 'hero': öne çıkan senaryo düğmesi, 'top': en üstte
+// açıklama her ekranda tam okunur: liste düğmesinde sığmazsa yukarı açılır (.ust); kart düğmesinde kart boyu sabit kalır,
+// önce simge küçülür (.kck), yine sığmazsa yazı adım adım küçülür. Telefonda yazı 26 birimden başlar.
+function acikYap(el,ac){const s=el.querySelector(':scope>.cd,:scope>span:not(.ci)'),L=el.classList;L.remove('acik','ust','kck');el.style.height='';if(s)s.style.fontSize='';if(!ac)return;if(!s){L.add('acik');return}
+ const liste=L.contains('cbtn'),S=$('#stage').getBoundingClientRect(),T=Math.max(0,S.top),A=Math.min(innerHeight,S.bottom)-4;
+ L.add('acol');if(!liste)el.style.height=getComputedStyle(el).height;L.add('acik');if(!liste&&MOBIL)L.add('kck');
+ let f=parseFloat(getComputedStyle(s).fontSize);const b=s.getBoundingClientRect().width/s.offsetWidth/stageScale();if(MOBIL&&b>0)s.style.fontSize=(f=26/b)+'px';
+ const tas=()=>{const r=s.getBoundingClientRect();if(liste)return r.bottom>A||r.top<T;const c=el.getBoundingClientRect(),K=[...el.children].map(k=>k.getBoundingClientRect()).filter(k=>k.height),p=7*stageScale();
+  return Math.min(...K.map(k=>k.top))<c.top+p||Math.max(...K.map(k=>k.bottom))>c.bottom-p||s.scrollHeight>s.clientHeight+2};
+ if(liste){if(tas()){L.add('ust');if(tas())L.remove('ust')}}else if(tas())L.add('kck');
+ for(let n=0;n<14&&tas();n++)s.style.fontSize=(f*=.95)+'px';
+ L.remove('acik');void s.offsetHeight;L.remove('acol');void s.offsetHeight;L.add('acik')}
+if(!MOBIL){let H=null;document.addEventListener('mouseover',e=>{const el=e.target.closest&&e.target.closest('.pcard,.xmcard');if(el===H)return;if(H)acikYap(H,false);H=el;if(el)acikYap(el,true)})}
 // mod düğmesi: parmakla yukarı kaydırınca açıklaması açılır; aşağı kaydırınca, başka yere dokununca ya da 7 sn sonra kapanır
-{let B=null,Z=0;const kapa=e=>document.querySelectorAll('.acik').forEach(q=>{if(q!==e)q.classList.remove('acik')});
+{let B=null,Z=0;const kapa=e=>document.querySelectorAll('.acik').forEach(q=>{if(q!==e&&q.matches('.pcard,.xmcard,.cbtn'))acikYap(q,false)});
  document.addEventListener('touchstart',e=>{const el=e.target.closest&&e.target.closest('.pcard,.xmcard,.cbtn');kapa(el);B=el&&e.touches.length===1?{el,x:e.touches[0].clientX,y:e.touches[0].clientY}:null},{passive:true});
  document.addEventListener('touchmove',e=>{if(!B)return;const dy=e.touches[0].clientY-B.y,dx=e.touches[0].clientX-B.x;if(Math.abs(dy)<22||Math.abs(dx)>Math.abs(dy))return;const el=B.el;B=null;Z=performance.now();
-  if(dy<0&&el.dataset.desc&&!el.querySelector('.cd')){const s=document.createElement('span');s.className='cd';s.textContent=el.dataset.desc;el.appendChild(s)}el.classList.toggle('acik',dy<0);clearTimeout(MS.acT);MS.acT=setTimeout(()=>kapa(),7000)},{passive:true});
+  if(dy<0&&el.dataset.desc&&!el.querySelector('.cd')){const s=document.createElement('span');s.className='cd';s.textContent=el.dataset.desc;el.appendChild(s)}acikYap(el,dy<0);clearTimeout(MS.acT);MS.acT=setTimeout(()=>kapa(),7000)},{passive:true});
  document.addEventListener('click',e=>{if(performance.now()-Z<450&&e.target.closest&&e.target.closest('.pcard,.xmcard,.cbtn')){e.preventDefault();e.stopPropagation()}},true)}
 const cbtn=(act,icon,title,desc,cls='')=>`<button class="cbtn ${cls}" data-act="${act}" data-desc="${desc.replace(/"/g,'&quot;')}"><span class="ci">${icon}</span><b>${title}</b></button>`;
 const descBox=()=>`<div class="cdesc" id="cdesc">Seçeneklerin üzerine gelince açıklaması burada görünür.</div>`;
@@ -6746,6 +6761,7 @@ function kismetAuto(){if(!PROFS||!tutDone())return;const st=kState();if(st.done)
 /* ================= YENİ SÜRÜM PENCERESİ VE DEĞİŞİKLİK GÜNLÜĞÜ ================= */
 // En yeni sürüm en üstte. Her güncellemede buraya yeni sürümün maddeleri eklenir; oyun açılışta bu sürümün maddelerini bir kez gösterir.
 const CHANGELOG=[
+ ['1.26.1-beta',['Mod düğmelerinin açıklaması artık her ekranda tam okunuyor. Yer yoksa yukarı doğru açılıyor, gerekirse yazısı küçülüyor.','Bir boya girince ve otağın yükselince artık davul çalıyor.']],
  ['1.26.0-beta',['Boy Savaşları\'na girince iki düğme var: Boya katıl ve Boy kur. Boyları adına, otağ seviyesine ve katılım koşuluna göre arayabilirsin.','Boyuna kimlerin gireceğini sen seç: herkese açık, ELO sınırı ya da onay gerekir. Onay gerekirse başvuruları Bey ve Alpler onaylar.','Üyeler artık rütbeye göre dizili: 1 Bey, en çok 4 Alp ve Erler. Bir boydaşa dokun, profilini gör. Boyun Beyiysen Alpleri sen atarsın.','Otağın süslemeleri sancağının renklerini alıyor. Kamera artık çadırın çevresinde dönüyor; iki parmakla uzaklaşıp yakınlaşabilirsin.','Dokuz Kat Kuşatması artık otağ büyüyünce kapanmıyor: 3. seviye ve üstündeki bütün otağlarda açık.','Boy savaşlarında maç daha akıcı: dalgalanan sancağın yerini portrenin köşesindeki küçük sancak aldı.','Mod düğmelerinde yalnız simge ve ad var. Açıklama için düğmeyi yukarı kaydır ya da fareyle üzerine gel.','Çevrimiçi sayfası sadeleşti. Profil fotoğrafına dokununca bilgilerin açılır.','Telefonda maç içinde açılan Ayarlar penceresi artık tam görünüyor.']],
  ['1.25.0-beta',['Boy Savaşları geldi! Çevrimiçi menüden bir boya katıl ya da kendi boyunu kur. Şimdilik öteki boydaşların yapay zekâ.','Sancağını kendin yap: zemin, çerçeve, simge ve renk seç. Aynı seçimlerden boy arman da çıkar; adının yanında ve sandığında görünür.','Üç boyutlu otağ: boyunla Yarmak biriktir, 6 seviye büyüt. Her seviye hazine, sandık ve yeni ödül açar.','Ortak Efendi: her hafta bütün boy aynı Efendi’ye vurur. Sağlığı ortaktır; sen savaşırken boydaşların da vurur. Yenilsen bile verdiğin hasar kalır.','Dokuz Kat Kuşatması (3. seviye otağ): Gök, Bozkır ve Yeraltı yollarında üçer kat. Kalene savunucu koy, rakibin katlarını düşür. İki günün sonunda çok kat düşüren kazanır.','Artık tek kasan var: sandıklardan, Ak Kayın’dan ve turnuvadan gelen Yarmak ortak kasaya girer. Senaryoya başlarken kasadan en fazla 100 Yarmak alırsın. Ölünce kesenin dörtte biri gider, yolu bitirince kalanı kasana döner.','Yarmak ve Tamga’nın yeni simgeleri var.','Özel modlardaki turnuvanın adı artık Büyük Toy.']],
  ['1.24.3-beta',['Boy Savaşı: yarım kalan turnuvan varsa önce soruyor. İstersen aynı yiğitle devam et, istersen yeni yiğit seç.','Boy Savaşı’nda Dede Korkut artık telefonda düğmelerin üstünü kapatmıyor.']],
@@ -7525,7 +7541,7 @@ function boyUret(R,lv,el,min,n,ad){return{ad:ad||bPick(R,BOY_AD),s:sncRast(R),lv
 function boyListe(){const el=rkGet().elo,g=kDay(),K=MS.byL;if(K&&K.g===g&&K.p===PNS())return K.L;const R=rng([...g+profName()].reduce((a,c)=>a*31+c.charCodeAt(0)|0,7)),A=[...BOY_AD].sort(()=>R()-.5),y=x=>Math.max(0,Math.round(x/100)*100);
  const T=[[2,0,.75,'a'],[1,0,.6,'o'],[2,-100,.85],[3,0,.8,'a'],[0,0,.6,'a'],[4,300,.9],[5,600,1],[2,200,.9],[3,0,.7,'o'],[1,-100,.5],[0,0,.4,'o'],[5,0,.9,'o'],[4,0,.8,'a'],[2,0,.6,'o'],[1,0,.8,'a'],[3,100,.9]];
  const L=T.map(([lv,f,d,ks],i)=>{const min=f===0?0:Math.max(RANK_BASE+(f>0?200:0),y(el+f)),b=boyUret(R,lv,Math.max(el+Math.max(0,f),min+60),min,Math.min(OTAG[lv].u,Math.round(OTAG[lv].u*d)),A[i]);b.ks=ks||(min?'e':'a');if(lv<5)b.kese=Math.round(OTAG[lv+1].m*(.1+R()*.6));return b});MS.byL={g,p:PNS(),L};return L}
-function boyGir(b,kur){const n=bSimdi();Object.assign(b,{own:!!kur,kur:n,t:n,kt:n,hz:0,bag:0,mac:null,bv:[]});const E=boyE();E.b=b;E.bas=null;boyKay(E);MS.byL=null;boyTik();boyArka();sfx.win();toMenu('boy');MSTACK=['main','online','boy']}
+function boyGir(b,kur){const n=bSimdi();Object.assign(b,{own:!!kur,kur:n,t:n,kt:n,hz:0,bag:0,mac:null,bv:[]});const E=boyE();E.b=b;E.bas=null;boyKay(E);MS.byL=null;boyTik();boyArka();sfx.davul();toMenu('boy');MSTACK=['main','online','boy']}
 /* ---- zaman ---- */
 // rütbeler: 1 Bey, en çok 4 Alp, gerisi Er. Kendi boyunda Bey sensin ve Alpleri sen seçersin; yapay zekâ boyunda en yüksek ELO'lu Bey, sonraki dördü Alp
 const boyBey=b=>b.own?'me':[...b.uye].sort((x,y)=>y.e-x.e)[0].s,boyAlp=b=>b.own?(b.alp=(b.alp||[]).filter(s=>b.uye.some(u=>u.s===s))):[...b.uye].sort((x,y)=>y.e-x.e).slice(1,5).map(u=>u.s);
@@ -7693,7 +7709,7 @@ function boyAra(){if(boyE().b)return boyTik()&&MENU.boy();const F=MS.byF=MS.byF|
  return `<div class="bys">${byBas('Boya Katıl')}<div class="byg"><div class="byk byfrm"><h4>Boy adı</h4><input id="byara" maxlength="14" placeholder="Adıyla ara (boş bırakabilirsin)" autocomplete="off" value="${esc(F.ad)}"><h4>Otağ seviyesi</h4>${bySeg([['x','Hepsi'],...OTAG.map((o,i)=>[''+i,i+1+''])],F.lv,'flv')}<small>${F.lv==='x'?'Bütün seviyeler':`${+F.lv+1}. seviye: ${OTAG[+F.lv].n}`}</small><h4>Katılım koşulu</h4><div class="byseg4">${bySeg([['x','Hepsi'],...Object.entries(KSAD)],F.ks,'fks')}</div><small>Senin ELO'n: <b>${el}</b></small><button class="btn red" data-act="m-by-ara">Ara</button></div>
   <div class="bykl2">${byBek()}<div class="bylst">${!F.L?'<p class="bosl">Süzgeçleri seç ve <b>Ara</b>\'ya bas.<br>Uygun boylar burada listelenir.</p>':F.L.length?F.L.map(i=>{const b=D[i];if(!b)return '';const o=OTAG[b.lv],d=b.uye.length>=o.u,e=b.ks==='e'&&b.min>el,on=b.ks==='o',rd=red.includes(b.ad),bk=on&&!!E.bas,no=d||e||rd||bk;return `<div class="byk bybl">${arma(b.s,MOBIL?92:78)}<div><b>${esc(b.ad)}</b><small>${b.lv+1}. seviye ${o.n} · ${b.uye.length} / ${o.u} üye</small><small>${ksTxt(b)}</small></div><button class="btn ${no?'ghost':''}" ${no?'disabled':`data-act="m-by-kat-${i}"`}>${d?'Dolu':e?'ELO düşük':rd?'Yarın dene':bk?'Bekliyor':on?'Başvur':'Katıl'}</button></div>`}).join(''):'<p class="bosl">Bu süzgeçlere uyan boy yok.</p>'}</div></div></div>${byGeri}</div>`}
 function otagKur(){const d=$('#otagc');if(!d||d.firstChild)return;const b=boyE().b;if(!b)return;if(OTC){try{OTC.kapat()}catch(e){}OTC=null}
- if(b.yeni){const E=boyE(),l=E.b.yeni;delete E.b.yeni;boyKay(E);sfx.win();boySor(`${OTAG[l].n} kuruldu!`,OTAG[l].y.map(t=>'• '+t).join('<br>'),'Harika',null)}
+ if(b.yeni){const E=boyE(),l=E.b.yeni;delete E.b.yeni;boyKay(E);sfx.davul();boySor(`${OTAG[l].n} kuruldu!`,OTAG[l].y.map(t=>'• '+t).join('<br>'),'Harika',null)}
  const s=boyBoya('sancak',b.s);if(s&&b3Ok())try{const c=document.createElement('canvas');d.appendChild(c);OTC=B3.otag(c,{l:b.lv,kay:MOBIL?.03:.042,sancak:s,az:MOBIL,pr:Math.min((devicePixelRatio||1)*stageScale(),MOBIL?1:1.5),dur:!OPT.bgAnim,renk:b.s})}catch(e){console.warn('otag',e);d.innerHTML='';OTC=null}
  d.style.setProperty('--bg',`url(${ART.cag_goc})`);d.classList.toggle('duz',!OTC)}
 /* ---- pencereler ve eylemler ---- */

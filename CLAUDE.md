@@ -98,7 +98,7 @@ python3 build.py --apk      # Erlik vs Ulgen.apk  (Java + Android SDK /opt/asdk)
 - **Maç Analizi** (`MAÇ ANALİZİ` bölümü): `anKay` her insan kararını (`man`, `play`, `def`) o anki durumla `G.an`'a yazar (kayda girmez, 2 oyunculu ve öğreticide yok). `anYap` tekrar ekranı açıkken arkada sürer: `man`/`play` kararı `legRun` ile
   (adaylar `anAday`, seçilen aday yeni tohumlarla yeniden ölçülür), savunma `planDef(st,sw,{ord,m})` ile kesin hesaplanır. Ayarlar `ANC`; `tau` 204 günlük ölçümden 6. "Daha iyisini göster" `KARE` kancasıyla ileri oynatmanın karelerini toplar, `RP.alt` olarak oynatır; kare listesi hep `rpL()`'den alınır.
   Sınama: `node araclar/sim/analiz.js not kolay|normal|rastgele 12` (doğruluk %83 / %88 / %78), `… kalibre 60`. Yeni karar türü eklenince `anKay`, `anYaz`, `anDers` güncellenir.
-- **Mod düğmeleri** (`.pcard`, `.xmcard`, `.cbtn`): açıklama gizli; farede `:hover`, dokunmada yukarı kaydırınca `.acik`. Yeni mod düğmesinde açıklama doğrudan `<span>` olarak yazılır.
+- **Mod düğmeleri** (`.pcard`, `.xmcard`, `.cbtn`): açıklama gizli; farede `:hover`, dokunmada yukarı kaydırınca `.acik`. Yeni mod düğmesinde açıklama doğrudan `<span>` olarak yazılır. Dokunmada `acikYap` açar: sığmazsa yukarı (`.ust`), yine sığmazsa yazıyı küçültür.
 - **Kare hızı ölçümü**: bulutta 3B dünya işlemciyle çizildiği için kare/sn güvenilmez (aynı maç 3 ya da 60). `--disable-3d-apis` + 6x yavaş işlemci ile ana iş yüzdesine, dönüşümlü tekrarla bak.
 - **Açılış ekranı**: rün çemberi ve amblemler tuvale bir kez çizilir, sonra yalnız `transform/opacity` canlanır. Oraya `filter`, `mix-blend-mode`, `shadowBlur` ya da `box-shadow` canlandırması ekleme (yazılımla çizimde 2–12 fps'ye düşürüyordu, şimdi 57–60).
 - **Maçta akıcılık** (1.23.1): sürekli canlanan ışıma `box-shadow`/`background-position` ile yazılmaz; gölgesi sabit bir `::before/::after` konur, yalnız `opacity/transform` canlanır (`spglow`, `uqBreath`, `abglow` örnek). Boş tam ekran tuval `display:none` olur (`#fxcv`, `#bgfx`).
@@ -130,7 +130,7 @@ python3 build.py --apk      # Erlik vs Ulgen.apk  (Java + Android SDK /opt/asdk)
 - **Çevrimiçi maçta kimlik** (telefon): portrenin altında ana rozet (`.bttl`; tanrı adıyla aynı yerde, `html.adg` sınıfı dakikada bir yer değiştirir), altında ad + ELO + fark (`eloHTML`). Rozet varken rakibin yetenekleri yukarı-sola, senin yeteneklerin 74 birim sağa kayar; el `mz()` ile kalan yere sığar. Sınama: 12 kart, 5 yetenek, en uzun rozet.
 - **Kopya maç sızıntısı**: `legRun` maçın kopyasını `FAST` ile oynatır, orada tüm oyuncular `ai`. Çözümleme içinden `setTimeout` ile gecikmeli iş kuran kod başta `FAST` ise dönmeli; yoksa iş, deneme bitince gerçek maçta çalışır (1.24.1'de `emoAI` böyle oyuncunun karakterini konuşturuyordu).
 - Ak Kayın 3B ağaç: `tw3Start` (three.js `kutuphane/three.min.js`, build.py gömer); WebGL yoksa eski düz görünüm. Orada "kat" değil **"dal"** denir.
-- Sesler: `voice/ses_kese.mp3` (ödül), `mobil_apk/res/raw/bildirim.mp3` (bildirim).
+- Sesler: anlık üretilenler `sfx` tablosunda (testere/kare dalga atari gibi duyulur, kullanma); boya giriş ve otağ yükselmesi `sfx.davul`. `voice/ses_kese.mp3` (ödül), `mobil_apk/res/raw/bildirim.mp3` (bildirim).
 - Hata bildirim formu Web3Forms'a gider (anahtar template'te `BUG_KEY`).
 
 - **Telefon düzeni** (1.20): sahne 2000×900 birim, 12 piksel = 26–27 birim, 44 piksel = 96 birim. `telSig(scr)` (yalnız telefon) her menüyü sığdığı kadar büyütür (`zoom`), yazıları en az 26 birim yapar; çakışma ya da taşma olursa bir adım küçüğünü dener.
