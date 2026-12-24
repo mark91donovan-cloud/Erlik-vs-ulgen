@@ -827,7 +827,6 @@ body.fs-large #log{font-size:16px}body.fs-large #info{font-size:19px}body.fs-lar
 .cbtn.acik.ust .cd{top:auto;bottom:calc(100% - 6px);border:2px solid #e8c26a;border-bottom:0;border-radius:14px 14px 0 0;box-shadow:0 -14px 26px rgba(0,0,0,.7)}.acol,.acol *{transition:none!important}
 .evtog{display:flex;align-items:center;gap:12px;width:560px;padding:10px 16px;border-radius:12px;border:1px solid #5b4626;background:rgba(0,0,0,.28);cursor:pointer;margin-top:4px}
 .evtog:hover{border-color:#a8843f}
-.mrow{display:flex;align-items:center;gap:18px;margin-left:268px}
 .evcol{display:flex;flex-direction:column;justify-content:center;width:250px;height:142px}
 .agewrap{max-height:0;opacity:0;margin-top:0;transform:translateY(-8px);pointer-events:none;transition:max-height .45s ease,opacity .35s ease,margin-top .45s ease,transform .45s ease}
 .evcol.on .agewrap{max-height:80px;opacity:1;margin-top:10px;transform:none;pointer-events:auto}
@@ -862,11 +861,7 @@ body.fs-large #log{font-size:16px}body.fs-large #info{font-size:19px}body.fs-lar
 .cbtn b{font-size:27px;letter-spacing:.5px}
 .chp{font-size:14px;margin-top:4px;color:#ffb0a0;text-shadow:0 1px 3px #000}.chp b{color:#ffd56a;font-size:16px}.mob .chp{font-size:19px}.mob .chp b{font-size:22px}
 .cbtn.legend{background:linear-gradient(180deg,#4a2410,#1e0c04);border-color:#ff9a3a;box-shadow:0 0 18px rgba(255,140,50,.35)}.cbtn.legend b{color:#ffb35a}.cbtn.legend .ci{color:#ff9a3a}
-.cbtn.hero{width:540px;padding:20px 30px;border-color:#c99a45;background:radial-gradient(ellipse at 30% 50%,rgba(130,85,30,.4),rgba(30,18,10,.95) 70%);box-shadow:0 0 10px rgba(217,164,65,.18),0 10px 26px rgba(0,0,0,.55);animation:herog 4s ease-in-out infinite}
-.cbtn.hero b{font-size:32px;color:#ffd56a}
-.cbtn.hero .ci svg{width:44px;height:44px}
 @keyframes herog{0%,100%{box-shadow:0 0 8px rgba(217,164,65,.14),0 10px 26px rgba(0,0,0,.55)}50%{box-shadow:0 0 14px rgba(232,194,106,.26),0 10px 26px rgba(0,0,0,.55)}}
-.cor{font-size:14px;letter-spacing:3px;text-transform:uppercase;opacity:.55;margin:2px 0 -2px}
 .cdesc{width:620px;min-height:52px;text-align:center;font-size:16px;line-height:1.45;color:#d8c6a0;opacity:.85}
 .card.whisp{box-shadow:0 0 0 2px #b07ad0,0 0 14px rgba(176,122,208,.7)}
 .tag.wh{background:#5a2e6e;color:#f3e2ff}
@@ -1383,7 +1378,6 @@ html,body,*{-webkit-tap-highlight-color:transparent}
 .mob .cmid .vbtns{width:280px!important}
 .mob .cmid .vbtns .btn,.mob .cmid .vbtns .btn.ghost{min-width:0!important;width:100%;font-size:24px;padding:14px 10px}
 .mob .cbtn{width:540px;padding:18px 30px;gap:20px}.mob .cbtn b{font-size:32px}.mob .cbtn .ci svg{width:42px;height:42px}
-.mob .cbtn.hero{width:620px;padding:22px 34px}
 .mob .evtog.side{padding:14px 18px}.mob .evtog.side>b{font-size:21px;white-space:nowrap}.mob .aar{width:40px;height:40px;font-size:24px}
 
 .mob .mcarw{position:relative;width:760px;margin:4px auto 0}
@@ -1412,10 +1406,8 @@ html,body,*{-webkit-tap-highlight-color:transparent}
 .mob .mcorn .btn{position:absolute;bottom:34px;z-index:3;min-width:270px;font-size:31px;padding:18px 40px;border-radius:14px}
 .mob .mcorn .cl{left:56px}.mob .mcorn .cr{right:56px}
 .mob .cbtn{width:640px;padding:24px 36px;gap:24px}.mob .cbtn b{font-size:39px}.mob .cbtn .ci svg{width:52px;height:52px}
-.mob .cbtn.hero{width:720px;padding:28px 40px}.mob .cbtn.hero b{font-size:42px}
 .mob #mscreen .cdesc{display:none}
 .mob .evcol{width:300px;height:auto;justify-content:flex-start;align-self:flex-start;margin-top:var(--evm,46px)}
-.mob .mrow{margin-left:318px;align-items:flex-start}
 .mob .evtog.side:not(.age){display:grid;grid-template-columns:auto auto;justify-content:center;align-items:center;row-gap:14px;column-gap:12px;padding:16px 18px}
 .mob .evtog.side:not(.age) .sw{grid-column:1/3;justify-self:center}
 .mob .evtog.side:not(.age) .evpop{display:none}
@@ -1426,6 +1418,27 @@ html,body,*{-webkit-tap-highlight-color:transparent}
 .mob .evtog .sw::after{content:'KAPALI';position:absolute;right:16px;top:0;line-height:44px;font-size:17px;font-weight:bold;letter-spacing:1px;color:#cdb68a}
 .mob .evtog .sw.on::after{content:'AÇIK';right:auto;left:22px;color:#3a2208}
 .mob .evtog.age>b{font-size:22px}
+/* mod seçimi: kutu düğmeler; senaryo geniş ve canlı resimli */
+.mtas{display:flex;gap:24px;justify-content:center;margin:12px 0 16px}.mtas .pcard{width:300px;height:350px;padding:20px;box-sizing:border-box}.mtas .pcard b{font-size:32px}.mtas .pcard span{font-size:17px}
+.mtas .pi svg{width:128px;height:128px;fill:#e8c26a;stroke:none}
+.mtas .sn{width:460px;border-color:#e8c26a;background:#120c09;box-shadow:0 0 26px rgba(232,194,106,.26),0 10px 26px rgba(0,0,0,.55);justify-content:flex-end}.mtas .sn b{font-size:36px}.mtas .sn>:not(.zem){position:relative;z-index:1}.mtas .sn b,.mtas .sn>span{text-shadow:0 2px 6px #000,0 0 14px #000}
+.mtas .sn .pi svg{filter:drop-shadow(0 3px 5px rgba(0,0,0,.9))}.mob .mtas .sn:not(.acik){padding-bottom:42px}.mob .mtas .sn::after{z-index:2}.mob .mtas .sn,.mob .mtas .sn~.pcard{height:440px}
+.zem{position:absolute;inset:0;overflow:hidden;border-radius:16px;pointer-events:none}.zem>div,.zem i{position:absolute;inset:0;display:block}
+.zem .gk{clip-path:polygon(0 0,58.6% 0,41.4% 100%,0 100%)}.zem .al{clip-path:polygon(59% 0,100% 0,100% 100%,41.8% 100%)}
+.zem .im{inset:-8% -9%;background-repeat:no-repeat;background-size:auto 176%;background-position:40% 0;animation:zmK 17s ease-in-out infinite alternate}.zem .al .im{background-position:36% 0;animation-name:zmA;animation-duration:21s}
+.zem .gn{background:radial-gradient(circle at 45% 27%,rgba(255,240,190,.75),rgba(255,236,180,.22) 16%,transparent 34%);animation:zmP 6s ease-in-out infinite alternate}
+.zem .lv{background:radial-gradient(ellipse at 81% 20%,rgba(255,130,40,.8),rgba(255,80,20,.26) 20%,transparent 46%);animation:zmP 2.7s ease-in-out infinite alternate}
+.zem .bl{inset:4% auto auto -50%;width:62%;height:26%;background:radial-gradient(closest-side at 34% 60%,rgba(255,255,255,.7),transparent),radial-gradient(closest-side at 64% 46%,rgba(255,255,255,.6),transparent);animation:zmB 26s linear infinite}.zem .bl.b2{top:33%;width:78%;opacity:.7;animation-duration:38s;animation-delay:-20s}
+.zem s{position:absolute;bottom:34%;width:5px;height:5px;border-radius:50%;background:#ffb14a;opacity:0;animation:zmE 5s linear infinite}
+.zem .vn{background:radial-gradient(ellipse 74% 78% at 50% 40%,transparent 42%,rgba(8,5,4,.6) 78%,rgba(8,5,4,.94) 100%),linear-gradient(180deg,transparent 34%,rgba(18,12,9,.72) 66%,#120c09 90%)}
+.mtas .sn .zem::after{content:'';position:absolute;inset:0;background:#0f0a08;opacity:0;transition:opacity .22s}.mtas .sn.acik .zem::after{opacity:.62}
+.zem.dur *{animation:none!important}.zem.dur .bl{transform:translateX(130%)}
+@keyframes zmK{from{transform:translate(-3%,1%) scale(1)}to{transform:translate(4%,-2%) scale(1.09)}}@keyframes zmA{from{transform:translate(3%,-1%) scale(1.09)}to{transform:translate(-3%,1%) scale(1)}}
+@keyframes zmP{from{opacity:.35}to{opacity:1}}@keyframes zmB{to{transform:translateX(330%)}}@keyframes zmE{0%{transform:translate(0,0) scale(1);opacity:0}14%{opacity:1}70%{opacity:.8}100%{transform:translate(-34px,-230px) scale(.3);opacity:0}}
+#mscreen .mtas+.evcol{flex-direction:row;width:auto;height:auto;align-items:center;align-self:center;margin:0 0 6px}.mtas+.evcol .evtog.side{min-width:270px;box-sizing:border-box}
+.mtas+.evcol .agewrap{max-height:90px;max-width:0;margin:0;transform:translateX(-8px);transition:max-width .45s ease,opacity .35s ease,margin .45s ease,transform .45s ease}.mtas+.evcol.on .agewrap{max-width:380px;margin:0 0 0 14px;transform:none}.mtas+.evcol .evtog.age{min-width:300px}
+.mtas+.evcol.on>.evtog .evpop{left:auto;right:calc(100% + 14px)}
+.mob .mtas+.evcol .evtog.side:not(.age){display:flex;padding:10px 20px}.mob .mtas+.evcol .evtog.age{padding:10px 14px}
 .mob .evpgw{display:flex;align-items:center;gap:22px}
 .mob .evar{width:80px;height:80px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:64px;line-height:1;padding-bottom:8px;color:#f3d58a;cursor:pointer;background:radial-gradient(circle,#2a1c0c,#0a0704);border:3px solid #d9a441;box-shadow:0 0 16px rgba(255,200,90,.45)}
 .mob .evar:active{transform:scale(.92)}
@@ -2423,7 +2436,7 @@ const ICON={
  banner:'<svg class="ti" viewBox="0 0 24 24"><path d="M11.1 8.5h1.8V23h-1.8zM7.6 1.2a4.5 4.5 0 0 0 8.8 0 4.6 4.6 0 0 1-3.5 3.1V8h-1.8V4.3a4.6 4.6 0 0 1-3.5-3.1zM10.4 9C6.6 9.4 4 12 4.2 15.6c.1 1.7.8 3 .4 5 2.8-1.5 4.4-3.7 4.5-6.2.1-2 .5-3.3 1.3-4zM13.6 9c3.8.4 6.4 3 6.2 6.6-.1 1.7-.8 3-.4 5-2.8-1.5-4.4-3.7-4.5-6.2-.1-2-.5-3.3-1.3-4z"/></svg>'};
 
 /* ---------------- ses ---------------- */
-const VERSION='1.26.1-beta';
+const VERSION='1.27.0-beta';
 const OPT_DEF={music:.3,sfx:.8,speed:'normal',bgAnim:true,hand:'row',fsStart:true,talk:true,voice:.9,fit:'contain',tab:'genel',defDiff:'ask',defEv:'ask',evFix:null,confirmPlay:false,autoDef:'ask',vol:1,vfx:true,fsz:'normal',logShow:true,shake:true,vib:true,graph:true,subs:true,lang:'tr'};
 let OPT=Object.assign(JSON.parse(JSON.stringify(OPT_DEF)),(()=>{try{return JSON.parse(localStorage.getItem('evu_opt')||'{}')}catch(e){return{}}})());
 if(OPT.defDiff==='easy')OPT.defDiff='normal';
@@ -4869,14 +4882,15 @@ function steps(){
  const cur=MSTACK[MSTACK.length-1];const map={mode:'Mod',diff:'Zorluk',events:'Olaylar',chars:'Karakter',scnpick:'Kahraman',map:'Harita',shop:SHOP};
  return `<div class="stepdots">${s.map(x=>`<i class="${map[cur]===x?'on':''}">${x}</i>`).join('')}</div>`;
 }
-let SCN_STYLE='hero'; // 'hero': öne çıkan senaryo düğmesi, 'top': en üstte
+// senaryo düğmesinin canlı resmi: bir yanı gök, bir yanı yeraltı. Yalnız transform/opacity canlanır (telefonda akıcı kalsın); "Hareketli arka plan" kapalıysa durur
+const scnZemin=()=>`<div class="zem${OPT.bgAnim?'':' dur'}"><div class="gk"><i class="im" style="background-image:url(${ART.cag_gok})"></i><i class="gn"></i><i class="bl"></i><i class="bl b2"></i></div><div class="al"><i class="im" style="background-image:url(${ART.cag_alt})"></i><i class="lv"></i>${OPT.bgAnim?[...Array(12)].map((_,i)=>`<s style="left:${46+(i*37)%50}%;animation-duration:${(3.6+(i*7%5)*.7).toFixed(1)}s;animation-delay:-${(i*1.3%6).toFixed(1)}s"></s>`).join(''):''}</div><i class="vn"></i></div>`;
 // açıklama her ekranda tam okunur: liste düğmesinde sığmazsa yukarı açılır (.ust); kart düğmesinde kart boyu sabit kalır,
 // önce simge küçülür (.kck), yine sığmazsa yazı adım adım küçülür. Telefonda yazı 26 birimden başlar.
 function acikYap(el,ac){const s=el.querySelector(':scope>.cd,:scope>span:not(.ci)'),L=el.classList;L.remove('acik','ust','kck');el.style.height='';if(s)s.style.fontSize='';if(!ac)return;if(!s){L.add('acik');return}
  const liste=L.contains('cbtn'),S=$('#stage').getBoundingClientRect(),T=Math.max(0,S.top),A=Math.min(innerHeight,S.bottom)-4;
  L.add('acol');if(!liste)el.style.height=getComputedStyle(el).height;L.add('acik');if(!liste&&MOBIL)L.add('kck');
  let f=parseFloat(getComputedStyle(s).fontSize);const b=s.getBoundingClientRect().width/s.offsetWidth/stageScale();if(MOBIL&&b>0)s.style.fontSize=(f=26/b)+'px';
- const tas=()=>{const r=s.getBoundingClientRect();if(liste)return r.bottom>A||r.top<T;const c=el.getBoundingClientRect(),K=[...el.children].map(k=>k.getBoundingClientRect()).filter(k=>k.height),p=7*stageScale();
+ const tas=()=>{const r=s.getBoundingClientRect();if(liste)return r.bottom>A||r.top<T;const c=el.getBoundingClientRect(),K=[...el.children].filter(k=>!k.matches('.zem')).map(k=>k.getBoundingClientRect()).filter(k=>k.height),p=7*stageScale();
   return Math.min(...K.map(k=>k.top))<c.top+p||Math.max(...K.map(k=>k.bottom))>c.bottom-p||s.scrollHeight>s.clientHeight+2};
  if(liste){if(tas()){L.add('ust');if(tas())L.remove('ust')}}else if(tas())L.add('kck');
  for(let n=0;n<14&&tas();n++)s.style.fontSize=(f*=.95)+'px';
@@ -5031,18 +5045,14 @@ const MENU={
     <div class="mdk deck">${deck||'<div class="ge">Bu kart için desteden çıkarılabilecek uygun kart yok.</div>'}</div></div></div>${zoom}`},
  settings:()=>{if(!OPT_SNAP)OPT_SNAP=JSON.parse(JSON.stringify(OPT));return `<div class="scr" style="gap:10px">${optsHTML()}${optBtns()}</div>`},
  mode:()=>{const one=MS.kind!=='2p',fx=OPT.defEv!=='ask',evOn=fx?OPT.defEv==='on':MS.events;
-  const SCN=one?cbtn('m-mode-scn',MI.scn,'Senaryo Modu','Erlik ile Göğün 9 Katı\'na yüksel ya da Ülgen ile Yeraltının 9 Katı\'na in; yol boyunca tanrıları zincirlerinden kurtar ve yeni karakterlerin kilidini aç.',SCN_STYLE==='hero'?'hero':''):'';
+  const K=(a,ic,b,s)=>`<div class="pcard" data-act="${a}"><div class="pi">${ic}</div><b>${b}</b><span>${s}</span></div>`;
   return `<div class="scr">${steps()}<h2 class="gold">Mod Seçimi</h2>
-  <div class="cbtns">${SCN_STYLE==='top'?SCN:''}
-  <div class="mrow"><div class="cbtns">${cbtn('m-mode-std',MI.std,'Standart Mod',MODEDESC.std)}
-  ${cbtn('m-mode-asym',MI.asym,'Asimetrik Mod',MODEDESC.asym)}
-  ${cbtn('m-xmodes',MI.cup,'Özel Modlar',one?'Tengri\'nin Günü, Yalın Kılıç, Kurultay, Ak Kayın, Büyük Toy ve Çağlar Seferi.':'Yalın Kılıç, Kurultay ve Büyük Toy.')}</div>
+  <div class="mtas">${one?`<div class="pcard sn" data-act="m-mode-scn">${scnZemin()}<div class="pi">${MI.scn}</div><b>Senaryo Modu</b><span>Erlik ile Göğün 9 Katı'na yüksel ya da Ülgen ile Yeraltının 9 Katı'na in; yol boyunca tanrıları zincirlerinden kurtar ve yeni karakterlerin kilidini aç.</span></div>`:''}
+  ${K('m-mode-std',MI.std,'Standart Mod',MODEDESC.std)}${K('m-mode-asym',MI.asym,'Asimetrik Mod',MODEDESC.asym)}${K('m-xmodes',MI.cup,'Özel Modlar',one?'Tengri\'nin Günü, Yalın Kılıç, Kurultay, Ak Kayın, Büyük Toy ve Çağlar Seferi.':'Yalın Kılıç, Kurultay ve Büyük Toy.')}</div>
   <div class="evcol ${evOn&&!fx?'on':''}"><div class="evtog side ${fx?'fixed':''}" ${fx?'':'data-act="m-events"'}><span class="ei">${MI.events}</span><b>Gün Olayları</b><span class="sw ${evOn?'on':''}"><i></i></span>
    <div class="evpop"><b>Gün Olayları · <span class="evst">${evOn?'Açık':'Kapalı'}</span></b>Standart ve Asimetrik maçlarda her 3 günde bir rastgele bir olay yaşanır. Senaryo modunu etkilemez.${fx?'<i>Ayarlar\'da sabitlendi · Ayarlar › Genel</i>':''}</div></div>
   ${fx?'':(()=>{if(!ageOpen(MS.age))MS.age='free';const A=ageOf(MS.age);return `<div class="agewrap"><div class="evtog side age" data-act="m-age-next"><button class="aar" data-act="m-age-prev">‹</button><span class="adot" style="background:${A.col};color:${A.col}"></span><b>${A.name}</b><button class="aar" data-act="m-age-next">›</button>
-   <div class="evpop"><b style="color:${A.col}">Çağ · ${A.name}</b>${A.desc}${A.key==='free'&&agesAvail().length<2?'<i class="alock">Çağlar, Tek Oyuncu › Çağlar Seferi\'nde her çağın üç sınavını geçince açılır.</i>':''}${A.ev?`<div class="aev">${A.ev.map(k=>{const e=EVENTS.find(x=>x.key===k);return `<span>${ART['olay_'+e.key]?evIc(e):`<i style="background:${e.col}"></i>`}${e.name}</span>`}).join('')}</div>`:''}</div></div></div>`})()}</div></div>
-  ${SCN_STYLE==='hero'&&one?'<div class="cor">ya da</div>'+SCN:''}</div>
-  ${descBox()}
+   <div class="evpop"><b style="color:${A.col}">Çağ · ${A.name}</b>${A.desc}${A.key==='free'&&agesAvail().length<2?'<i class="alock">Çağlar, Tek Oyuncu › Çağlar Seferi\'nde her çağın üç sınavını geçince açılır.</i>':''}${A.ev?`<div class="aev">${A.ev.map(k=>{const e=EVENTS.find(x=>x.key===k);return `<span>${ART['olay_'+e.key]?evIc(e):`<i style="background:${e.col}"></i>`}${e.name}</span>`}).join('')}</div>`:''}</div></div></div>`})()}</div>
   <div class="vbtns"><button class="btn ghost" data-act="m-back">Geri</button></div></div>`},
  events:()=>`<div class="scr">${steps()}<h2 class="gold">Gün Olayları</h2><div class="lead">Oyunda yaşanabilecek olayları seç. Her 3 günde bir, seçtiklerinden biri rastgele gerçekleşir.</div>
   ${MOBIL?'<div class="evpgw"><div class="evar l" data-act="m-evpg-p">‹</div>':''}<div class="evsel tiles">${(MOBIL?EVENTS.slice((MS.evPg||0)*4,(MS.evPg||0)*4+4):EVENTS).map(e=>`<div class="evt ${MS.evSel.includes(e.key)?'on':''}" style="--c:${e.col}" data-act="m-ev-${e.key}" data-evtip="${e.key}"><div class="oi">${evIc(e)}</div><b>${e.name}</b><span>${e.desc}</span></div>`).join('')}</div>${MOBIL?`<div class="evar r" data-act="m-evpg-n">›</div></div><div class="evdots">${Array.from({length:Math.ceil(EVENTS.length/4)},(_,i)=>`<i class="${i===(MS.evPg||0)?'on':''}"></i>`).join('')}</div>`:''}
@@ -6761,6 +6771,7 @@ function kismetAuto(){if(!PROFS||!tutDone())return;const st=kState();if(st.done)
 /* ================= YENİ SÜRÜM PENCERESİ VE DEĞİŞİKLİK GÜNLÜĞÜ ================= */
 // En yeni sürüm en üstte. Her güncellemede buraya yeni sürümün maddeleri eklenir; oyun açılışta bu sürümün maddelerini bir kez gösterir.
 const CHANGELOG=[
+ ['1.27.0-beta',['Mod Seçimi yenilendi: modlar artık büyük kutu düğmelerde. Açıklama için kutuyu yukarı kaydır ya da fareyle üzerine gel.','Senaryo Modu’nun kutusu canlı: bir yanında gök, bir yanında yeraltı. Hareketi Ayarlar › Görüntü’deki “Hareketli arka plan” ile kapatabilirsin.']],
  ['1.26.1-beta',['Mod düğmelerinin açıklaması artık her ekranda tam okunuyor. Yer yoksa yukarı doğru açılıyor, gerekirse yazısı küçülüyor.','Bir boya girince ve otağın yükselince artık davul çalıyor.']],
  ['1.26.0-beta',['Boy Savaşları\'na girince iki düğme var: Boya katıl ve Boy kur. Boyları adına, otağ seviyesine ve katılım koşuluna göre arayabilirsin.','Boyuna kimlerin gireceğini sen seç: herkese açık, ELO sınırı ya da onay gerekir. Onay gerekirse başvuruları Bey ve Alpler onaylar.','Üyeler artık rütbeye göre dizili: 1 Bey, en çok 4 Alp ve Erler. Bir boydaşa dokun, profilini gör. Boyun Beyiysen Alpleri sen atarsın.','Otağın süslemeleri sancağının renklerini alıyor. Kamera artık çadırın çevresinde dönüyor; iki parmakla uzaklaşıp yakınlaşabilirsin.','Dokuz Kat Kuşatması artık otağ büyüyünce kapanmıyor: 3. seviye ve üstündeki bütün otağlarda açık.','Boy savaşlarında maç daha akıcı: dalgalanan sancağın yerini portrenin köşesindeki küçük sancak aldı.','Mod düğmelerinde yalnız simge ve ad var. Açıklama için düğmeyi yukarı kaydır ya da fareyle üzerine gel.','Çevrimiçi sayfası sadeleşti. Profil fotoğrafına dokununca bilgilerin açılır.','Telefonda maç içinde açılan Ayarlar penceresi artık tam görünüyor.']],
  ['1.25.0-beta',['Boy Savaşları geldi! Çevrimiçi menüden bir boya katıl ya da kendi boyunu kur. Şimdilik öteki boydaşların yapay zekâ.','Sancağını kendin yap: zemin, çerçeve, simge ve renk seç. Aynı seçimlerden boy arman da çıkar; adının yanında ve sandığında görünür.','Üç boyutlu otağ: boyunla Yarmak biriktir, 6 seviye büyüt. Her seviye hazine, sandık ve yeni ödül açar.','Ortak Efendi: her hafta bütün boy aynı Efendi’ye vurur. Sağlığı ortaktır; sen savaşırken boydaşların da vurur. Yenilsen bile verdiğin hasar kalır.','Dokuz Kat Kuşatması (3. seviye otağ): Gök, Bozkır ve Yeraltı yollarında üçer kat. Kalene savunucu koy, rakibin katlarını düşür. İki günün sonunda çok kat düşüren kazanır.','Artık tek kasan var: sandıklardan, Ak Kayın’dan ve turnuvadan gelen Yarmak ortak kasaya girer. Senaryoya başlarken kasadan en fazla 100 Yarmak alırsın. Ölünce kesenin dörtte biri gider, yolu bitirince kalanı kasana döner.','Yarmak ve Tamga’nın yeni simgeleri var.','Özel modlardaki turnuvanın adı artık Büyük Toy.']],
