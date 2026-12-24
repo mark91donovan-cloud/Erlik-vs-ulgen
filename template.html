@@ -2442,7 +2442,7 @@ const ICON={
  banner:'<svg class="ti" viewBox="0 0 24 24"><path d="M11.1 8.5h1.8V23h-1.8zM7.6 1.2a4.5 4.5 0 0 0 8.8 0 4.6 4.6 0 0 1-3.5 3.1V8h-1.8V4.3a4.6 4.6 0 0 1-3.5-3.1zM10.4 9C6.6 9.4 4 12 4.2 15.6c.1 1.7.8 3 .4 5 2.8-1.5 4.4-3.7 4.5-6.2.1-2 .5-3.3 1.3-4zM13.6 9c3.8.4 6.4 3 6.2 6.6-.1 1.7-.8 3-.4 5-2.8-1.5-4.4-3.7-4.5-6.2-.1-2-.5-3.3-1.3-4z"/></svg>'};
 
 /* ---------------- ses ---------------- */
-const VERSION='1.27.1-beta';
+const VERSION='1.28.0-beta';
 const OPT_DEF={music:.3,sfx:.8,speed:'normal',bgAnim:true,hand:'row',fsStart:true,talk:true,voice:.9,fit:'contain',tab:'genel',defDiff:'ask',defEv:'ask',evFix:null,confirmPlay:false,autoDef:'ask',vol:1,vfx:true,fsz:'normal',logShow:true,shake:true,vib:true,graph:true,subs:true,lang:'tr'};
 let OPT=Object.assign(JSON.parse(JSON.stringify(OPT_DEF)),(()=>{try{return JSON.parse(localStorage.getItem('evu_opt')||'{}')}catch(e){return{}}})());
 if(OPT.defDiff==='easy')OPT.defDiff='normal';
@@ -2453,7 +2453,7 @@ const ANK=()=>OPT.speed==='off'; // ayar: animasyonlar kapalı (kart, yetenek ve
 let AC=null, master=null, soundOn=true, musGain=null;
 function audioInit(){ if(AC) return; try{AC=new (window.AudioContext||window.webkitAudioContext)(); ALLG=AC.createGain();ALLG.gain.value=OPT.vol;ALLG.connect(AC.destination); master=AC.createGain(); master.gain.value=OPT.sfx; master.connect(ALLG);
  musGain=AC.createGain();musGain.gain.value=OPT.music*.6;musGain.connect(ALLG);
- if(PENDMUS){const t=PENDMUS;PENDMUS=null;setMusic(t)} }catch(e){} }
+ efYukle();if(PENDMUS){const t=PENDMUS;PENDMUS=null;setMusic(t)} }catch(e){} }
 let ALLG=null;
 function applyLook(){document.body.classList.toggle('anoff',ANK());document.body.classList.remove('fs-small','fs-large');if(OPT.fsz!=='normal')document.body.classList.add('fs-'+OPT.fsz);const sd=$('#side');if(sd)sd.classList.toggle('nolog',!OPT.logShow)}
 function applyVol(){if(!AC)return;if(ALLG)ALLG.gain.setTargetAtTime(OPT.vol,AC.currentTime,.05);master.gain.setTargetAtTime(OPT.sfx,AC.currentTime,.05);musGain.gain.setTargetAtTime(HUSH?0:OPT.music*.6*DUCK,AC.currentTime,.1);if(MUS.audio&&!HUSH)MUS.audio.volume=musVol()}
@@ -2507,7 +2507,17 @@ const sfx={
  // boya giriş ve otağ yükselmesi: dum, dum-dum, DUM (telefon hoparlörü pes sesi veremediği için deri tınısı da eklenir)
  davul(n=4){[[0,.75],[.42,.6],[.63,.65],[1.02,1]].slice(0,n).forEach(([t,v])=>{X.drum(t,v*.8);tone(210,.3,'sine',v*.34,t,118);tone(335,.16,'sine',v*.13,t,240);noise(.045,'bandpass',1500,650,v*.3,t,1)})},
  start(){X.unsheath(0,.45,0);X.metal(.42,1320,.1,2.2,0,.5);X.drum(.5,.7)},
+ kapan(){sfx.clang()},
+ basarim(){tone(784,.3,'triangle',.15);tone(1047,.4,'triangle',.15,.12);tone(1568,.5,'sine',.1,.24)},
 };
+/* kayıtlı efektler: efekt/ses_*.mp3 (araclar/efekt/hazirla.py hazırlar). Kaydı olan her sfx onu çalar; kayıt çözülemezse yukarıdaki üretilmiş ses kalır */
+const EFEKT=/*EFEKT*/{},EFB={},EFZ={};
+const EFM={win:'kutlama',lose:'kayip',heal:'sifa',reveal:'belir',abRed:'yetenek_yeralti',abBlue:'yetenek_gok',shieldUp:'kalkan_kur',basarim:'basarim',wolf:'kurt',eagle:'kartal',bone:'kemik',poison:'zehir',card:'kart',flip:'kart_cevir',slash:'kilic',block:'savusturma',clang:'savusturma',shatter:'kirilma',hammer:'cekic',zincir:'zincir',kapan:'kapan',bat:'yarasa',whet:'bileme'};
+const EFO={kart:.07,kart_cevir:.05,kilic:.05,savusturma:.05,cekic:.03}; // sık duyulanlar her seferinde biraz farklı perdeden
+function efYukle(){for(const k in EFEKT)try{const s=atob(EFEKT[k]),a=new Uint8Array(s.length);for(let i=0;i<s.length;i++)a[i]=s.charCodeAt(i);AC.decodeAudioData(a.buffer,b=>{EFB[k]=b},()=>{})}catch(e){}}
+function efCal(k){const b=EFB[k];if(!b)return false;if(!AC||!soundOn)return true;const t=AC.currentTime;if(t-(EFZ[k]??-1)<.045)return true;EFZ[k]=t; // aynı anda iki kez istenen ses bir kez çalar
+ const s=AC.createBufferSource(),o=EFO[k]||0;s.buffer=b;s.playbackRate.value=1+(Math.random()*2-1)*o;s.connect(master);s.start();return true}
+for(const n in EFM){const y=sfx[n];sfx[n]=()=>{if(!efCal(EFM[n]))y()}}
 
 /* tematik ses yardımcıları: metal, kılıç savurma, kınından çekme, bileme, kalkana vuruş, savaş davulu */
 let REVB=null;
@@ -4083,7 +4093,7 @@ function isikYolla(A,L,ms){fxAdd(ms+260,(x,t)=>{const T=t*(ms+260)/ms;x.globalCo
 // rakip bugün 2 ya da daha çok kılıç açtıysa tuzak kapanır
 async function kapanBak(p){const c=p.trap,o=other(p);if(!c||!G.ks||G.ks[o.idx]<2)return;
  c.ac=true;setPanel('Tuzak Kapanıyor!',`${pname(o)} aynı gün ${G.ks[o.idx]} kılıç açtı.`);if(!FAST){sfx.reveal();await update(620);await sleep(250)}
- const d=redDmg(o,c.v);let v=false;if(!FAST){const e=portraitEl(o);v=await sahaFx(p,c,'kapan',rectOf(e));if(!v){await emblem(c);burst(e,'shard',20)}sfx.zincir&&sfx.zincir();sfx.clang();shake(true)}
+ const d=redDmg(o,c.v);let v=false;if(!FAST){const e=portraitEl(o);v=await sahaFx(p,c,'kapan',rectOf(e));if(!v){await emblem(c);burst(e,'shard',20)}sfx.zincir();setTimeout(()=>sfx.kapan(),180);shake(true)}
  if(d>0&&o.hp-d<=0&&o.hp>0)G.st.lastKill={att:p.idx,sp:null,v:c.v,d,turn:G.turn,u:c.u,t:'trap'};
  G.st.dealt[p.idx]+=d;G.st.taken[o.idx]+=d;if(!FAST){hitFx(portraitEl(o),{dmg:d,up:o.idx===G.me});sfx.hit()}damage(o,d,true);
  log(`🪤 Tuzak kapandı! ${pname(o)} aynı gün ${G.ks[o.idx]} kılıç açtığı için ${d} hasar aldı.`);
@@ -5904,7 +5914,7 @@ function grant(id){
  const t=document.createElement('div');t.className='toast';
  const TT=TIER_OF[id];t.innerHTML=`<div class="ai">${achIcon(a)}</div><div><small>BAŞARIM KAZANILDI${TT?` · SEVİYE ${TT.i+1}/3`:''}</small><b>${a.name}</b><div style="font-size:13px;opacity:.85">${a.desc}</div></div>`;
  $('#toasts').appendChild(t);
- tone(784,.3,'triangle',.15);tone(1047,.4,'triangle',.15,.12);tone(1568,.5,'sine',.1,.24);
+ sfx.basarim();
  t.animate([{transform:'translateX(-420px)',opacity:0},{transform:'none',opacity:1}],{duration:450,easing:'cubic-bezier(.2,.8,.3,1)'});
  setTimeout(()=>t.animate([{opacity:1},{opacity:0,transform:'translateX(-420px)'}],{duration:400,fill:'forwards'}).onfinish=()=>t.remove(),4200);
 }
@@ -6778,6 +6788,7 @@ function kismetAuto(){if(!PROFS||!tutDone())return;const st=kState();if(st.done)
 /* ================= YENİ SÜRÜM PENCERESİ VE DEĞİŞİKLİK GÜNLÜĞÜ ================= */
 // En yeni sürüm en üstte. Her güncellemede buraya yeni sürümün maddeleri eklenir; oyun açılışta bu sürümün maddelerini bir kez gösterir.
 const CHANGELOG=[
+ ['1.28.0-beta',['22 yeni gerçek ses: kart, kılıç, kalkan, çekiç, kapan, zincir, şifa, zehir, kurt, kartal, tanrı yetenekleri, başarım, zafer ve yenilgi. Eski dijital seslerin yerine geçti.']],
  ['1.27.1-beta',['Senaryo Modu kutusundaki kuşlar artık kanat çırparak uçuyor: gökte üç kuş, yeraltında iki karga.']],
  ['1.27.0-beta',['Mod Seçimi yenilendi: modlar artık büyük kutu düğmelerde. Açıklama için kutuyu yukarı kaydır ya da fareyle üzerine gel.','Senaryo Modu’nun kutusu canlı: bir yanında gök, bir yanında yeraltı. Hareketi Ayarlar › Görüntü’deki “Hareketli arka plan” ile kapatabilirsin.']],
  ['1.26.1-beta',['Mod düğmelerinin açıklaması artık her ekranda tam okunuyor. Yer yoksa yukarı doğru açılıyor, gerekirse yazısı küçülüyor.','Bir boya girince ve otağın yükselince artık davul çalıyor.']],

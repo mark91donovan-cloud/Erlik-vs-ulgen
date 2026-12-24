@@ -8,7 +8,8 @@ for f in sorted(os.listdir(d)):
 t=open('template.html',encoding='utf-8',newline='').read().replace('/*ART*/',json.dumps(A))
 THREE=open('kutuphane/three.min.js',encoding='utf-8').read()  # Ak Kayin 3B agaci, 3B efektler
 BOYUT=open('kutuphane/boyut.js',encoding='utf-8').read().replace('/*CAGLAR*/',open('kutuphane/dunyalar.js',encoding='utf-8').read()+open('kutuphane/olaylar.js',encoding='utf-8').read()+open('kutuphane/caglar.js',encoding='utf-8').read()).replace('/*OTAG*/',open('kutuphane/otag.js',encoding='utf-8').read()).replace('/*KARTLAR*/',open('kutuphane/kartlar.js',encoding='utf-8').read().replace('/*KONTUR*/{}',open('kutuphane/kontur.json').read()))
-t=t.replace('/*THREE*/',THREE).replace('/*BOYUT*/',BOYUT)
+EFEKT=json.dumps({f[4:-4]:base64.b64encode(open('efekt/'+f,'rb').read()).decode() for f in sorted(os.listdir('efekt')) if f.endswith('.mp3')})  # oyun efektleri (kart, kilic...): her surumde gomulu
+t=t.replace('/*THREE*/',THREE).replace('/*BOYUT*/',BOYUT).replace('/*EFEKT*/{}',EFEKT)
 # video/ icindeki hangi videolarda ses kaydi var (oyunda bunlar oynarken fon muzigi susar)
 def vid_audio(d='video'):
     out=[]
@@ -107,7 +108,7 @@ if '--apk' in sys.argv:
         yer,say=medya_bul(O);print('medya:',yer,say)
         kopru=open(M+'/kopru_mobil.js',encoding='utf-8').read()
         # Telefon surumu: resimler ve TUM sesler sayfaya gomulmez, APK icinde ayri dosya olarak durur (acilis hizlanir, bellek azalir)
-        tm=open('template.html',encoding='utf-8',newline='').read().replace('/*THREE*/',THREE).replace('/*BOYUT*/',BOYUT)
+        tm=open('template.html',encoding='utf-8',newline='').read().replace('/*THREE*/',THREE).replace('/*BOYUT*/',BOYUT).replace('/*EFEKT*/{}',EFEKT)
         tm=tm.replace('/*VIDAUDIO*/[]',json.dumps(vid_audio(O+'/video')))
         tm=tm.replace('/*ART*/',json.dumps({os.path.splitext(f)[0]:'art/'+f for f in sorted(os.listdir('art'))}))
         tv=[os.path.splitext(f)[0] for f in sorted(os.listdir('voice')) if f.endswith('.mp3')]
