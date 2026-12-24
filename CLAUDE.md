@@ -133,7 +133,8 @@ python3 build.py --apk      # Erlik vs Ulgen.apk  (Java + Android SDK /opt/asdk)
 - Ak Kayın 3B ağaç: `tw3Start` (three.js `kutuphane/three.min.js`, build.py gömer); WebGL yoksa eski düz görünüm. Orada "kat" değil **"dal"** denir.
 - Sesler: anlık üretilenler `sfx` tablosunda (testere/kare dalga atari gibi duyulur, kullanma); boya giriş ve otağ yükselmesi `sfx.davul`. `voice/ses_kese.mp3` (ödül), `mobil_apk/res/raw/bildirim.mp3` (bildirim).
 - **Kayıtlı efektler** (1.28): `efekt/ses_*.mp3`, ham kayıttan `python3 araclar/efekt/hazirla.py <klasör>` üretir (kırpar, düzeyi `H` tablosuna eşitler); build.py `/*EFEKT*/` olarak her sürüme gömer. Eşleme `EFM` (sfx adı → kayıt); kayıt yoksa eski üretilmiş ses çalar.
-  Web sayfası sınırı 33.554.432 bayt, 1.28'de ~300 KB boş: yeni ses küçük olmalı. `voice/` konuşma içindir (`voicePlay` konuşmayı keser), efekt oraya konmaz.
+  Dip gürültülü kayıt için aynı betikte `SUZ` (süzgeç) ve `ESIK` (kırpma eşiği). `sfx.elo` dereceli maç bitince 1,5 sn sonra çalar (derece değişmediyse; değişince kendi kutlaması var).
+  Web sayfası sınırı 33.554.432 bayt, 1.31'de ~240 KB boş: yeni ses küçük olmalı. `voice/` konuşma içindir (`voicePlay` konuşmayı keser), efekt oraya konmaz.
 - Hata bildirim formu Web3Forms'a gider (anahtar template'te `BUG_KEY`).
 
 - **Telefon düzeni** (1.20): sahne 2000×900 birim, 12 piksel = 26–27 birim, 44 piksel = 96 birim. `telSig(scr)` (yalnız telefon) her menüyü sığdığı kadar büyütür (`zoom`), yazıları en az 26 birim yapar; çakışma ya da taşma olursa bir adım küçüğünü dener.

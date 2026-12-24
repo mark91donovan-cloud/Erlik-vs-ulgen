@@ -2439,7 +2439,7 @@ const ICON={
  banner:'<svg class="ti" viewBox="0 0 24 24"><path d="M11.1 8.5h1.8V23h-1.8zM7.6 1.2a4.5 4.5 0 0 0 8.8 0 4.6 4.6 0 0 1-3.5 3.1V8h-1.8V4.3a4.6 4.6 0 0 1-3.5-3.1zM10.4 9C6.6 9.4 4 12 4.2 15.6c.1 1.7.8 3 .4 5 2.8-1.5 4.4-3.7 4.5-6.2.1-2 .5-3.3 1.3-4zM13.6 9c3.8.4 6.4 3 6.2 6.6-.1 1.7-.8 3-.4 5-2.8-1.5-4.4-3.7-4.5-6.2-.1-2-.5-3.3-1.3-4z"/></svg>'};
 
 /* ---------------- ses ---------------- */
-const VERSION='1.30.0-beta';
+const VERSION='1.31.0-beta';
 const OPT_DEF={music:.3,sfx:.8,speed:'normal',bgAnim:true,hand:'row',fsStart:true,talk:true,voice:.9,fit:'contain',tab:'genel',defDiff:'ask',defEv:'ask',evFix:null,confirmPlay:false,autoDef:'ask',vol:1,vfx:true,fsz:'normal',logShow:true,shake:true,vib:true,graph:true,subs:true,lang:'tr'};
 let OPT=Object.assign(JSON.parse(JSON.stringify(OPT_DEF)),(()=>{try{return JSON.parse(localStorage.getItem('evu_opt')||'{}')}catch(e){return{}}})());
 if(OPT.defDiff==='easy')OPT.defDiff='normal';
@@ -2506,12 +2506,13 @@ const sfx={
  start(){X.unsheath(0,.45,0);X.metal(.42,1320,.1,2.2,0,.5);X.drum(.5,.7)},
  kapan(){sfx.clang()},
  chime(){sfx.click()},
+ elo(){tone(196,.5,'triangle',.2);tone(392,.3,'sine',.06,.01)}, // maç sonunda ELO değişince
  basarim(){tone(784,.3,'triangle',.15);tone(1047,.4,'triangle',.15,.12);tone(1568,.5,'sine',.1,.24)},
 };
 /* kayıtlı efektler: efekt/ses_*.mp3 (araclar/efekt/hazirla.py hazırlar). Kaydı olan her sfx onu çalar; kayıt çözülemezse yukarıdaki üretilmiş ses kalır */
 const EFEKT=/*EFEKT*/{},EFB={},EFZ={};
-const EFM={win:'kutlama',lose:'kayip',heal:'sifa',reveal:'belir',abRed:'yetenek_yeralti',abBlue:'yetenek_gok',shieldUp:'kalkan_kur',basarim:'basarim',wolf:'kurt',eagle:'kartal',bone:'kemik',poison:'zehir',card:'kart',flip:'kart_cevir',slash:'kilic',block:'savusturma',clang:'savusturma',shatter:'kirilma',hammer:'cekic',zincir:'zincir',kapan:'kapan',bat:'yarasa',whet:'bileme',chime:'cingirak'};
-const EFO={kart:.07,kart_cevir:.05,kilic:.05,savusturma:.05,cekic:.03}; // sık duyulanlar her seferinde biraz farklı perdeden
+const EFM={win:'kutlama',lose:'kayip',heal:'sifa',reveal:'belir',abRed:'yetenek_yeralti',abBlue:'yetenek_gok',shieldUp:'kalkan_kur',basarim:'basarim',wolf:'kurt',eagle:'kartal',bone:'kemik',poison:'zehir',card:'kart',flip:'kart_cevir',slash:'kilic',block:'savusturma',clang:'savusturma',shatter:'kirilma',hammer:'cekic',zincir:'zincir',kapan:'kapan',bat:'yarasa',whet:'bileme',chime:'cingirak',elo:'elo',heart:'kalp',shuffle:'karistir',arrow:'ok',hit:'vurus'};
+const EFO={kart:.07,kart_cevir:.05,kilic:.05,savusturma:.05,cekic:.03,vurus:.06,karistir:.04}; // sık duyulanlar her seferinde biraz farklı perdeden
 function efYukle(){for(const k in EFEKT)try{const s=atob(EFEKT[k]),a=new Uint8Array(s.length);for(let i=0;i<s.length;i++)a[i]=s.charCodeAt(i);AC.decodeAudioData(a.buffer,b=>{EFB[k]=b},()=>{})}catch(e){}}
 function efCal(k){const b=EFB[k];if(!b)return false;if(!AC||!soundOn)return true;const t=AC.currentTime;if(t-(EFZ[k]??-1)<.045)return true;EFZ[k]=t; // aynı anda iki kez istenen ses bir kez çalar
  const s=AC.createBufferSource(),o=EFO[k]||0;s.buffer=b;s.playbackRate.value=1+(Math.random()*2-1)*o;s.connect(master);s.start();return true}
@@ -6784,6 +6785,7 @@ function kismetAuto(){if(!PROFS||!tutDone())return;const st=kState();if(st.done)
 /* ================= YENİ SÜRÜM PENCERESİ VE DEĞİŞİKLİK GÜNLÜĞÜ ================= */
 // En yeni sürüm en üstte. Her güncellemede buraya yeni sürümün maddeleri eklenir; oyun açılışta bu sürümün maddelerini bir kez gösterir.
 const CHANGELOG=[
+ ['1.31.0-beta',['Yeni kayıtlı sesler: vuruş, kalp atışı, ok ve deste karıştırma. Zincir sesi de yenilendi.','Dereceli maç sonunda ELO puanın değişince kısa bir kopuz sesi duyulur.']],
  ['1.30.0-beta',['Çevrimiçi ve boy maçlarında, bir boya üye oyuncuların adının yanında boylarının arması görünür. Boy maçında portrenin yanındaki sancak kalktı.','Çevrimiçi menüde profilin artık altın çerçeveli bir kutuda: resminin altında arman, adın ve ELO puanın yazar. Dokununca kutu yerinden oynamadan yana açılır.','Maçta sıranın kimde olduğunu gösteren kırmızı ve mavi ekran çerçevesi kaldırıldı.','Adın yanındaki armanın üstünün kesik görünmesi düzeltildi.']],
  ['1.29.0-beta',['Senaryo Modu’nda rakipler biraz daha dayanıklı: kasadan Yarmak çekmek yolu fazla kolaylaştırıyordu.','Yeni çıngırak sesi: Satıg’da alışverişte, yol olaylarında ve ödüllerde duyulur.']],
  ['1.28.0-beta',['22 yeni gerçek ses: kart, kılıç, kalkan, çekiç, kapan, zincir, şifa, zehir, kurt, kartal, tanrı yetenekleri, başarım, zafer ve yenilgi. Eski dijital seslerin yerine geçti.']],
@@ -7422,6 +7424,7 @@ function onlineResult(won,draw,tie){const wp=tie?.5:1,R=rkGet(),c=G.cfg.online,m
   if(dA>=RANK_MAXDIV){const cr=champRank(R.elo);msg+=` Efsanevi sıralaması: #${cr.r} / ${cr.n}.`}
   if(dA>dB)korkSay(dA>=RANK_MAXDIV?'korkut_sampiyon':korkPick('korkut_rutbe_yuksel',2),5200);else if(dA<dB)korkSay(korkPick('korkut_rutbe_dus',2),4500);
   if(dA>dB)msg+=` Yeni derecen: ${divName(dA)}!`;else if(dA<dB)msg+=` Derecen düştü: ${divName(dA)}.`;else if(dA<RANK_MAXDIV)msg+=` Sıradaki derece için ${RANK_BASE+(dA+1)*RANK_STEP-R.elo} puan.`;
+  if(delta&&dA===dB)setTimeout(()=>{if($('#end')&&!$('#end').classList.contains('hidden'))sfx.elo()},1500);
   up=dA>dB?dA:null;from=dB}
  if(won&&c.rmLost)grant('on_revenge');
  const op=c.op||{s:0};
