@@ -1,10 +1,11 @@
 /* 3B parçalar: sandık, yetenek efektleri, kalkan kırılması, kılıç vuruşu, derece amblemi, vitrin. build.py oyuna gömer; three.min.js yüklenince çalışır (template: b3Ok). */
 window.B3=(()=>{
 /* 3B sandık: sandikKur(kutu, {tier, no, prizes:[{k,ad,alt,img,...}]}, bitti) */
-const SND={siradan:{ad:'Sıradan Sandık',wood:'#cfc3ae',dark:'#7d7262',metal:'#eef1f4',mr:.28,glow:'#fff4dc',glow2:'#ffffff',gem:null},
- ender:{ad:'Ender Sandık',wood:'#1b4f9c',dark:'#0a1f49',metal:'#c9d8ea',mr:.22,glow:'#4fb0ff',glow2:'#d8f1ff',gem:'#2a9dff'},
- destansi:{ad:'Destansı Sandık',wood:'#5a2596',dark:'#220a45',metal:'#e8c27a',mr:.24,glow:'#b45cff',glow2:'#f3dcff',gem:'#c04dff'},
- efsanevi:{ad:'Efsanevi Sandık',wood:'#e39a22',dark:'#6a3506',metal:'#ffd061',mr:.16,glow:'#ffc23a',glow2:'#fff6d0',gem:'#18d6c0'}};
+const EN=typeof window!=='undefined'&&window.EVU_DIL==='en';
+const SND={siradan:{ad:EN?'Common Chest':'Sıradan Sandık',wood:'#cfc3ae',dark:'#7d7262',metal:'#eef1f4',mr:.28,glow:'#fff4dc',glow2:'#ffffff',gem:null},
+ ender:{ad:EN?'Rare Chest':'Ender Sandık',wood:'#1b4f9c',dark:'#0a1f49',metal:'#c9d8ea',mr:.22,glow:'#4fb0ff',glow2:'#d8f1ff',gem:'#2a9dff'},
+ destansi:{ad:EN?'Epic Chest':'Destansı Sandık',wood:'#5a2596',dark:'#220a45',metal:'#e8c27a',mr:.24,glow:'#b45cff',glow2:'#f3dcff',gem:'#c04dff'},
+ efsanevi:{ad:EN?'Legendary Chest':'Efsanevi Sandık',wood:'#e39a22',dark:'#6a3506',metal:'#ffd061',mr:.16,glow:'#ffc23a',glow2:'#fff6d0',gem:'#18d6c0'}};
 const cnv=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'),w,h);return c};
 const tex=(c,srgb=true)=>{const t=new THREE.CanvasTexture(c);if(srgb)t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t};
 const hx=(h,a)=>{const n=parseInt(h.slice(1),16);return `rgba(${n>>16},${n>>8&255},${n&255},${a})`};
@@ -44,7 +45,7 @@ function nesneKur(M,mB){const X=THREE;
   return G};
  return nesne}
 function sandikKur(box,o,bitti){const X=THREE,T=SND[o.tier],LG=['siradan','ender','destansi','efsanevi'].indexOf(o.tier);let sd=7;const rnd=()=>{sd=sd*16807%2147483647;return sd/2147483647};
- box.innerHTML=`<canvas></canvas><div class="s-no"><b>${o.baslik||T.ad}</b><i>${o.alt??`${o.no} / 3`}</i></div><div class="s-ip">Açmak için dokun</div><div class="s-pr"></div><div class="s-fin"></div><div class="s-fl"></div>`;box.style.setProperty('--g',T.glow);
+ box.innerHTML=`<canvas></canvas><div class="s-no"><b>${o.baslik||T.ad}</b><i>${o.alt??`${o.no} / 3`}</i></div><div class="s-ip">${EN?'Tap to open':'Açmak için dokun'}</div><div class="s-pr"></div><div class="s-fin"></div><div class="s-fl"></div>`;box.style.setProperty('--g',T.glow);
  const q=s=>box.querySelector(s),cv=q('canvas'),r=new X.WebGLRenderer({canvas:cv,antialias:true,alpha:!!o.saydam,powerPreference:'high-performance',preserveDrawingBuffer:!!o.kayit});r.toneMapping=X.ACESFilmicToneMapping;r.toneMappingExposure=1.05;r.shadowMap.enabled=true;r.shadowMap.type=X.PCFSoftShadowMap;
  const sc=new X.Scene(),cam=new X.PerspectiveCamera(32,16/9,.1,80);sc.environment=envMap(r,T.glow);sc.environmentIntensity=.85;
  const fit=()=>{const w=box.clientWidth,h=box.clientHeight;r.setPixelRatio(Math.min(devicePixelRatio||1,o.pr||1.6));r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()};fit();
@@ -105,7 +106,7 @@ function sandikKur(box,o,bitti){const X=THREE,T=SND[o.tier],LG=['siradan','ender
  let st='dus',t0=0,now=0,last=null,ac=0,cur=-1,tc=0,busy=true,sars=0,raf=0,fin=false;const back=x=>{const c=2.2;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)},cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ez=x=>1-Math.pow(1-cl(x),3);
  const HOLD=new X.Vector3(0,3.02,3.0),from=new X.Vector3(0,1.3,.1),n=o.prizes.length,narrow=()=>cam.aspect<1.3,lineP=i=>new X.Vector3((i-(n-1)/2)*(narrow()?1.78:2.35),narrow()?2.75:2.7,3.0);
  const yazi=p=>`<b>${p.ad}</b><span>${p.alt||''}</span>`;
- function sonraki(){if(cur>=n-1)return;cur++;tc=now;busy=true;o.ses&&setTimeout(()=>o.ses('odul'),350);const p=o.prizes[cur],e=q('.s-pr');e.classList.remove('on');sars=.5;at(LG>1?110:70,()=>{const a=R2()*6.283,s=1+R2()*3.2;return{x:0,y:1.7,z:.1,vx:Math.cos(a)*s*.6,vy:3+R2()*4.5,vz:Math.sin(a)*s*.45,g:5}});setTimeout(()=>{e.innerHTML=yazi(p);e.classList.add('on')},620);setTimeout(()=>{busy=false;if(cur<n-1){q('.s-ip').textContent=`Sıradaki ödül için dokun (${cur+1}/${n})`;q('.s-ip').classList.add('on')}else setTimeout(topla,900)},950)}
+ function sonraki(){if(cur>=n-1)return;cur++;tc=now;busy=true;o.ses&&setTimeout(()=>o.ses('odul'),350);const p=o.prizes[cur],e=q('.s-pr');e.classList.remove('on');sars=.5;at(LG>1?110:70,()=>{const a=R2()*6.283,s=1+R2()*3.2;return{x:0,y:1.7,z:.1,vx:Math.cos(a)*s*.6,vy:3+R2()*4.5,vz:Math.sin(a)*s*.45,g:5}});setTimeout(()=>{e.innerHTML=yazi(p);e.classList.add('on')},620);setTimeout(()=>{busy=false;if(cur<n-1){q('.s-ip').textContent=(EN?'Tap for the next reward':'Sıradaki ödül için dokun')+` (${cur+1}/${n})`;q('.s-ip').classList.add('on')}else setTimeout(topla,900)},950)}
  function topla(){if(fin)return;fin=true;tc=now;q('.s-pr').classList.remove('on');q('.s-ip').classList.remove('on');q('.s-no').classList.remove('on');setTimeout(()=>{const v=new X.Vector3();q('.s-fin').innerHTML=OB.map((g,i)=>{v.copy(lineP(i));v.y-=narrow()?.85:1.12;v.project(cam);return `<div style="left:${(v.x+1)*50}%;top:${(1-v.y)*50}%;width:${narrow()?31:25}%">${yazi(o.prizes[i])}</div>`}).join('')+'<button>Tamam</button>';q('.s-fin').classList.add('on');q('.s-fin button').onclick=e=>{e.stopPropagation();bitti&&bitti()}},650)}
  function dokun(){if(busy||fin)return;q('.s-ip').classList.remove('on');if(st==='bekle'){st='ac';t0=now;busy=true;o.ses&&o.ses('ac');setTimeout(()=>{q('.s-fl').classList.add('on')},560);setTimeout(sonraki,900)}else if(st==='acik')sonraki()}
  box.onclick=dokun;

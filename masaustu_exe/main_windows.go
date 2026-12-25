@@ -8,6 +8,7 @@ import (
 	"runtime"
 	"runtime/debug"
 	"slices"
+	"strings"
 	"syscall"
 	"time"
 	"unsafe"
@@ -99,7 +100,24 @@ var (
 
 func u16(s string) *uint16 { p, _ := windows.UTF16PtrFromString(s); return p }
 
+// Windows'un dili Türkçe değilse kabuk mesajları İngilizce gösterilir (oyunun içindeki dil ayrı seçilir)
+var ingilizce = [][2]string{
+	{"Kayıt klasörü oluşturulamadı:", "The save folder could not be created:"},
+	{"Önceki sürümdeki ilerlemen otomatik taşınamadı.\n\nEski oyunu açıp Ayarlar > Kayıt dosyası bölümünden ilerlemeni dosyaya kaydedebilir, sonra burada aynı bölümden yükleyebilirsin.", "Your progress from the previous version could not be moved automatically.\n\nOpen the old game, export your progress from Settings > Save file, then import it here in the same place."},
+	{"Oyun başlatılamadı:", "The game could not start:"},
+	{"Oyun penceresi açılamadı", "The game window could not be opened"},
+	{"Oyun beklenmedik bir hatayla kapandı. İlerlemen kayıtlı.", "The game closed because of an unexpected error. Your progress is saved."},
+	{"Oyun motoru kapandı. İlerlemen kayıtlı; oyunu yeniden açabilirsin.", "The game engine closed. Your progress is saved; you can open the game again."},
+	{"Son ilerlemen diske yazılamadı. Diskin dolu olmadığını kontrol et.", "Your latest progress could not be written to disk. Check that the disk is not full."},
+	{"Oyun için Microsoft WebView2 gerekiyor ve bu bilgisayarda bulunamadı.\n\nTamam'a basınca Microsoft'un ücretsiz indirme sayfası açılacak. Kurduktan sonra oyunu yeniden başlat.", "The game needs Microsoft WebView2, which was not found on this computer.\n\nPress OK to open Microsoft's free download page. After installing it, start the game again."},
+}
+
 func mesaj(metin string, simge uint32) {
+	if d, err := windows.GetUserPreferredUILanguages(windows.MUI_LANGUAGE_NAME); err == nil && len(d) > 0 && !strings.HasPrefix(d[0], "tr") {
+		for _, c := range ingilizce {
+			metin = strings.Replace(metin, c[0], c[1], 1)
+		}
+	}
 	windows.MessageBox(windows.HWND(pencere), u16(metin), u16(baslik), simge)
 }
 

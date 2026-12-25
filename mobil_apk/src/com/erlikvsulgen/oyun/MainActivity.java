@@ -86,7 +86,7 @@ public class MainActivity extends Activity {
                 i.addCategory(Intent.CATEGORY_OPENABLE);
                 i.setType("*/*");
                 try {
-                    startActivityForResult(Intent.createChooser(i, "Kayıt dosyasını seç"), DOSYA_SEC);
+                    startActivityForResult(Intent.createChooser(i, Bildirim.t(MainActivity.this, "Kayıt dosyasını seç", "Choose the save file")), DOSYA_SEC);
                 } catch (Exception e) {
                     dosyaCb = null;
                     return false;
@@ -124,6 +124,9 @@ public class MainActivity extends Activity {
             } });
         }
         // deneme: biri hemen, biri 1 dakika sonra (ikincisi planlama yolunu da sınar)
+        // oyunun seçili dili (tr/en): bildirim denemesi, kanal adları ve kısa mesajlar buna uyar
+        @JavascriptInterface
+        public void dil(String d) { getSharedPreferences("bildirim", MODE_PRIVATE).edit().putString("dil", "tr".equals(d) ? "tr" : "en").apply(); }
         @JavascriptInterface
         public void bildirimDene() { Bildirim.dene(MainActivity.this); }
         // oyunun verdiği listeye göre hatırlatmaları planlar: [{no, zaman(ms), baslik, metin, savas}]; önceki planlar silinir
@@ -193,16 +196,16 @@ public class MainActivity extends Activity {
                     OutputStream o = getContentResolver().openOutputStream(u);
                     o.write(veri);
                     o.close();
-                    mesaj = "Kayıt İndirilenler klasörüne yazıldı: " + ad;
+                    mesaj = Bildirim.t(MainActivity.this, "Kayıt İndirilenler klasörüne yazıldı: ", "Save written to the Downloads folder: ") + ad;
                 } else {
                     File f = new File(getExternalFilesDir(null), ad);
                     FileOutputStream o = new FileOutputStream(f);
                     o.write(veri);
                     o.close();
-                    mesaj = "Kayıt yazıldı: " + f.getAbsolutePath();
+                    mesaj = Bildirim.t(MainActivity.this, "Kayıt yazıldı: ", "Save written: ") + f.getAbsolutePath();
                 }
             } catch (Exception e) {
-                mesaj = "Kayıt dosyası yazılamadı";
+                mesaj = Bildirim.t(MainActivity.this, "Kayıt dosyası yazılamadı", "The save file could not be written");
             }
             final String m = mesaj;
             runOnUiThread(new Runnable() { public void run() { Toast.makeText(MainActivity.this, m, Toast.LENGTH_LONG).show(); } });
@@ -231,7 +234,7 @@ public class MainActivity extends Activity {
                 if (t - sonGeri < 2000) finish();
                 else {
                     sonGeri = t;
-                    Toast.makeText(MainActivity.this, "Çıkmak için tekrar bas", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(MainActivity.this, Bildirim.t(MainActivity.this, "Çıkmak için tekrar bas", "Press again to exit"), Toast.LENGTH_SHORT).show();
                 }
             }
         });

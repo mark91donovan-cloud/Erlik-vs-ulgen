@@ -7,7 +7,7 @@ TEST=len(sys.argv)>1
 async def main():
   async with async_playwright() as p:
     b=await p.chromium.launch(executable_path=CHROME)
-    pg=await b.new_page(viewport={'width':1600,'height':900})
+    pg=await b.new_page(locale='tr-TR',viewport={'width':1600,'height':900})
     errs=[];pg.on('pageerror',lambda e:errs.append('PAGEERR '+str(e)))
     pg.on('console',lambda m:errs.append('CONSOLE '+m.text) if m.type=='error' and 'Failed to load resource' not in m.text else None)
     pre='evut_' if TEST else 'evu_'

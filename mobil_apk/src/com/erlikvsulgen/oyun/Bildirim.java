@@ -69,13 +69,20 @@ public class Bildirim extends BroadcastReceiver {
         } catch (Exception e) { /* planlanamadı */ }
     }
 
+    /** Oyunun dili: sayfa açılışta bildirir (EVUAndroid.dil); bildirmediyse telefonun dili */
+    static String t(Context c, String tr, String en) {
+        String d = c.getSharedPreferences("bildirim", Context.MODE_PRIVATE).getString("dil", null);
+        if (d == null) d = java.util.Locale.getDefault().getLanguage();
+        return "tr".equals(d) ? tr : en;
+    }
+
     static long son(Context c) { return c.getSharedPreferences("bildirim", Context.MODE_PRIVATE).getLong("son", 0); }
 
     static void dene(Context c) {
-        goster(c, DENEME, "Bildirimler çalışıyor", "Bir dakika içinde ikinci bir deneme daha gelecek. Oyunu kapatıp bekleyebilirsin.", false);
+        goster(c, DENEME, t(c, "Bildirimler çalışıyor", "Notifications work"), t(c, "Bir dakika içinde ikinci bir deneme daha gelecek. Oyunu kapatıp bekleyebilirsin.", "A second test arrives within a minute. You can close the game and wait."), false);
         AlarmManager am = (AlarmManager) c.getSystemService(Context.ALARM_SERVICE);
         if (am != null) am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, System.currentTimeMillis() + 60000,
-                alarm(c, DENEME + 1, "Zamanlı bildirim de çalışıyor", "Oyun kapalıyken de hatırlatmalar gelecek.", false, PendingIntent.FLAG_UPDATE_CURRENT));
+                alarm(c, DENEME + 1, t(c, "Zamanlı bildirim de çalışıyor", "Timed notifications work too"), t(c, "Oyun kapalıyken de hatırlatmalar gelecek.", "Reminders will arrive even when the game is closed."), false, PendingIntent.FLAG_UPDATE_CURRENT));
     }
 
     @Override
@@ -96,10 +103,11 @@ public class Bildirim extends BroadcastReceiver {
         // Ses: res/raw/bildirim.mp3. Android kanal sesini sonradan değiştirmez; ses değişirse kanal adlarını artır.
         Uri ses = Uri.parse("android.resource://" + c.getPackageName() + "/" + R.raw.bildirim);
         String kanal = savas ? KANAL_SAVAS : KANAL;
-        if (Build.VERSION.SDK_INT >= 26 && nm.getNotificationChannel(kanal) == null) {
-            NotificationChannel ch = new NotificationChannel(kanal, savas ? "Boy savaşları" : "Hatırlatmalar",
+        if (Build.VERSION.SDK_INT >= 26) { // kanal varsa yalnız adı ve açıklaması yenilenir (dil değişmiş olabilir)
+            NotificationChannel ch = new NotificationChannel(kanal, savas ? t(c, "Boy savaşları", "Clan wars") : t(c, "Hatırlatmalar", "Reminders"),
                     savas ? NotificationManager.IMPORTANCE_HIGH : NotificationManager.IMPORTANCE_DEFAULT);
-            ch.setDescription(savas ? "Akın, savunma ve kuşatma haberleri" : "Günlük sandık, kısmet ve sezon sonu hatırlatmaları");
+            ch.setDescription(savas ? t(c, "Akın, savunma ve kuşatma haberleri", "News of raids, defenses and sieges")
+                    : t(c, "Günlük sandık, kısmet ve sezon sonu hatırlatmaları", "Reminders for daily chests, kısmet and season end"));
             ch.setSound(ses, new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_NOTIFICATION)
                     .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION).build());
             nm.createNotificationChannel(ch);

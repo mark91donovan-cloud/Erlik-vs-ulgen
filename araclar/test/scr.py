@@ -8,8 +8,8 @@ MOB=sys.argv[1]=='m';pre=sys.argv[2];steps=sys.argv[3:]
 async def main():
   async with async_playwright() as p:
     b=await p.chromium.launch(executable_path=CHROME,args=['--allow-file-access-from-files'])
-    if MOB: ctx=await b.new_context(viewport={'width':915,'height':412},device_scale_factor=2,is_mobile=True,has_touch=True)
-    else: ctx=await b.new_context(viewport={'width':1600,'height':900})
+    if MOB: ctx=await b.new_context(locale='tr-TR',viewport={'width':915,'height':412},device_scale_factor=2,is_mobile=True,has_touch=True)
+    else: ctx=await b.new_context(locale='tr-TR',viewport={'width':1600,'height':900})
     pg=await ctx.new_page();errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
     pg.on('console',lambda m:errs.append('C:'+m.text) if m.type=='error' else None)
     await pg.add_init_script("localStorage.setItem('evu_tut_done','1');localStorage.setItem('evu_profiles',JSON.stringify({list:[{id:1,name:'Ozan',ns:''}],cur:1,next:2}))")
