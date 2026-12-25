@@ -171,7 +171,7 @@ python3 build.py --apk      # Erlik vs Ulgen.apk  (Java + Android SDK /opt/asdk)
 - **Otağ ekranı** (1.36): altta dört eşit düğme `.otm/.otk` (Boy, Savaşlar, Çarşı, Otağ Sandığı); üçü yukarı açılır, açık olan `MS.byM` (`byPm`, ekran yeniden yazılmaz). Çizgi simgeler `BYI`. Çarşı doğrudan sayfaya gider.
 - **24 saat kuralı** (1.36): `boyBek(b)` = `b.gir` (katılma ya da kurma anı) + 24 sa. Bu sürede Toy Kazanı, Kam Çadırı, Demirci Ocağı, Kervan ve savaş ödülleri (`boyOdAl`) kapalı; Hazine, bağış, Çarşı, Dilek Ağacı ve savaşlar açık. `gir` yoksa (eski kayıt) kural işlemez.
 - **Boy kart arkası** (1.37, `boyArka`, anahtar `BYBK`): yalnız `cfg.boy` maçlarında, yalnız oyuncunun kartlarında (`sideBack`). Resim otağ seviyesinden gelir (`boyBkLv` 4/5/6 → `art/boy_arka4|5|6.webp`); kırmızı zemin, turkuaz çerçeve rengine çevrilir, gri kalır, ortaya zemin + tamga konur. Kaynak `araclar/boy/arka/*.jpg`, `python3 araclar/boy/arka.py`.
-  Profilde üçüncü sütun `pfBoy`; `tmg.byo=1` = kapalı (kendi seçimi). 4. seviye altında kilitli. Sezon arkaları gibi `tmg.bk` listesine girmez, tanrı simgesi basılmaz.
+  Profilde üçüncü sütun `pfBoy`; `tmg.byo=1` = kapalı (kendi seçimi). 4. seviye altında kilitli; 5'te gümüş (`gumus`), 6'da altın parıltı. Market'te bir taraf 7×2 ızgaraya kaydırmadan sığar (`k-bk`), taraf `mksd` ile değişir. Sezon arkaları gibi `tmg.bk` listesine girmez, tanrı simgesi basılmaz.
 - **Telefon bildirimleri** (1.34): `notifSync` (7 günlük plan, en çok 40) + `boyBildir`; `Bildirim.java` planı saklar, telefon açılınca ve güncellemede yeniden kurar. Simge tek renk vektör (`res/drawable/bildirim.xml`). Gece 00–08 savaş haberi yok. Kanal sesi değişirse kanal adını artır.
 
 ## Bekleyen işler
