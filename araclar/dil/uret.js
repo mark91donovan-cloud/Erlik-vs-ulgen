@@ -35,5 +35,6 @@ for(const d of['en','ru','es','de']){E=d==='en'?EN:oku(d);EKSIK=new Map();const 
   const h={},ekle=t=>{t=t.trim();if(!t||!/[A-Za-zÇĞİÖŞÜçğıöşü]/.test(t))return;const c=bak(t);if(c!==t)h[t]=c};
   govde.replace(/>([^<]+)</g,(_,t)=>ekle(t));govde.replace(/\b(?:title|placeholder|alt)="([^"]+)"/g,(_,t)=>ekle(t));
   CIKTI[d]={y,h};if(process.env.DIL_JS)fs.writeFileSync(process.env.DIL_JS+'/'+d+'.js',js);
+  if(process.env.DIL_YAZ)require('fs').writeFileSync(process.env.DIL_YAZ+'_'+d+'.json',JSON.stringify([...EKSIK.keys()],null,1)); // eksiklerin tam listesi
   console.log(d+':',P.length,'yama,',Object.keys(h).length,'html metni'+(EKSIK.size?`, CEVIRISI EKSIK ${EKSIK.size}:\n  `+[...EKSIK.keys()].slice(0,+process.env.DIL_COK||40).map(x=>x.slice(0,160)).join('\n  '):''))}
 fs.writeFileSync(CIK,JSON.stringify(CIKTI));
