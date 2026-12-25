@@ -109,19 +109,23 @@ if '--exe' in sys.argv:
     finally:
         if '--oyunu-birak' not in sys.argv:shutil.rmtree(O,ignore_errors=True)
 
-# ---------------- python build.py --apk : Android telefon surumu (APK) ----------------
-# Gerekenler: Java (JDK 17+) ve Android SDK'dan iki parca: build-tools (aapt2, d8, zipalign, apksigner) ve platform (android.jar).
-#   Ikisi https://dl.google.com/android/repository/ adresinden zip olarak inebilir (build-tools_r35_linux.zip, platform-35_r02.zip).
+# ---------------- python build.py --apk : Android telefon surumu (APK); --aab : ayni oyun, Google Play paketi (AAB) ----------------
+# Ikisi birlikte verilebilir (--apk --aab). AAB telefona dogrudan yuklenmez, yalniz Play Console'a yuklenir.
+# Gerekenler: Java (JDK 17+) ve Android SDK'dan iki parca: build-tools 36 (aapt2, d8, zipalign, apksigner) ve platform 36 (android.jar);
+#   AAB icin ayrica bundletool. Eksikse araclar/android/hazirla.sh kendiliginden indirir.
 #   SDK klasoru ANDROID_SDK ortam degiskeniyle ya da bu klasorun yanindaki/ustundeki asdk/ klasorunde aranir.
 # Imza: mobil_apk/imza.jks. ILK derlemede olusur; KAYBETME. Telefondaki oyunu guncellemek icin hep ayni imza gerekir,
 #   baska imzayla derlenen APK eski kurulumun uzerine yuklenmez (once kaldirmak gerekir ve ilerleme silinir).
-if '--apk' in sys.argv:
+HDF='36' # hedef Android surumu (Google Play her yil yukseltir)
+if '--apk' in sys.argv or '--aab' in sys.argv:
     import re,subprocess,glob,zipfile
     surum=re.search(r"const VERSION='([^']+)'",t).group(1)
     s=[int(x) for x in re.findall(r'\d+',surum)[:3]]+[0,0,0];kod=s[0]*10000+s[1]*100+s[2]
+    if os.path.isdir('/opt/asdk') and not os.path.exists('/opt/asdk/bundletool/tamam') or not glob.glob('/opt/asdk/android-'+HDF+'/android.jar') and not os.environ.get('ANDROID_SDK'):
+        subprocess.run(['bash','araclar/android/hazirla.sh'],check=True)
     sdk=[p for p in [os.environ.get('ANDROID_SDK',''),'asdk','../asdk','/opt/asdk'] if p and os.path.isdir(p)]
     if not sdk:sys.exit('HATA: Android SDK (asdk/) bulunamadi.')
-    bul=lambda ad:(sorted(glob.glob(sdk[0]+'/**/'+ad,recursive=True))+[None])[0]
+    bul=lambda ad:(sorted(glob.glob(sdk[0]+'/**/'+ad,recursive=True)) or [None])[-1] # en yeni surum
     aapt2,d8,zipalign,apksigner,ajar=[bul(x) for x in ('aapt2','d8','zipalign','apksigner','android.jar')]
     if None in (aapt2,d8,zipalign,apksigner,ajar):sys.exit('HATA: SDK eksik (build-tools ve platform gerekli).')
     M='mobil_apk';B=M+'/yapi';shutil.rmtree(B,ignore_errors=True);O=B+'/assets/oyun';os.makedirs(O)
@@ -141,13 +145,12 @@ if '--apk' in sys.argv:
         run=lambda *a,**k:subprocess.run([str(x) for x in a],check=True,**k)
         run(aapt2,'compile','--dir',M+'/res','-o',B+'/res.zip')
         run(aapt2,'link','-o',B+'/ham.apk','-I',ajar,'--manifest',M+'/AndroidManifest.xml',B+'/res.zip','-A',B+'/assets',
-            '--min-sdk-version','24','--target-sdk-version','35','--version-code',kod,'--version-name',surum,'-0','mp4','-0','mp3','-0','webp','-0','png','-0','jpg','--java',B+'/gen')
+            '--min-sdk-version','24','--target-sdk-version',HDF,'--version-code',kod,'--version-name',surum,'-0','mp4','-0','mp3','-0','webp','-0','png','-0','jpg','--java',B+'/gen')
         os.makedirs(B+'/cls')
         run('javac','-nowarn','-encoding','UTF-8','-source','8','-target','8','-bootclasspath',ajar,'-d',B+'/cls',
             *glob.glob(M+'/src/**/*.java',recursive=True),*glob.glob(B+'/gen/**/*.java',recursive=True))
         run(d8,'--release','--min-api','24','--lib',ajar,'--output',B,*glob.glob(B+'/cls/**/*.class',recursive=True))
         with zipfile.ZipFile(B+'/ham.apk','a',zipfile.ZIP_DEFLATED) as z:z.write(B+'/classes.dex','classes.dex')
-        run(zipalign,'-p','-f','4',B+'/ham.apk',B+'/hizali.apk')
         ks=M+'/imza.jks'
         if not os.path.exists(ks) and os.environ.get('EVU_IMZA_B64'):  # bulut ortaminda imza, ortam degiskeninden gelir
             open(ks,'wb').write(base64.b64decode(os.environ['EVU_IMZA_B64']));print('imza ortam degiskeninden alindi')
@@ -158,6 +161,18 @@ if '--apk' in sys.argv:
             run('keytool','-genkeypair','-keystore',ks,'-alias','evu','-keyalg','RSA','-keysize','2048','-validity','36500',
                 '-storepass','erlikulgen','-keypass','erlikulgen','-dname','CN=Erlik vs Ulgen, O=Ozan Yilmaz, C=TR')
             print('YENI IMZA OLUSTU:',ks,'(bunu sakla)')
+        if '--aab' in sys.argv: # APK'nin icerigi AAB modulune cevrilir, bundletool paketler, ayni anahtarla imzalanir
+            run(aapt2,'convert','--output-format','proto','-o',B+'/proto.apk',B+'/ham.apk')
+            with zipfile.ZipFile(B+'/proto.apk') as g,zipfile.ZipFile(B+'/base.zip','w',zipfile.ZIP_DEFLATED,compresslevel=1) as z:
+                for n in g.namelist():
+                    z.writestr({'AndroidManifest.xml':'manifest/AndroidManifest.xml','classes.dex':'dex/classes.dex'}.get(n,n),g.read(n))
+            open(B+'/bt.json','w').write('{"compression":{"uncompressedGlob":["assets/**.mp4","assets/**.mp3","assets/**.webp","assets/**.png","assets/**.jpg","res/raw/**"]}}')
+            aab='Erlik vs Ulgen.aab';os.path.exists(aab) and os.remove(aab)
+            run('java','-cp',sdk[0]+'/bundletool/*','com.android.tools.build.bundletool.BundleToolMain','build-bundle','--modules='+B+'/base.zip','--config='+B+'/bt.json','--output='+aab)
+            run('jarsigner','-sigalg','SHA256withRSA','-digestalg','SHA-256','-keystore',ks,'-storepass','erlikulgen','-keypass','erlikulgen',aab,'evu',stdout=subprocess.DEVNULL)
+            print(aab,'v'+surum,'(kod',kod,')',os.path.getsize(aab)//1048576,'MB')
+        if '--apk' not in sys.argv:sys.exit()
+        run(zipalign,'-p','-f','4',B+'/ham.apk',B+'/hizali.apk')
         cikti='Erlik vs Ulgen.apk'
         run(apksigner,'sign','--ks',ks,'--ks-key-alias','evu','--ks-pass','pass:erlikulgen','--key-pass','pass:erlikulgen','--out',cikti,B+'/hizali.apk')
         print(cikti,'v'+surum,'(kod',kod,')',os.path.getsize(cikti)//1048576,'MB')

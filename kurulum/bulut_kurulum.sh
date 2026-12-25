@@ -5,14 +5,8 @@
 # Hazır gelenler: Python 3, Node 22, OpenJDK 21, Go, Chrome. Burada eklenenler: Android SDK parçaları, (gerekirse) Go 1.24, Playwright.
 set -e
 
-# 1) Android SDK: build-tools 35 (aapt2, d8, zipalign, apksigner) + platform 35 (android.jar) -> /opt/asdk
-if [ ! -f /opt/asdk/android-35/android.jar ]; then
-  mkdir -p /opt/asdk && cd /tmp
-  curl -fsSLo bt.zip https://dl.google.com/android/repository/build-tools_r35_linux.zip
-  curl -fsSLo pf.zip https://dl.google.com/android/repository/platform-35_r02.zip
-  unzip -q -o bt.zip -d /opt/asdk && unzip -q -o pf.zip -d /opt/asdk
-  rm -f bt.zip pf.zip
-fi
+# 1) Android: build-tools 36, platform 36, bundletool -> /opt/asdk (depodaki betik; yoksa build.py ilk derlemede kendisi indirir)
+for b in */araclar/android/hazirla.sh; do if [ -f "$b" ]; then bash "$b"; break; fi; done
 
 # 2) Go: masaüstü exe için en az 1.24 gerekir (go.mod). Hazır gelen eskiyse 1.24.7 kurulur.
 need_go=1
@@ -29,4 +23,4 @@ fi
 # 3) Ekran görüntüsü / menü testleri için Playwright (tarayıcı olarak hazır gelen Chrome kullanılır)
 pip install -q --break-system-packages playwright || pip install -q playwright || true
 
-echo "Kurulum tamam: $(ls /opt/asdk) | $(go version)"
+echo "Kurulum tamam: $(ls /opt/asdk 2>/dev/null | tr "\n" " ") | $(go version)"

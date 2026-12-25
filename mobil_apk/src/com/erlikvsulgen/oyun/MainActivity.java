@@ -56,6 +56,10 @@ public class MainActivity extends Activity {
         w.setBackgroundColor(0xFF0D0A12);
         setContentView(w);
         tamEkran();
+        // Android 16 hedefinde geri tuşu onBackPressed'i çağırmaz; Android 13 ve üstünde bu yoldan gelir
+        if (Build.VERSION.SDK_INT >= 33) getOnBackInvokedDispatcher().registerOnBackInvokedCallback(0, new android.window.OnBackInvokedCallback() {
+            public void onBackInvoked() { onBackPressed(); }
+        });
 
         WebSettings s = w.getSettings();
         s.setJavaScriptEnabled(true);

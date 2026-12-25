@@ -4,6 +4,7 @@ Erlik vs Ulgen - Test*.html
 index.html
 ses/
 *.apk
+*.aab
 *.apk.idsig
 *.exe
 masaustu_exe/oyun/

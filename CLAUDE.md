@@ -22,11 +22,14 @@ Windows exe, Android APK ve web sayfası (claude.ai'deki oyun sayfası).
 python3 build.py            # Erlik vs Ulgen.html (web) + test sayfaları + ses/
 python3 build.py --exe      # Erlik vs Ulgen.exe  (Go 1.24+, Windows için çapraz derleme)
 python3 build.py --apk      # Erlik vs Ulgen.apk  (Java + Android SDK /opt/asdk)
+python3 build.py --apk --aab # ikisi birden; .aab yalnız Google Play Console'a yüklenir
 ```
 - APK imzası `mobil_apk/imza.jks` (depoda YOK). Bulutta `EVU_IMZA_B64` ortam değişkeninden otomatik yazılır.
   İmza yoksa build.py durur; **asla `--yeni-imza` kullanma** (yeni imzalı APK telefondaki oyunun üzerine yüklenmez).
 - İmza doğrulama: `$(find /opt/asdk -name apksigner -type f|head -1) verify --print-certs "Erlik vs Ulgen.apk"`
   → SHA-256 **a963d95788ad415b24e5038fd69130f13878b60190f8f40a7f021016bc6120c2** olmalı.
+- Hedef Android sürümü `HDF` (build.py, şimdi 36). SDK 36 ve bundletool eksikse `araclar/android/hazirla.sh` kendiliğinden indirir. AAB aynı anahtarla imzalanır; ana modül sınırı 200 MB (sıkıştırılmış, şimdi ~165).
+  Android 13+ geri tuşu `OnBackInvokedCallback` ile gelir (36 hedefinde `onBackPressed` kendiliğinden çağrılmaz).
 - APK sürüm kodu = major*10000+minor*100+patch (otomatik).
 
 ## Sürüm kuralları
@@ -193,6 +196,9 @@ python3 build.py --apk      # Erlik vs Ulgen.apk  (Java + Android SDK /opt/asdk)
   Tanrı, boy, şehir adları, Otağ, Satıg, Yarmak, Tamga, Kut Türkçe kalır; sesler Türkçedir; eski sürüm notları çevrilmez. Android bildirimleri `Bildirim.java` `t(ctx,tr,en,ru,es,de)`, exe iletileri `main_windows.go` `ceviri`.
   Rusçada tanrı adları ve oyun terimleri Kiril yazılır (Эрлик, Отаг, Тамга); boy, şehir, ay adları ve üretilen oyuncu adları her dilde Türkçe Latin kalır. Hitap: Rusça "ты", İspanyolca "tú", Almanca "du"; cümlede oyuncunun cinsiyetini belli eden geçmiş zaman kullanma.
   Öğretici konuşmalarının çevirisi `TUTV` ön ekleriyle aynı başlamalı, yoksa ses çalmaz. Rün yazısının harfleri `araclar/yazi/hazirla.py` ile çizilir (`runik.ttf`); el yazısı `caveat.woff2` (Kiril dahil).
+- **AI rozeti** (1.44): `AIB` rakip yapay zekânın adının yanına konur, maçta `aiR(p)`. Sunucu gelince yapay zekâ rakipler kalacak: rozet yalnız onlarda görünmeli. Boydaşlarda rozet yok (giriş ekranında yazar). Çevrimiçi oyuncu sayısı bilerek yazılmaz.
+- **Özel mod sırası** (1.44): `xmAcik(k)`; tek oyunculuda `XM_1P` sırasıyla, her modda 1 galibiyet sonrakini açar (`evu_xmac`). Eski oyuncunun oynadığı mod ve ondan öncekiler açık sayılır (`xmWon/xmVar`). İki oyunculuda hepsi açık. Yeni özel mod sonucu `xmResult`'tan geçmeli.
+- **Gizlilik sayfası** (1.44): `gizForm` (Ayarlar › Kayıt). Oyunun dışarı gönderdiği şey değişirse (sunucu, reklam, satın alma) metin beş dilde ve tarihiyle güncellenir.
 - **Tanrı sözleri**: karakter ekranında özel kartı anlatan tematik söz `GODFOCUS`; yeni tanrıya satır eklenir.
 - **Telefon bildirimleri** (1.34): `notifSync` (7 günlük plan, en çok 40) + `boyBildir`; `Bildirim.java` planı saklar, telefon açılınca ve güncellemede yeniden kurar. Simge tek renk vektör (`res/drawable/bildirim.xml`). Gece 00–08 savaş haberi yok. Kanal sesi değişirse kanal adını artır.
 
