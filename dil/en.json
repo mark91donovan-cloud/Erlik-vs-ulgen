@@ -1655,11 +1655,8 @@
 "Şimşek Kağan":"Lightning Kağan",
 "6 gün veya daha kısa sürede 25 oyun kazan.":"Win 25 games in 6 days or fewer.",
 "Uzun Savaş":"Long War",
-"20 gün veya daha uzun süren bir oyunu kazan.":"Win a game lasting 20 days or more.",
 "Yorulmaz":"Tireless",
-"20 gün veya daha uzun süren 5 oyun kazan.":"Win 5 games lasting 20 days or more.",
 "Sonsuz Sabır":"Endless Patience",
-"20 gün veya daha uzun süren 15 oyun kazan.":"Win 15 games lasting 20 days or more.",
 "Şifacı":"Healer",
 "Bir oyunda toplam 20 veya daha fazla sağlık kazan.":"Gain a total of 20 or more health in one game.",
 "Can Pınarı":"Spring of Life",
@@ -3480,5 +3477,12 @@
 "{0} başladı. Girmek için 30 dakikan var.":"{0} has started. You have 30 minutes to join.",
 "Büyük Toy sonucun belli oldu":"Your Great Feast result is in",
 "Ağaca bak: bir sonraki tura geçtin mi?":"Check the tree: did you reach the next round?",
-"sen yoktun, yapay zekâ senin destenle kazandı.":null
+"sen yoktun, yapay zekâ senin destenle kazandı.":null,
+"Gün sınırı":"Day limit",
+"Bir maç artık en çok 15 gün sürer. Süre dolunca sağlığı fazla olan yarım galibiyet, öteki yarım yenilgi alır.":"A match now lasts at most 15 days. When time is up, whoever has more health gets half a win and the other half a loss.",
+"Kural kitabının ilk sayfasına Gün sınırı bölümü eklendi.":"The first page of the rule book now has a Day limit section.",
+"12 gün veya daha uzun süren bir oyunu kazan.":"Win a game lasting 12 days or more.",
+"12 gün veya daha uzun süren 5 oyun kazan.":"Win 5 games lasting 12 days or more.",
+"12 gün veya daha uzun süren 15 oyun kazan.":"Win 15 games lasting 12 days or more.",
+"Uzun Savaş, Yorulmaz ve Sonsuz Sabır başarımları artık 12 gün süren maçları sayar.":"The achievements Long War, Tireless and Endless Patience now count matches lasting 12 days."
 }

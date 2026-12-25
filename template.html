@@ -2550,7 +2550,7 @@ const ICON={
  banner:'<svg class="ti" viewBox="0 0 24 24"><path d="M11.1 8.5h1.8V23h-1.8zM7.6 1.2a4.5 4.5 0 0 0 8.8 0 4.6 4.6 0 0 1-3.5 3.1V8h-1.8V4.3a4.6 4.6 0 0 1-3.5-3.1zM10.4 9C6.6 9.4 4 12 4.2 15.6c.1 1.7.8 3 .4 5 2.8-1.5 4.4-3.7 4.5-6.2.1-2 .5-3.3 1.3-4zM13.6 9c3.8.4 6.4 3 6.2 6.6-.1 1.7-.8 3-.4 5-2.8-1.5-4.4-3.7-4.5-6.2-.1-2-.5-3.3-1.3-4z"/></svg>'};
 
 /* ---------------- ses ---------------- */
-const VERSION='1.45.0-beta';
+const VERSION='1.45.1-beta';
 const OPT_DEF={music:.3,sfx:.8,speed:'normal',bgAnim:true,hand:'row',fsStart:true,talk:true,voice:.9,fit:'contain',tab:'genel',defDiff:'ask',defEv:'ask',evFix:null,confirmPlay:false,autoDef:'ask',vol:1,vfx:true,fsz:'normal',logShow:true,shake:true,vib:true,notif:true,graph:true,subs:true,dil:'oto'};
 let OPT=Object.assign(JSON.parse(JSON.stringify(OPT_DEF)),(()=>{try{return JSON.parse(localStorage.getItem('evu_opt')||'{}')}catch(e){return{}}})());
 if(OPT.defDiff==='easy')OPT.defDiff='normal';
@@ -3035,7 +3035,7 @@ async function startGame(cfg){{const kb=document.querySelector('.kbub');if(kb)kb
 // cfg: {kind:'1p'|'2p'|'scn'|'tut'|'sim', mode:'std'|'asym', events, chars:{red,blue}, human:'red'|'blue'|'both'|null,
 //       abFor:{red,blue}, diff:{red,blue}, mods:{red,blue}, hp:{red,blue}, decks:{red,blue}, scn:{path,floor}}
 // Asimetrik mod başlangıç sağlıkları (dengeleme için; senaryo ve Efendiler hariç). Sağlık yine en fazla MAX_HP'ye kadar çıkar.
-const GUN_SON=20; // maç en çok bu kadar gün sürer; sonra sağlığı fazla olan kazanır (½ galibiyet, ½ yenilgi)
+const GUN_SON=15; // maç en çok bu kadar gün sürer; sonra sağlığı fazla olan kazanır (½ galibiyet, ½ yenilgi)
 const ASYM_HP={erlik:23,temir:34,yabas:33,badis:35,komur:32,kistey:35,singay:33,matir:29,karas:30,ulgen:29,pura:30,karsit:23,karakus:27,katay:36,ayata:33,gunana:29,mergen:29,kizagan:33}; // 1.18.0: Zor–Zor, yetenekler açık 8.100 maçta herkes %45–54 kazanıyor
 const asymHp=(cfg,id)=>cfg.mode==='asym'&&cfg.kind!=='scn'&&id&&CHARS[id]&&!CHARS[id].master&&ASYM_HP[id]?ASYM_HP[id]:undefined;
 function newG(cfg){
@@ -5781,9 +5781,9 @@ const ACH=[
  ['fast6','Yıldırım Zaferi','6 gün veya daha kısa sürede kazan.','fast'],
  ['fast6_t2','Bozkır Rüzgârı','6 gün veya daha kısa sürede 10 oyun kazan.','wind'],
  ['fast6_t3','Şimşek Kağan','6 gün veya daha kısa sürede 25 oyun kazan.','crown'],
- ['long20','Uzun Savaş','20 gün veya daha uzun süren bir oyunu kazan.','mountain'],
- ['long20_t2','Yorulmaz','20 gün veya daha uzun süren 5 oyun kazan.','mountain'],
- ['long20_t3','Sonsuz Sabır','20 gün veya daha uzun süren 15 oyun kazan.','moon'],
+ ['long20','Uzun Savaş','12 gün veya daha uzun süren bir oyunu kazan.','mountain'],
+ ['long20_t2','Yorulmaz','12 gün veya daha uzun süren 5 oyun kazan.','mountain'],
+ ['long20_t3','Sonsuz Sabır','12 gün veya daha uzun süren 15 oyun kazan.','moon'],
  ['heal20','Şifacı','Bir oyunda toplam 20 veya daha fazla sağlık kazan.','heal'],
  ['heal35','Can Pınarı','Bir oyunda toplam 35 veya daha fazla sağlık kazan.','harvest'],
  ['heal50','Umay\'ın Kutu','Bir oyunda toplam 50 veya daha fazla sağlık kazan.','sun'],
@@ -6068,7 +6068,7 @@ function recordGame(dead){
  if(cfg.kind==='2p'){STATS.twoP++;grant('twop')}
  const humans=G.players.filter(p=>p.ctrl==='human');
  const me=cfg.kind==='2p'?(winner||humans[0]):G.players[G.me];
- const won=!draw&&winner===me,tie=!draw&&st.tieWin>=0,gs=!draw&&st.gunWin>=0,wp=tie||gs?.5:1; // gs: 20 gün doldu, can farkıyla: ½ galibiyet / ½ yenilgi
+ const won=!draw&&winner===me,tie=!draw&&st.tieWin>=0,gs=!draw&&st.gunWin>=0,wp=tie||gs?.5:1; // gs: gün sınırı doldu, can farkıyla: ½ galibiyet / ½ yenilgi
 // can farkıyla (aynı gün düşme) biten maç: ½ galibiyet + ½ beraberlik
  if(STATS.drawPts==null)STATS.drawPts=STATS.draws||0;
  if(draw){STATS.draws++;STATS.drawPts++;STATS.streak=0}
@@ -6108,7 +6108,7 @@ function recordGame(dead){
   if(winner.hp<=3) grant('clutch');
   if(winner.hp>=30) grant('flawless');
   if(G.turn<=6) grant('fast6');
-  if(G.turn>=20) grant('long20');
+  if(G.turn>=12) grant('long20');
   if(st.lastKill&&st.lastKill.att===i){if(st.lastKill.sp==='lethal')grant('lethalko');if(st.lastKill.sp==='fast')grant('fastko')}
   if(G.asym&&cfg.kind!=='scn'){STATS.asymWin[winner.side]++;if(STATS.asymWin.red&&STATS.asymWin.blue)grant('asymboth')}
   if(cfg.events){STATS.evWins++;if(STATS.evWins>=5)grant('events5')}
@@ -6936,6 +6936,7 @@ function kismetAuto(){if(!PROFS||!tutDone())return;const st=kState();if(st.done)
 /* ================= YENİ SÜRÜM PENCERESİ VE DEĞİŞİKLİK GÜNLÜĞÜ ================= */
 // En yeni sürüm en üstte. Her güncellemede buraya yeni sürümün maddeleri eklenir; oyun açılışta bu sürümün maddelerini bir kez gösterir.
 const CHANGELOG=[
+ ['1.45.1-beta',['Bir maç artık en çok 15 gün sürer. Süre dolunca sağlığı fazla olan yarım galibiyet, öteki yarım yenilgi alır.','Kural kitabının ilk sayfasına Gün sınırı bölümü eklendi.','Uzun Savaş, Yorulmaz ve Sonsuz Sabır başarımları artık 12 gün süren maçları sayar.']],
  ['1.45.0-beta',['Bir maç artık en çok 20 gün sürer. Süre dolunca sağlığı fazla olan yarım galibiyet alır, öteki yarım yenilgi; ELO\'nun da yarısı işler.','Çevrimiçi menüde Serbest Maç var: içinde Hızlı Maç ve her sezon değişen bir özel mod bulunur. Sırayla Yalın Kılıç, Kurultay ve Büyük Toy.','Çevrimiçi Büyük Toy: sekiz oyuncu, üç gün, her gün seçtiğin saatte bir maç. Giremezsen yapay zekâ senin destenle oynar.','Market kartları artık sezon sezon açılıyor: her sezon bir kartın iki değeri gelir, eskiler satışta kalır. Yapay zekâ rakipler de yalnız açılmış kartları kullanır.','Yarmak kazandıran özel modlar için internet gerekiyor. Senaryo internetsiz oynanır; ortak kasadan çekmek ve kasaya koymak internet ister.']],
  ['1.44.1-beta',['Yapay zekâ rakiplerin adının yanında artık AI rozeti var.','Özel Modlar sırayla açılıyor: Tengri\'nin Günü\'nü bir kez oynamak Yalın Kılıç\'ı açar, sonraki her modda 1 galibiyet sıradakini açar.','Ayarlar › Kayıt bölümüne Gizlilik sayfası eklendi.','Android 16 desteği eklendi.','Sıralama ilk açıldığında boy armaları artık boş kalmıyor.']],
  ['1.43.2-beta',['Profilde artık yalnız seçili kart arkaların görünür. Karta dokununca sahip olduğun bütün kart arkaları tek sayfada açılır.']],
@@ -7274,7 +7275,8 @@ function rulesPages(){
  const P=[];const add=(sec,h)=>P.push({sec,h});
  add('Temel kurallar',`<h3>Amaç</h3><p>Rakibinin sağlığını 0'a indir. İki taraf da 30 sağlıkla başlar; sağlık en fazla 39 olabilir.</p>
   <h3>Gün akışı (eş zamanlı)</h3><ol><li>Herkes 3 kart çeker (ilk günde eller 6 kart olur).</li><li>En fazla 3 kart ıskarta (açık) ya da rezerve (kapalı, en fazla 3) edilir; aynı sayıda yeniden çekilir. Kart çekerken önceki günlerde rezerve ettiğin kartları da alabilirsin.</li>
-  <li>En fazla 3 eylem kartı kapalı oynanır, sonra aynı anda açılır.</li><li>Çözümleme sırası: <b>Kalkan → Sağlık → Çekiç → Kılıç</b>.</li></ol>`);
+  <li>En fazla 3 eylem kartı kapalı oynanır, sonra aynı anda açılır.</li><li>Çözümleme sırası: <b>Kalkan → Sağlık → Çekiç → Kılıç</b>.</li></ol>
+  <h3>Gün sınırı</h3><p>Bir maç en çok <b>${GUN_SON} gün</b> sürer. Süre dolunca sağlığı fazla olan kazanır; kazanana <b>½ galibiyet</b>, kaybedene <b>½ yenilgi</b> yazılır, ELO'nun da yarısı işler. Sağlıklar eşitse berabere biter.</p>`);
  add('Temel kurallar',`<h3>Kartlar</h3><ul><li><b>Kalkan:</b> Kılıç hasarını kalkan değeri kadar azaltır. Üstüne konan kılıçlar büyükten küçüğe dizilmeli; bozulursa hasar normal hesaplanır, sonra kalkan kırılır (oyun dışı), kılıçlar rakibin ıskartasına gider.</li>
   <li><b>Sağlık:</b> Sağlığı artırır (en fazla 39), sonra oyun dışı kalır.</li><li><b>Çekiç:</b> Kalkanının üstünden değeri kadar kılıç kaldırır; çekiç ve kılıçlar oyun dışı.</li>
   <li><b>Kılıç:</b> Savunan her kılıcı kalkanla mı yoksa doğrudan sağlıktan mı alacağını kendisi seçer.</li></ul>`);
@@ -7283,7 +7285,7 @@ function rulesPages(){
   <div>${SPI('repeat')}<span><b>Tekrar saldırı:</b> Cana isabet ederse +2 hasar verir.</span></div><div>${SPI('lethal')}<span><b>Ölümcül darbe:</b> Doğrudan sağlığa vurursa ya da kalkan kırılınca/değişince kaldırılırsa oyun dışı kalır.</span></div>
   <div>${SPI('plus')}<span><b>Birleşebilir kalkan (+):</b> Başka bir kalkanla birleşebilir; toplam en fazla 10.</span></div></div>`);
  add('Semboller',`<h3>Ek kural açıklamaları</h3><ul><li>Eşit değerli kılıç da sıralamayı bozar (kalkan kırılır).</li><li>Kalkan değiştirilince yalnızca en üstteki kılıç kaldırılır, kalanlar yeni kalkanın üstünde kalır.</li>
-  <li>Rezerve edilen kart en erken bir sonraki günde geri alınabilir.</li><li>İki oyuncu aynı günde 0'ın altına düşerse sağlığı daha az eksiye inen kazanır; eşitse oyun berabere biter.</li><li>Bir maç en çok <b>${GUN_SON} gün</b> sürer. Süre dolunca sağlığı fazla olan kazanır; kazanana <b>½ galibiyet</b>, kaybedene <b>½ yenilgi</b> yazılır, ELO'nun da yarısı işler. Sağlıklar eşitse berabere biter.</li><li>Eksiye inerek kazanılan bu maç istatistiklerde ve başarımlarda <b>½ galibiyet + ½ beraberlik</b> (0,5 puan) sayılır; dereceli çevrimiçi maçta ELO değişimi, galibiyet/yenilgi ile beraberliğin ortalamasıdır.</li><li>Aynı günde oynanan kalkanlar seçilen sırayla çözülür.</li></ul>`);
+  <li>Rezerve edilen kart en erken bir sonraki günde geri alınabilir.</li><li>İki oyuncu aynı günde 0'ın altına düşerse sağlığı daha az eksiye inen kazanır; eşitse oyun berabere biter.</li><li>Eksiye inerek kazanılan bu maç istatistiklerde ve başarımlarda <b>½ galibiyet + ½ beraberlik</b> (0,5 puan) sayılır; dereceli çevrimiçi maçta ELO değişimi, galibiyet/yenilgi ile beraberliğin ortalamasıdır.</li><li>Aynı günde oynanan kalkanlar seçilen sırayla çözülür.</li></ul>`);
  const abRow=(a,sd)=>`<div><span class="ab ${sd} rba">${AB_SVG[a.key]}</span><span><b>${a.name}</b> <i>• ${abKind(a)} · maç başına ${a.uses}</i><br>${a.desc}</span></div>`;
  add('Yetenekler ve modlar',`<h3>Erlik ve Ülgen'in yetenekleri</h3><p class="rnote">Yalnızca Asimetrik modda ve Senaryo modunda kullanılır. <i>Gizli</i> yetenekler kart oynarken hazırlanır ve kartlarla birlikte açılır; <i>anlık</i> yetenekler hemen etki eder.</p>
   <div class="rlist">${['red','blue'].map(sd=>ABIL[sd].map(a=>abRow(a,sd)).join('')).join('')}</div>`);

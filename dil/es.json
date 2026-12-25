@@ -1655,11 +1655,8 @@
 "Şimşek Kağan":"Kağan del rayo",
 "6 gün veya daha kısa sürede 25 oyun kazan.":"Gana 25 partidas en 6 días o menos.",
 "Uzun Savaş":"Guerra larga",
-"20 gün veya daha uzun süren bir oyunu kazan.":"Gana una partida de 20 días o más.",
 "Yorulmaz":"Incansable",
-"20 gün veya daha uzun süren 5 oyun kazan.":"Gana 5 partidas de 20 días o más.",
 "Sonsuz Sabır":"Paciencia infinita",
-"20 gün veya daha uzun süren 15 oyun kazan.":"Gana 15 partidas de 20 días o más.",
 "Şifacı":"Sanador",
 "Bir oyunda toplam 20 veya daha fazla sağlık kazan.":"Recupera 20 o más de salud en una partida.",
 "Can Pınarı":"Fuente de vida",
@@ -3480,5 +3477,12 @@
 "{0} başladı. Girmek için 30 dakikan var.":"{0}: ha empezado. Tienes 30 minutos para entrar.",
 "Büyük Toy sonucun belli oldu":"Ya hay resultado del Gran Festín",
 "Ağaca bak: bir sonraki tura geçtin mi?":"Mira el árbol: ¿pasaste de ronda?",
-"sen yoktun, yapay zekâ senin destenle kazandı.":null
+"sen yoktun, yapay zekâ senin destenle kazandı.":null,
+"Gün sınırı":"Límite de días",
+"Bir maç artık en çok 15 gün sürer. Süre dolunca sağlığı fazla olan yarım galibiyet, öteki yarım yenilgi alır.":"Una partida dura ahora como máximo 15 días. Al acabar, quien tenga más salud recibe media victoria y el otro media derrota.",
+"Kural kitabının ilk sayfasına Gün sınırı bölümü eklendi.":"La primera página del libro de reglas tiene ahora la sección Límite de días.",
+"12 gün veya daha uzun süren bir oyunu kazan.":"Gana una partida de 12 días o más.",
+"12 gün veya daha uzun süren 5 oyun kazan.":"Gana 5 partidas de 12 días o más.",
+"12 gün veya daha uzun süren 15 oyun kazan.":"Gana 15 partidas de 12 días o más.",
+"Uzun Savaş, Yorulmaz ve Sonsuz Sabır başarımları artık 12 gün süren maçları sayar.":"Los logros Guerra larga, Incansable y Paciencia infinita cuentan ahora partidas de 12 días."
 }

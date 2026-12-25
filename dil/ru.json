@@ -1655,11 +1655,8 @@
 "Şimşek Kağan":"Каган молний",
 "6 gün veya daha kısa sürede 25 oyun kazan.":"Победи 25 раз за 6 дней или быстрее.",
 "Uzun Savaş":"Долгая война",
-"20 gün veya daha uzun süren bir oyunu kazan.":"Победи в партии длиной от 20 дней.",
 "Yorulmaz":"Неутомимый",
-"20 gün veya daha uzun süren 5 oyun kazan.":"Победи в 5 партиях длиной от 20 дней.",
 "Sonsuz Sabır":"Бесконечное терпение",
-"20 gün veya daha uzun süren 15 oyun kazan.":"Победи в 15 партиях длиной от 20 дней.",
 "Şifacı":"Целитель",
 "Bir oyunda toplam 20 veya daha fazla sağlık kazan.":"Восстанови за партию 20 и более здоровья.",
 "Can Pınarı":"Источник жизни",
@@ -3481,5 +3478,12 @@
 "{0} başladı. Girmek için 30 dakikan var.":"{0}: началось. На вход есть 30 минут.",
 "Büyük Toy sonucun belli oldu":"Результат Великого пира готов",
 "Ağaca bak: bir sonraki tura geçtin mi?":"Загляни в дерево: есть ли проход дальше?",
-"sen yoktun, yapay zekâ senin destenle kazandı.":null
+"sen yoktun, yapay zekâ senin destenle kazandı.":null,
+"Gün sınırı":"Предел дней",
+"Bir maç artık en çok 15 gün sürer. Süre dolunca sağlığı fazla olan yarım galibiyet, öteki yarım yenilgi alır.":"Матч теперь длится не больше 15 дней. Затем тот, у кого больше здоровья, получает половину победы, другой — половину поражения.",
+"Kural kitabının ilk sayfasına Gün sınırı bölümü eklendi.":"На первой странице книги правил появился раздел «Предел дней».",
+"12 gün veya daha uzun süren bir oyunu kazan.":"Победи в партии длиной от 12 дней.",
+"12 gün veya daha uzun süren 5 oyun kazan.":"Победи в 5 партиях длиной от 12 дней.",
+"12 gün veya daha uzun süren 15 oyun kazan.":"Победи в 15 партиях длиной от 12 дней.",
+"Uzun Savaş, Yorulmaz ve Sonsuz Sabır başarımları artık 12 gün süren maçları sayar.":"Достижения «Долгая война», «Неутомимый» и «Бесконечное терпение» теперь учитывают матчи от 12 дней."
 }
