@@ -2541,7 +2541,7 @@ const ICON={
  banner:'<svg class="ti" viewBox="0 0 24 24"><path d="M11.1 8.5h1.8V23h-1.8zM7.6 1.2a4.5 4.5 0 0 0 8.8 0 4.6 4.6 0 0 1-3.5 3.1V8h-1.8V4.3a4.6 4.6 0 0 1-3.5-3.1zM10.4 9C6.6 9.4 4 12 4.2 15.6c.1 1.7.8 3 .4 5 2.8-1.5 4.4-3.7 4.5-6.2.1-2 .5-3.3 1.3-4zM13.6 9c3.8.4 6.4 3 6.2 6.6-.1 1.7-.8 3-.4 5-2.8-1.5-4.4-3.7-4.5-6.2-.1-2-.5-3.3-1.3-4z"/></svg>'};
 
 /* ---------------- ses ---------------- */
-const VERSION='1.44.0-beta';
+const VERSION='1.44.1-beta';
 const OPT_DEF={music:.3,sfx:.8,speed:'normal',bgAnim:true,hand:'row',fsStart:true,talk:true,voice:.9,fit:'contain',tab:'genel',defDiff:'ask',defEv:'ask',evFix:null,confirmPlay:false,autoDef:'ask',vol:1,vfx:true,fsz:'normal',logShow:true,shake:true,vib:true,notif:true,graph:true,subs:true,dil:'oto'};
 let OPT=Object.assign(JSON.parse(JSON.stringify(OPT_DEF)),(()=>{try{return JSON.parse(localStorage.getItem('evu_opt')||'{}')}catch(e){return{}}})());
 if(OPT.defDiff==='easy')OPT.defDiff='normal';
@@ -5119,7 +5119,7 @@ const MENU={
    <div class="cst">${n>=3?'✓ Çağ açıldı':`Sıradaki: ${DIFFNAME[['normal','hard','legend'][n]]} rakip <span class="twpot" style="display:inline-block;white-space:nowrap"><b style="color:#ffd56a">+${CAMP_PAY[n]}</b> ${coin(20)}</span>`}</div></div>`}).join('')}</div>
   <div class="vbtns"><button class="btn ghost" data-act="m-back">Geri</button></div></div>`},
  xmodes:()=>{const L=MS.kind==='2p'?XM_2P:XM_1P;return `<div class="scr"><h2 class="gold">Özel Modlar</h2>
-  <div class="xmgrid ${L.length<4?'few':''}">${L.map((k,i)=>xmAcik(k)?`<div class="xmcard" data-act="m-xm-${k}"><div class="pi">${MI[XM[k].ic]}</div><b>${XM[k].name}</b><span>${XM[k].desc}</span></div>`:`<div class="xmcard kapali" data-act="m-xmk"><div class="pi">${MI[XM[k].ic]}</div><b>${XM[k].name}</b><em>${KIL_IC}${XM[L[i-1]].name}: ${DL('1 galibiyet','1 win','1 победа','1 victoria','1 Sieg')}</em><span>${XM[k].desc}</span></div>`).join('')}</div>
+  <div class="xmgrid ${L.length<4?'few':''}">${L.map((k,i)=>xmAcik(k)?`<div class="xmcard" data-act="m-xm-${k}"><div class="pi">${MI[XM[k].ic]}</div><b>${XM[k].name}</b><span>${XM[k].desc}</span></div>`:`<div class="xmcard kapali" data-act="m-xmk"><div class="pi">${MI[XM[k].ic]}</div><b>${XM[k].name}</b><em>${KIL_IC}${XM[L[i-1]].name}: ${L[i-1]==='daily'?DL('1 maç oyna','play 1 match','сыграй 1 матч','juega 1 partida','1 Partie spielen'):DL('1 galibiyet','1 win','1 победа','1 victoria','1 Sieg')}</em><span>${XM[k].desc}</span></div>`).join('')}</div>
   <div class="vbtns"><button class="btn ghost" data-act="m-back">Geri</button></div></div>`},
  mp:()=>`<div class="scr"><h2 class="gold">Çok Oyunculu</h2>
   <div class="pcards">
@@ -6914,7 +6914,7 @@ function kismetAuto(){if(!PROFS||!tutDone())return;const st=kState();if(st.done)
 /* ================= YENİ SÜRÜM PENCERESİ VE DEĞİŞİKLİK GÜNLÜĞÜ ================= */
 // En yeni sürüm en üstte. Her güncellemede buraya yeni sürümün maddeleri eklenir; oyun açılışta bu sürümün maddelerini bir kez gösterir.
 const CHANGELOG=[
- ['1.44.0-beta',['Yapay zekâ rakiplerin adının yanında artık AI rozeti var.','Özel Modlar sırayla açılıyor: Tengri\'nin Günü açık başlar, her modda 1 galibiyet sıradakini açar.','Ayarlar › Kayıt bölümüne Gizlilik sayfası eklendi.','Android 16 desteği eklendi.','Sıralama ilk açıldığında boy armaları artık boş kalmıyor.']],
+ ['1.44.1-beta',['Yapay zekâ rakiplerin adının yanında artık AI rozeti var.','Özel Modlar sırayla açılıyor: Tengri\'nin Günü\'nü bir kez oynamak Yalın Kılıç\'ı açar, sonraki her modda 1 galibiyet sıradakini açar.','Ayarlar › Kayıt bölümüne Gizlilik sayfası eklendi.','Android 16 desteği eklendi.','Sıralama ilk açıldığında boy armaları artık boş kalmıyor.']],
  ['1.43.2-beta',['Profilde artık yalnız seçili kart arkaların görünür. Karta dokununca sahip olduğun bütün kart arkaları tek sayfada açılır.']],
  ['1.43.1-beta',['Ayarlarda dil artık açılır listeden seçilir; daha az yer kaplar.']],
  ['1.43.0-beta',['Oyuna Rusça, İspanyolca ve Almanca eklendi. Dili Ayarlar › Erişilebilirlik ve dil bölümünden seçebilirsin.','Rün yazısına bu dillerin eksik harfleri çizildi. Konuşmalar Türkçe kalır; çevirisi ekranda yazar.','Asimetrik karakter ekranında artık her tanrının özel kartını anlatan kendi sözü var.']],
@@ -8666,9 +8666,9 @@ const XM={daily:{name:'Tengri\'nin Günü',ic:'daily',desc:'Her gün herkese ayn
  cup:{name:'Büyük Toy',ic:'cup',desc:'Sekiz yiğitlik eleme turnuvası. Çeyrek final, yarı final, final: kupayı kaldıran toyun yiğidi olur.'},
  camp:{name:'Çağlar Seferi',ic:'camp',desc:'Dört çağın her birinde Kolay, Normal ve Zor rakipleri yen; geçtiğin çağ Gün Olayları\'nda seçilebilir olur. Her sınav bir kez Yarmak verir.'}};
 const XM_1P=['daily','duel','kurultay','tower','cup','camp'],XM_2P=['duel','kurultay','cup'];
-// Özel modlar sırayla açılır: bir modda 1 galibiyet sonrakini açar (tek oyunculu; iki oyunculuda hepsi açık). Kayıt evu_xmac.
+// Özel modlar sırayla açılır: Tengri'nin Günü'nü oynamak (kazanmak şart değil), ötekilerde 1 galibiyet sonrakini açar (tek oyunculu; iki oyunculuda hepsi açık). Kayıt evu_xmac.
 // Eski oyuncu: galibiyeti ya da yarım oyunu olan mod ve ondan öncekiler açık sayılır.
-const xmWon=k=>!!(lsGet('evu_xmac',{})[k]||({daily:()=>STATS.dailyWins||Object.values(lsGet('evu_daily',{})).some(d=>d&&d.won),duel:()=>STATS.cnt&&STATS.cnt.duel_win,kurultay:()=>STATS.kurWins,tower:()=>towerData().best,cup:()=>STATS.cnt&&STATS.cnt.cup_win,camp:()=>Object.values(campData()).some(n=>n)})[k]()),
+const xmWon=k=>!!(lsGet('evu_xmac',{})[k]||({daily:()=>STATS.dailyWins||Object.keys(lsGet('evu_daily',{})||{}).length,duel:()=>STATS.cnt&&STATS.cnt.duel_win,kurultay:()=>STATS.kurWins,tower:()=>towerData().best,cup:()=>STATS.cnt&&STATS.cnt.cup_win,camp:()=>Object.values(campData()).some(n=>n)})[k]()),
  xmVar=k=>xmWon(k)||(k==='tower'?!!(towerData().run||towerData().runs):k==='cup'?!!lsGet('evu_cup',null):false),
  xmAcik=k=>{const i=XM_1P.indexOf(k);return i<=0||ALLUNLOCK||MS.kind==='2p'||xmWon(XM_1P[i-1])||XM_1P.slice(i).some(xmVar)};
 const heroList=()=>Object.keys(CHARS).filter(id=>isUnlocked(id)&&!CHARS[id].master);
@@ -8947,7 +8947,7 @@ const agesAvail=()=>AGES.filter(a=>ageOpen(a.key));
 function xmCfg(cfg){const k=MS.xm;cfg.xm=k;cfg.mode='asym';cfg.abFor={red:!!MS.abil,blue:!!MS.abil};
  if(k==='duel'){cfg.events=false;cfg.age=null;cfg.hp={red:20,blue:20};cfg.clock=300;cfg.clockInc=5;cfg.think=[15000,25000]}
  if(k==='camp'){const A=ageOf(MS.campAge);cfg.events=[...A.ev];cfg.age=A.key;const me=cfg.human,opp=me==='red'?'blue':'red';cfg.diff={[opp]:MS.diff,[me]:'normal'};cfg.camp=A.key}}
-function xmResult(won,draw,winner){const cfg=G.cfg,k=cfg.xm,sn=XM_1P[XM_1P.indexOf(k)+1],kap=sn&&!xmAcik(sn),out={msg:'',btns:null};const back=(t)=>`<button class="btn red" data-act="e-xm">${t}</button><button class="btn ghost" data-act="e-menu">Ana menü</button>`;
+function xmResult(won,draw,winner){const cfg=G.cfg,k=cfg.xm,sn=XM_1P[XM_1P.indexOf(k)+1],kap=sn&&(k==='daily'?!lsGet('evu_xmac',{}).daily&&Object.keys(lsGet('evu_daily',{})).length<2&&!XM_1P.slice(1).some(xmVar):!xmAcik(sn)),out={msg:'',btns:null};const back=(t)=>`<button class="btn red" data-act="e-xm">${t}</button><button class="btn ghost" data-act="e-menu">Ana menü</button>`;
  if(k==='daily'){const all=lsGet('evu_daily',{}),ilk=!(all[cfg.daily]&&all[cfg.daily].won);all[cfg.daily]={won,turns:G.turn,fin:true};lsSet('evu_daily',all);if(won){STATS.dailyWins=(STATS.dailyWins||0)+1}
   if(won){const sr=dailyStreak(cfg.daily);if(ilk)xmOde(out,DLY_PAY+(sr%7===0&&sr?DLY_SERI:0));if(sr===3||sr===7){DST_QUIET=true;korkSay('korkut_seri_'+sr,4500)}}
   if(won){const me=G.players[G.me];destanAdd(`Tengri'nin sınavına ${ekIle(CHARS[me.charId].name)} çıktı; ${ek(CHARS[other(me).charId].name,'i')} ${sayi(G.turn)} günde yere serdi.`)}
@@ -8975,7 +8975,7 @@ function xmResult(won,draw,winner){const cfg=G.cfg,k=cfg.xm,sn=XM_1P[XM_1P.index
   if(won&&ix===(P[a]||0)){xmOde(out,CAMP_PAY[ix]||0);P[a]=(P[a]||0)+1;lsSet('evu_camp',P);if(P[a]>=3){POST_VID={v:'cag_'+a,t:ageOf(a).name+' açıldı'};destanAdd(`${ENG&&DIL!=='en'?ageOf(a).name:ek(ageOf(a).name,'in')} üç sınavını geçti; o günden sonra ${ageOf(a).name} ona açıldı.`);grant('camp_'+a);out.msg=`${ageOf(a).name} aşıldı! Artık Gün Olayları'nda bu çağı seçebilirsin.`;setTimeout(()=>voicePlay('korkut_cag_'+a,'korkut'),2600);if(['kara','demir','ak','goc'].every(x=>(P[x]||0)>=3))grant('camp_all')}
    else out.msg=`${ageOf(a).name}: ${DIFFNAME[['normal','hard','legend'][P[a]-1]]} rakip yenildi. Sıradaki: ${DIFFNAME[['normal','hard','legend'][P[a]]]}.`}
   if(out.gm)out.msg+=out.gm;out.btns=back('Çağlar Seferi')}
- if(won&&cfg.kind==='1p'){const A=lsGet('evu_xmac',{});A[k]=1;lsSet('evu_xmac',A);if(kap)out.msg+=` Yeni özel mod açıldı: ${XM[sn].name}!`}
+ if((won||k==='daily')&&cfg.kind==='1p'){const A=lsGet('evu_xmac',{});A[k]=1;lsSet('evu_xmac',A);if(kap)out.msg+=` Yeni özel mod açıldı: ${XM[sn].name}!`}
  return out}
 function dailyCal(){const all=lsGet('evu_daily',{}),n=new Date(),y=n.getFullYear(),m=n.getMonth(),days=new Date(y,m+1,0).getDate(),off=(new Date(y,m,1).getDay()+6)%7;
  let h=['Pt','Sa','Ça','Pe','Cu','Ct','Pz'].map(d=>`<i>${d}</i>`).join('')+'<u></u>'.repeat(off);

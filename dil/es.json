@@ -3387,7 +3387,6 @@
 "Seçmek için karta dokun":"Toca una carta para elegirla",
 "Hızlı maç ya da dereceli oyna, sıralamada yüksel. Rakipler şimdilik yapay zekâ.":"Juega una partida rápida o clasificatoria y sube en la clasificación. Por ahora los rivales son IA.",
 "Yapay zekâ rakiplerin adının yanında artık AI rozeti var.":"Los rivales controlados por IA ahora llevan una insignia IA junto a su nombre.",
-"Özel Modlar sırayla açılıyor: Tengri'nin Günü açık başlar, her modda 1 galibiyet sıradakini açar.":"Los Modos especiales se abren en orden: el Día de Tengri está abierto desde el principio y 1 victoria en cada modo abre el siguiente.",
 "Ayarlar › Kayıt bölümüne Gizlilik sayfası eklendi.":"Se añadió una página de Privacidad en Ajustes › Datos.",
 "Android 16 desteği eklendi.":"Se añadió compatibilidad con Android 16.",
 "Hangi bilgi nerede durur, ne zaman dışarı gider?":"¿Qué se guarda, dónde, y cuándo sale del dispositivo?",
@@ -3412,5 +3411,7 @@
 "Son güncelleme: 25 Aralık 2026":"Última actualización: 25 de diciembre de 2026",
 "Yeni özel mod açıldı: {0}!":"¡Nuevo modo especial desbloqueado: {0}!",
 "Erlik vs Ülgen":null,
-"Sıralama ilk açıldığında boy armaları artık boş kalmıyor.":"Los emblemas de clan ya no quedan vacíos al abrir la clasificación por primera vez."
+"Sıralama ilk açıldığında boy armaları artık boş kalmıyor.":"Los emblemas de clan ya no quedan vacíos al abrir la clasificación por primera vez.",
+"Özel Modlar sırayla açılıyor: Tengri'nin Günü'nü bir kez oynamak Yalın Kılıç'ı açar, sonraki her modda 1 galibiyet sıradakini açar.":"Los Modos especiales se abren en orden: jugar una vez el Día de Tengri abre Espada desnuda; después, 1 victoria en cada modo abre el siguiente.",
+"1 maç oyna":null
 }

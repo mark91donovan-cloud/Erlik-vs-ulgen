@@ -3387,7 +3387,6 @@
 "Seçmek için karta dokun":"Tap a card to select it",
 "Hızlı maç ya da dereceli oyna, sıralamada yüksel. Rakipler şimdilik yapay zekâ.":"Play a quick or ranked match and climb the leaderboard. Opponents are AI for now.",
 "Yapay zekâ rakiplerin adının yanında artık AI rozeti var.":"AI opponents now have an AI badge next to their name.",
-"Özel Modlar sırayla açılıyor: Tengri'nin Günü açık başlar, her modda 1 galibiyet sıradakini açar.":"Special Modes now unlock in order: Tengri's Day is open from the start, and 1 win in each mode opens the next.",
 "Ayarlar › Kayıt bölümüne Gizlilik sayfası eklendi.":"A Privacy page was added under Settings › Save data.",
 "Android 16 desteği eklendi.":"Android 16 support added.",
 "Hangi bilgi nerede durur, ne zaman dışarı gider?":"What is stored where, and when does it leave the device?",
@@ -3412,5 +3411,7 @@
 "Son güncelleme: 25 Aralık 2026":"Last updated: 25 December 2026",
 "Yeni özel mod açıldı: {0}!":"New special mode unlocked: {0}!",
 "Erlik vs Ülgen":null,
-"Sıralama ilk açıldığında boy armaları artık boş kalmıyor.":"Clan crests no longer stay blank when the leaderboard is first opened."
+"Sıralama ilk açıldığında boy armaları artık boş kalmıyor.":"Clan crests no longer stay blank when the leaderboard is first opened.",
+"Özel Modlar sırayla açılıyor: Tengri'nin Günü'nü bir kez oynamak Yalın Kılıç'ı açar, sonraki her modda 1 galibiyet sıradakini açar.":"Special Modes now unlock in order: playing Tengri's Day once opens Bare Sword, then 1 win in each mode opens the next.",
+"1 maç oyna":null
 }

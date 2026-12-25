@@ -3387,7 +3387,6 @@
 "Seçmek için karta dokun":"Tippe auf eine Karte, um sie zu wählen",
 "Hızlı maç ya da dereceli oyna, sıralamada yüksel. Rakipler şimdilik yapay zekâ.":"Spiele schnell oder gewertet und steige in der Rangliste auf. Gegner sind vorerst KI.",
 "Yapay zekâ rakiplerin adının yanında artık AI rozeti var.":"KI-Gegner haben jetzt ein KI-Abzeichen neben ihrem Namen.",
-"Özel Modlar sırayla açılıyor: Tengri'nin Günü açık başlar, her modda 1 galibiyet sıradakini açar.":"Spezialmodi öffnen sich nacheinander: Tengris Tag ist von Anfang an offen, 1 Sieg in jedem Modus öffnet den nächsten.",
 "Ayarlar › Kayıt bölümüne Gizlilik sayfası eklendi.":"Unter Einstellungen › Speicherdaten gibt es jetzt eine Datenschutzseite.",
 "Android 16 desteği eklendi.":"Unterstützung für Android 16 hinzugefügt.",
 "Hangi bilgi nerede durur, ne zaman dışarı gider?":"Was wird wo gespeichert, und wann verlässt es das Gerät?",
@@ -3412,5 +3411,7 @@
 "Son güncelleme: 25 Aralık 2026":"Zuletzt aktualisiert: 25. Dezember 2026",
 "Yeni özel mod açıldı: {0}!":"Neuer Spezialmodus freigeschaltet: {0}!",
 "Erlik vs Ülgen":null,
-"Sıralama ilk açıldığında boy armaları artık boş kalmıyor.":"Clanwappen bleiben beim ersten Öffnen der Rangliste nicht mehr leer."
+"Sıralama ilk açıldığında boy armaları artık boş kalmıyor.":"Clanwappen bleiben beim ersten Öffnen der Rangliste nicht mehr leer.",
+"Özel Modlar sırayla açılıyor: Tengri'nin Günü'nü bir kez oynamak Yalın Kılıç'ı açar, sonraki her modda 1 galibiyet sıradakini açar.":"Spezialmodi öffnen sich nacheinander: Einmal Tengris Tag spielen öffnet Blankes Schwert, danach öffnet 1 Sieg in jedem Modus den nächsten.",
+"1 maç oyna":null
 }

@@ -3388,7 +3388,6 @@
 "Seçmek için karta dokun":"Коснись карты, чтобы выбрать",
 "Hızlı maç ya da dereceli oyna, sıralamada yüksel. Rakipler şimdilik yapay zekâ.":"Играй быстрый или рейтинговый матч и поднимайся в таблице. Пока соперниками управляет ИИ.",
 "Yapay zekâ rakiplerin adının yanında artık AI rozeti var.":"У соперников под управлением ИИ теперь есть значок ИИ рядом с именем.",
-"Özel Modlar sırayla açılıyor: Tengri'nin Günü açık başlar, her modda 1 galibiyet sıradakini açar.":"Особые режимы открываются по порядку: День Тенгри доступен сразу, а 1 победа в каждом режиме открывает следующий.",
 "Ayarlar › Kayıt bölümüne Gizlilik sayfası eklendi.":"В раздел «Настройки › Сохранение» добавлена страница о конфиденциальности.",
 "Android 16 desteği eklendi.":"Добавлена поддержка Android 16.",
 "Hangi bilgi nerede durur, ne zaman dışarı gider?":"Что и где хранится и когда покидает устройство?",
@@ -3413,5 +3412,7 @@
 "Son güncelleme: 25 Aralık 2026":"Обновлено: 25 декабря 2026 г.",
 "Yeni özel mod açıldı: {0}!":"Открыт новый особый режим: {0}!",
 "Erlik vs Ülgen":null,
-"Sıralama ilk açıldığında boy armaları artık boş kalmıyor.":"Гербы кланов больше не остаются пустыми при первом открытии рейтинга."
+"Sıralama ilk açıldığında boy armaları artık boş kalmıyor.":"Гербы кланов больше не остаются пустыми при первом открытии рейтинга.",
+"Özel Modlar sırayla açılıyor: Tengri'nin Günü'nü bir kez oynamak Yalın Kılıç'ı açar, sonraki her modda 1 galibiyet sıradakini açar.":"Особые режимы открываются по порядку: сыграй День Тенгри один раз, и откроется «Обнажённый меч», дальше 1 победа в каждом режиме открывает следующий.",
+"1 maç oyna":null
 }
