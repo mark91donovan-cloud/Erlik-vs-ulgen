@@ -2102,6 +2102,11 @@ html:not(.mob) .onmain{padding-right:190px;box-sizing:border-box}html:not(.mob) 
 .sirr.me{border-color:#ffd56a;background:rgba(96,62,14,.95);cursor:pointer}.sirr.me .ad{color:#ffd56a}.bys .sirk{position:absolute;left:auto;right:30px;top:22px;width:auto;z-index:3}
 .mob .sirl,.mob .sirb{width:1300px}.mob .sirl{top:128px;bottom:134px}.mob .sirl.tam{bottom:22px}.mob .sirb{bottom:22px}.mob .sirr{height:94px;font-size:28px;grid-template-columns:84px 78px 1fr 350px 110px 110px}.mob .sirr b{font-size:34px}.mob .sirr .ar{height:76px}.mob .sirk{min-height:88px;font-size:28px;right:34px;top:20px}
 .otkr{display:grid;grid-template-columns:1fr 1.15fr;gap:14px 34px;text-align:left}.otkr h4{margin:0 0 8px;color:#ffd56a;font-size:22px}.mob .otkr h4{font-size:30px}.otkr table,.otkr .byr,.otkr p{font-size:18px}.mob .otkr table,.mob .otkr .byr,.mob .otkr p{font-size:26px;line-height:1.2}.mob .otkr td,.mob .otkr th{padding:2px 6px}.otkr p{margin:0 0 8px}.otkr .byr{gap:14px}.otkr .byr small{display:block;opacity:.8}.otkr table{width:100%;border-collapse:collapse;margin:0 0 10px}.otkr th{font-weight:normal;opacity:.85;text-align:left}.otkr td,.otkr th{padding:3px 6px;border-bottom:1px solid #ffffff22}.otkr td+td,.otkr th+th{text-align:right;white-space:nowrap}
+
+/* ID numaraları: yalnız sıralamada ve profilde */
+.sirr .ad small{display:block;font-weight:normal;font-size:15px;line-height:19px;color:#c9b182;letter-spacing:.5px}.mob .sirr .ad{line-height:38px}.mob .sirr .ad small{font-size:26px;line-height:30px}
+.oid{font-size:15px;color:#c9b182;font-weight:normal;letter-spacing:.5px;white-space:nowrap}.lbm .ln{display:flex;flex-direction:column;min-width:0}.lbm .ln>b{font-size:20px}
+.pfbid{display:flex;align-items:center;gap:8px}.pfbid span{display:flex;flex-direction:column}.pfbid b{font-size:18px;color:#ffe7a0}
 /* ---- Boy Savaşları sonu ---- */
 </style>
 </head>
@@ -2516,7 +2521,7 @@ const ICON={
  banner:'<svg class="ti" viewBox="0 0 24 24"><path d="M11.1 8.5h1.8V23h-1.8zM7.6 1.2a4.5 4.5 0 0 0 8.8 0 4.6 4.6 0 0 1-3.5 3.1V8h-1.8V4.3a4.6 4.6 0 0 1-3.5-3.1zM10.4 9C6.6 9.4 4 12 4.2 15.6c.1 1.7.8 3 .4 5 2.8-1.5 4.4-3.7 4.5-6.2.1-2 .5-3.3 1.3-4zM13.6 9c3.8.4 6.4 3 6.2 6.6-.1 1.7-.8 3-.4 5-2.8-1.5-4.4-3.7-4.5-6.2-.1-2-.5-3.3-1.3-4z"/></svg>'};
 
 /* ---------------- ses ---------------- */
-const VERSION='1.39.0-beta';
+const VERSION='1.40.0-beta';
 const OPT_DEF={music:.3,sfx:.8,speed:'normal',bgAnim:true,hand:'row',fsStart:true,talk:true,voice:.9,fit:'contain',tab:'genel',defDiff:'ask',defEv:'ask',evFix:null,confirmPlay:false,autoDef:'ask',vol:1,vfx:true,fsz:'normal',logShow:true,shake:true,vib:true,notif:true,graph:true,subs:true,lang:'tr'};
 let OPT=Object.assign(JSON.parse(JSON.stringify(OPT_DEF)),(()=>{try{return JSON.parse(localStorage.getItem('evu_opt')||'{}')}catch(e){return{}}})());
 if(OPT.defDiff==='easy')OPT.defDiff='normal';
@@ -6866,6 +6871,7 @@ function kismetAuto(){if(!PROFS||!tutDone())return;const st=kState();if(st.done)
 /* ================= YENİ SÜRÜM PENCERESİ VE DEĞİŞİKLİK GÜNLÜĞÜ ================= */
 // En yeni sürüm en üstte. Her güncellemede buraya yeni sürümün maddeleri eklenir; oyun açılışta bu sürümün maddelerini bir kez gösterir.
 const CHANGELOG=[
+ ['1.40.0-beta',['Boy adları yenilendi: 2500 birleşik ad ve 50 gerçek ad. Kayı, Göktürk, Tomris gibi boylarla karşılaşacaksın.','Her boyun ve her oyuncunun artık bir ID numarası var. Numaraları sıralamada ve profilde görürsün.','Boya Katıl ekranında numarayı yazarak boy arayabilirsin. Sıralamadaki otağlar da aramada çıkar.']],
  ['1.39.0-beta',['Otağ ve Bozkır Haritası yeni ışıkla çizilir: yumuşak gölgeler, dokulu keçe ve taş, ışık geçiren yapraklar, göllerde parlayan su, orman önünde ve dağ dibinde sis.','Telefonun yavaş kalırsa oyun bu iki ekranda kendiliğinden hafif görünüme geçer.']],
  ['1.38.1-beta',['Boydaşların artık daha güçlü: ELO’su yüksek boydaş kuşatmada ve Ortak Efendi’de daha sert vurur, akınlarda öne geçer. Rakip boylar için de aynısı geçerli.','Boydaşların Bozkır akınlarına daha kalabalık çıkar ve sen olmadan da şehir alabilir.','Sezon ortasında bir boya katılırsan o boyun haritadaki yeri hazır gelir: bir, iki, üç ya da daha çok şehri olabilir.','Kaybedilen her akın otağ puanını düşürür, sen katılmasan bile.']],
  ['1.38.0-beta',['Otağların artık bir puanı var! Kuşatma, Ortak Efendi ve Bozkır akınları otağ puanını artırır ya da düşürür. Güçlü otağı yenmek daha çok kazandırır.','Otağ menüsüne Sıralama geldi: en iyi 50 otağı ve kendi boyunun yerini gör.','Kuşatmada ve Bozkır Haritası’nda karşına puanı seninkine yakın otağlar çıkar. Puanın yükseldikçe rakipler de güçlenir.']],
@@ -7410,9 +7416,11 @@ function medCol(L,max=3){if(!L||!L.length)return '';return `<div class="bmeds">$
 function mostOnChar(){const R=rkGet();const e=Object.entries(R.gc).filter(([id])=>CHARS[id]&&isUnlocked(id)).sort((a,b)=>b[1]-a[1]);if(e.length)return e[0][0];
  const s=Object.entries(STATS.byChar||{}).filter(([id])=>CHARS[id]&&isUnlocked(id)).sort((a,b)=>b[1].g-a[1].g);return s.length?s[0][0]:'erlik'}
 function myFrame(R=rkGet()){if(R.fr==='none')return null;const sc=f=>f.t*10+(f.c?4-f.c:0),f=R.frames.find(x=>x.s===R.fr&&x.t===R.frt&&(x.c||0)===(R.frc||0))||(R.fr==null&&R.frames.length?R.frames.slice().sort((a,b)=>sc(b)-sc(a))[0]:null);return f?{t:f.t,c:f.c,s:f.s}:null}
+// oyuncu ID'si (8 hane): benimki kayıtta, yapay zekânınki tohumundan; yalnız sıralamada ve profilde görünür
+const oyId=s=>1e7+Math.floor(rng(s^0x3c6ef372)()*9e7),benId=()=>{let i=lsGet('evu_oid',0);if(!i){i=1e7+Math.floor(Math.random()*9e7);lsSet('evu_oid',i)}return i},oidH=i=>`<small class="oid">#${i}</small>`;
 function myProf(ch){const R=rkGet(),d=divOf(R.elo),pic=R.pic&&isUnlocked(R.pic)?R.pic:mostOnChar();
  const top=Object.entries(R.gc).sort((a,b)=>b[1]-a[1])[0],tg=R.g+R.cg;
- return {me:true,nick:profName(),elo:R.elo,d,pic,fr:myFrame(R),ttl:myTitle(R),sb:mySmall(ch||pic),g:tg,wr:tg?(R.w+R.cw)/tg:0,main:top?top[0]:pic,mainP:top&&tg?top[1]/tg:0,peak:divOf(R.peak),frames:R.frames.slice().reverse()}}
+ return {me:true,id:benId(),nick:profName(),elo:R.elo,d,pic,fr:myFrame(R),ttl:myTitle(R),sb:mySmall(ch||pic),g:tg,wr:tg?(R.w+R.cw)/tg:0,main:top?top[0]:pic,mainP:top&&tg?top[1]/tg:0,peak:divOf(R.peak),frames:R.frames.slice().reverse()}}
 const AI_TT=[['on_first',0],['on_w25',1],['on_revenge',1],['rk_gold',2],['on_str5',2],['on_giant',2],['rk_plat',3],['on_w100',3],['on_10gods',3],['rk_dia',4],['on_str10',4],['q_d30',2],['q_w10',3],['se_6',3],['rk_champ',5],['on_mast3',5]];
 function aiProf(s,elo,ch,rank){const R=rng(s),nick=seedNick(R),d=divOf(elo),t=tierOf(d);
  const pool=Object.keys(CHARS).filter(id=>!CHARS[id].master),main=ch||rpick(R,pool);
@@ -7437,7 +7445,7 @@ function aiProf(s,elo,ch,rank){const R=rng(s),nick=seedNick(R),d=divOf(elo),t=ti
  const B=rng(s^0x5bd1e995),bm=k=>BK_M[((cur-k)%12+12)%12],olds=[null,...Array.from({length:Math.max(0,n-1)},(_,i)=>bm(i+2)),...BK_T.slice(3,t)];
  const bk=t>=3&&B()<.7?BK_T[t]:B()<.5?bm(1):rpick(B,olds);
  const g=Math.floor(60+R()*260+t*140),wr=Math.min(.78,.44+R()*.1+t*.03);
- return {s,nick,elo,d,pic:main,fr,ttl,sb,g,wr,main,mainP:.25+R()*.4,peak:Math.max(d,best?(best.t===5?RANK_MAXDIV:best.t*3+2):0),rank,bk,frames:frames.slice().reverse()}}
+ return {s,id:oyId(s),nick,elo,d,pic:main,fr,ttl,sb,g,wr,main,mainP:.25+R()*.4,peak:Math.max(d,best?(best.t===5?RANK_MAXDIV:best.t*3+2):0),rank,bk,frames:frames.slice().reverse()}}
 // ---- görevler ----
 const QPOOL={
  d:[{id:'d_win2',t:'2 çevrimiçi maç kazan',n:2,ev:'win'},{id:'d_play3',t:'3 çevrimiçi maç oyna',n:3,ev:'play'},{id:'d_rwin',t:'Bir dereceli maç kazan',n:1,ev:'rwin'},
@@ -7535,7 +7543,7 @@ function onlineResult(won,draw,tie){const wp=tie?.5:1,R=rkGet(),c=G.cfg.online,m
 // ---- profil kartı ----
 function profCard(P){const d=P.d,fr=P.fr,isEf=d>=RANK_MAXDIV;let rk='';if(isEf){const r=P.rank||(P.me?champRank(P.elo).r:null);if(r)rk=` #${r}`}
  const st=[[fmtN(P.g),'maç'],[`%${Math.round(P.wr*100)}`,'galibiyet'],[CHARS[P.main]?CHARS[P.main].name:'-',`en çok (%${Math.round(P.mainP*100)})`],[divName(P.peak).replace('Efsanevi','Efs.'),'en yüksek']];
- return `<div class="pcard2"><div class="pcl"><div class="pcpic">${fpic(P.pic,fr,250)}</div><div class="pcnm">${esc(P.nick)}</div>${ttlHTML(P.ttl,true)}${sbRow(P.sb,3,'pc')}
+ return `<div class="pcard2"><div class="pcl"><div class="pcpic">${fpic(P.pic,fr,250)}</div><div class="pcnm">${esc(P.nick)}</div>${oidH(P.id)}${ttlHTML(P.ttl,true)}${sbRow(P.sb,3,'pc')}
   <div class="pcrk">${rankBadge(d,58)}<div><b style="color:${divCol(d)}">${divName(d)}${rk}</b><span>ELO <b>${P.elo}</b></span></div></div></div>
   <div class="pcr"><div class="pcst">${st.map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('')}</div>
   ${P.frames&&P.frames.length?`<div class="pcfl">Sezon çerçeveleri</div><div class="pcfr">${P.frames.map(f=>`<div>${fpic(P.pic,f,70)}<span>${seasonShort(f.s)}</span><em style="color:${FR_COL[f.t][0]}">${FR_NAME[f.t]}${f.c?' #'+f.c:''}</em></div>`).join('')}</div>`:''}
@@ -7550,12 +7558,13 @@ function boardRows(){const P=champSeeds(),R=rkGet(),me=divOf(R.elo)>=RANK_MAXDIV
  for(let r=1;r<=50;r++){if(me&&r===myR){rows.push({me:true,r});continue}const i=ai++;if(i>=P.e.length)break;rows.push({i,r,e:P.e[i],s:P.s[i]})}
  return {rows,myR,me}}
 // profilde boy kart arkası: seviyeyi oyun seçer, oyuncu yalnız açar ya da kapatır
+const pfBoyId=()=>{const b=boyE().b;return b?`<div class="pfbid">${arma(b.s,MOBIL?44:34)}<span><b>${esc(b.ad)}</b>${oidH(boyId(b))}</span></div>`:''};
 const pfBoy=()=>{boyHarita();const lv=boyBkLv(),ac=boyBkAc(),b=boyE().b;return `<div class="onbk boy"><em>Boy</em><div>${lv?`<div class="obk ${ac?'on':''}" data-act="m-on-pf-by-1">${ART[BYBK]?bkFace('red',BYBK):'<div class="bkf"></div>'}<span>Boy kartı</span></div><div class="obk ${ac?'':'on'}" data-act="m-on-pf-by-0"><div class="bk2">${bkFace('red',backSel('red'))}${bkFace('blue',backSel('blue'))}</div><span>Kendi seçimim</span></div>`:`<p class="onnote">${b?'Otağ 4. seviyeye gelince boyun kart arkası açılır.':'Bir boya katıl. Boyun kart arkası 4. seviye otağda açılır.'}</p>`}</div></div>`};
 const pfYen=()=>{const o=$('.onpr2'),sc=o?o.scrollTop:0,xs=[...document.querySelectorAll('.onbk>div')].map(e=>e.scrollLeft);showMenu('onprof',false);if($('.onpr2'))$('.onpr2').scrollTop=sc;document.querySelectorAll('.onbk>div').forEach((e,i)=>e.scrollLeft=xs[i]||0)};
 const MENU_ON2={
  onprof:()=>{const R=rkGet(),P=myProf(),L=unlockedChars().filter(id=>CHARS[id]&&!CHARS[id].master),pic=P.pic,T=onTitles(),MF=myFrame(R),fid=MF?MF.s:'none';
   return `<div class="scr onp"><h2 class="gold">Profil</h2><div class="onpw">
-   <div class="onpl">${fpic(pic,P.fr,250)}<div class="pcnm">${esc(P.nick)}</div>${ttlHTML(P.ttl,true)}${sbRow(P.sb,3)}<div class="onpr">${rankBadge(P.d,46)}<span style="color:${divCol(P.d)}">${divName(P.d)}</span> · ELO ${P.elo}</div></div>
+   <div class="onpl">${fpic(pic,P.fr,250)}<div class="pcnm">${esc(P.nick)}</div>${oidH(P.id)}${pfBoyId()}${ttlHTML(P.ttl,true)}${sbRow(P.sb,3)}<div class="onpr">${rankBadge(P.d,46)}<span style="color:${divCol(P.d)}">${divName(P.d)}</span> · ELO ${P.elo}</div></div>
    <div class="onpr2">
     <div class="onsec"><b>Portre</b><small>açık karakterlerin</small></div><div class="onpics">${L.map(id=>`<div class="opc ${id===pic?'on':''}" data-act="m-on-pf-pic-${id}" style="background-image:url(&quot;${charPic(id)}&quot;)" title="${CHARS[id].name}"></div>`).join('')}</div>
     <div class="onsec"><b>Çerçeve</b><small>sezon sonunda kazanılır</small></div><div class="onfrs"><div class="ofr ${fid==='none'?'on':''}" data-act="m-on-pf-fr-none">${fpic(pic,null,84)}<span>Yok</span></div>${R.frames.slice().reverse().map(f=>`<div class="ofr ${MF&&f.s===MF.s&&f.t===MF.t&&(f.c||0)===(MF.c||0)?'on':''}" data-act="m-on-pf-fr-${f.s}_${f.t}_${f.c||0}">${fpic(pic,f,84)}<span>${seasonShort(f.s)} · ${FR_NAME[f.t]}${f.c?' #'+f.c:''}</span></div>`).join('')||''}${R.frames.length?'':'<div class="onnote">Henüz çerçeven yok. Bir sezonda dereceli oyna; sezon bitince o derecenin çerçevesi senin olur.</div>'}</div>
@@ -7564,9 +7573,9 @@ const MENU_ON2={
     <div class="onsec"><b>Küçük rozetler</b><small>otomatik, seçilmez · ${P.sb.length} rozet</small></div><div class="pcall">${P.sb.map(sbPill).join('')||'<span class="onnote">Görevleri tamamla, tanrı ustalığı kazan ya da başarımların tüm seviyelerini bitir.</span>'}</div>
    </div></div><div class="vbtns"><button class="btn ghost" data-act="m-back">Geri</button></div></div>`},
  onrank:()=>{const {rows,myR,me}=boardRows(),R=rkGet(),M=myProf();
-  const row=(x)=>{if(x.me)return `<div class="lbr me" data-act="m-on-pc-me"><b class="lbn">${x.r}</b>${fpic(M.pic,M.fr,70)}<div class="lbm"><b>${armaBen(44)}${esc(M.nick)}</b>${ttlHTML(M.ttl)}</div><div class="lbd">${rankBadge(M.d,40)}<span>${divName(M.d)}</span></div><b class="lbe">${M.elo}</b></div>`;
-   const A=aiProf(x.s,x.e,null,x.r);return `<div class="lbr" data-act="m-on-pc-lb-${x.r}"><b class="lbn">${x.r}</b>${fpic(A.pic,A.fr,70)}<div class="lbm"><b>${armaYz(A.nick,44)}${esc(A.nick)}</b>${ttlHTML(A.ttl)}</div><div class="lbd">${rankBadge(A.d,40)}<span>${divName(A.d)}</span></div><b class="lbe">${A.elo}</b></div>`};
-  const mine=me&&myR<=50?'':`<div class="lbr me pin" data-act="m-on-pc-me"><b class="lbn">${me?'#'+myR:'–'}</b>${fpic(M.pic,M.fr,70)}<div class="lbm"><b>${armaBen(44)}${esc(M.nick)}</b>${ttlHTML(M.ttl)}</div><div class="lbd">${rankBadge(M.d,40)}<span>${divName(M.d)}</span></div><b class="lbe">${M.elo}</b></div>`;
+  const row=(x)=>{if(x.me)return `<div class="lbr me" data-act="m-on-pc-me"><b class="lbn">${x.r}</b>${fpic(M.pic,M.fr,70)}<div class="lbm"><span class="ln"><b>${armaBen(44)}${esc(M.nick)}</b>${oidH(M.id)}</span>${ttlHTML(M.ttl)}</div><div class="lbd">${rankBadge(M.d,40)}<span>${divName(M.d)}</span></div><b class="lbe">${M.elo}</b></div>`;
+   const A=aiProf(x.s,x.e,null,x.r);return `<div class="lbr" data-act="m-on-pc-lb-${x.r}"><b class="lbn">${x.r}</b>${fpic(A.pic,A.fr,70)}<div class="lbm"><span class="ln"><b>${armaYz(A.nick,44)}${esc(A.nick)}</b>${oidH(A.id)}</span>${ttlHTML(A.ttl)}</div><div class="lbd">${rankBadge(A.d,40)}<span>${divName(A.d)}</span></div><b class="lbe">${A.elo}</b></div>`};
+  const mine=me&&myR<=50?'':`<div class="lbr me pin" data-act="m-on-pc-me"><b class="lbn">${me?'#'+myR:'–'}</b>${fpic(M.pic,M.fr,70)}<div class="lbm"><span class="ln"><b>${armaBen(44)}${esc(M.nick)}</b>${oidH(M.id)}</span>${ttlHTML(M.ttl)}</div><div class="lbd">${rankBadge(M.d,40)}<span>${divName(M.d)}</span></div><b class="lbe">${M.elo}</b></div>`;
   return `<div class="scr onr"><h2 class="gold">Sıralama · ${seasonName(seasonId())}</h2><div class="lead" style="font-size:15px;margin-top:-6px">İlk 50 batur · bir oyuncuya dokununca profil kartı açılır</div>
    <div class="lblist">${rows.map(row).join('')}</div>${mine}<div class="vbtns"><button class="btn ghost" data-act="m-back">Geri</button></div></div>`},
  onhist:()=>{const R=rkGet();
@@ -7624,7 +7633,17 @@ const BOY_SIMN={alkaevli:'Alkaevli',alayuntlu:'Ala Yuntlu',avsar:'Avşar',bayat:
 const BOY_Z=['#9c1f1a','#1d4f9a','#1f6a3c','#5a2f8a','#1b1714','#d98a1c','#e9dfc6','#2a8a8f','#7a4a2a','#c9c9d2'],BOY_C=['#e8b84a',...BOY_Z],BOY_R=['#fff3d0','#ffd56a','#1b1714','#9c1f1a','#1d4f9a','#c9c9d2'];
 const OTAG=[{n:'Çadır',u:10,m:0,hz:2,y:['Ortak Efendi savaşı']},{n:'Ocak',u:15,m:1000,hz:3,y:['Toy Kazanı: günün ilk galibiyeti +20 Yarmak']},{n:'Otağ',u:20,m:3000,hz:4,y:['Dokuz Kat Kuşatması','At Ağılı: Efendi\'ye günde 1 saldırı daha']},
  {n:'Büyük Otağ',u:25,m:8000,hz:5,y:['Kam Çadırı: Günlük Kısmet\'i bir kez daha çek','Boya özel kart arkası']},{n:'Han Otağı',u:30,m:18000,hz:6,y:['Demirci Ocağı: ayda 1 tanrı parçası','Boy sandığı Destansı olur','Kart arkası gelişir: tuğlu kalkan']},{n:'Ulu Otağ',u:30,m:40000,hz:8,y:['Kervan: her hafta 40 Tamga','Boy sandığı Efsanevi olur','Kart arkası gelişir: kağan kalkanı']}];
-const BOY_AD=['Gökbörü','Karahan','Alaca Doğan','Ulu Kağanlar','Kızıl Yele','Demir Ok','Ak Turna','Bozkır Yeli','Kara Kartal','Altın Temren','Üç Ok','Boz Ok','Yedi Yıldız','Ay Tamga','Sarı Kula','Tan Yıldızı','Kök Börü','Taş Baba','Yel Atlıları','Kam Ateşi','Kut Dağı','Çelik Yay','Boz Kuzgun','Ulu Kayın'];
+// boy adları: BOY_A1 × BOY_A2 (50×50, en çok 6+7 harf) ve tek kelimelik 50 gerçek ad (boylar, devletler, kahramanlar)
+const BOY_A1='Ak Kara Gök Kızıl Boz Altın Demir Ulu Kutlu Yağız Alp Sarı Gümüş Çelik Bakır Yeşil Al Ala Doru Kır Koca Yüce Bilge Tunç Ay Gün Yıldız Tan Kutsal Keskin Çevik Yaman Coşkun Yavuz Deli Yalçın Bozkır Şimşek Güçlü Kağan Kam Üç Yedi Dokuz Kırk Soylu Cesur Ateş Esen Buz'.split(' '),
+ BOY_A2='Börü Şahin Kartal Tuğ Ordu Kılıç Otağ Dağ Bars Pençe Kurgan Sancak Tay Ok Yay Doğan Tulpar Kalkan Mızrak Yurt Oba Turna Kuzgun Aslan Geyik Koç Boğa Yele Temren Davul Çınar Orman Irmak Göl Taş Kaya Yel Bulut Atlı Akın Avcı Ocak Tamga Hilal Kopuz Gürz Kanat Boynuz Yayla Pusat'.split(' '),
+ BOY_TEK='Alkaevli Avşar Bayat Bayındır Beğdili Büğdüz Çavuldur Çepni Dodurga Döğer Eymür İğdir Karaevli Kayı Kınık Peçenek Salur Yazır Yıva Yüreğir Kıpçak Karluk Kırgız Çiğil Türgiş Basmıl Göktürk Uygur Hazar Avar Karahanlı Gazneli Selçuklu Harzemşah Osmanlı Akkoyunlu Karakoyunlu Mete Attila Bumin İstemi Kültigin Tonyukuk Tomris Alparslan İlteriş Ertuğrul Çağrı Kapgan Timur'.split(' ');
+// boy ID'si (7 hane) addan çıkar: aynı boy her yerde aynı numara, 2550 adda çakışma yok (BOY_TUZ bunun için seçildi). Oyuncunun kurduğu boyun kendi numarası saklanır (b.id)
+const BOY_TUZ=21,adId=ad=>{let h=BOY_TUZ;for(const c of ad){h=Math.imul(h^c.charCodeAt(0),16777619)>>>0;h^=h>>>13}h=Math.imul(h^h>>>15,2246822519)>>>0;return 1e6+((h^h>>>13)>>>0)%9e6},boyId=b=>b.id||adId(b.ad);
+// n ayrı ad, yaklaşık altıda biri tek kelimelik. tk: 0 = rakip havuzu (çift numaralar), 1 = günlük katılım listesi (tek numaralar): iki liste hiç çakışmaz
+function adSec(R,n,tk,yok=[]){const V=new Set(yok),L=[],T=BOY_TEK.filter(a=>adId(a)%2===tk&&!V.has(a)),t=Math.min(T.length,Math.round(n*.16));while(L.length<t)L.push(T.splice(R()*T.length|0,1)[0]);
+ while(L.length<n){const a=bPick(R,BOY_A1)+' '+bPick(R,BOY_A2);if(adId(a)%2===tk&&!V.has(a)){V.add(a);L.push(a)}}for(let i=n;--i>0;){const j=R()*(i+1)|0;[L[i],L[j]]=[L[j],L[i]]}return L}
+// Oğuz boyları kendi tamgasını taşır
+const adSnc=(ad,R)=>{const s=sncRast(R),k=Object.keys(BOY_SIMN).find(k=>BOY_SIMN[k]===ad);if(k)s.k=k;return s};
 const BOY_BAG=25; // bir boydaşın günlük ortalama bağışı
 const EF_CAN=[4500,6500,8000,10000,12000,14000],EF_ZOR=['hard','hard','mix','legend','legend','myth'],EF_EV=['cloud','eclipse','bloodmoon','dome','forge','kut','boran','toy','terazi'];
 const EF_OD=[[25,{y:20}],[50,{y:30,t:10}],[75,{y:40,t:15}],[100,{y:60,s:1}]],EF_ILK=[40,25,15],BOY_SND=['ender','ender','ender','ender','destansi','efsanevi'];
@@ -7682,20 +7701,27 @@ function boyArka(){const b=boyE().b,lv=boyBkLv(),an=lv&&BOYR.arma&&BOYR.simge?lv
 const UAD={},uAd=s=>s==='me'?profName():!s?'Otağ Nöbetçisi':UAD[s]||(UAD[s]=seedNick(rng(s))),TNRS=sd=>Object.keys(CHARS).filter(i=>CHARS[i].side===sd&&!CHARS[i].master);
 const uTanri=(s,sd)=>bPick(rng(s+(sd==='red'?11:23)),TNRS(sd));
 const uyeYap=(R,el,min)=>({s:1+Math.floor(R()*2147483000),e:Math.max(min||RANK_BASE,Math.round(el+(R()-.5)*380)),a:1+R()*2});
-function boyUret(R,lv,el,min,n,ad){return{ad:ad||bPick(R,BOY_AD),s:sncRast(R),lv,min:min||0,ks:min?'e':'a',el,kese:0,uye:Array.from({length:n},()=>uyeYap(R,el,min)).sort((a,b)=>b.e-a.e)}}
+function boyUret(R,lv,el,min,n,ad){return{ad:ad||adSec(R,1,1)[0],s:sncRast(R),lv,min:min||0,ks:min?'e':'a',el,kese:0,uye:Array.from({length:n},()=>uyeYap(R,el,min)).sort((a,b)=>b.e-a.e)}}
 // günlük boy listesi: hepsi oyuncunun ELO'su çevresinde. Katılım koşulu ks: a = herkese açık, e = ELO sınırı, o = onay gerekir
-function boyListe(){const el=rkGet().elo,g=kDay(),K=MS.byL;if(K&&K.g===g&&K.p===PNS())return K.L;const R=rng([...g+profName()].reduce((a,c)=>a*31+c.charCodeAt(0)|0,7)),A=[...BOY_AD].sort(()=>R()-.5),y=x=>Math.max(0,Math.round(x/100)*100);
+function boyListe(){const el=rkGet().elo,g=kDay(),K=MS.byL;if(K&&K.g===g&&K.p===PNS())return K.L;const R=rng([...g+profName()].reduce((a,c)=>a*31+c.charCodeAt(0)|0,7)),A=adSec(R,16,1,[(boyE().b||{}).ad]),y=x=>Math.max(0,Math.round(x/100)*100);
  const T=[[2,0,.75,'a'],[1,0,.6,'o'],[2,-100,.85],[3,0,.8,'a'],[0,0,.6,'a'],[4,300,.9],[5,600,1],[2,200,.9],[3,0,.7,'o'],[1,-100,.5],[0,0,.4,'o'],[5,0,.9,'o'],[4,0,.8,'a'],[2,0,.6,'o'],[1,0,.8,'a'],[3,100,.9]];
- const L=T.map(([lv,f,d,ks],i)=>{const min=f===0?0:Math.max(RANK_BASE+(f>0?200:0),y(el+f)),b=boyUret(R,lv,Math.max(el+Math.max(0,f),min+60),min,Math.min(OTAG[lv].u,Math.round(OTAG[lv].u*d)),A[i]);b.ks=ks||(min?'e':'a');if(lv<5)b.kese=Math.round(OTAG[lv+1].m*(.1+R()*.6));const o=otHavuz().L.find(o=>o.ad===b.ad);b.p=o?o.p:OT_BAS+130*lv+(b.uye[0].s%120);b.pl=[];return b});MS.byL={g,p:PNS(),L};return L}
+ const L=T.map(([lv,f,d,ks],i)=>{const min=f===0?0:Math.max(RANK_BASE+(f>0?200:0),y(el+f)),b=boyUret(R,lv,Math.max(el+Math.max(0,f),min+60),min,Math.min(OTAG[lv].u,Math.round(OTAG[lv].u*d)),A[i]);b.s=adSnc(A[i],R);b.ks=ks||(min?'e':'a');if(lv<5)b.kese=Math.round(OTAG[lv+1].m*(.1+R()*.6));const o=otHavuz().L.find(o=>o.ad===b.ad);b.p=o?o.p:OT_BAS+130*lv+(b.uye[0].s%120);b.pl=[];return b});MS.byL={g,p:PNS(),L};return L}
+// aramada adı ya da ID'si tutan sıralama otağı da çıkar: katılınabilir boy, numarasından hep aynı kurulur. Güçlü otağ ELO ister
+function otBoy(o){const R=rng(boyId(o)),min=o.p>=1500?Math.round((o.p-300)/100)*100:0,b=boyUret(R,o.lv,Math.max(rkGet().elo,min+60),min,Math.round(OTAG[o.lv].u*(.6+R()*.4)),o.ad);b.s={...o.s};b.ks=min?'e':R()<.6?'a':'o';if(o.lv<5)b.kese=Math.round(OTAG[o.lv+1].m*(.1+R()*.6));b.p=o.p;b.pl=[];return b}
+function boyBul(F){const D=boyListe(),q=F.ad.toLocaleLowerCase('tr').trim(),no=q.replace(/^[iı]d|[#:\s]/g,''),id=/^\d{3,}$/.test(no),el=rkGet().elo,tut=b=>id?(''+boyId(b)).startsWith(no):b.ad.toLocaleLowerCase('tr').includes(q);
+ if(q)for(const o of otHavuz().L)if(tut(o)&&!D.some(b=>b.ad===o.ad))D.push(otBoy(o));
+ const pu=b=>(b.uye.length<OTAG[b.lv].u?0:2)+(b.ks==='e'&&b.min>el?1:0);
+ return D.map((b,i)=>i).filter(i=>{const b=D[i];return(q?tut(b):i<16)&&(id||(F.lv==='x'||b.lv===+F.lv)&&(F.ks==='x'||b.ks===F.ks))}).sort((x,y)=>pu(D[x])-pu(D[y])).slice(0,40)}
 function boyGir(b,kur){const n=bSimdi();Object.assign(b,{own:!!kur,kur:n,t:n,kt:n,gir:n,hz:0,bag:0,mac:null,bv:[]});const E=boyE();E.b=b;E.bas=null;otTmm(b);otSil(b.ad);boyKay(E);MS.byL=null;boyTik();boyArka();sfx.davul();toMenu('boy');MSTACK=['main','online','boy']}
 /* ---- Otağ puanı: oyuncu ELO'sundan bağımsız, ELO gibi işler. b.p = puan, b.pl = son değişimler. Öteki otağlar evu_otag = {t, L:[{ad,s,lv,p,g,d}]}; g = gerçek gücü, puanı onun çevresinde gezer ---- */
 const OT_BAS=1000,OT_K=40,OT_KB=24,OT_SAV=180,OT_NOB=[0,[5,-10],[10,-8],[15,-6],[25,-3]],OT_EF=lv=>OT_BAS+200*lv,OT_N=160;
 const otBek=(a,b)=>1/(1+10**((b-a)/400)),otFark=(a,b,s,k)=>{const d=Math.round(k*(s-otBek(a,b)));return s===1?Math.max(1,d):s===0?Math.min(-1,d):d},otEk=(p,d)=>Math.max(OT_BAS,p+d);
 const otYaz=d=>`${d>0?'+':d<0?'−':'±'}${Math.abs(d)}`;
 function otVer(b,d,x,t){const e=b.p;b.p=otEk(e,d);d=b.p-e;b.pl=[{d,x,t},...(b.pl||[])].slice(0,8);return d}
-const OT_AD=(()=>{const n=s=>s.replace(/ /g,'').toLocaleLowerCase('tr'),v=new Set(BOY_AD.map(n)),L=['Asena','Tulpar','Ergenekon','Alp Er Tunga','Oğuz Yurdu','Uçmak Eri','Saka Beyleri','Kun Ata','Umay Ana','Ay Han','Gün Han','Tomris','Bumin','Kürşad','Bozkır Beyi','Tuna Boyu','İdil Boyu','Altay Eri','Orhun','Selenge'];
- for(const a of ['Ak','Kara','Gök','Kızıl','Boz','Altın','Demir','Ulu','Kutlu','Yağız','Alp','Sarı'])for(const b of ['Börü','Şahin','Kartal','Tuğ','Ordu','Kılıç','Otağ','Dağ','Bars','Pençe','Kurgan','Sancak','Tay'])L.push(a+' '+b);return L.filter(a=>{const k=n(a);return a.length<=14&&!v.has(k)&&v.add(k)})})();
-function otHavuz(){let P=lsGet('evu_otag',null);if(!P||!Array.isArray(P.L)||!P.L.length){const A=shuffle([...OT_AD]);P={t:bSimdi()-5*DAY_MS,L:A.slice(0,OT_N).map((ad,i)=>{const g=Math.round(OT_BAS+20+1480*(1-i/OT_N)**1.55);return{ad,s:sncRast(),lv:Math.max(0,Math.min(5,Math.round((g-1000)/260+Math.random()*1.4-.4))),p:Math.max(OT_BAS,g+Math.round((Math.random()-.5)*60)),g,d:0}})};lsSet('evu_otag',P)}return P}
+// havuz P.v=2 (1.40): yeni ad listesi. Eski kayıtta savaşta olunan otağlar adını korur, ötekiler yenisini alır; puanlar değişmez
+function otHavuz(){let P=lsGet('evu_otag',null);if(!P||!Array.isArray(P.L)||!P.L.length){P={v:2,t:bSimdi()-5*DAY_MS,L:adSec(Math.random,OT_N,0).map((ad,i)=>{const g=Math.round(OT_BAS+20+1480*(1-i/OT_N)**1.55);return{ad,s:adSnc(ad),lv:Math.max(0,Math.min(5,Math.round((g-1000)/260+Math.random()*1.4-.4))),p:Math.max(OT_BAS,g+Math.round((Math.random()-.5)*60)),g,d:0}})};lsSet('evu_otag',P)}
+ else if(P.v!==2){const b=boyE().b||{},K=[b.ad,b.ku&&b.ku.r.ad,b.kuSon&&b.kuSon.ad,...(b.bz?b.bz.K.map(k=>k.ad):[])].filter(x=>x),D=P.L.filter(o=>!K.includes(o.ad)),A=adSec(Math.random,D.length,0,K);D.forEach((o,i)=>{o.ad=A[i];o.s=adSnc(A[i])});P.v=2;lsSet('evu_otag',P)}
+ return P}
 // öteki otağlar da kendi aralarında savaşır: günde yarısı kadar maç, güce göre sonuç
 function otTik(now){const P=otHavuz();let n=Math.floor((now-P.t)/(DAY_MS/P.L.length*2));if(n<1)return P;P.t=n>P.L.length*30?now:P.t+n*(DAY_MS/P.L.length*2);n=Math.min(n,P.L.length*30);const L=P.L.sort((a,b)=>b.p-a.p);
  for(;n--;){const i=Math.random()*L.length|0,j=Math.max(0,Math.min(L.length-1,i+(Math.random()<.5?-1:1)*(1+(Math.random()*8|0))));if(i===j)continue;const a=L[i],b=L[j],s=Math.random()<otBek(a.g,b.g)?1:0,d=otFark(a.p,b.p,s,OT_K);a.d=otEk(a.p,d)-a.p;b.d=otEk(b.p,-d)-b.p;a.p+=a.d;b.p+=b.d}
@@ -7705,9 +7731,9 @@ const otSil=ad=>{const P=otHavuz(),n=P.L.length;P.L=P.L.filter(o=>o.ad!==ad);if(
 // puanı bize en yakın otağlardan n rakip; yük = en az otağ seviyesi
 function otRakip(b,n,yk,gen,yok=[]){const P=otHavuz(),L=P.L.filter(o=>o.ad!==b.ad&&!yok.includes(o.ad)).sort((x,y)=>Math.abs(x.p-b.p)-Math.abs(y.p-b.p)).slice(0,gen),S=shuffle(L).slice(0,n);let y=0;for(const o of S)if(o.lv<yk){o.lv=yk;y=1}if(y)lsSet('evu_otag',P);return S.map(o=>({ad:o.ad,s:{...o.s},lv:o.lv,p:o.p}))}
 const otGuc=p=>Math.max(-25,Math.min(150,(p-1200)*.12)),eloVur=e=>Math.max(1,Math.min(1.5,1+(e-1000)/2000)); // puanı yüksek otağın boydaşlarının ELO'su da yüksek; ELO arttıkça vuruş büyür (kuşatma, Efendi)
-const otTmm=b=>{if(b.p==null){b.p=b.own?OT_BAS:OT_BAS+130*b.lv;b.pl=[]}if(b.ku&&b.ku.r.p==null)b.ku.r.p=b.p;if(b.bz)b.bz.K.forEach((k,c)=>{if(c&&k.op==null)k.op=Math.max(OT_BAS,b.p+(c-4)*25)});return b}; // 1.38 öncesi kayıt
-function otSira(b){const L=otTik(bSimdi()).L.filter(o=>o.ad!==b.ad).map(o=>({...o})),me={ad:b.ad,s:b.s,lv:b.lv,p:b.p,d:b.pl&&b.pl[0]?b.pl[0].d:0,me:1};L.push(me);L.sort((x,y)=>y.p-x.p||(x.me?-1:y.me?1:0));return{L:L.slice(0,50),me,n:L.indexOf(me)+1}}
-const otSat=(x,n)=>`<div class="sirr ${x.me?'me':''}" ${x.me?'data-act="m-by-otp"':''}><b class="n">${n}</b><span class="ar" data-s="${[x.s.z,x.s.c,simK(x.s.k),x.s.r].join()}"></span><b class="ad">${esc(x.ad)}</b><span class="sv">${OTAG[x.lv].n}<small> · ${x.lv+1}. seviye</small></span><b class="p">${x.p}</b><em class="${x.d>0?'u':x.d<0?'d':''}">${x.d>0?'▲ '+x.d:x.d<0?'▼ '+-x.d:'–'}</em></div>`;
+const otTmm=b=>{if(b.own&&!b.id)b.id=1e6+Math.floor(Math.random()*9e6);if(b.p==null){b.p=b.own?OT_BAS:OT_BAS+130*b.lv;b.pl=[]}if(b.ku&&b.ku.r.p==null)b.ku.r.p=b.p;if(b.bz)b.bz.K.forEach((k,c)=>{if(c&&k.op==null)k.op=Math.max(OT_BAS,b.p+(c-4)*25)});return b}; // 1.38 öncesi kayıt
+function otSira(b){const L=otTik(bSimdi()).L.filter(o=>o.ad!==b.ad).map(o=>({...o})),me={ad:b.ad,id:b.id,s:b.s,lv:b.lv,p:b.p,d:b.pl&&b.pl[0]?b.pl[0].d:0,me:1};L.push(me);L.sort((x,y)=>y.p-x.p||(x.me?-1:y.me?1:0));return{L:L.slice(0,50),me,n:L.indexOf(me)+1}}
+const otSat=(x,n)=>`<div class="sirr ${x.me?'me':''}" ${x.me?'data-act="m-by-otp"':''}><b class="n">${n}</b><span class="ar" data-s="${[x.s.z,x.s.c,simK(x.s.k),x.s.r].join()}"></span><b class="ad">${esc(x.ad)}<small>#${boyId(x)}</small></b><span class="sv">${OTAG[x.lv].n}<small> · ${x.lv+1}. seviye</small></span><b class="p">${x.p}</b><em class="${x.d>0?'u':x.d<0?'d':''}">${x.d>0?'▲ '+x.d:x.d<0?'▼ '+-x.d:'–'}</em></div>`;
 // armalar sırayla boyanır: 50'si birden telefonu bekletirdi
 function otArma(){const q=[...document.querySelectorAll('.sirr.me .ar:empty'),...document.querySelectorAll('.sirr:not(.me) .ar:empty')];if(!q.length)return;if(!BOYR.arma||!BOYR.simge){boyHarita();return}const t=performance.now();for(const e of q){const [z,c,k,r]=e.dataset.s.split(',');e.innerHTML=arma({z,c,k,r},MOBIL?76:58);if(performance.now()-t>9)break}requestAnimationFrame(otArma)}
 function otKural(){const b=boyE().b;if(!b)return;const T=(h,L)=>`<table><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${L.map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</table>`;
@@ -8056,7 +8082,7 @@ function boyDuzen(duz){const b=boyE().b;if(duz&&!b)return boyKatil();const s=MS.
   <div class="byk bysnr"><h4>Zemin rengi</h4>${bySw(BOY_Z,s.z,'z')}<h4>Çerçeve rengi</h4>${bySw(BOY_C,s.c,'c')}<h4>Simge · ${BOY_SIMN[s.k]} tamgası</h4><div class="bysw sm">${BOY_SIM.map(k=>`<i class="${k===s.k?'on':''}" data-act="m-by-sn-k-${k}">${bySmg(k)}</i>`).join('')}</div><h4>Simge rengi</h4>${bySw(BOY_R,s.r,'r')}<button class="btn ghost" data-act="m-by-snr">Rastgele sancak</button></div></div>${byGeri}</div>`}
 // boya katıl: arama formu ve sonuçlar
 function boyAra(){if(boyE().b)return boyTik()&&MENU.boy();const F=MS.byF=MS.byF||{ad:'',lv:'x',ks:'x',L:null},el=rkGet().elo,D=boyListe(),E=boyE(),red=(E.red||[]).filter(x=>x.g===kDay()).map(x=>x.ad);
- return `<div class="bys">${byBas('Boya Katıl')}<div class="byg"><div class="byk byfrm"><h4>Boy adı</h4><input id="byara" maxlength="14" placeholder="Adıyla ara (boş bırakabilirsin)" autocomplete="off" value="${esc(F.ad)}"><h4>Otağ seviyesi</h4>${bySeg([['x','Hepsi'],...OTAG.map((o,i)=>[''+i,i+1+''])],F.lv,'flv')}<small>${F.lv==='x'?'Bütün seviyeler':`${+F.lv+1}. seviye: ${OTAG[+F.lv].n}`}</small><h4>Katılım koşulu</h4><div class="byseg4">${bySeg([['x','Hepsi'],...Object.entries(KSAD)],F.ks,'fks')}</div><small>Senin ELO'n: <b>${el}</b></small><button class="btn red" data-act="m-by-ara">Ara</button></div>
+ return `<div class="bys">${byBas('Boya Katıl')}<div class="byg"><div class="byk byfrm"><h4>Boy adı ya da ID</h4><input id="byara" maxlength="14" placeholder="Ad ya da numara" autocomplete="off" value="${esc(F.ad)}"><h4>Otağ seviyesi</h4>${bySeg([['x','Hepsi'],...OTAG.map((o,i)=>[''+i,i+1+''])],F.lv,'flv')}<small>${F.lv==='x'?'Bütün seviyeler':`${+F.lv+1}. seviye: ${OTAG[+F.lv].n}`}</small><h4>Katılım koşulu</h4><div class="byseg4">${bySeg([['x','Hepsi'],...Object.entries(KSAD)],F.ks,'fks')}</div><small>Senin ELO'n: <b>${el}</b></small><button class="btn red" data-act="m-by-ara">Ara</button></div>
   <div class="bykl2">${byBek()}<div class="bylst">${!F.L?'<p class="bosl">Süzgeçleri seç ve <b>Ara</b>\'ya bas.<br>Uygun boylar burada listelenir.</p>':F.L.length?F.L.map(i=>{const b=D[i];if(!b)return '';const o=OTAG[b.lv],d=b.uye.length>=o.u,e=b.ks==='e'&&b.min>el,on=b.ks==='o',rd=red.includes(b.ad),bk=on&&!!E.bas,no=d||e||rd||bk;return `<div class="byk bybl">${arma(b.s,MOBIL?92:78)}<div><b>${esc(b.ad)}</b><small>${b.lv+1}. seviye ${o.n} · ${b.uye.length} / ${o.u} üye</small><small>${ksTxt(b)} · Otağ puanı ${b.p}</small></div><button class="btn ${no?'ghost':''}" ${no?'disabled':`data-act="m-by-kat-${i}"`}>${d?'Dolu':e?'ELO düşük':rd?'Yarın dene':bk?'Bekliyor':on?'Başvur':'Katıl'}</button></div>`}).join(''):'<p class="bosl">Bu süzgeçlere uyan boy yok.</p>'}</div></div></div>${byGeri}</div>`}
 function otagKur(){const d=$('#otagc');if(!d||d.firstChild)return;carKapat();const b=boyE().b;if(!b)return;if(OTC){try{OTC.kapat()}catch(e){}OTC=null}
  if(b.yeni){const E=boyE(),l=E.b.yeni;delete E.b.yeni;boyKay(E);sfx.davul();boySor(`${OTAG[l].n} kuruldu!`,OTAG[l].y.map(t=>'• '+t).join('<br>'),'Harika',null)}
@@ -8091,7 +8117,7 @@ function boyAct(a){const git=s=>showMenu(s),yen=()=>showMenu(CUR_SCR,false);let 
  if(a==='snc'){const b=boyE().b;if(b){MS.bySn={...b.s};MS.byKs=b.ks||(b.min?'e':'a');MS.byMin=b.min||0}return git('boysnc')}
  if(m=/^ks-([aeo])$/.exec(a)){MS.byKs=m[1];return yen()}
  if(m=/^f(lv|ks)-(\w)$/.exec(a)){MS.byF[m[1]]=m[2];return yen()}
- if(a==='ara'){const F=MS.byF,q=F.ad.toLocaleLowerCase('tr'),el=rkGet().elo,D=boyListe(),pu=b=>(b.uye.length<OTAG[b.lv].u?0:2)+(b.ks==='e'&&b.min>el?1:0);F.L=D.map((b,i)=>i).filter(i=>{const b=D[i];return(!q||b.ad.toLocaleLowerCase('tr').includes(q))&&(F.lv==='x'||b.lv===+F.lv)&&(F.ks==='x'||b.ks===F.ks)}).sort((x,y)=>pu(D[x])-pu(D[y]));return yen()}
+ if(a==='ara'){MS.byF.L=boyBul(MS.byF);return yen()}
  if(a==='otp')return otKural();
  if(a==='basx'){const E=boyE();E.bas=null;boyKay(E);return yen()}
  if(m=/^sn-([zcr])-(\w+)$/.exec(a)){MS.bySn={...MS.bySn,[m[1]]:'#'+m[2]};return yen()}
@@ -8100,11 +8126,11 @@ function boyAct(a){const git=s=>showMenu(s),yen=()=>showMenu(CUR_SCR,false);let 
  if(a==='snt'){const E=boyE();if(E.b&&E.b.own){Object.assign(E.b,{s:MS.bySn,ks:MS.byKs,min:MS.byKs==='e'?MS.byMin||RANK_BASE:0});boyKay(E);boyTik();boyArka()}return menuBack()}
  if(m=/^min-(\d)$/.exec(a)){const x=MS.byMin||RANK_BASE,el=rkGet().elo;MS.byMin=+m[1]?Math.min(Math.max(RANK_BASE,Math.floor(el/100)*100),x+100):Math.max(RANK_BASE,x-100);return yen()}
  if(a==='kur'){const ad=(MS.byAd||'').replace(/[<>&"]/g,'').trim();if(ad.length<2){const i=$('#byad');i.classList.add('hata');i.focus();return}if(!netOk())return netErr();const mn=MS.byKs==='e'?MS.byMin||RANK_BASE:0,b=boyUret(Math.random,0,Math.max(rkGet().elo,mn),mn,3,ad);b.s={...MS.bySn};b.ks=MS.byKs;b.alp=[];return boyGir(b,true)}
- if(m=/^kat-(\d+)$/.exec(a)){const b=boyListe()[+m[1]];if(!netOk())return netErr();return boySor(`${arma(b.s,110)}<br>${esc(b.ad)}`,`${b.lv+1}. seviye ${OTAG[b.lv].n} · ${b.uye.length} üye. ${b.ks==='o'?'Bey ve Alpler başvurunu onaylarsa girersin. Başvurmak':'Bu boya katılmak'} istiyor musun?`,b.ks==='o'?'Başvur':'Katıl',()=>b.ks==='o'?boyBasvur(b):boyGir(JSON.parse(JSON.stringify(b)),false))}
+ if(m=/^kat-(\d+)$/.exec(a)){const b=boyListe()[+m[1]];if(!b)return;if(!netOk())return netErr();return boySor(`${arma(b.s,110)}<br>${esc(b.ad)}`,`${b.lv+1}. seviye ${OTAG[b.lv].n} · ${b.uye.length} üye. ${b.ks==='o'?'Bey ve Alpler başvurunu onaylarsa girersin. Başvurmak':'Bu boya katılmak'} istiyor musun?`,b.ks==='o'?'Başvur':'Katıl',()=>b.ks==='o'?boyBasvur(b):boyGir(JSON.parse(JSON.stringify(b)),false))}
  if(a==='bzx')return bzGit('bozak');
  if(a.startsWith('bz'))return bzAct(a);
  const E=boyTik(),b=E.b;if(!b)return git('boy');
- if(a==='ayr')return boySor('Boydan ayrıl',`${esc(b.ad)} ${b.own?'dağılır ve otağı kaybolur':'boyundan çıkarsın'}. Bu haftaki Efendi ve Kuşatma emeğin de silinir. Ödüllerin durur. Yeni bir boya girersen boy ödülleri 24 saat kapalı kalır.`,'Ayrıl',()=>{const E=boyE();E.b=null;boyKay(E);boyArka();bkReset();showMenu('boy',false)});
+ if(a==='ayr')return boySor('Boydan ayrıl',`${esc(b.ad)} ${b.own?'dağılır ve otağı kaybolur':'boyundan çıkarsın'}. Bu haftaki Efendi ve Kuşatma emeğin de silinir. Ödüllerin durur. Yeni bir boya girersen boy ödülleri 24 saat kapalı kalır.`,'Ayrıl',()=>{const E=boyE();if(!b.own&&b.p!=null)otKoy([{ad:b.ad,s:b.s,lv:b.lv,p:b.p}]);E.b=null;boyKay(E);boyArka();bkReset();showMenu('boy',false)});
  if(a.startsWith('pm-')){const k=a.slice(3);return byPm(MS.byM===k?'':k)}
  if(m=/^uy-(me|\d+)$/.exec(a)){if(m[1]==='me')return showProf(myProf());const u=[...b.uye,...(b.bv||[])].find(x=>x.s===+m[1]);if(u)showProf(aiProf(u.s,u.e));return}
  if((m=/^(alp|er|bv1|bv0)-(\d+)$/.exec(a))&&b.own){const s=+m[2],A=boyAlp(b),i=b.bv.findIndex(x=>x.s===s),y=$('.byu').scrollTop;if(m[1]==='alp'&&A.length<4&&!A.includes(s))b.alp.push(s);if(m[1]==='er')b.alp=A.filter(x=>x!==s);if(m[1][0]==='b'&&i>=0){const [u]=b.bv.splice(i,1);if(m[1]==='bv1')uyeKat(b,{s:u.s,e:u.e,a:u.a},bSimdi())}boyKay(E);yen();$('.byu').scrollTop=y;return}
