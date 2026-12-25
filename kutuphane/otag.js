@@ -1,7 +1,7 @@
 /* Boy otağı: 6 seviyeli çadır, tuval üstünde canlı 3B sahne. boyut.js içine gömülür (B3.otag).
    o: {l: seviye 0-5, sancak: boyun sancak tuvali, renk: {z,c,r} sancağın renkleri (yalnız süslemeler boyanır, keçe sabit), az: telefon (küçük doku), pr: piksel oranı, esya: {anahtar: seviye 1-3}, vitrin: çarşı resimleri (esyalar.js)}
    Kamera çadırın çevresinde döner, manzara (halka) yerinde durur: sürükle = dön, iki parmak / tekerlek = uzaklık (0,5x–1,6x) */
-function otag(tuval,o){const X=THREE;
+function otag(tuval,o){const X=THREE;let TAM=!o.hafif;
 let sd=7;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
 const cv=(w,h,f,k=o.az?.5:1)=>{const c=document.createElement('canvas');c.width=w*k;c.height=h*k;const x=c.getContext('2d');x.scale(k,k);f(x,w,h);const t=new X.CanvasTexture(c);t.colorSpace=X.SRGBColorSpace;t.wrapS=t.wrapT=X.RepeatWrapping;t.anisotropy=8;return t};
 const grain=(x,w,h,n,a)=>{for(let i=0;i<n;i++){x.fillStyle=rnd()<.5?`rgba(60,35,10,${a})`:`rgba(255,250,235,${a})`;x.fillRect(rnd()*w,rnd()*h,1+rnd()*5,1+rnd()*2)}};
@@ -58,14 +58,14 @@ function sahne(l){const S=new X.Scene();S.background=new X.Color('#1d1a3a');
  {const Y0=-2,YH=32,UST=70,g=new X.CylinderGeometry(92,92,UST,96,8,true),p=g.attributes.position,u=g.attributes.uv,k=[],a=new X.Color('#ffffff'),b=new X.Color('#6f93bd'),t=new X.Color();for(let i=0;i<p.count;i++){const y=p.getY(i)+UST/2;u.setY(i,y/YH);u.setX(i,1-u.getX(i));t.copy(a).lerp(b,Math.max(0,(y-YH)/(UST-YH)));k.push(t.r,t.g,t.b)}g.setAttribute('color',new X.Float32BufferAttribute(k,3));
   const m=new X.MeshBasicMaterial({color:'#8db0c4',vertexColors:true,side:X.BackSide,fog:false,toneMapped:false}),q=new X.Mesh(g,m);q.position.y=Y0+UST/2;S.add(q);if(o.manz){const i=new Image();i.onload=()=>{const t=new X.Texture(i);t.colorSpace=X.SRGBColorSpace;t.wrapS=X.RepeatWrapping;t.generateMipmaps=false;t.minFilter=1006;t.needsUpdate=true;m.map=t;m.color.set('#fff');m.needsUpdate=true;if(o.dur&&o.yeni)o.yeni()};i.src=o.manz}}
  S.fog=new X.Fog('#86a044',30,150);
- S.add(new X.HemisphereLight('#e2ebff','#7a6440',1.35));const D=new X.DirectionalLight('#ffe0b0',3.1);D.position.set(-5,7.5,7);D.castShadow=true;D.shadow.mapSize.setScalar(o.az?1024:2048);Object.assign(D.shadow.camera,{left:-8,right:8,top:8,bottom:-8});D.shadow.bias=-.0006;D.shadow.normalBias=.03;S.add(D);const K=new X.DirectionalLight('#b8d0ff',.55);K.position.set(6,4,-6);S.add(K);
+ S.add(new X.HemisphereLight(TAM?'#cfe0ff':'#e2ebff','#7a6440',TAM?.95:1.35));const D=new X.DirectionalLight(TAM?'#ffdcaa':'#ffe0b0',TAM?3.9:3.1);D.position.set(...(TAM?[-8.5,7.2,4.4]:[-5,7.5,7]));S.userData.D=D;D.castShadow=true;D.shadow.mapSize.setScalar(o.az?1024:2048);Object.assign(D.shadow.camera,{left:-8,right:8,top:8,bottom:-8});D.shadow.bias=-.0006;D.shadow.normalBias=.03;S.add(D);const K=new X.DirectionalLight('#b8d0ff',.55);K.position.set(6,4,-6);S.add(K);
  // çimen: ince doku + büyük lekeler, çadırın çevresi ve kapı yolu basılmış toprak
  {const ot=cv(512,512,(x,w,h)=>{x.fillStyle='#a8a8a8';x.fillRect(0,0,w,h);for(let i=0;i<15000;i++){const v=120+rnd()*120|0;x.fillStyle=`rgb(${v},${v},${v*.86|0})`;x.fillRect(rnd()*w,rnd()*h,1.6,2+rnd()*6)}});ot.repeat.set(26,26);const m=M('#fff',{map:ot});
   m.onBeforeCompile=q=>{q.vertexShader=q.vertexShader.replace('#include <common>','#include <common>\nvarying vec2 vG;').replace('#include <begin_vertex>','#include <begin_vertex>\nvG=vec2(position.x,-position.y);');
    q.fragmentShader=q.fragmentShader.replace('#include <common>',`#include <common>
 varying vec2 vG;float gh(vec2 p){return fract(sin(dot(p,vec2(41.3,289.1)))*43758.5);}float gn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(gh(i),gh(i+vec2(1.,0.)),f.x),mix(gh(i+vec2(0.,1.)),gh(i+1.),f.x),f.y);}float gf(vec2 p){return gn(p)*.55+gn(p*2.1+5.)*.3+gn(p*4.4+9.)*.15;}`).replace('#include <map_fragment>',`#include <map_fragment>
 {float a=gf(vG*.13+20.),b=gf(vG*.5+40.),r=length(vG);vec3 c=mix(vec3(.235,.375,.055),vec3(.115,.27,.045),smoothstep(.35,.62,a));c=mix(c,vec3(.46,.40,.085),smoothstep(.5,.72,b)*.7);
-float yo=abs(vG.x+vG.y*.2-sin(vG.y*.22)*1.3)+(b-.5)*1.6,t=max(smoothstep(${(ST[l].R+3.4).toFixed(2)},${(ST[l].R+1.4).toFixed(2)},r+(b-.5)*3.),smoothstep(1.9,.9,yo)*step(0.,vG.y)*smoothstep(44.,20.,r));c=mix(c,mix(vec3(.42,.28,.13),vec3(.55,.40,.20),b),t*.85);diffuseColor.rgb*=c*1.9;}`)};S.add(me(new X.CircleGeometry(92,72),m,[0,0,0],[-1.571,0,0]))}
+float yo=abs(vG.x+vG.y*.2-sin(vG.y*.22)*1.3)+(b-.5)*1.6,t=max(smoothstep(${(ST[l].R+3.4).toFixed(2)},${(ST[l].R+1.4).toFixed(2)},r+(b-.5)*3.),smoothstep(1.9,.9,yo)*step(0.,vG.y)*smoothstep(44.,20.,r));c=mix(c,mix(vec3(.42,.28,.13),vec3(.55,.40,.20),b),t*.85);diffuseColor.rgb*=c*1.9;}`)};m.userData.yer=1;S.add(me(new X.CircleGeometry(92,72),m,[0,0,0],[-1.571,0,0]))}
  const tx=new X.CanvasTexture(o.sancak);tx.colorSpace=X.SRGBColorSpace;tx.anisotropy=8;const s=ST[l],R=s.R;let y=0;const V=new X.Group();
  if(l>=3){const n=l-2,tt=cv(1024,128,(x,w,h)=>{x.fillStyle=l===3?'#7a5a38':'#9a9082';x.fillRect(0,0,w,h);for(let r=0;r<3;r++)for(let i=0;i<20;i++){x.fillStyle=`rgba(${rnd()<.5?'0,0,0':'255,240,220'},${rnd()*.16})`;x.fillRect((i+(r%2)*.5)*w/20,r*h/3,w/20-4,h/3-4)}grain(x,w,h,3000,.08)});for(let i=0;i<n;i++){const r=R+.95+(n-1-i)*.45;V.add(me(new X.CylinderGeometry(r,r+.05,.2,72),M('#fff',{map:tt}),[0,.1+i*.2,0]))}y=n*.2}
  const Y=yurt(l);Y.position.y=y;V.add(Y);
@@ -91,11 +91,20 @@ float yo=abs(vG.x+vG.y*.2-sin(vG.y*.22)*1.3)+(b-.5)*1.6,t=max(smoothstep(${(ST[l
  esyaKoy(V,l,o.esya);V.rotation.y=-.2;S.add(V);return S}
 
 /*ESYALAR*/
+// ışık katmanı: malzemeler türüne göre işlenir
+ function isikYap(S){const D=S.userData.D,I=isikKur(r,{az:o.az,agir:o.agir,yon:D.position,gun:'#ffdca8',gok:'#a9c8f2',poz:.95,L:D,gR:o.az?6:9,gY:38,ao:{r:.95,g:1.05},sis:{yog:.021,taban:-.3,tepe:7.5,bol:.10,gun:.50,ort:.42,uz:88,renk:'#9dbbe0',kenar:'(.05+.95*smoothstep(9.,34.,length(q.xz)))*smoothstep(4.,15.,length(q-K))'}});
+  S.traverse(q=>{const m=q.material;if(!m)return;if(m.isMeshBasicMaterial)return I.duz(m);if(m.isSpriteMaterial&&!m.isikli){m.isikli=1;m.color.setScalar(2.8);return}if(!m.isMeshStandardMaterial||m.isikli)return;
+   if(m.userData.yer){I.kum(m,512,1.6);return I.mal(m,{n:.55,f:.8,a:.35,r:.25,k:.02,s:.07,sc:[.7,1,.25]})}
+   if(m.flatShading)return I.mal(m,{n:.55,f:1.3,a:.55,r:.3,s:.5,sc:[.95,1.05,.35],k:.16});
+   if(m.metalness>.5)return I.mal(m,{n:.10,f:1.6,a:.18,r:.35,k:.85});
+   if(m.alphaTest){I.kum(m,512,.8);return I.mal(m,{n:.05,a:.08,r:.1,s:.75,sc:[1,.85,.7],k:.25})}
+   if(m.map){I.kum(m,o.az?1024:2048,1.1);return I.mal(m,{n:.16,f:.55,a:.22,r:.15,s:m.side===2?.30:0,sc:[1,.78,.5],k:.34})}
+   I.mal(m,{n:.5,f:2.2,a:.5,r:.35,k:.3})});return I}
  const l=o.l,r=new X.WebGLRenderer({canvas:tuval,antialias:true,preserveDrawingBuffer:!!o.kayit,powerPreference:'high-performance'});r.setPixelRatio(o.pr||1);r.shadowMap.enabled=true;r.shadowMap.type=X.PCFSoftShadowMap;r.toneMapping=X.ACESFilmicToneMapping;
- const S=sahne(l),c=new X.PerspectiveCamera(33,1,.2,260),z=[12.4,12.8,13.4,15,16.4,17.6][l],ek=Object.values(o.esya||{}).some(x=>x);let raf=0,a=0,va=0,son=0,zm=1,eg=.25;const P=new Map();
+ TAM=TAM&&isikVar(r);const S=sahne(l),IK=TAM?isikYap(S):null,c=new X.PerspectiveCamera(33,1,1,260),z=[12.4,12.8,13.4,15,16.4,17.6][l],ek=Object.values(o.esya||{}).some(x=>x);let raf=0,a=0,va=0,son=0,zm=1,eg=.25;const P=new Map();
  const boy=()=>{const w=tuval.clientWidth||600,h=tuval.clientHeight||400;r.setSize(w,h,false);c.aspect=w/h;c.fov=w/h<1.3?33*1.3/(w/h):33;c.setViewOffset(w,h,w*(o.kay||0),0,w,h);c.updateProjectionMatrix()};boy();
  const ciz=t=>{for(const f of BY)dalga(f,t);for(const q of AT){const u=q.userData,k=1+.16*Math.sin(t*9+u.f)+.08*Math.sin(t*17+u.f*3);q.scale.set(u.s*k,u.s*1.35*(2-k),1);q.position.x=u.x+Math.sin(t*6+u.f)*.02}for(const L of IS)L.intensity=L.userData.g*(1+.16*Math.sin(t*8+L.userData.f)+.09*Math.sin(t*19+L.userData.f));
-  const A=-a-(P.size||o.dur?0:Math.sin(t*.22)*.10),d=z/zm*(ek?1.13*Math.max(1,2.08/c.aspect):1);c.position.set(Math.sin(A)*d,Math.max(1,d*eg),Math.cos(A)*d);c.lookAt(0,1.75,0);S.fog.near=d+12;S.fog.far=d+120;r.render(S,c)};
+  const A=-a-(P.size||o.dur?0:Math.sin(t*.22)*.10),d=z/zm*(ek?1.13*Math.max(1,2.08/c.aspect):1);c.position.set(Math.sin(A)*d,Math.max(1,d*eg),Math.cos(A)*d);c.lookAt(0,1.75,0);S.fog.near=d+12;S.fog.far=d+120;IK?IK.ciz(S,c,t):r.render(S,c)};
  r.shadowMap.autoUpdate=false;r.shadowMap.needsUpdate=true;
  const yak=k=>{zm=Math.max(.5,Math.min(1.6,zm*k));if(o.dur)ciz(0)};
  tuval.style.touchAction='none';tuval.onwheel=e=>{e.preventDefault();yak(Math.exp(-e.deltaY*.0012))};
@@ -103,6 +112,6 @@ float yo=abs(vG.x+vG.y*.2-sin(vG.y*.22)*1.3)+(b-.5)*1.6,t=max(smoothstep(${(ST[l
  tuval.onpointermove=e=>{const p=P.get(e.pointerId);if(!p)return;if(P.size===2){const [q]=[...P].filter(x=>x[0]!==e.pointerId).map(x=>x[1]),u=(x,y)=>Math.hypot(x-q[0],y-q[1])||1;yak(u(e.clientX,e.clientY)/u(p[0],p[1]));va=0}
   else{va=(e.clientX-p[0])*.008;a+=va;eg=Math.max(.08,Math.min(.8,eg+(e.clientY-p[1])*.002))}P.set(e.pointerId,[e.clientX,e.clientY]);if(o.dur)ciz(0)};
  tuval.onpointerup=tuval.onpointercancel=e=>{P.delete(e.pointerId)};
- const kapat=()=>{cancelAnimationFrame(raf);S.traverse(q=>{if(q.geometry)q.geometry.dispose();for(const m of[].concat(q.material||[])){if(m.map)m.map.dispose();m.dispose()}});if(S.background&&S.background.dispose)S.background.dispose();r.dispose();r.forceContextLoss()};
- const don=n=>{if(!tuval.isConnected)return kapat();raf=requestAnimationFrame(don);if(document.hidden||n-son<(o.az?40:24))return;son=n;if(!P.size&&Math.abs(va)>.0004){a+=va;va*=.93}ciz(n/1000)};
- ciz(0);if(!o.dur)raf=requestAnimationFrame(don);return{kapat,boy,ciz,cevir:(x,k)=>{a=x;zm=k||1;ciz(0)}}}
+ const kapat=()=>{cancelAnimationFrame(raf);S.traverse(q=>{if(q.geometry)q.geometry.dispose();for(const m of[].concat(q.material||[])){for(const k of['map','normalMap','roughnessMap'])if(m[k])m[k].dispose();m.dispose()}});if(S.background&&S.background.dispose)S.background.dispose();if(IK)IK.kapat();r.dispose();r.forceContextLoss()};
+ const don=n=>{if(!tuval.isConnected)return kapat();raf=requestAnimationFrame(don);if(IK&&!document.hidden)IK.olc(n);if(document.hidden||n-son<(o.az?40:24))return;son=n;if(!P.size&&Math.abs(va)>.0004){a+=va;va*=.93}ciz(n/1000)};
+ ciz(0);if(!o.dur)raf=requestAnimationFrame(don);return{isik:IK,kapat,boy,ciz,cevir:(x,k)=>{a=x;zm=k||1;ciz(0)}}}

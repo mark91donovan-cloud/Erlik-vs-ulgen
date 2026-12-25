@@ -134,7 +134,7 @@ python3 build.py --apk      # Erlik vs Ulgen.apk  (Java + Android SDK /opt/asdk)
 - Sesler: anlık üretilenler `sfx` tablosunda (testere/kare dalga atari gibi duyulur, kullanma); boya giriş ve otağ yükselmesi `sfx.davul`. `voice/ses_kese.mp3` (ödül), `mobil_apk/res/raw/bildirim.mp3` (bildirim).
 - **Kayıtlı efektler** (1.28): `efekt/ses_*.mp3`, ham kayıttan `python3 araclar/efekt/hazirla.py <klasör>` üretir (kırpar, düzeyi `H` tablosuna eşitler); build.py `/*EFEKT*/` olarak her sürüme gömer. Eşleme `EFM` (sfx adı → kayıt); kayıt yoksa eski üretilmiş ses çalar.
   Dip gürültülü kayıt için aynı betikte `SUZ` (süzgeç) ve `ESIK` (kırpma eşiği). `sfx.elo` dereceli maç bitince 1,5 sn sonra çalar (derece değişmediyse; değişince kendi kutlaması var).
-  Web sayfası sınırı 33.554.432 bayt, 1.38'de ~45 KB boş: yeni ses küçük olmalı. `voice/` konuşma içindir (`voicePlay` konuşmayı keser), efekt oraya konmaz.
+  Web sayfası sınırı 33.554.432 bayt, 1.39'da ~27 KB boş: yeni ses küçük olmalı. `voice/` konuşma içindir (`voicePlay` konuşmayı keser), efekt oraya konmaz.
 - Hata bildirim formu Web3Forms'a gider (anahtar template'te `BUG_KEY`).
 
 - **Telefon düzeni** (1.20): sahne 2000×900 birim, 12 piksel = 26–27 birim, 44 piksel = 96 birim. `telSig(scr)` (yalnız telefon) her menüyü sığdığı kadar büyütür (`zoom`), yazıları en az 26 birim yapar; çakışma ya da taşma olursa bir adım küçüğünü dener.
@@ -178,6 +178,10 @@ python3 build.py --apk      # Erlik vs Ulgen.apk  (Java + Android SDK /opt/asdk)
 - **24 saat kuralı** (1.36): `boyBek(b)` = `b.gir` (katılma ya da kurma anı) + 24 sa. Bu sürede Toy Kazanı, Kam Çadırı, Demirci Ocağı, Kervan ve savaş ödülleri (`boyOdAl`) kapalı; Hazine, bağış, Çarşı, Dilek Ağacı ve savaşlar açık. `gir` yoksa (eski kayıt) kural işlemez.
 - **Boy kart arkası** (1.37, `boyArka`, anahtar `BYBK`): yalnız `cfg.boy` maçlarında, yalnız oyuncunun kartlarında (`sideBack`). Resim otağ seviyesinden gelir (`boyBkLv` 4/5/6 → `art/boy_arka4|5|6.webp`); kırmızı zemin, turkuaz çerçeve rengine çevrilir, gri kalır, ortaya zemin + tamga konur. Kaynak `araclar/boy/arka/*.jpg`, `python3 araclar/boy/arka.py`.
   Profilde üçüncü sütun `pfBoy`; `tmg.byo=1` = kapalı (kendi seçimi). 4. seviye altında kilitli; 5'te gümüş (`gumus`), 6'da altın parıltı. Market'te bir taraf 7×2 ızgaraya kaydırmadan sığar (`k-bk`), taraf `mksd` ile değişir. Sezon arkaları gibi `tmg.bk` listesine girmez, tanrı simgesi basılmaz.
+- **Yeni ışık** (1.39, `kutuphane/isik.js`, build.py otag.js'den önce gömer; otağ ve Bozkır Haritası kullanır): `isikKur(r,o)` → `mal` (standart malzemeye doku, kabartma, pürüz, yumuşak gölge, ışık geçirme, kenar ışığı), `ek` (kendi gölgelendiricisi olan), `duz` (düz renk), `ciz` (HDR hedef → yarım boyda köşe gölgesi + sis → ACES).
+  Sahne ACES'ten geçtiği için kendi rengini yazan her gölgelendirici `ek`/`duz` ile sarılmalı, yoksa rengi kayar. Yarı saydamlar soluk/koyu kalırsa `m.userData.us` (alfa üssü). Yeni ışık kodu `TAM` koşuluna yazılır; `TAM` yoksa eski görünüm aynen çizilir.
+  Yavaş aygıt (`olc`): önce sis ve köşe gölgesi kapanır (`kal` 2→1), yetmezse sahne eski ışıkla yeniden kurulur ve `localStorage.isik_hafif`=VERSION yazılır (yeni sürümde yeniden dener). Gölgelendirici hatasında da hafife düşer. Sınamada `window.ISIK_SABIT=1` geçişi durdurur (bulutta çizim yavaş olduğu için şart).
+  Bulutta bir kare (915×412, yazılımla): otağ 141 → 485 ms, harita 544 → 921 ms. Otağda gölet denendi, Ozan istemedi.
 - **Telefon bildirimleri** (1.34): `notifSync` (7 günlük plan, en çok 40) + `boyBildir`; `Bildirim.java` planı saklar, telefon açılınca ve güncellemede yeniden kurar. Simge tek renk vektör (`res/drawable/bildirim.xml`). Gece 00–08 savaş haberi yok. Kanal sesi değişirse kanal adını artır.
 
 ## Bekleyen işler
