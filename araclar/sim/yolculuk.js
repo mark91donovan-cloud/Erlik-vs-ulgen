@@ -23,11 +23,11 @@ function deger(h){const r=A.runOf(h);let g=0;while(g++<150){const n=A.runDeckSiz
   if(!b.f())return}}
 const shop=ALIS==='rehber'?rehber:deger;
 const deste=h=>{const o={};A.runOf(h).deck.forEach(e=>{const k=e[4]||e[0];o[k]=(o[k]||'')+(' '+e[1]).repeat(e[3])});return o};
-(async()=>{for(let i=0;i<N;i++)for(const hero of hs.split(',')){setHero(hero);A.RUN={};const P=A.PROG();P.sky.done=0;P.under.done=0;if(process.env.BITMIS)A.runOf(hero).win=1;A.runOf(hero).pts=CEK;shop(hero);const K=Array.from({length:9},()=>[0,0]);const ol=[];let mac=0,bitti=0,deneme=0;const t0=Date.now();
+(async()=>{for(let i=0;i<N;i++)for(const hero of hs.split(',')){setHero(hero);A.RUN={};const P=A.PROG();P.sky.done=0;P.under.done=0;if(process.env.BITMIS)A.runOf(hero).win=1;A.runOf(hero).pts=CEK;shop(hero);const K=Array.from({length:9},()=>[0,0]);const ol=[];let mac=0,sinir=0,gun=0,bitti=0,deneme=0;const t0=Date.now();
  while(true){const r=A.runOf(hero),f=r.floor,sd=A.CHARS[hero].side,c=A.scnCfg(hero,f);c.human=null;c.kind='sim';c.diff[sd]=ZEKA;await A.simulate(1,c);mac++;
-  const won=A.G.result===sd;if(!won)ol.push(f+1);K[f][0]++;if(won)K[f][1]++;deneme=r.tries;A.setFast(true);let q;try{q=A.scenarioProgress(won)}finally{A.setFast(false)}
+  const won=A.G.result===sd;gun+=A.G.turn;if(A.G.st&&A.G.st.gunWin>=0)sinir++;if(!won)ol.push(f+1);K[f][0]++;if(won)K[f][1]++;deneme=r.tries;A.setFast(true);let q;try{q=A.scenarioProgress(won)}finally{A.setFast(false)}
   if(q.completed){bitti=1;break}
   const r2=A.runOf(hero);if(!won&&r2.tries>MAXT)break;
   if(r2.talOffer){r2.tal=TPRI.find(t=>r2.talOffer.includes(t))||r2.talOffer[0];r2.talOffer=null}
   if(r2.pendEv)autoEv(hero);shop(hero)}
- fs.appendFileSync(out,JSON.stringify({hero,ol,deneme,bitti,mac,K,deste:deste(hero),sn:Math.round((Date.now()-t0)/1000)})+'\n')}process.exit(0)})();
+ fs.appendFileSync(out,JSON.stringify({hero,ol,deneme,bitti,mac,gun,sinir,K,deste:deste(hero),sn:Math.round((Date.now()-t0)/1000)})+'\n')}process.exit(0)})();
