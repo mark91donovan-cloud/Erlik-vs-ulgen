@@ -10,7 +10,7 @@ t=open('template.html',encoding='utf-8',newline='').read().replace('\r\n','\n')
 # Buyuk veriler (resim, ses) ayri bir betikte window.EVU_V olarak gelir ki yama yalniz oyun kodunda yapilsin.
 YER=(('/*ART*/','A'),('/*VOICE*/{}','V'),('/*EXTV*/[]','X'),('/*EFEKT*/{}','E'),('/*VIDAUDIO*/[]','S'))
 def dil_sar(t,veri):
-    import subprocess,tempfile
+    import subprocess,tempfile,zlib
     for y,k in YER:
         assert t.count(y)==1,y;t=t.replace(y,'window.EVU_V.'+k)
     i=t.index('<script>\n',t.index('id="boyut3d"'));j=t.rindex('</script>');bas,js,son=t[:i],t[i+8:j],t[j+9:]
@@ -18,14 +18,16 @@ def dil_sar(t,veri):
     with tempfile.TemporaryDirectory() as T:
         g=bas[bas.index('<body>'):bas.index('<script type="text/plain" id="three3d"')]
         open(T+'/a.js','w',encoding='utf-8',newline='').write(js);open(T+'/g.html','w',encoding='utf-8',newline='').write(g)
-        r=subprocess.run(['node','araclar/dil/uret.js',T+'/a.js','dil/en.json',T+'/y.json',T+'/g.html'],capture_output=True,text=True)
+        r=subprocess.run(['node','araclar/dil/uret.js',T+'/a.js','dil',T+'/y.json',T+'/g.html'],capture_output=True,text=True)
         if r.returncode:sys.exit('HATA: dil yamasi\n'+r.stderr)
         print(r.stdout.strip());Y=json.load(open(T+'/y.json',encoding='utf-8'))
-    gom=lambda o:json.dumps(o,ensure_ascii=False,separators=(',',':')).replace('</','<\\/')
+    def sik(o):  # {dil:[acik boy, deflate+base64]}
+        b=json.dumps(o,ensure_ascii=False,separators=(',',':')).encode();z=zlib.compressobj(9,zlib.DEFLATED,-15);return [len(b),base64.b64encode(z.compress(b)+z.flush()).decode()]
+    dil='<script type="application/json" id="oyun_dil">'+json.dumps({k:sik(v) for k,v in Y.items()},separators=(',',':'))+'</script>\n'
     yk=open('dil/yukle.js',encoding='utf-8').read();a,b=yk.index('/*BAS*/'),yk.index('/*GOVDE*/');c=yk.index('/*SON*/')
     bas=bas.replace('<head>','<head>\n<script>'+yk[a+7:b]+'</script>',1)
-    bas=bas.replace('<script type="text/plain" id="three3d"','<script>'+yk[b+9:c].replace('/*HTML*/{}',gom(Y['h']))+'</script>\n<script type="text/plain" id="three3d"',1)
-    return (bas+'<script>window.EVU_V='+json.dumps(veri)+'</script>\n<script type="text/plain" id="oyun">'+js+'</script>\n<script type="application/json" id="oyun_en">'+gom(Y['y'])+'</script>\n<script>'+yk[c+7:]+'</script>'+son)
+    bas=bas.replace('<script type="text/plain" id="three3d"',dil+'<script>'+yk[b+9:c]+'</script>\n<script type="text/plain" id="three3d"',1)
+    return (bas+'<script>window.EVU_V='+json.dumps(veri)+'</script>\n<script type="text/plain" id="oyun">'+js+'</script>\n<script>'+yk[c+7:]+'</script>'+son)
 THREE=open('kutuphane/three.min.js',encoding='utf-8').read()  # Ak Kayin 3B agaci, 3B efektler
 BOYUT=open('kutuphane/boyut.js',encoding='utf-8').read().replace('/*CAGLAR*/',open('kutuphane/dunyalar.js',encoding='utf-8').read()+open('kutuphane/olaylar.js',encoding='utf-8').read()+open('kutuphane/caglar.js',encoding='utf-8').read()).replace('/*OTAG*/',open('kutuphane/isik.js',encoding='utf-8').read()+open('kutuphane/otag.js',encoding='utf-8').read().replace('/*ESYALAR*/',open('kutuphane/esyalar.js',encoding='utf-8').read())).replace('/*BOZKIR*/',open('kutuphane/bozkir.js',encoding='utf-8').read().replace('/*BOZVERI*/null',open('kutuphane/bozveri.json',encoding='utf-8').read())).replace('/*KARTLAR*/',open('kutuphane/kartlar.js',encoding='utf-8').read().replace('/*KONTUR*/{}',open('kutuphane/kontur.json').read()))
 EFEKT=({f[4:-4]:base64.b64encode(open('efekt/'+f,'rb').read()).decode() for f in sorted(os.listdir('efekt')) if f.endswith('.mp3')})  # oyun efektleri (kart, kilic...): her surumde gomulu
@@ -56,7 +58,7 @@ for f in sorted(os.listdir('voice')):
     else:V[n]=VA[n]
 print(len(V),'gömülü ses,',len(EXT),'klasörde (ses/)')
 t=t.replace('/*FONT*/','data:font/ttf;base64,'+base64.b64encode(open('runik.ttf','rb').read()).decode())
-CAV='data:font/ttf;base64,'+base64.b64encode(open('caveat.ttf','rb').read()).decode() if os.path.exists('caveat.ttf') else ''
+CAV='data:font/woff2;base64,'+base64.b64encode(open('caveat.woff2','rb').read()).decode()  # Caveat 500, Latin + Kiril
 t=t.replace('/*CAVEAT*/',CAV)
 tA=t.replace('/*UNLOCK*/false','true').replace('/*FULLSCN*/false','true').replace('evu_','evut_')   # test sürümü: sesler hepsi gömülü
 t=dil_sar(t,dict(A=A,V=V,X=EXT,E=EFEKT,S=VA_LIST))

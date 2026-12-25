@@ -70,19 +70,19 @@ public class Bildirim extends BroadcastReceiver {
     }
 
     /** Oyunun dili: sayfa açılışta bildirir (EVUAndroid.dil); bildirmediyse telefonun dili */
-    static String t(Context c, String tr, String en) {
+    static String t(Context c, String tr, String en, String ru, String es, String de) {
         String d = c.getSharedPreferences("bildirim", Context.MODE_PRIVATE).getString("dil", null);
         if (d == null) d = java.util.Locale.getDefault().getLanguage();
-        return "tr".equals(d) ? tr : en;
+        return "tr".equals(d) ? tr : "ru".equals(d) ? ru : "es".equals(d) ? es : "de".equals(d) ? de : en;
     }
 
     static long son(Context c) { return c.getSharedPreferences("bildirim", Context.MODE_PRIVATE).getLong("son", 0); }
 
     static void dene(Context c) {
-        goster(c, DENEME, t(c, "Bildirimler çalışıyor", "Notifications work"), t(c, "Bir dakika içinde ikinci bir deneme daha gelecek. Oyunu kapatıp bekleyebilirsin.", "A second test arrives within a minute. You can close the game and wait."), false);
+        goster(c, DENEME, t(c, "Bildirimler çalışıyor", "Notifications work", "Уведомления работают", "Las notificaciones funcionan", "Mitteilungen funktionieren"), t(c, "Bir dakika içinde ikinci bir deneme daha gelecek. Oyunu kapatıp bekleyebilirsin.", "A second test arrives within a minute. You can close the game and wait.", "Через минуту придёт второе. Можно закрыть игру и подождать.", "En un minuto llega una segunda prueba. Puedes cerrar el juego y esperar.", "In einer Minute kommt eine zweite. Du kannst das Spiel schließen und warten."), false);
         AlarmManager am = (AlarmManager) c.getSystemService(Context.ALARM_SERVICE);
         if (am != null) am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, System.currentTimeMillis() + 60000,
-                alarm(c, DENEME + 1, t(c, "Zamanlı bildirim de çalışıyor", "Timed notifications work too"), t(c, "Oyun kapalıyken de hatırlatmalar gelecek.", "Reminders will arrive even when the game is closed."), false, PendingIntent.FLAG_UPDATE_CURRENT));
+                alarm(c, DENEME + 1, t(c, "Zamanlı bildirim de çalışıyor", "Timed notifications work too", "Уведомления по времени тоже работают", "Las programadas también funcionan", "Auch geplante Mitteilungen funktionieren"), t(c, "Oyun kapalıyken de hatırlatmalar gelecek.", "Reminders will arrive even when the game is closed.", "Напоминания придут, даже когда игра закрыта.", "Los avisos llegarán aunque el juego esté cerrado.", "Erinnerungen kommen auch bei geschlossenem Spiel."), false, PendingIntent.FLAG_UPDATE_CURRENT));
     }
 
     @Override
@@ -104,10 +104,10 @@ public class Bildirim extends BroadcastReceiver {
         Uri ses = Uri.parse("android.resource://" + c.getPackageName() + "/" + R.raw.bildirim);
         String kanal = savas ? KANAL_SAVAS : KANAL;
         if (Build.VERSION.SDK_INT >= 26) { // kanal varsa yalnız adı ve açıklaması yenilenir (dil değişmiş olabilir)
-            NotificationChannel ch = new NotificationChannel(kanal, savas ? t(c, "Boy savaşları", "Clan wars") : t(c, "Hatırlatmalar", "Reminders"),
+            NotificationChannel ch = new NotificationChannel(kanal, savas ? t(c, "Boy savaşları", "Clan wars", "Войны кланов", "Guerra de clanes", "Clankriege") : t(c, "Hatırlatmalar", "Reminders", "Напоминания", "Avisos", "Erinnerungen"),
                     savas ? NotificationManager.IMPORTANCE_HIGH : NotificationManager.IMPORTANCE_DEFAULT);
-            ch.setDescription(savas ? t(c, "Akın, savunma ve kuşatma haberleri", "News of raids, defenses and sieges")
-                    : t(c, "Günlük sandık, kısmet ve sezon sonu hatırlatmaları", "Reminders for daily chests, kısmet and season end"));
+            ch.setDescription(savas ? t(c, "Akın, savunma ve kuşatma haberleri", "News of raids, defenses and sieges", "Новости о набегах, обороне и осадах", "Noticias de incursiones, defensas y asedios", "Neues zu Raubzügen, Verteidigung und Belagerungen")
+                    : t(c, "Günlük sandık, kısmet ve sezon sonu hatırlatmaları", "Reminders for daily chests, kısmet and season end", "Сундуки дня, удача и конец сезона", "Cofres diarios, kısmet y fin de temporada", "Tagestruhen, Kısmet und Saisonende"));
             ch.setSound(ses, new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_NOTIFICATION)
                     .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION).build());
             nm.createNotificationChannel(ch);

@@ -100,22 +100,29 @@ var (
 
 func u16(s string) *uint16 { p, _ := windows.UTF16PtrFromString(s); return p }
 
-// Windows'un dili Türkçe değilse kabuk mesajları İngilizce gösterilir (oyunun içindeki dil ayrı seçilir)
-var ingilizce = [][2]string{
-	{"Kayıt klasörü oluşturulamadı:", "The save folder could not be created:"},
-	{"Önceki sürümdeki ilerlemen otomatik taşınamadı.\n\nEski oyunu açıp Ayarlar > Kayıt dosyası bölümünden ilerlemeni dosyaya kaydedebilir, sonra burada aynı bölümden yükleyebilirsin.", "Your progress from the previous version could not be moved automatically.\n\nOpen the old game, export your progress from Settings > Save file, then import it here in the same place."},
-	{"Oyun başlatılamadı:", "The game could not start:"},
-	{"Oyun penceresi açılamadı", "The game window could not be opened"},
-	{"Oyun beklenmedik bir hatayla kapandı. İlerlemen kayıtlı.", "The game closed because of an unexpected error. Your progress is saved."},
-	{"Oyun motoru kapandı. İlerlemen kayıtlı; oyunu yeniden açabilirsin.", "The game engine closed. Your progress is saved; you can open the game again."},
-	{"Son ilerlemen diske yazılamadı. Diskin dolu olmadığını kontrol et.", "Your latest progress could not be written to disk. Check that the disk is not full."},
-	{"Oyun için Microsoft WebView2 gerekiyor ve bu bilgisayarda bulunamadı.\n\nTamam'a basınca Microsoft'un ücretsiz indirme sayfası açılacak. Kurduktan sonra oyunu yeniden başlat.", "The game needs Microsoft WebView2, which was not found on this computer.\n\nPress OK to open Microsoft's free download page. After installing it, start the game again."},
+// Windows'un dili Türkçe değilse kabuk mesajları o dilde, yoksa İngilizce gösterilir (oyunun içindeki dil ayrı seçilir)
+// sıra: Türkçe, İngilizce, Rusça, İspanyolca, Almanca
+var ceviri = [][5]string{
+	{"Kayıt klasörü oluşturulamadı:", "The save folder could not be created:", "Не удалось создать папку сохранений:", "No se pudo crear la carpeta de guardado:", "Der Speicherordner konnte nicht erstellt werden:"},
+	{"Önceki sürümdeki ilerlemen otomatik taşınamadı.\n\nEski oyunu açıp Ayarlar > Kayıt dosyası bölümünden ilerlemeni dosyaya kaydedebilir, sonra burada aynı bölümden yükleyebilirsin.", "Your progress from the previous version could not be moved automatically.\n\nOpen the old game, export your progress from Settings > Save file, then import it here in the same place.", "Прогресс из прошлой версии не удалось перенести автоматически.\n\nОткрой старую игру, сохрани прогресс в файл в разделе Настройки > Файл сохранения и загрузи его здесь там же.", "No se pudo pasar automáticamente tu progreso de la versión anterior.\n\nAbre el juego antiguo, exporta tu progreso en Ajustes > Archivo de guardado e impórtalo aquí en el mismo sitio.", "Dein Fortschritt aus der vorigen Version konnte nicht automatisch übernommen werden.\n\nÖffne das alte Spiel, exportiere ihn unter Einstellungen > Speicherdatei und importiere ihn hier an derselben Stelle."},
+	{"Oyun başlatılamadı:", "The game could not start:", "Игра не запустилась:", "No se pudo iniciar el juego:", "Das Spiel konnte nicht starten:"},
+	{"Oyun penceresi açılamadı", "The game window could not be opened", "Не удалось открыть окно игры", "No se pudo abrir la ventana del juego", "Das Spielfenster konnte nicht geöffnet werden"},
+	{"Oyun beklenmedik bir hatayla kapandı. İlerlemen kayıtlı.", "The game closed because of an unexpected error. Your progress is saved.", "Игра закрылась из-за неожиданной ошибки. Прогресс сохранён.", "El juego se cerró por un error inesperado. Tu progreso está guardado.", "Das Spiel wurde durch einen unerwarteten Fehler beendet. Dein Fortschritt ist gespeichert."},
+	{"Oyun motoru kapandı. İlerlemen kayıtlı; oyunu yeniden açabilirsin.", "The game engine closed. Your progress is saved; you can open the game again.", "Движок игры закрылся. Прогресс сохранён; можно открыть игру снова.", "El motor del juego se cerró. Tu progreso está guardado; puedes abrirlo de nuevo.", "Die Spiel-Engine wurde beendet. Dein Fortschritt ist gespeichert; du kannst das Spiel neu öffnen."},
+	{"Son ilerlemen diske yazılamadı. Diskin dolu olmadığını kontrol et.", "Your latest progress could not be written to disk. Check that the disk is not full.", "Последний прогресс не удалось записать на диск. Проверь, не заполнен ли диск.", "No se pudo escribir en el disco tu último progreso. Comprueba que no esté lleno.", "Dein letzter Fortschritt konnte nicht gespeichert werden. Prüfe, ob die Festplatte voll ist."},
+	{"Oyun için Microsoft WebView2 gerekiyor ve bu bilgisayarda bulunamadı.\n\nTamam'a basınca Microsoft'un ücretsiz indirme sayfası açılacak. Kurduktan sonra oyunu yeniden başlat.", "The game needs Microsoft WebView2, which was not found on this computer.\n\nPress OK to open Microsoft's free download page. After installing it, start the game again.", "Игре нужен Microsoft WebView2, на этом компьютере он не найден.\n\nНажми OK, чтобы открыть бесплатную страницу загрузки Microsoft. После установки запусти игру снова.", "El juego necesita Microsoft WebView2 y no se encontró en este ordenador.\n\nPulsa Aceptar para abrir la página de descarga gratuita de Microsoft. Después vuelve a iniciar el juego.", "Das Spiel braucht Microsoft WebView2, das auf diesem Computer fehlt.\n\nMit OK öffnet sich Microsofts kostenlose Downloadseite. Starte das Spiel nach der Installation neu."},
 }
 
 func mesaj(metin string, simge uint32) {
 	if d, err := windows.GetUserPreferredUILanguages(windows.MUI_LANGUAGE_NAME); err == nil && len(d) > 0 && !strings.HasPrefix(d[0], "tr") {
-		for _, c := range ingilizce {
-			metin = strings.Replace(metin, c[0], c[1], 1)
+		k := 1
+		for i, on := range []string{"ru", "es", "de"} {
+			if strings.HasPrefix(d[0], on) {
+				k = i + 2
+			}
+		}
+		for _, c := range ceviri {
+			metin = strings.Replace(metin, c[0], c[k], 1)
 		}
 	}
 	windows.MessageBox(windows.HWND(pencere), u16(metin), u16(baslik), simge)

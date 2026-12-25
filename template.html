@@ -364,7 +364,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0d0a12;font-family:
 @keyframes scrin{from{opacity:0;transform:translateY(16px)}}
 .scr h1{font-size:68px;letter-spacing:4px;line-height:1}
 @font-face{font-family:Runik;src:url(/*FONT*/) format('truetype')}
-@font-face{font-family:Caveat;src:url(/*CAVEAT*/) format('truetype');font-display:block}
+@font-face{font-family:Caveat;src:url(/*CAVEAT*/) format('woff2');font-display:block}
 .runik{font-family:Runik,"Palatino Linotype",serif!important;font-weight:normal!important}
 .scr h2,.cname,.portrait .nm,.maptitle h2,#tip .th .cn{font-family:Runik,"Palatino Linotype",serif;font-weight:normal;letter-spacing:3px}
 .scr h2{font-size:42px}.cname{font-size:30px}
@@ -1885,6 +1885,9 @@ lv-b.altin lv-z{height:100%;top:0;background:linear-gradient(112deg,transparent 
 .card.waste{filter:grayscale(.75) brightness(.6);opacity:.72}
 .card.waste::after{content:'boşa gider';position:absolute;left:50%;bottom:6%;transform:translateX(-50%);font-size:10px;letter-spacing:.5px;white-space:nowrap;background:rgba(0,0,0,.75);color:#e8d6b0;padding:1px 6px;border-radius:6px;z-index:6}
 html[lang=en] .card.waste::after{content:'wasted'}html[lang=en].mob .evtog .sw::after,html[lang=en] .mob .evtog .sw::after{content:'OFF'}html[lang=en].mob .evtog .sw.on::after,html[lang=en] .mob .evtog .sw.on::after{content:'ON'}
+html[lang=ru] .card.waste::after{content:'впустую'}html[lang=ru].mob .evtog .sw::after,html[lang=ru] .mob .evtog .sw::after{content:'ВЫКЛ'}html[lang=ru].mob .evtog .sw.on::after,html[lang=ru] .mob .evtog .sw.on::after{content:'ВКЛ'}
+html[lang=es] .card.waste::after{content:'sin efecto'}html[lang=es].mob .evtog .sw::after,html[lang=es] .mob .evtog .sw::after{content:'NO'}html[lang=es].mob .evtog .sw.on::after,html[lang=es] .mob .evtog .sw.on::after{content:'SÍ'}
+html[lang=de] .card.waste::after{content:'verpufft'}html[lang=de].mob .evtog .sw::after,html[lang=de] .mob .evtog .sw::after{content:'AUS'}html[lang=de].mob .evtog .sw.on::after,html[lang=de] .mob .evtog .sw.on::after{content:'AN'}
 .mob .card.waste::after{font-size:13px}
 /* ---- 1.20.0: telefon düzeni (12px = 27 birim, 44px = 96 birim) ---- */
 .mob{--s-deste:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffd56a' stroke-width='2' stroke-linejoin='round'%3E%3Crect x='3' y='6' width='11' height='15' rx='2'/%3E%3Cpath d='M8 3h11a2 2 0 0 1 2 2v13'/%3E%3C/svg%3E");--s-iskarta:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 32' fill='none' stroke='%23ffd56a' stroke-width='2.2' stroke-linejoin='round'%3E%3Crect x='2' y='2' width='20' height='28' rx='4'/%3E%3Cpath stroke-width='1.9' d='M8.6 9.4 12 12.8 15.4 9.4 18.6 12.6 15.2 16 18.6 19.4 15.4 22.6 12 19.2 8.6 22.6 5.4 19.4 8.8 16 5.4 12.6Z'/%3E%3C/svg%3E");--s-rezerve:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffd56a' stroke-width='2.2' stroke-linejoin='round'%3E%3Cpath d='M6 3h12v18l-6-5-6 5z'/%3E%3C/svg%3E")}
@@ -2183,7 +2186,8 @@ html:not(.mob) .onmain{padding-right:190px;box-sizing:border-box}html:not(.mob) 
 <script type="text/plain" id="boyut3d">/*BOYUT*/</script>
 <script>
 // Dil: build.py sayfanın başına koyduğu yükleyicide seçilir (Ayarlar > Dil ya da telefonun dili). İngilizce metinler dil/en.json'dan gelir
-const DIL=(typeof window!=='undefined'&&window.EVU_DIL)||'tr',ENG=DIL==='en',LOC=ENG?'en-GB':'tr-TR';
+const DIL=(typeof window!=='undefined'&&window.EVU_DIL)||'tr',ENG=DIL!=='tr',LOC={tr:'tr-TR',ru:'ru-RU',es:'es-ES',de:'de-DE'}[DIL]||'en-GB'; // ENG: Türkçe dışında bir dil
+const DL=(tr,en,ru,es,de)=>({en,ru,es,de})[DIL]||tr; // sözlüğe sığmayan yerler için dile göre yazı
 const ART=/*ART*/;
 // Gömülü resimler uzun metin yerine kısa blob adresiyle kullanılır: her çizimde megabaytlarca metin işlenmez. Önce tek resimle denenir (izin yoksa eski hali sürer).
 const ARTIM=[];
@@ -2524,7 +2528,7 @@ const ICON={
  banner:'<svg class="ti" viewBox="0 0 24 24"><path d="M11.1 8.5h1.8V23h-1.8zM7.6 1.2a4.5 4.5 0 0 0 8.8 0 4.6 4.6 0 0 1-3.5 3.1V8h-1.8V4.3a4.6 4.6 0 0 1-3.5-3.1zM10.4 9C6.6 9.4 4 12 4.2 15.6c.1 1.7.8 3 .4 5 2.8-1.5 4.4-3.7 4.5-6.2.1-2 .5-3.3 1.3-4zM13.6 9c3.8.4 6.4 3 6.2 6.6-.1 1.7-.8 3-.4 5-2.8-1.5-4.4-3.7-4.5-6.2-.1-2-.5-3.3-1.3-4z"/></svg>'};
 
 /* ---------------- ses ---------------- */
-const VERSION='1.42.0-beta';
+const VERSION='1.43.0-beta';
 const OPT_DEF={music:.3,sfx:.8,speed:'normal',bgAnim:true,hand:'row',fsStart:true,talk:true,voice:.9,fit:'contain',tab:'genel',defDiff:'ask',defEv:'ask',evFix:null,confirmPlay:false,autoDef:'ask',vol:1,vfx:true,fsz:'normal',logShow:true,shake:true,vib:true,notif:true,graph:true,subs:true,dil:'oto'};
 let OPT=Object.assign(JSON.parse(JSON.stringify(OPT_DEF)),(()=>{try{return JSON.parse(localStorage.getItem('evu_opt')||'{}')}catch(e){return{}}})());
 if(OPT.defDiff==='easy')OPT.defDiff='normal';
@@ -2859,7 +2863,7 @@ function rowHTML(p){
 let PANEL={title:'',text:'',btns:[]};
 // Android (APK) sürümü: kopru_mobil.js window.EVU_MOBIL'i açar. Masaüstü ve web bu bloklardan etkilenmez
 const MOBIL=window.EVU_MOBIL===true;window.__ARTKEEP=[];let STW=1600;/* sahne genişliği: telefonda ekrana göre değişir */if(MOBIL)document.documentElement.classList.add('mob');
-const MTXT=s=>MOBIL&&typeof s==='string'?ENG?s.replace(/\bclicking\b/g,'tapping').replace(/\bClick\b/g,'Tap').replace(/\bclick\b/g,'tap'):s.replace(/tıklayarak/g,'dokunarak').replace(/Tıkla(?![a-zçğıöşü])/g,'Dokun').replace(/tıkla(?![a-zçğıöşü])/g,'dokun'):s;
+const MTXT=s=>MOBIL&&typeof s==='string'?DIL==='en'?s.replace(/\bclicking\b/g,'tapping').replace(/\bClick\b/g,'Tap').replace(/\bclick\b/g,'tap'):DIL==='ru'?s.replace(/Кликни/g,'Нажми').replace(/кликни/g,'нажми'):DIL==='es'?s.replace(/Haz clic( en)?/g,'Toca').replace(/haz clic( en)?/g,'toca'):DIL==='de'?s.replace(/Klicke/g,'Tippe').replace(/klicke/g,'tippe'):s.replace(/tıklayarak/g,'dokunarak').replace(/Tıkla(?![a-zçğıöşü])/g,'Dokun').replace(/tıkla(?![a-zçğıöşü])/g,'dokun'):s;
 const TK=(pc,mob)=>MOBIL?mob:pc;
 // telefonda sağ panel: uzun yazı yerine kısa hareket kutuları
 const bzt=(L,alt)=>`<div class="bzt">${L.map(([c,a,b])=>`<div style="--c:${c}"><b>${a}</b><span>${b}</span></div>`).join('')}<p>${alt}</p></div>`;
@@ -3049,7 +3053,9 @@ const SCN_HERO_HP={erlik:22,temir:4,yabas:4,badis:10,komur:11,kistey:7,singay:6,
 const SCN_LUTUF={pura:{yolu:1},karsit:{savur:3,ters:2},kizagan:{nara:2,duvar:1},ayata:{dolunay:1},karas:{harac:1},matir:{solen:1},badis:{kemgoz:1},komur:{kul:1},karakus:{dalis:1},kistey:{kanemme:1}};
 const baseUses=(h,k)=>{const a=ABALL.find(x=>x.key===k);return abKeys(h).includes(k)?a.uses+((SCN_LUTUF[h]||{})[k]||0):0};
 // Türkçe ek: isimden sonra ünlü uyumuna göre 'in (ilgi), 'i (belirtme), 'e (yönelme) ekleri
-function ek(n,t){if(ENG)return t==='in'?n+(/s$/.test(String(n).replace(/<[^>]*>/g,''))?"'":"'s"):String(n);const raw=String(n),txt=raw.replace(/<[^>]*>/g,'').trim(),low=txt.toLocaleLowerCase('tr');const vs=low.match(/[aeıioöuü]/g)||['e'];const v=vs[vs.length-1],endV=/[aeıioöuü]$/.test(low);
+// Rusça ad çekimi (Эрлик → Эрлика; Ай Ата → Ай Аты / Ай Ату); Latin harfli adlar değişmez
+const ruEk=(n,t)=>String(n).replace(/[А-ЯЁ][а-яё]+(?![^<]*>)/g,(w,i,s)=>/^Ай$|^Гюн$|^Гейик$|^Ак$/.test(w)?w:/й$/.test(w)?w.slice(0,-1)+'я':/а$/.test(w)?w.slice(0,-1)+(t==='i'?'у':/[кгхжшчщ]а$/.test(w)?'и':'ы'):/[бвгджзклмнпрстфхцчшщ]$/.test(w)?w+'а':w);
+function ek(n,t){if(DIL==='ru')return t==='e'?String(n):ruEk(n,t);if(DIL==='es')return(t==='in'?'de ':'a ')+n;if(DIL==='de')return(t==='in'?'von ':'')+n;if(ENG)return t==='in'?n+(/s$/.test(String(n).replace(/<[^>]*>/g,''))?"'":"'s"):String(n);const raw=String(n),txt=raw.replace(/<[^>]*>/g,'').trim(),low=txt.toLocaleLowerCase('tr');const vs=low.match(/[aeıioöuü]/g)||['e'];const v=vs[vs.length-1],endV=/[aeıioöuü]$/.test(low);
  const k={in:{a:'ın',ı:'ın',e:'in',i:'in',o:'un',u:'un',ö:'ün',ü:'ün'},i:{a:'ı',ı:'ı',e:'i',i:'i',o:'u',u:'u',ö:'ü',ü:'ü'},e:{a:'a',ı:'a',o:'a',u:'a',e:'e',i:'e',ö:'e',ü:'e'}}[t][v];
  return raw+"'"+(endV?(t==='in'?'n':'y'):'')+k}
 function newRun(h){return{floor:0,deck:godDeck(CHARS[h].side,h).map(e=>[...e]),ab:{},pts:0,tries:1,best:0,earned:0}}
@@ -4460,7 +4466,7 @@ async function endGame(dead){
   endHero({yol:olum,id:hid,resc:!!(resc&&!CHARS[resc].master),kind:res.boy?(good?'win':'lose'):draw?'draw':good?'win':'lose',word:res.boy?res.boy.word:draw?'Berabere':good?'Zafer':'Mağlubiyet',gain:g?+g:0,
    sub:res.boy?res.boy.sub:cfg.kind==='scn'?ttl:draw?'Gök ve yeraltı dengede kaldı':w.side==='red'?`${wn} göğü yere indirdi`:`${wn} yeraltını susturdu`,
    small:[res.kz,cfg.online&&G.flagMsg,res.xmr&&res.xmr.msg,cfg.online&&res.rank&&res.rank.msg].filter(Boolean).map(esc).concat(NEWACH.length?[`🏆 ${NEWACH.length} yeni başarım`]:[]).join('<br>'),
-   stats:[[G.turn,ENG&&G.turn===1?'day':'gün'],[st.dealt[i],'hasar'],[st.maxHit[i],'en büyük vuruş']]})}
+   stats:[[G.turn,ENG&&G.turn===1?DL('','day','день','día','Tag'):'gün'],[st.dealt[i],'hasar'],[st.maxHit[i],'en büyük vuruş']]})}
  $('#end').classList.remove('hidden');
  G.endShown=true;thinkRingsOff();lowCheck();if(!FAST&&cfg.kind!=='tut'){const tk=ENDV,na=NEWACH.length>0;setTimeout(()=>{if(tk===ENDV&&!$('#end').classList.contains('hidden'))endVoice(na,!!talH,rescV)},2600)}
  if(res.rank&&!FAST){const k=res.rank,snd=()=>{if(k.sandik)sandikAc(k.sandik)};if(k.up!=null)setTimeout(()=>rankUpFx(k.up,k.from,snd),700);else if(k.sandik)setTimeout(()=>{if(G&&G.endShown||!$('#menu').classList.contains('hidden'))snd()},2600)}
@@ -4830,8 +4836,25 @@ const DIFFDESC={easy:'Rakip mantıklı ama basit kurallarla oynar: kalkan kurar,
  hard:'Rakip her olası kart üçlüsünü ve savunma sırasını hesaplar; hata affetmez.',
  legend:'Rakip her kararını olasılıkla verir: hangi kartı atacağını, hangi yeteneği ne zaman kullanacağını ve ne oynayacağını oyunu birkaç gün ileri oynayarak dener.',
  myth:'Ustaların ustası. Zor\'un yaptığı her şeyi daha çok seçenekle, daha çok denemeyle ve oyunu bir gün daha ileri oynatarak yapar; düşünmeye iki kat zaman ayırır. En zorlu rakip.'};
-const SIDEFOCUS={red:'<b>Saldırı odaklı:</b> Daha çok ve daha güçlü kılıç, daha çok Ölümcül darbe ve Hızlı saldırı; ama daha az kalkan ve sağlık.',
- blue:'<b>Savunma odaklı:</b> Daha çok kalkan, (+) birleşebilir kalkan, sağlık ve çekiç; ama daha az kılıç.'};
+// Asimetrik karakter ekranı: tanrının özel kartını anlatan kısa tanıtım (Efendilerin özel kartı yok)
+const GODFOCUS={erlik:'<b>Özel kartı yoktur, gerek de duymaz:</b> yeraltının bütün kılıçları onun buyruğundadır.',
+ ulgen:'<b>Özel kartı yoktur, gerek de duymaz:</b> göğün bütün kalkanları onun önünde dizilir.',
+ pura:'<b>Kılıçları kayan yıldız gibidir:</b> gözle görülmeden iner, hedefini bulunca elini de tazeler.',
+ karsit:'<b>Rüzgâr onun kalkanıdır:</b> en hızlı kılıç bile bu esintiyi aşamaz.',
+ karakus:'<b>Pençesi yalnız yaralamaz:</b> rakibin elindekini de kapıp götürür.',
+ katay:'<b>Kalkanları dağ gibidir:</b> aşınır, ufalanır ama kolay kolay yıkılmaz.',
+ ayata:'<b>Ay suyuyla şifa verir:</b> yarayı sararken kalkana saplanan kılıcı da söker atar.',
+ gunana:'<b>Mızrakları güneş ışığındandır:</b> değdiği her kalkanı eritir, eriyen kalkan bir daha eski gücünü bulamaz.',
+ mergen:'<b>Okları her zırhın açığını bulur:</b> kalkanın ardına saklanmak ondan ancak yarı yarıya korur.',
+ kizagan:'<b>Savaş baltaları ağır ve acımasızdır:</b> bir kez iner, acısı iki kez duyulur.',
+ temir:'<b>Kalkanları demirdendir:</b> kırılsa bile parçaları onu korumayı sürdürür.',
+ yabas:'<b>Kılıçları zehirlidir:</b> bir an sokar geçer, acısı ertesi gün de sürer.',
+ badis:'<b>Bakışı uğursuzluk getirir:</b> değdiği rakibin ertesi gün eli eksik kalır.',
+ komur:'<b>Kılıçları kor gibi yanar:</b> kalkan onları durdursa da ateşi arkasına geçer.',
+ kistey:'<b>Gecenin pençesiyle kan içer:</b> açtığı her yara onu biraz daha iyileştirir.',
+ singay:'<b>Kemik gibi kalkan da kırar:</b> darbesi değdi mi en sağlamı bile ayakta kalmaz.',
+ matir:'<b>Baltası ağırdır, en son iner:</b> ama indiğinde zayıf kalkanlar önünde hiç kalır.',
+ karas:'<b>Kara askerleri tek yürümez:</b> yanlarında ne kadar çok kılıç varsa o kadar sert vururlar.'};
 let MSTACK=[];
 // ilk kez açılan senaryo ekranlarında adım adım rehber
 // Kut Bitig: oyunun dünyasındaki tanrı hikâyeleri (Altay ve Türk mitolojisinden esinlenmiştir)
@@ -4943,7 +4966,7 @@ function showMenu(scr,push=true){
  $('#mscreen').innerHTML=H;if(MOBIL)mobText($('#mscreen'));yaziOlc($('#mscreen'));if(scr==='map'){zorUyar();kasaSor()}if(MOBIL&&scr==='main')mcarInit();
  if(MOBIL&&(scr==='mode'||scr==='events')){const vb=document.querySelector('#mscreen .scr>.vbtns');if(vb){const c=document.createElement('div');c.className='mcorn';const bk=vb.querySelector('[data-act=m-back]'),nx=vb.querySelector('[data-act=m-next]');if(bk){bk.classList.add('cl');c.appendChild(bk)}if(nx){nx.className='btn cr';c.appendChild(nx)}vb.remove();$('#mscreen').appendChild(c)}}
  if(MOBIL){ // telefonda "Geri" düğmeleri yerine sol üstte ok
-  const bs=[...document.querySelectorAll('#mscreen [data-act=m-back]')].filter(b=>/^\s*(Geri|Back)\s*$/.test(b.textContent));
+  const bs=[...document.querySelectorAll('#mscreen [data-act=m-back]')].filter(b=>/^\s*(Geri|Back|Назад|Atrás|Zurück)\s*$/.test(b.textContent));
   if(bs.length){bs.forEach(b=>{const p=b.parentElement;b.remove();if(p&&(p.classList.contains('vbtns')||p.classList.contains('mcorn'))&&!p.children.length)p.remove()});
    $('#mscreen').insertAdjacentHTML('beforeend','<button class="mbk" data-act="m-back" aria-label="Geri"><svg viewBox="0 0 24 24"><path d="M14.5 5 7.5 12l7 7"/></svg></button>')}
   if(scr==='chars'){const ds=document.querySelector('#mscreen .cmid .diffsel');if(ds){const dd=ds.nextElementSibling;if(dd&&dd.classList.contains('dsd'))dd.remove()}
@@ -5171,7 +5194,7 @@ const MENU={
     ${MOBIL?`<div class="charr l" data-act="m-chn-${side}-p">‹</div><div class="charr r" data-act="m-chn-${side}-n">›</div>`:''}<div class="cport ${two?'':'pick'}${MOBIL&&(two||MS.side===side)?' mine':''}" ${two?'':`data-act="m-side-${side}"`} title="${two?'':'Bu tarafı seç'}" style="background-image:url(&quot;${charPic(id,true)}&quot;)"></div>
     <div class="deckbtn" ${c.master&&!two&&MS.side!==side?'style="display:none"':''} data-act="m-deck-${side}" style="left:392px;background-image:url(&quot;${bkArt(side,two?null:backSel(side))}&quot;)">${bkEmb(side,two?null:backSel(side),MS.chars[side])}<span>Desteyi gör</span></div>
     <div class="cname gold">${c.name}</div><div class="ctitle">${side==='red'?'Yeraltı tarafı':'Gök tarafı'} · ${c.title}</div>${MS.mode==='asym'&&ASYM_HP[id]?`<div class="chp" title="Asimetrik modda başlangıç sağlığı (en fazla ${MAX_HP}'a kadar iyileşir)">❤ Başlangıç sağlığı <b>${ASYM_HP[id]}</b></div>`:''}
-    ${c.master&&!two&&MS.side!==side?`<div class="mbox"><div class="cfocus">Efendi: bilgisayar destesini ve 2 yeteneğini zorluğa göre kendisi seçer.</div></div>`:c.master?`<div class="mbox"><div class="cfocus">Efendi: destesini ve 2 yeteneğini kendisi seçer.</div><div class="mrow"><div class="cabs ${MS.abil?'':'off'}" style="margin:0">${fixMab(side).map(k=>ABALL.find(a=>a.key===k)).filter(Boolean).map(a=>`<div class="ab ${side} sel" data-ab="${side}:${a.key}">${AB_SVG[a.key]}<span class="n">${a.uses}</span></div>`).join('')}</div><div class="mbtns"><button class="mbtn" data-act="m-abp-${side}">Yetenek seç</button><button class="mbtn" data-act="m-mdeck-${side}">Desteyi düzenle <i>${masterTotal(side)} kart</i></button></div></div></div>`:asym?`<div class="cfocus">${SIDEFOCUS[side]}</div><div class="cabs ${MS.abil?'':'off'}">${abKeys(id).map(k=>ABALL.find(a=>a.key===k)).map(a=>`<div class="ab ${side}" data-ab="${side}:${a.key}">${AB_SVG[a.key]}<span class="n">${a.uses}</span></div>`).join('')}</div>`:`<div class="cfocus">Standart deste: tüm kart türleri dengeli.</div>`}
+    ${c.master&&!two&&MS.side!==side?`<div class="mbox"><div class="cfocus">Efendi: bilgisayar destesini ve 2 yeteneğini zorluğa göre kendisi seçer.</div></div>`:c.master?`<div class="mbox"><div class="cfocus">Efendi: destesini ve 2 yeteneğini kendisi seçer.</div><div class="mrow"><div class="cabs ${MS.abil?'':'off'}" style="margin:0">${fixMab(side).map(k=>ABALL.find(a=>a.key===k)).filter(Boolean).map(a=>`<div class="ab ${side} sel" data-ab="${side}:${a.key}">${AB_SVG[a.key]}<span class="n">${a.uses}</span></div>`).join('')}</div><div class="mbtns"><button class="mbtn" data-act="m-abp-${side}">Yetenek seç</button><button class="mbtn" data-act="m-mdeck-${side}">Desteyi düzenle <i>${masterTotal(side)} kart</i></button></div></div></div>`:asym?`<div class="cfocus">${GODFOCUS[id]||''}</div><div class="cabs ${MS.abil?'':'off'}">${abKeys(id).map(k=>ABALL.find(a=>a.key===k)).map(a=>`<div class="ab ${side}" data-ab="${side}:${a.key}">${AB_SVG[a.key]}<span class="n">${a.uses}</span></div>`).join('')}</div>`:`<div class="cfocus">Standart deste: tüm kart türleri dengeli.</div>`}
     ${MOBIL?`<button class="btn ghost rosbtn" data-act="m-ros-${side}">Tüm karakterler · ${rosterOf(side).filter(r=>canPick(side,r)).length}/${rosterOf(side).length}</button>`:''}<div class="roster">${rosterOf(side).map(r=>`<div class="rc ${canPick(side,r)?'':'lock'} ${!isUnlocked(r)&&canPick(side,r)?'oppl':''} ${r===id?'on':''} ${CHARS[r].master?'mst':''}" data-act="m-ch-${side}-${r}" data-chtip="${r}" data-chside="${side}" style="background-image:url(&quot;${charPic(r)}&quot;)">${canPick(side,r)?'':'<i></i>'}</div>`).join('')}</div></div>`};
   return `<div class="scr">${steps()}<h2 class="gold">Karakter Seçimi</h2>
    <div class="csel">${panel('red')}
@@ -5560,7 +5583,7 @@ const mdkOk=()=>Object.keys(VREQ).every(v=>mdkVal(+v)===VREQ[v])&&masterPool(MS.
 let MDU=null;
 const mdNew=()=>({v:0,t:'all',s:'all',z:null,sw:null,base:JSON.stringify(MDK)});
 const MD_T=[['all','Hepsi'],['sword','Kılıç'],['shield','Kalkan'],['heal','Sağlık'],['hammer','Çekiç'],['trap','Tuzak'],['banner','Tuğ']];
-const MD_S=[['all','Hepsi'],['none','Özelliksiz'],['fast','Hızlı'],['pierce','Kalkan delen'],['repeat',ENG?'Repeat':'Tekrar'],['lethal','Ölümcül'],['plus','Birleşebilir'],['god','Tanrı kartı'],['mkt','Market kartı']];
+const MD_S=[['all','Hepsi'],['none','Özelliksiz'],['fast','Hızlı'],['pierce','Kalkan delen'],['repeat',DL('Tekrar','Repeat','Повтор','Repetido','Folge')],['lethal','Ölümcül'],['plus','Birleşebilir'],['god','Tanrı kartı'],['mkt','Market kartı']];
 const mdSp=e=>e[3]?(UNQ[e[3]].mk?'mkt':'god'):e[2]||'none';
 const mdSpS=e=>isSpS([e[0],e[1],e[2],1,e[3]]);
 // destedeki bölümler
@@ -6875,6 +6898,7 @@ function kismetAuto(){if(!PROFS||!tutDone())return;const st=kState();if(st.done)
 /* ================= YENİ SÜRÜM PENCERESİ VE DEĞİŞİKLİK GÜNLÜĞÜ ================= */
 // En yeni sürüm en üstte. Her güncellemede buraya yeni sürümün maddeleri eklenir; oyun açılışta bu sürümün maddelerini bir kez gösterir.
 const CHANGELOG=[
+ ['1.43.0-beta',['Oyuna Rusça, İspanyolca ve Almanca eklendi. Dili Ayarlar › Erişilebilirlik ve dil bölümünden seçebilirsin.','Rün yazısına bu dillerin eksik harfleri çizildi. Konuşmalar Türkçe kalır; çevirisi ekranda yazar.','Asimetrik karakter ekranında artık her tanrının özel kartını anlatan kendi sözü var.']],
  ['1.42.0-beta',['Yalın Kılıç ve Kurultay artık Yarmak kazandırır: Kolay 10, Normal 15, Zor 20, Efsanevi 25. Her modda günün ilk 3 galibiyeti öder.','Tengri\'nin Günü sınavını geçen 40 Yarmak alır. Üst üste her 7. galibiyet gününde 100 Yarmak daha gelir.','Çağlar Seferi\'nde her sınavın ilk galibiyeti öder: Kolay 20, Normal 35, Zor 60 Yarmak.']],
  ['1.41.0-beta',['Oyuna İngilizce eklendi. Ayarlar › Erişilebilirlik ve dil bölümünden Türkçe ya da English seçebilirsin.','İlk açılışta oyun, telefonunun ya da bilgisayarının dilinde gelir.','Konuşmalar Türkçe kalır; İngilizcede sözlerin çevirisi ekranda yazar.','Düzeltme: deste ekranında üst üste binen kart sayıları ve “Deste hazır” yazısı düzeldi.']],
  ['1.40.0-beta',['Boy adları yenilendi: 2500 birleşik ad ve 50 gerçek ad. Kayı, Göktürk, Tomris gibi boylarla karşılaşacaksın.','Her boyun ve her oyuncunun artık bir ID numarası var. Numaraları sıralamada ve profilde görürsün.','Boya Katıl ekranında numarayı yazarak boy arayabilirsin. Sıralamadaki otağlar da aramada çıkar.']],
@@ -7050,7 +7074,7 @@ function optsHTML(){
   tile('Animasyon hızı',seg('speed',[['normal','Normal'],['fast','Hızlı'],['off','Kapalı']]),'Hızlı, beklemeleri kısaltır. Kapalı, kart, yetenek ve vuruş animasyonlarını hiç göstermez; telefonun kasıyorsa bunu seç.');
  if(tab==='erisim') body=
   tile('Film altyazıları',seg('subs',[[true,'Açık'],[false,'Kapalı']]),'Intro ve Efendi filmlerinde Dede Korkut\'un sözleri ekranın altında yazılır.')+
-  tile('Dil',seg('dil',[['oto','Otomatik'],['tr','Türkçe'],['en','English']]),'Otomatik: telefonun ya da bilgisayarın dili. Oyun yeni dille yeniden açılır.');
+  tile('Dil',seg('dil',[['oto','Otomatik'],['tr','Türkçe'],['en','English'],['ru','Русский'],['es','Español'],['de','Deutsch']]),'Otomatik: telefonun ya da bilgisayarın dili. Oyun yeni dille yeniden açılır.');
  if(tab==='kayit') body=
   tile('Kayıt dosyası',`<div class="obtns"><button class="btn ghost" data-act="m-export" style="${sb}">Dışa aktar</button><button class="btn ghost" data-act="m-import" style="${sb}">İçe aktar</button></div>`,'İlerlemeni dosyaya yedekle ya da geri yükle.')+
   tile('Sıfırlama',`<div class="obtns"><button class="btn ghost" data-act="rs-ach" style="${sb}">Başarımlar</button><button class="btn ghost" data-act="rs-prog" style="${sb}">Senaryo</button></div>`,'Onay istenir; geri alınamaz.');
@@ -7103,7 +7127,7 @@ function bugForm(){hideTip();let z=$('#bugf');if(!z){$('#stage').insertAdjacentH
   <textarea id="bugm" maxlength="2000" placeholder="${BUG.kind==='Hata'?'Örnek: Senaryo 5. katta yeteneğe basınca oyun dondu.':'Yazmaya başla…'}">${esc(old.m)}</textarea>
   <label>E-postan <i>(isteğe bağlı: yanıt almak istersen)</i></label>
   <input id="buge" type="email" maxlength="80" placeholder="ornek@posta.com" autocomplete="email" value="${esc(old.e)}">
-  <div class="bgi ${BUG.info?'on':''}" data-bg="info"><span class="bx">${BUG.info?'✓':''}</span><div><b>Oyun bilgilerini ekle</b><small>${Object.entries(inf).filter(([k])=>!/^Taray/.test(k)).map(([k,v])=>`${(ENG&&{'Sürüm':'Version','Ekran':'Screen','Oyun durumu':'Game state','Profil':'Profile'}[k])||k}: ${esc(String(v))}`).join(' · ')}</small></div></div>
+  <div class="bgi ${BUG.info?'on':''}" data-bg="info"><span class="bx">${BUG.info?'✓':''}</span><div><b>Oyun bilgilerini ekle</b><small>${Object.entries(inf).filter(([k])=>!/^Taray/.test(k)).map(([k,v])=>`${(ENG&&{'Sürüm':DL('','Version','Версия','Versión','Version'),'Ekran':DL('','Screen','Экран','Pantalla','Bildschirm'),'Oyun durumu':DL('','Game state','Состояние игры','Estado del juego','Spielstand'),'Profil':DL('','Profile','Профиль','Perfil','Profil')}[k])||k}: ${esc(String(v))}`).join(' · ')}</small></div></div>
   <div id="bugs" class="bgs"></div>
   <div class="bgb"><button class="btn ghost" data-bg="x">Vazgeç</button><button class="btn" data-bg="send">Gönder</button></div></div>`;
  z.classList.add('on');
@@ -7358,7 +7382,8 @@ const dayKey=(t=new Date())=>`${t.getFullYear()}-${pad2(t.getMonth()+1)}-${pad2(
 const weekKey=(t=new Date())=>{const d=new Date(t.getFullYear(),t.getMonth(),t.getDate());d.setDate(d.getDate()-((d.getDay()+6)%7));return dayKey(d)};
 const seasonId=(t=new Date())=>t.getFullYear()*12+t.getMonth();
 const trCap=w=>w?w[0].toLocaleUpperCase(LOC)+w.slice(1):w;
-const seasonName=s=>AY_ADLARI[((s%12)+12)%12].split(' ').map(trCap).join(' ')+' Sezonu';
+const seasonName=s=>AY_ADLARI[((s%12)+12)%12].split(' ').map(trCap).join(' ').replace(/^.*$/,a=>DIL==='ru'?'Сезон '+a:DIL==='es'?'Temporada '+a:DIL==='de'?'Saison '+a:a+' Sezonu');
+const ustaAd=n=>DIL==='ru'?'Мастер: '+n:DIL==='es'?'Maestría: '+n:DIL==='de'?n+'-Meister':n+' Ustası'; // tanrı ustalığı rozetinin adı
 const seasonShort=s=>trCap(AY_ADLARI[((s%12)+12)%12].split(' ').slice(0,-1).join(' '));
 function seasonLeft(){const n=new Date(),e=new Date(n.getFullYear(),n.getMonth()+1,1),ms=e-n,d=Math.floor(ms/DAY_MS);return d>=1?`${d} gün kaldı`:`${Math.max(1,Math.ceil(ms/36e5))} saat kaldı`}
 function leftTxt(ms){ms=Math.max(0,ms);const d=Math.floor(ms/DAY_MS),h=Math.floor(ms%DAY_MS/36e5),m=Math.floor(ms%36e5/6e4);return d?`${d} gün ${h} sa`:h?`${h} sa ${m} dk`:`${Math.max(1,m)} dk`}
@@ -7410,7 +7435,7 @@ function doneAchs(){return ACH.filter(a=>a.cat!=='online'&&ACHS[a.id]&&(!TIER_OF
 function mySmall(ch){const R=rkGet(),Q=questData(),L=[],now=Date.now();
  if(Q.db>now)L.push(QB_D);if(Q.wb>now)L.push(QB_W);
  const ms=Object.keys(R.gw).filter(id=>R.gw[id]>=MAST_N&&CHARS[id]).sort((a,b)=>(a===ch?-1:b===ch?1:R.gw[b]-R.gw[a]));
- ms.forEach(id=>L.push({k:'m',c:id,n:CHARS[id].name+' Ustası'}));
+ ms.forEach(id=>L.push({k:'m',c:id,n:ustaAd(CHARS[id].name)}));
  doneAchs().forEach(a=>L.push({k:'a',id:a.id,n:a.name}));return L}
 function sbPill(b){const ic=b.k==='d'?'☀ ':b.k==='w'?'☾ ':b.k==='m'?`<i style="background-image:url(&quot;${charPic(b.c)}&quot;)"></i>`:'';
  const col=b.k==='d'?'qd':b.k==='w'?'qw':b.k==='m'?(CHARS[b.c].side==='red'?'mr':'mb'):'';return `<span class="sbd ${col}">${ic}${esc(b.n)}</span>`}
@@ -7446,7 +7471,7 @@ function aiProf(s,elo,ch,rank){const R=rng(s),nick=seedNick(R),d=divOf(elo),t=ti
  let fr=null;if(best){const q=R();fr=q<.8?best:q<.85?null:rpick(R,frames)}if(fr)fr={t:fr.t,c:fr.c};
  let tl=AI_TT.filter(x=>x[1]<=t).map(x=>x[0]);if(rank&&rank<=50)tl.push('se_top50');if(rank===1)tl.push('se_first');
  const ttl=R()<.5?tl[tl.length-1]:rpick(R,tl);
- const sb=[];if(R()<.35)sb.push(QB_D);if(R()<.25)sb.push(QB_W);if(R()<.3+.1*t)sb.push({k:'m',c:main,n:CHARS[main].name+' Ustası'});
+ const sb=[];if(R()<.35)sb.push(QB_D);if(R()<.25)sb.push(QB_W);if(R()<.3+.1*t)sb.push({k:'m',c:main,n:ustaAd(CHARS[main].name)});
  const fin=ACH.filter(a=>a.cat!=='online'&&a.cat!=='hid'&&(!TIER_OF[a.id]||TIER_OF[a.id].i===2)),na=Math.floor(R()*(4+t*7))+1;
  for(let i=0;i<na;i++){const a=rpick(R,fin);if(!sb.some(b=>b.id===a.id))sb.push({k:'a',id:a.id,n:a.name})}
  // kart arkası: %50 son sezon, %50 standart ya da oynadığı daha eski sezonlar; Platin ve üstünde %70 o derecenin arkası
@@ -7511,7 +7536,7 @@ function seasonFx(p,done){const me=myProf(),d0=divOf(p.e0),d1=divOf(p.e1),fr=p.f
 function badgeFx(p,done){const me=myProf();let b,msg;
  if(p.k==='qd'){b=QB_D;msg='Günlük görevlerin hepsini tamamladın! Bu rozet 24 saat boyunca isminin altında görünecek.'}
  else if(p.k==='qw'){b=QB_W;msg='Haftalık görevlerin hepsini tamamladın! Bu rozet 7 gün boyunca isminin altında görünecek.'}
- else if(p.k==='mast'){b={k:'m',c:p.c,n:CHARS[p.c].name+' Ustası'};msg=`${CHARS[p.c].name} ile ${MAST_N} dereceli maç kazandın! Bu ustalık rozeti kalıcıdır; ${CHARS[p.c].name} ile oynarken öne çıkar.`}
+ else if(p.k==='mast'){b={k:'m',c:p.c,n:ustaAd(CHARS[p.c].name)};msg=`${CHARS[p.c].name} ile ${MAST_N} dereceli maç kazandın! Bu ustalık rozeti kalıcıdır; ${CHARS[p.c].name} ile oynarken öne çıkar.`}
  else{done&&done();return}
  const o=fxShell('badge',`<div class="szglow"></div><h1 class="sztit">Yeni Rozet</h1><div class="szp">${fpic(p.k==='mast'?p.c:me.pic,me.fr,330)}</div>
   <div class="sznm">${esc(me.nick)}</div><div class="szttl in">${ttlHTML(me.ttl,true)}</div><div class="szbd">${sbPill(b)}</div><div class="szmsg in2">${msg}</div><button class="btn red" data-act="sz-ok">Devam</button>`,done);
@@ -7594,7 +7619,7 @@ const MENU_ON2={
      <b class="${h.dl>0?'w':h.dl<0?'l':''}">${h.dl==null?'–':(h.dl>=0?'+':'')+h.dl}</b><span class="hdt">${h.rk?'Dereceli':'Hızlı'} · ${td} ${pad2(dt.getHours())}:${pad2(dt.getMinutes())}</span></div>`}).join(''):'<div class="onnote" style="text-align:center;padding:40px">Henüz çevrimiçi maç oynamadın.</div>'}</div>
    <div class="vbtns"><button class="btn ghost" data-act="m-back">Geri</button></div></div>`},
  onquest:()=>{const Q=questData(),now=Date.now(),P=myProf(),n=new Date(),dEnd=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1),wEnd=new Date(weekKey()+'T00:00:00');wEnd.setDate(wEnd.getDate()+7);
-  const box=(k,L,ok,end,b,act)=>`<div class="qbox ${k}"><div class="qhd"><b>${k==='d'?(ENG?'Daily':'Günlük'):'Haftalık'} · ${L.filter(q=>q.v>=qDef(q.id).n).length}/3</b><span>yenilenme: ${leftTxt(end-now)}</span></div>
+  const box=(k,L,ok,end,b,act)=>`<div class="qbox ${k}"><div class="qhd"><b>${k==='d'?(DL('Günlük','Daily','За день','Diarias','Täglich')):'Haftalık'} · ${L.filter(q=>q.v>=qDef(q.id).n).length}/3</b><span>yenilenme: ${leftTxt(end-now)}</span></div>
    <div class="qrw2">Ödül: ${sbPill(b)}${act>now?`<em>etkin · ${leftTxt(act-now)}</em>`:''}</div>
    ${L.map(q=>{const D=qDef(q.id),ok=q.v>=D.n;return `<div class="qrow ${ok?'ok':''}"><span>${ok?'✓ ':''}${D.t}</span><div class="qbar"><i style="width:${Math.min(100,q.v/D.n*100)}%"></i></div><b>${Math.min(q.v,D.n)}/${D.n}</b></div>`}).join('')}</div>`;
   return `<div class="scr onq"><h2 class="gold">Görevler</h2><div class="lead" style="font-size:15px;margin-top:-6px">Yalnızca çevrimiçi maçlarda ilerler. Üç görevin hepsini bitir, rozeti kazan.</div>
@@ -7994,7 +8019,7 @@ const MENU_BOY={
   const kart=(x,rt,btn='')=>{const me=x.u==='me',P=me?myProf():aiProf(x.u,x.e);return `<div class="byk ${me?'me':''} ${rt==='Bey'?'bey':''}" data-act="m-by-uy-${x.u}">${fpic(P.pic,P.fr,MOBIL?92:76)}<div>${byAdH(x.u)}<small>${rt} · ELO ${x.e}</small>${rt==='Başvuru'?'':`<small>Efendi'ye ${me?b.ef.me.d:V[x.u]||0} hasar${me?` · bağışın ${fmtN(b.bag)}`:''}</small>`}</div>${rankBadge(P.d,MOBIL?64:54)}${btn}</div>`};
   const ay=(t,s='')=>`<div class="byay"><span>${t}${s?` <small>${s}</small>`:''}</span></div>`;
   return `<div class="bys">${byBas('Üyeler',`${H.length} / ${OTAG[b.lv].u} üye${b.own?' · Alpleri sen atarsın, en çok 4':''}`)}<div class="byu">${W.length?ay('Başvurular','Kabul edersen boya girer')+W.map(u=>kart({u:u.s,e:u.e},'Başvuru',`<div class="byb2"><button class="btn" data-act="m-by-bv1-${u.s}">Kabul</button><button class="btn ghost" data-act="m-by-bv0-${u.s}">Reddet</button></div>`)).join(''):''}
-   ${ay('Bey')}${L[0].map(x=>kart(x,'Bey')).join('')}${ay('Alpler',`${A.length} / 4`)}${L[1].map(x=>kart(x,'Alp',b.own?`<button class="btn ghost" data-act="m-by-er-${x.u}">Alplikten al</button>`:'')).join('')||'<p class="bos">Henüz Alp yok. Aşağıdan bir boydaşı Alp yap.</p>'}${ay('Erler',L[2].length)}${L[2].map(x=>kart(x,'Er',b.own&&A.length<4?`<button class="btn" data-act="m-by-alp-${x.u}">Alp yap</button>`:'')).join('')}</div>${byGeri}</div>`},
+   ${ay('Bey')}${L[0].map(x=>kart(x,'Bey')).join('')}${ay('Alpler',`${A.length} / 4`)}${L[1].map(x=>kart(x,'Alp',b.own?`<button class="btn ghost" data-act="m-by-er-${x.u}">Alplikten al</button>`:'')).join('')||'<p class="bos">Henüz Alp yok. Aşağıdan bir boydaşı Alp yap.</p>'}${ay('Erler',L[2].length)}${L[2].map(x=>kart(x,DIL==='ru'?'Эр':'Er',b.own&&A.length<4?`<button class="btn" data-act="m-by-alp-${x.u}">Alp yap</button>`:'')).join('')}</div>${byGeri}</div>`},
  boyef:()=>{const E=boyTik(),b=E.b;if(!b)return boyKatil();const f=b.ef,id=f.yan==='red'?'erlik_m':'ulgen_m',e=evAd(f.ev),S=efSira(f),mi=S.findIndex(x=>x.u==='me'),y=efYuz(f),hk=efHak(b),T=S.slice(0,6);if(mi>5)T[5]={...S[mi],i:mi};
   return `<div class="bys byef" style="--bg:url(${ART[f.yan==='red'?'cag_alt':'cag_gok']})">${byBas('Ortak Efendi',f.hp>0?`Hafta bitimine ${leftTxt(f.w+HFT-bSimdi())}`:`Son vuruş: ${esc(uAd(f.ol.u))}`)}
    <div class="byk byefl"><i class="p" style="background-image:url(&quot;${charPic(id,true)}&quot;)"></i><div class="o"><h3>${CHARS[id].name}</h3>${byBar(f.hp,f.max)}<p>${f.hp>0?`<b>${fmtN(f.hp)}</b> / ${fmtN(f.max)} sağlık`:`<b>Düştü!</b> Pazartesi yeni Efendi gelir${f.pu!=null?`<br>Otağ puanı <b>${otYaz(f.pu)}</b>`:''}`}</p>
@@ -8008,7 +8033,7 @@ const MENU_BOY={
   if(!k.K){const n=Math.round(b.uye.length*Math.min(1,.25+.75*(bSimdi()-k.id)/DAY_MS));
    return `<div class="bys byku">${byBas('Kuşatma · Konuşlanma')}${bas(`<div class="o">Savaşa <b>${leftTxt(d.sav-bSimdi())}</b><small>Yerleştiren ${n+(k.kon.some(x=>x)?1:0)} / ${b.uye.length+1}</small></div>`)}<div class="byyol">${[0,1,2].map(y=>{const g=k.kon[y];return yol(y,`<div class="bykn">${g?`<i style="background-image:url(&quot;${charPic(g)}&quot;)"></i><b>${CHARS[g].name}</b><small>${onDeck(g)?'Çevrimiçi desten savunur':'Asıl destesi savunur'}</small>`:`<i class="bos">+</i><b>Savunman yok</b><small>${KU_YOL[y].a}</small>`}</div><button class="btn ${g?'ghost':'red'}" data-act="m-by-kon-${y}">${g?'Değiştir':'Tanrı yerleştir'}</button>`)}).join('')}</div><p class="byn">Savaş başlayınca 9 kata 9 savunmacı dizilir: önce herkese bir yer, çakışmada ELO'su yüksek olan; en güçlü en üste.</p>${byGeri}</div>`}
   const w=MS.byKu?1:0,K=k.K[w],now=bSimdi(),kat=(y,f)=>{const q=K[y][f],a=kuAcik(K,y),m=kuMesgul(k,w,y,f),ms=m&&m.t-KU_SUR<=now,cd=(k.cd[y*3+f]||0)-now;let dr='kilit',t='Kilitli',act='';
-   if(q.hp<=0){dr='dus';t='Düştü'}else if(f===a){dr='acik';if(ms){dr='dolu';t='Dolu'}else if(w||k.son)t=w?(ENG?'Open':'Açık'):'';else if(cd>0){dr='bek';t=Math.ceil(cd/6e4)+' dk sonra'}else{t='Saldır';act=`data-act="m-by-kus-${y}-${f}"`}}
+   if(q.hp<=0){dr='dus';t='Düştü'}else if(f===a){dr='acik';if(ms){dr='dolu';t='Dolu'}else if(w||k.son)t=w?(DL('Açık','Open','Открыто','Abierto','Offen')):'';else if(cd>0){dr='bek';t=Math.ceil(cd/6e4)+' dk sonra'}else{t='Saldır';act=`data-act="m-by-kus-${y}-${f}"`}}
    return `<div class="bykt ${dr}" ${act}><u>${f+1}</u><i style="background-image:url(&quot;${charPic(q.g)}&quot;)"></i><div><b>${q.u==='me'?'Sen':esc(uAd(q.u))}</b>${byBar(q.hp,q.max)}<small>${ms?`${esc(uAd(m.u))} savaşıyor`:q.hp>0?`${q.hp} / ${q.max}${q.hp<q.max&&!k.son?` · ${kuDk(E,w)} dk'da +1`:''}`:CHARS[q.g].name}</small></div>${t?`<em>${t}</em>`:''}</div>`};
   return `<div class="bys byku">${byBas('Dokuz Kat Kuşatması')}${bas(`<div class="o"><b class="b">${kuDus(k.K[0])} – ${kuDus(k.K[1])}</b><small>${k.son?(k.son==='w'?'Kazandınız!':k.son==='l'?'Kaybettiniz':'Berabere')+(k.pu!=null?` · Otağ puanı ${otYaz(k.pu)}`:''):`düşen kat · ${leftTxt(d.bit-now)} kaldı`}</small></div>`)}
    <div class="bytab"><button class="btn ${w?'ghost':''}" data-act="m-by-kt-0">Rakibin kalesi</button><button class="btn ${w?'':'ghost'}" data-act="m-by-kt-1">Bizim kalemiz</button><span>Senin hasarın <b>${k.me.d}</b>${k.L.length?` · son: ${k.L[0].u==='me'?'sen':esc(uAd(k.L[0].u))}, ${KU_YOL[k.L[0].y].n} ${k.L[0].f+1}. kat, ${k.L[0].d} hasar`:''}</span></div>
@@ -8904,7 +8929,7 @@ function xmResult(won,draw,winner){const cfg=G.cfg,k=cfg.xm,out={msg:'',btns:nul
    lsSet('evu_cup',C);out.msg=n.r===2?(cupHum(C,wid)>=0?`${CHARS[wid].name} Büyük Toy'un kupasını kaldırdı!`:`Kupa ${CHARS[wid].name}'e gitti.`):`${CUP_RN[n.r]} tamamlandı.${alive.length?'':' Turnuvada yiğidin kalmadı.'}`}
   if(out.gm)out.msg+=out.gm;out.btns=back('Turnuvaya dön')}
  if(k==='camp'){const P=campData(),a=cfg.camp,ix=['normal','hard','legend'].indexOf(diffKey(other(G.players[G.me])));
-  if(won&&ix===(P[a]||0)){xmOde(out,CAMP_PAY[ix]||0);P[a]=(P[a]||0)+1;lsSet('evu_camp',P);if(P[a]>=3){POST_VID={v:'cag_'+a,t:ageOf(a).name+' açıldı'};destanAdd(`${ek(ageOf(a).name,'in')} üç sınavını geçti; o günden sonra ${ageOf(a).name} ona açıldı.`);grant('camp_'+a);out.msg=`${ageOf(a).name} aşıldı! Artık Gün Olayları'nda bu çağı seçebilirsin.`;setTimeout(()=>voicePlay('korkut_cag_'+a,'korkut'),2600);if(['kara','demir','ak','goc'].every(x=>(P[x]||0)>=3))grant('camp_all')}
+  if(won&&ix===(P[a]||0)){xmOde(out,CAMP_PAY[ix]||0);P[a]=(P[a]||0)+1;lsSet('evu_camp',P);if(P[a]>=3){POST_VID={v:'cag_'+a,t:ageOf(a).name+' açıldı'};destanAdd(`${ENG&&DIL!=='en'?ageOf(a).name:ek(ageOf(a).name,'in')} üç sınavını geçti; o günden sonra ${ageOf(a).name} ona açıldı.`);grant('camp_'+a);out.msg=`${ageOf(a).name} aşıldı! Artık Gün Olayları'nda bu çağı seçebilirsin.`;setTimeout(()=>voicePlay('korkut_cag_'+a,'korkut'),2600);if(['kara','demir','ak','goc'].every(x=>(P[x]||0)>=3))grant('camp_all')}
    else out.msg=`${ageOf(a).name}: ${DIFFNAME[['normal','hard','legend'][P[a]-1]]} rakip yenildi. Sıradaki: ${DIFFNAME[['normal','hard','legend'][P[a]]]}.`}
   if(out.gm)out.msg+=out.gm;out.btns=back('Çağlar Seferi')}
  return out}
@@ -8945,10 +8970,10 @@ const AY_ADLARI=['Aram ay','İkinci ay','Üçüncü ay','Törtünç ay','Beşin�
 const S_BIR=['','bir','iki','üç','dört','beş','altı','yedi','sekiz','dokuz'],S_ON=['','on','yirmi','otuz','kırk','elli','altmış','yetmiş','seksen','doksan'];
 function sayi(n){if(ENG)return String(Math.floor(n));n=Math.floor(n);if(n===0)return 'sıfır';const o=[];if(n>=1000){const k=Math.floor(n/1000);o.push(k===1?'bin':sayi(k)+' bin');n%=1000}
  if(n>=100){const h=Math.floor(n/100);o.push(h===1?'yüz':S_BIR[h]+' yüz');n%=100}if(n>=10){o.push(S_ON[Math.floor(n/10)]);n%=10}if(n)o.push(S_BIR[n]);return o.join(' ')}
-function sira(n){if(ENG){const k=n%100,b=n%10;return n+(k>10&&k<14?'th':b===1?'st':b===2?'nd':b===3?'rd':'th')}const w=sayi(n);if(/dört$/.test(w))return w.replace(/dört$/,'dördüncü');const low=w.toLocaleLowerCase('tr'),v=(low.match(/[aeıioöuü]/g)||['e']).pop(),endV=/[aeıioöuü]$/.test(low);
+function sira(n){if(ENG){if(DIL!=='en')return n+DL('','','-й','','.');const k=n%100,b=n%10;return n+(k>10&&k<14?'th':b===1?'st':b===2?'nd':b===3?'rd':'th')}const w=sayi(n);if(/dört$/.test(w))return w.replace(/dört$/,'dördüncü');const low=w.toLocaleLowerCase('tr'),v=(low.match(/[aeıioöuü]/g)||['e']).pop(),endV=/[aeıioöuü]$/.test(low);
  const suf={a:'ıncı',ı:'ıncı',e:'inci',i:'inci',o:'uncu',u:'uncu',ö:'üncü',ü:'üncü'}[v];return w+(endV?suf.slice(1):suf)}
 function sureYazi(ms){const t=Math.max(0,Math.round(ms/1000)),m=Math.floor(t/60),sn=t%60;return [m?sayi(m)+' dakika':'',sn?sayi(sn)+' saniye':''].filter(Boolean).join(' ')||'hiç süre'}
-function ekIle(n){if(ENG)return 'with '+n;const low=String(n).toLocaleLowerCase('tr'),v=(low.match(/[aeıioöuü]/g)||['e']).pop(),endV=/[aeıioöuü]$/.test(low);return n+"'"+(endV?'y':'')+('aıou'.includes(v)?'la':'le')}
+function ekIle(n){if(ENG)return DL('','with ','','con ','mit ')+n;const low=String(n).toLocaleLowerCase('tr'),v=(low.match(/[aeıioöuü]/g)||['e']).pop(),endV=/[aeıioöuü]$/.test(low);return n+"'"+(endV?'y':'')+('aıou'.includes(v)?'la':'le')}
 function destanTarih(d){const D=new Date(d);return `${AY_ADLARI[D.getMonth()]}ının ${sira(D.getDate())} gününde`}
 function destanAdd(t,sub){if(FAST||!PROFS)return;const L=lsGet('evu_destan',[]);L.push({d:Date.now(),t,s:sub||''});lsSet('evu_destan',L);if(!sub&&!DST_QUIET)korkSay(korkPick('korkut_destan',3),4500)}
 let DST_QUIET=false;
