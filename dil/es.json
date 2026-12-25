@@ -2559,7 +2559,6 @@
 "sezon sonunda kazanılır":"se gana al final de la temporada",
 "Yok":"Ninguno",
 "<b>Kart arkası</b>":"<b>Reverso</b>",
-"Yeraltı ve Gök ayrı seçilir · Boy kartı yalnız boy savaşlarında görünür":"Inframundo y Cielo se eligen por separado · la carta de clan solo aparece en guerras de clanes",
 "Sezonda o tarafla en az 1 çevrimiçi maç kazan; sezon bitince ayın kart arkası senin olur.":"Gana al menos 1 partida en línea con ese bando en la temporada; al terminar, el reverso del mes será tuyo.",
 "<b>Büyük rozet (unvan)</b>":"<b>Insignia principal (título)</b>",
 "son kazanılan otomatik takılır":"la última se pone sola",
@@ -3384,5 +3383,8 @@
 "Asimetrik karakter ekranında artık her tanrının özel kartını anlatan kendi sözü var.":"En la pantalla de personajes asimétrica cada dios tiene ahora sus propias palabras sobre su carta especial.",
 "<b>Özel kartı yoktur, gerek de duymaz:</b> yeraltının bütün kılıçları onun buyruğundadır.":"<b>No tiene carta especial ni la necesita:</b> todas las espadas del Inframundo le obedecen.",
 "<b>Özel kartı yoktur, gerek de duymaz:</b> göğün bütün kalkanları onun önünde dizilir.":"<b>No tiene carta especial ni la necesita:</b> todos los escudos del Cielo se alinean ante él.",
-"Ayarlarda dil artık açılır listeden seçilir; daha az yer kaplar.":"El idioma en Ajustes se elige ahora en una lista desplegable que ocupa menos espacio."
+"Ayarlarda dil artık açılır listeden seçilir; daha az yer kaplar.":"El idioma en Ajustes se elige ahora en una lista desplegable que ocupa menos espacio.",
+"Profilde artık yalnız seçili kart arkaların görünür. Karta dokununca sahip olduğun bütün kart arkaları tek sayfada açılır.":"Tu perfil muestra ahora solo los reversos elegidos. Toca uno y verás todos los reversos que tienes en una sola página.",
+"Değiştirmek için karta dokun · Boy kartı yalnız boy savaşlarında görünür":"Toca una carta para cambiarla · la carta de clan solo aparece en guerras de clanes",
+"Seçmek için karta dokun":"Toca una carta para elegirla"
 }

@@ -2559,7 +2559,6 @@
 "sezon sonunda kazanılır":"даётся в конце сезона",
 "Yok":"Нет",
 "<b>Kart arkası</b>":"<b>Рубашка карт</b>",
-"Yeraltı ve Gök ayrı seçilir · Boy kartı yalnız boy savaşlarında görünür":"Подземье и Небо выбираются отдельно · карта клана видна только в войнах кланов",
 "Sezonda o tarafla en az 1 çevrimiçi maç kazan; sezon bitince ayın kart arkası senin olur.":"Одержи за сезон хотя бы 1 онлайн-победу этой стороной; в конце рубашка месяца станет твоей.",
 "<b>Büyük rozet (unvan)</b>":"<b>Главный значок (титул)</b>",
 "son kazanılan otomatik takılır":"последний надевается сам",
@@ -3385,5 +3384,8 @@
 "Dede Korkut":"Деде Коркут",
 "<b>Özel kartı yoktur, gerek de duymaz:</b> yeraltının bütün kılıçları onun buyruğundadır.":"<b>Особой карты нет, да она и не нужна:</b> ему послушны все мечи Подземья.",
 "<b>Özel kartı yoktur, gerek de duymaz:</b> göğün bütün kalkanları onun önünde dizilir.":"<b>Особой карты нет, да она и не нужна:</b> перед ним смыкаются все щиты Неба.",
-"Ayarlarda dil artık açılır listeden seçilir; daha az yer kaplar.":"Язык в Настройках теперь выбирается из выпадающего списка: он занимает меньше места."
+"Ayarlarda dil artık açılır listeden seçilir; daha az yer kaplar.":"Язык в Настройках теперь выбирается из выпадающего списка: он занимает меньше места.",
+"Profilde artık yalnız seçili kart arkaların görünür. Karta dokununca sahip olduğun bütün kart arkaları tek sayfada açılır.":"В профиле теперь видны только выбранные рубашки карт. Коснись карты, и все твои рубашки откроются на одной странице.",
+"Değiştirmek için karta dokun · Boy kartı yalnız boy savaşlarında görünür":"Коснись карты, чтобы сменить · карта клана видна только в войнах кланов",
+"Seçmek için karta dokun":"Коснись карты, чтобы выбрать"
 }

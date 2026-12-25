@@ -1941,6 +1941,10 @@ html[lang=de] .card.waste::after{content:'verpufft'}html[lang=de].mob .evtog .sw
 /* kart arkaları: bir tarafın 13 kartı kaydırmadan sığar, resim kalan yüksekliği doldurur */
 .scr .mkgrid.k-bk{grid-template-columns:repeat(7,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));align-content:stretch;overflow:hidden}
 .k-bk .mkbi{flex:1;min-height:0;cursor:pointer}.k-bk .bkf.mk{height:100%;width:auto}.scr .k-bk .mkc{min-height:0;min-width:0}.shophead .mksd.bks{margin:0 24px 0 auto}.mksd.bks+.wallet{margin-left:0}
+.k-bk.sah .mkc{cursor:pointer;border-radius:14px}.k-bk.sah .mkc.sec{outline:3px solid #ffd56a;outline-offset:-3px;background:rgba(255,200,90,.16)}.scr .mkgrid.k-bk.cok{grid-template-columns:repeat(8,minmax(0,1fr))}
+.scr .mkgrid.k-bk.tek{grid-template-columns:repeat(var(--n),minmax(0,210px));grid-template-rows:auto;justify-content:center;align-content:center}.k-bk.tek .mkbi{flex:none;width:100%}.k-bk.tek .bkf.mk{width:100%;height:auto}
+.mob .mkt2 .mkgrid.sah{grid-column:1/-1}.mob .scr.mkt2 .mkgrid.k-bk.tek{grid-template-columns:repeat(var(--n),minmax(0,270px))}.mob .mkt2 .k-bk.sah .mkown{height:36px;font-size:28px}
+.obk.tk{width:190px;max-width:100%;box-sizing:border-box}.obk.tk .bkf{width:96px}
 .mob .mkt2 .mkgrid.k-bk{gap:12px;padding:0}.mob .mkt2 .k-bk .mkc{padding:10px 6px;gap:7px}.mob .mkt2 .k-bk .mkc>b{font-size:26px;line-height:28px;height:56px;display:flex;align-items:center}.mob .mkt2 .k-bk .btn.buy{height:88px;font-size:34px}.k-bk .mkown{height:36px;display:flex;align-items:center;justify-content:center}.mob .mkt2 .k-bk .mkown{height:88px;font-size:30px}
 #kismet .kprc{font-size:15px;color:#ffe9b8}.mob #kismet .kprc{font-size:21px;line-height:1.1}.mob #kismet .kb{zoom:1.25;padding:16px 32px;max-height:690px;box-sizing:border-box}.mob #kismet .ksub,.mob #kismet .kst span,.mob #kismet .knote{font-size:21px;opacity:.95}.mob #kismet .kd .dn{font-size:20px;letter-spacing:0;opacity:1}.mob #kismet .kst{margin-bottom:12px}.mob #kismet .btn{min-height:72px}
 .mob .scr.stg2{grid-template:100px auto 1fr/330px 1fr}.stg2>*{grid-column:2}.mob .stg2>.seg{grid-column:1;grid-row:2/span 2}
@@ -2534,7 +2538,7 @@ const ICON={
  banner:'<svg class="ti" viewBox="0 0 24 24"><path d="M11.1 8.5h1.8V23h-1.8zM7.6 1.2a4.5 4.5 0 0 0 8.8 0 4.6 4.6 0 0 1-3.5 3.1V8h-1.8V4.3a4.6 4.6 0 0 1-3.5-3.1zM10.4 9C6.6 9.4 4 12 4.2 15.6c.1 1.7.8 3 .4 5 2.8-1.5 4.4-3.7 4.5-6.2.1-2 .5-3.3 1.3-4zM13.6 9c3.8.4 6.4 3 6.2 6.6-.1 1.7-.8 3-.4 5-2.8-1.5-4.4-3.7-4.5-6.2-.1-2-.5-3.3-1.3-4z"/></svg>'};
 
 /* ---------------- ses ---------------- */
-const VERSION='1.43.1-beta';
+const VERSION='1.43.2-beta';
 const OPT_DEF={music:.3,sfx:.8,speed:'normal',bgAnim:true,hand:'row',fsStart:true,talk:true,voice:.9,fit:'contain',tab:'genel',defDiff:'ask',defEv:'ask',evFix:null,confirmPlay:false,autoDef:'ask',vol:1,vfx:true,fsz:'normal',logShow:true,shake:true,vib:true,notif:true,graph:true,subs:true,dil:'oto'};
 let OPT=Object.assign(JSON.parse(JSON.stringify(OPT_DEF)),(()=>{try{return JSON.parse(localStorage.getItem('evu_opt')||'{}')}catch(e){return{}}})());
 if(OPT.defDiff==='easy')OPT.defDiff='normal';
@@ -4944,7 +4948,7 @@ function bindGuide(){
  document.addEventListener('keydown',e=>{if(!GD)return;if(e.key==='Enter'||e.key==='ArrowRight'){e.preventDefault();e.stopPropagation();guideNext()}else if(e.key==='Escape'){e.preventDefault();e.stopPropagation();endGuide()}},true);
 }
 // telefonda menüler boş yere sığdığı kadar büyür; yazılar en az 12 piksel (26 birim) olur. Sığmazsa bir adım küçüğü denenir
-const TEL_YOK=new Set(['main','map','market','shop','mdeck','mm']); // Boy Savaşları ekranları da eklenir
+const TEL_YOK=new Set(['main','map','market','onbk','shop','mdeck','mm']); // Boy Savaşları ekranları da eklenir
 const oselAc=a=>{const e=$('.dsel');if(!e)return;e.classList.toggle('on',a);e.closest('.opanel').classList.toggle('acik',a);e.firstChild.setAttribute('aria-expanded',a)};
 document.addEventListener('click',e=>{if($('.dsel.on')&&!e.target.closest('.dsel'))oselAc(false)},true);
 function telSig(scr){const m=$('#mscreen'),S=m.querySelector('.scr');if(!S||TEL_YOK.has(scr)||S.classList.contains('tw3s'))return;
@@ -6906,6 +6910,7 @@ function kismetAuto(){if(!PROFS||!tutDone())return;const st=kState();if(st.done)
 /* ================= YENİ SÜRÜM PENCERESİ VE DEĞİŞİKLİK GÜNLÜĞÜ ================= */
 // En yeni sürüm en üstte. Her güncellemede buraya yeni sürümün maddeleri eklenir; oyun açılışta bu sürümün maddelerini bir kez gösterir.
 const CHANGELOG=[
+ ['1.43.2-beta',['Profilde artık yalnız seçili kart arkaların görünür. Karta dokununca sahip olduğun bütün kart arkaları tek sayfada açılır.']],
  ['1.43.1-beta',['Ayarlarda dil artık açılır listeden seçilir; daha az yer kaplar.']],
  ['1.43.0-beta',['Oyuna Rusça, İspanyolca ve Almanca eklendi. Dili Ayarlar › Erişilebilirlik ve dil bölümünden seçebilirsin.','Rün yazısına bu dillerin eksik harfleri çizildi. Konuşmalar Türkçe kalır; çevirisi ekranda yazar.','Asimetrik karakter ekranında artık her tanrının özel kartını anlatan kendi sözü var.']],
  ['1.42.0-beta',['Yalın Kılıç ve Kurultay artık Yarmak kazandırır: Kolay 10, Normal 15, Zor 20, Efsanevi 25. Her modda günün ilk 3 galibiyeti öder.','Tengri\'nin Günü sınavını geçen 40 Yarmak alır. Üst üste her 7. galibiyet gününde 100 Yarmak daha gelir.','Çağlar Seferi\'nde her sınavın ilk galibiyeti öder: Kolay 20, Normal 35, Zor 60 Yarmak.']],
@@ -7605,15 +7610,20 @@ function boardRows(){const P=champSeeds(),R=rkGet(),me=divOf(R.elo)>=RANK_MAXDIV
 // profilde boy kart arkası: seviyeyi oyun seçer, oyuncu yalnız açar ya da kapatır
 const pfBoyId=()=>{const b=boyE().b;return b?`<div class="pfbid">${arma(b.s,MOBIL?44:34)}<span><b>${esc(b.ad)}</b>${oidH(boyId(b))}</span></div>`:''};
 const pfBoy=()=>{boyHarita();const lv=boyBkLv(),ac=boyBkAc(),b=boyE().b;return `<div class="onbk boy"><em>Boy</em><div>${lv?`<div class="obk ${ac?'on':''}" data-act="m-on-pf-by-1">${ART[BYBK]?bkFace('red',BYBK):'<div class="bkf"></div>'}<span>Boy kartı</span></div><div class="obk ${ac?'':'on'}" data-act="m-on-pf-by-0"><div class="bk2">${bkFace('red',backSel('red'))}${bkFace('blue',backSel('blue'))}</div><span>Kendi seçimim</span></div>`:`<p class="onnote">${b?'Otağ 4. seviyeye gelince boyun kart arkası açılır.':'Bir boya katıl. Boyun kart arkası 4. seviye otağda açılır.'}</p>`}</div></div>`};
-const pfYen=()=>{const o=$('.onpr2'),sc=o?o.scrollTop:0,xs=[...document.querySelectorAll('.onbk>div')].map(e=>e.scrollLeft);showMenu('onprof',false);if($('.onpr2'))$('.onpr2').scrollTop=sc;document.querySelectorAll('.onbk>div').forEach((e,i)=>e.scrollLeft=xs[i]||0)};
+const pfYen=()=>{const o=$('.onpr2');MS.pfSc=o?o.scrollTop:0;showMenu('onprof',false)};
 const MENU_ON2={
- onprof:()=>{const R=rkGet(),P=myProf(),L=unlockedChars().filter(id=>CHARS[id]&&!CHARS[id].master),pic=P.pic,T=onTitles(),MF=myFrame(R),fid=MF?MF.s:'none';
+ // sahip olunan kart arkaları: Market'teki dizilim, yalnız açık olanlar
+ onbk:()=>{const sd=MS.pfSd||'red',pic=myProf().pic,C=CHARS[pic].side===sd?pic:null,L=[null,...tmgGet().bk.filter(k=>ART[k]&&bkSd(k)===sd)],n=L.length;
+  return `<div class="scr${MOBIL?' mkt2':''}" style="gap:10px"><div class="shophead"><div><h2 class="gold" style="margin:0">Kart arkası</h2><div class="o">Seçmek için karta dokun</div></div><span class="mksd bks">${['red','blue'].map(s=>`<button class="${s} ${s===sd?'on':''}" data-act="m-on-pf-bks-${s}">${s==='red'?'Yeraltı':'Gök'}</button>`).join('')}</span></div>
+   <div class="mkgrid k-bk sah${n<8?' tek':n>14?' cok':''}" style="--n:${n}">${L.map(k=>{const on=backSel(sd)===k;return `<div class="mkc ${on?'sec':''}" data-act="m-on-pf-bk-${sd}-${k||0}"><div class="mkbi">${bkFace(sd,k,C,'mk')}</div><b>${bkName(k)}</b>${on?'<div class="mkown">✓ Seçili</div>':'<div class="mkown"></div>'}</div>`}).join('')}</div><div class="vbtns" style="width:240px"><button class="btn ghost" data-act="m-back">Geri</button></div></div>`},
+ onprof:()=>{if(MS.pfSc!=null){const y=MS.pfSc;MS.pfSc=null;requestAnimationFrame(()=>{if($('.onpr2'))$('.onpr2').scrollTop=y})}
+  const R=rkGet(),P=myProf(),L=unlockedChars().filter(id=>CHARS[id]&&!CHARS[id].master),pic=P.pic,T=onTitles(),MF=myFrame(R),fid=MF?MF.s:'none';
   return `<div class="scr onp"><h2 class="gold">Profil</h2><div class="onpw">
    <div class="onpl">${fpic(pic,P.fr,250)}<div class="pcnm">${esc(P.nick)}</div>${oidH(P.id)}${pfBoyId()}${ttlHTML(P.ttl,true)}${sbRow(P.sb,3)}<div class="onpr">${rankBadge(P.d,46)}<span style="color:${divCol(P.d)}">${divName(P.d)}</span> · ELO ${P.elo}</div></div>
    <div class="onpr2">
     <div class="onsec"><b>Portre</b><small>açık karakterlerin</small></div><div class="onpics">${L.map(id=>`<div class="opc ${id===pic?'on':''}" data-act="m-on-pf-pic-${id}" style="background-image:url(&quot;${charPic(id)}&quot;)" title="${CHARS[id].name}"></div>`).join('')}</div>
     <div class="onsec"><b>Çerçeve</b><small>sezon sonunda kazanılır</small></div><div class="onfrs"><div class="ofr ${fid==='none'?'on':''}" data-act="m-on-pf-fr-none">${fpic(pic,null,84)}<span>Yok</span></div>${R.frames.slice().reverse().map(f=>`<div class="ofr ${MF&&f.s===MF.s&&f.t===MF.t&&(f.c||0)===(MF.c||0)?'on':''}" data-act="m-on-pf-fr-${f.s}_${f.t}_${f.c||0}">${fpic(pic,f,84)}<span>${seasonShort(f.s)} · ${FR_NAME[f.t]}${f.c?' #'+f.c:''}</span></div>`).join('')||''}${R.frames.length?'':'<div class="onnote">Henüz çerçeven yok. Bir sezonda dereceli oyna; sezon bitince o derecenin çerçevesi senin olur.</div>'}</div>
-    <div class="onsec"><b>Kart arkası</b><small>Yeraltı ve Gök ayrı seçilir · Boy kartı yalnız boy savaşlarında görünür</small></div><div class="onbks">${['red','blue'].map(sd=>{const LB=[null,...tmgGet().bk.filter(k=>ART[k]&&bkSd(k)===sd)],C=CHARS[pic].side===sd?pic:null;return `<div class="onbk ${sd}"><em>${sd==='red'?'Yeraltı':'Gök'}</em><div>${LB.map(k=>`<div class="obk ${backSel(sd)===k?'on':''}" data-act="m-on-pf-bk-${sd}-${k||0}">${bkFace(sd,k,C)}<span>${bkName(k)}</span></div>`).join('')}</div></div>`}).join('')}${pfBoy()}</div><div class="onnote">Sezonda o tarafla en az 1 çevrimiçi maç kazan; sezon bitince ayın kart arkası senin olur.</div>
+    <div class="onsec"><b>Kart arkası</b><small>Değiştirmek için karta dokun · Boy kartı yalnız boy savaşlarında görünür</small></div><div class="onbks">${['red','blue'].map(sd=>{const k=backSel(sd);return `<div class="onbk ${sd}"><em>${sd==='red'?'Yeraltı':'Gök'}</em><div><div class="obk tk" data-act="m-on-pf-bks-${sd}">${bkFace(sd,k,CHARS[pic].side===sd?pic:null)}<span>${bkName(k)}</span></div></div></div>`}).join('')}${pfBoy()}</div><div class="onnote">Sezonda o tarafla en az 1 çevrimiçi maç kazan; sezon bitince ayın kart arkası senin olur.</div>
     <div class="onsec"><b>Büyük rozet (unvan)</b><small>son kazanılan otomatik takılır</small></div><div class="onttl">${T.map(a=>ACHS[a.id]?`<span class="ott ${a.id===P.ttl?'on':''}" data-act="m-on-pf-tt-${a.id}" title="${esc(a.desc)}">${esc(a.name)}</span>`:`<span class="ott lock" title="${esc(a.desc)}">🔒 ${esc(a.name)}</span>`).join('')}</div>
     <div class="onsec"><b>Küçük rozetler</b><small>otomatik, seçilmez · ${P.sb.length} rozet</small></div><div class="pcall">${P.sb.map(sbPill).join('')||'<span class="onnote">Görevleri tamamla, tanrı ustalığı kazan ya da başarımların tüm seviyelerini bitir.</span>'}</div>
    </div></div><div class="vbtns"><button class="btn ghost" data-act="m-back">Geri</button></div></div>`},
@@ -7652,7 +7662,8 @@ function onlineAct2(a){const R=rkGet();
  if(a==='prof'||a==='rank'||a==='hist'||a==='quest'){showMenu('on'+a);return true}
  if(a.startsWith('pf-pic-')){R.pic=a.slice(7);rkSave(R);sfx.click();showMenu('onprof',false);return true}
  if(a.startsWith('pf-fr-')){const v=a.slice(6);if(v==='none')R.fr='none';else{const [ss,tt,cc]=v.split('_').map(Number);R.fr=ss;R.frt=tt;R.frc=cc||0}rkSave(R);sfx.click();showMenu('onprof',false);return true}
- if(a.startsWith('pf-bk-')){const m=/^pf-bk-(red|blue)-(.+)$/.exec(a);if(m)backUse(m[1],m[2]);sfx.flip();pfYen();return true}
+ if(a.startsWith('pf-bk-')){const m=/^pf-bk-(red|blue)-(.+)$/.exec(a);if(m)backUse(m[1],m[2]);sfx.flip();showMenu('onbk',false);return true}
+ if(a.startsWith('pf-bks-')){MS.pfSd=a.slice(7);sfx.flip();const y=CUR_SCR==='onprof';if(y&&$('.onpr2'))MS.pfSc=$('.onpr2').scrollTop;showMenu('onbk',y);return true}
  if(a.startsWith('pf-by-')){const t=tmgGet();t.byo=a==='pf-by-0'?1:0;lsSet('evu_tamga',t);sfx.flip();pfYen();return true}
  if(a.startsWith('pf-tt-')){R.ttl=a.slice(6);R.ttlT=Date.now();rkSave(R);sfx.click();showMenu('onprof',false);return true}
  if(a==='pc-me'){showProf(myProf());return true}

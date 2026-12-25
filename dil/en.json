@@ -2559,7 +2559,6 @@
 "sezon sonunda kazanılır":"earned at the end of the season",
 "Yok":"None",
 "<b>Kart arkası</b>":"<b>Card back</b>",
-"Yeraltı ve Gök ayrı seçilir · Boy kartı yalnız boy savaşlarında görünür":"Underworld and Sky are chosen separately · the Clan card shows only in clan wars",
 "Sezonda o tarafla en az 1 çevrimiçi maç kazan; sezon bitince ayın kart arkası senin olur.":"Win at least 1 online match with that side in the season; when it ends, the card back of the month is yours.",
 "<b>Büyük rozet (unvan)</b>":"<b>Main badge (title)</b>",
 "son kazanılan otomatik takılır":"the latest one is worn automatically",
@@ -3384,5 +3383,8 @@
 "Asimetrik karakter ekranında artık her tanrının özel kartını anlatan kendi sözü var.":"On the asymmetric character screen each god now has its own words about its special card.",
 "<b>Özel kartı yoktur, gerek de duymaz:</b> yeraltının bütün kılıçları onun buyruğundadır.":"<b>He has no special card and needs none:</b> every sword of the underworld obeys him.",
 "<b>Özel kartı yoktur, gerek de duymaz:</b> göğün bütün kalkanları onun önünde dizilir.":"<b>He has no special card and needs none:</b> every shield of the sky lines up before him.",
-"Ayarlarda dil artık açılır listeden seçilir; daha az yer kaplar.":"The language in Settings is now picked from a drop-down list that takes less space."
+"Ayarlarda dil artık açılır listeden seçilir; daha az yer kaplar.":"The language in Settings is now picked from a drop-down list that takes less space.",
+"Profilde artık yalnız seçili kart arkaların görünür. Karta dokununca sahip olduğun bütün kart arkaları tek sayfada açılır.":"Your profile now shows only the card backs you selected. Tap one to see every card back you own on a single page.",
+"Değiştirmek için karta dokun · Boy kartı yalnız boy savaşlarında görünür":"Tap a card to change it · the Clan card shows only in clan wars",
+"Seçmek için karta dokun":"Tap a card to select it"
 }

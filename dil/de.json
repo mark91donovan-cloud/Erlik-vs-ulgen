@@ -1129,7 +1129,7 @@
 "Ayaz Ata'nın Diyarı":"Land des Ayaz Ata",
 "Şubat":"Februar",
 "Ateş Kanatları":"Feuerschwingen",
-"Göksel Kanatlar":"Himmelsschwingen",
+"Göksel Kanatlar":"Himmelsflügel",
 "Mart":"März",
 "Demirci Ocağı":"Schmiedeesse",
 "Demir Dağ":"Eisenberg",
@@ -2559,7 +2559,6 @@
 "sezon sonunda kazanılır":"gibt es am Saisonende",
 "Yok":"Keiner",
 "<b>Kart arkası</b>":"<b>Kartenrücken</b>",
-"Yeraltı ve Gök ayrı seçilir · Boy kartı yalnız boy savaşlarında görünür":"Unterwelt und Himmel werden getrennt gewählt · die Clankarte erscheint nur in Clankriegen",
 "Sezonda o tarafla en az 1 çevrimiçi maç kazan; sezon bitince ayın kart arkası senin olur.":"Gewinne in der Saison mindestens 1 Online-Partie mit dieser Seite; am Ende gehört dir der Kartenrücken des Monats.",
 "<b>Büyük rozet (unvan)</b>":"<b>Hauptabzeichen (Titel)</b>",
 "son kazanılan otomatik takılır":"das neueste wird automatisch getragen",
@@ -3384,5 +3383,8 @@
 "Asimetrik karakter ekranında artık her tanrının özel kartını anlatan kendi sözü var.":"Im asymmetrischen Charakterbildschirm hat nun jeder Gott eigene Worte zu seiner Spezialkarte.",
 "<b>Özel kartı yoktur, gerek de duymaz:</b> yeraltının bütün kılıçları onun buyruğundadır.":"<b>Er hat keine Spezialkarte und braucht keine:</b> Alle Schwerter der Unterwelt gehorchen ihm.",
 "<b>Özel kartı yoktur, gerek de duymaz:</b> göğün bütün kalkanları onun önünde dizilir.":"<b>Er hat keine Spezialkarte und braucht keine:</b> Alle Schilde des Himmels reihen sich vor ihm auf.",
-"Ayarlarda dil artık açılır listeden seçilir; daha az yer kaplar.":"Die Sprache wählst du in den Einstellungen jetzt aus einer Ausklappliste, die weniger Platz braucht."
+"Ayarlarda dil artık açılır listeden seçilir; daha az yer kaplar.":"Die Sprache wählst du in den Einstellungen jetzt aus einer Ausklappliste, die weniger Platz braucht.",
+"Profilde artık yalnız seçili kart arkaların görünür. Karta dokununca sahip olduğun bütün kart arkaları tek sayfada açılır.":"Dein Profil zeigt jetzt nur die gewählten Kartenrücken. Tippe auf einen, um alle deine Kartenrücken auf einer Seite zu sehen.",
+"Değiştirmek için karta dokun · Boy kartı yalnız boy savaşlarında görünür":"Zum Ändern auf eine Karte tippen · die Clankarte erscheint nur in Clankriegen",
+"Seçmek için karta dokun":"Tippe auf eine Karte, um sie zu wählen"
 }

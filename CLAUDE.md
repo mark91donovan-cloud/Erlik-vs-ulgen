@@ -80,7 +80,7 @@ python3 build.py --apk      # Erlik vs Ulgen.apk  (Java + Android SDK /opt/asdk)
   toplam en fazla `OX_MAX`=5 farklı; her yetenek maçta kendi `uses` hakkı kadar kullanılır, ilk kullanımda satın alınan biter (`oxApply`, `abSpend`).
 - **Kart arkaları**: `art/arka_<ay|platin|elmas|efsanevi>_<red|blue>.jpg` (400×600), adlar `BKN`, simge boyu `BKSZ`; standart `red_back`/`blue_back`.
   Sezon bitince ayın arkası verilir (o tarafla ≥1 çevrimiçi galibiyet, `R.bw`, `seasonCheck`); derece arkaları yalnız sezon ödülü, satılmaz.
-  Seçim Çevrimiçi › Profil'de, taraf başına ayrı (`backSel(side)`). Botlarınki `aiProf(...).bk`.
+  Seçim Çevrimiçi › Profil'de, taraf başına ayrı (`backSel(side)`): profilde yalnız seçili olan durur, dokununca sahip olunanlar `onbk` ekranında açılır (Market dizilimi, `.k-bk.sah`; 7'ye kadar tek sıra, 14'ten çoksa 8 sütun). Botlarınki `aiProf(...).bk`.
 - **Canlı görseller** (`CANLI GÖRSELLER` bölümü): savaş alanı `fieldBuild` (WebGL gölgelendirici `FGL_FS`, döngü `fglGo`, tek kare `fglDraw`; yavaş aygıtta çözünürlük kendiliğinden düşer, WebGL yoksa eski düz çizim), gün dönümü `dayPhase` (şafak=el düzenleme, öğle=oynama, akşam=açılma, gece=kılıçlar),
   vuruş `hitFx`, kart izi `trailFx` (ortak çizim `fxAdd`), eğilen tanrı kartı `lv-f`/`foilShow`, canlı kart arkası `lvHTML`/`LVB`.
   Hepsi FAST'ta (simülasyon) kapalı; sürekli hareketler `OPT.bgAnim` ile kapanır.
