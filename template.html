@@ -1237,7 +1237,7 @@ html,body,*{-webkit-tap-highlight-color:transparent}
 .opc{width:62px;height:62px;border-radius:50%;background-size:cover;background-position:center 20%;border:3px solid #5a4424;cursor:pointer}.opc.on{border-color:#ffd56a;box-shadow:0 0 12px rgba(255,213,106,.7)}
 .onfrs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:6px}
 .ofr{display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px;border-radius:12px;border:2px solid transparent;cursor:pointer;width:110px}.ofr.on{border-color:#ffd56a}.ofr span{font-size:12px;opacity:.8;text-align:center}
-.onbks{display:flex;gap:22px}.onbk{flex:1;min-width:0}.onbk em{font-style:normal;font-weight:bold;color:#ff9a7a;font-size:15px}.onbk.blue em{color:#8ec4ff}.onbk>div{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 6px}.obk{flex:none;width:92px;display:flex;flex-direction:column;align-items:center;gap:4px;padding:4px;border-radius:12px;border:2px solid transparent;cursor:pointer}.obk.on{border-color:#ffd56a}.obk .bkf{width:76px}.obk span{font-size:12px;opacity:.85;text-align:center;line-height:1.15}
+.onbks{display:flex;gap:22px}.onbk{flex:1;min-width:0}.onbk em{font-style:normal;font-weight:bold;color:#ff9a7a;font-size:15px}.onbk.blue em{color:#8ec4ff}.onbk.boy em{color:#ffd56a}.onbk.boy p{margin:0;font-size:14px}.bk2{position:relative;width:76px;height:114px}.obk .bk2 .bkf{position:absolute;width:56px;left:0;top:0;box-shadow:0 1px 5px #000}.obk .bk2 .bkf+.bkf{left:20px;top:30px}.onbk>div{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 6px}.obk{flex:none;width:92px;display:flex;flex-direction:column;align-items:center;gap:4px;padding:4px;border-radius:12px;border:2px solid transparent;cursor:pointer}.obk.on{border-color:#ffd56a}.obk .bkf{width:76px}.obk span{font-size:12px;opacity:.85;text-align:center;line-height:1.15}
 .onttl{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
 .ott{padding:4px 14px;border-radius:10px;border:2px solid #8a6a30;background:linear-gradient(180deg,#2a1c10,#0d0805);color:#e8d6a8;font-weight:bold;font-size:15px;cursor:pointer;opacity:.7}.ott.on{opacity:1;border-color:#ffd56a;color:#ffe7a0;box-shadow:0 0 10px rgba(255,200,90,.4)}.ott.lock{opacity:.32;cursor:default}
 .onnote{font-size:14px;opacity:.7}.onfrs .onnote{flex-basis:100%}
@@ -2504,7 +2504,7 @@ const ICON={
  banner:'<svg class="ti" viewBox="0 0 24 24"><path d="M11.1 8.5h1.8V23h-1.8zM7.6 1.2a4.5 4.5 0 0 0 8.8 0 4.6 4.6 0 0 1-3.5 3.1V8h-1.8V4.3a4.6 4.6 0 0 1-3.5-3.1zM10.4 9C6.6 9.4 4 12 4.2 15.6c.1 1.7.8 3 .4 5 2.8-1.5 4.4-3.7 4.5-6.2.1-2 .5-3.3 1.3-4zM13.6 9c3.8.4 6.4 3 6.2 6.6-.1 1.7-.8 3-.4 5-2.8-1.5-4.4-3.7-4.5-6.2-.1-2-.5-3.3-1.3-4z"/></svg>'};
 
 /* ---------------- ses ---------------- */
-const VERSION='1.36.1-beta';
+const VERSION='1.37.0-beta';
 const OPT_DEF={music:.3,sfx:.8,speed:'normal',bgAnim:true,hand:'row',fsStart:true,talk:true,voice:.9,fit:'contain',tab:'genel',defDiff:'ask',defEv:'ask',evFix:null,confirmPlay:false,autoDef:'ask',vol:1,vfx:true,fsz:'normal',logShow:true,shake:true,vib:true,notif:true,graph:true,subs:true,lang:'tr'};
 let OPT=Object.assign(JSON.parse(JSON.stringify(OPT_DEF)),(()=>{try{return JSON.parse(localStorage.getItem('evu_opt')||'{}')}catch(e){return{}}})());
 if(OPT.defDiff==='easy')OPT.defDiff='normal';
@@ -4735,13 +4735,13 @@ const MKT={ch:g=>CHARS[g].master?6000:600+godRank(g)*300,gc:g=>MKT.ch(g)-ABALL.f
 const godCardOwn=g=>rescuedChars().includes(g)||tmgGet().ch.includes(g)||tmgGet().gc.includes(g);
 // kart arkaları: art/arka_<ad>_<red|blue>.jpg; aylar sezon ödülü (Market'te de satılır), platin/elmas/efsanevi yalnızca derece ödülü
 const BK_M=['ocak','subat','mart','nisan','mayis','haziran','temmuz','agustos','eylul','ekim','kasim','aralik'],BK_T=[null,null,null,'platin','elmas','efsanevi'];
-const BKN={boy:['Boy','Boyun Arması','Boyun Arması'],ocak:['Ocak','Kızıl Kırağı','Ayaz Ata\'nın Diyarı'],subat:['Şubat','Ateş Kanatları','Göksel Kanatlar'],mart:['Mart','Demirci Ocağı','Demir Dağ'],nisan:['Nisan','Kızıl Bahar','Gök Bahçesi'],mayis:['Mayıs','Yaratılışın Kökleri','Sonsuz Gök Ağacı'],haziran:['Haziran','Derinliklerin Canavarı','Suların Sarayı'],temmuz:['Temmuz','Kızıl Güneş','Göksel Işık'],agustos:['Ağustos','Göksel Kale','Ülgen\'in Sarayı'],eylul:['Eylül','Hasat Ateşi','Bereket Bahçesi'],ekim:['Ekim','Erlik\'in Tahtı','Yeraltı Geçidi'],kasim:['Kasım','Bozkurtun Çağrısı','Geyik Ana'],aralik:['Aralık','Kızıl Yıldız','Kutup Yıldızı'],platin:['Platin derece','Platin','Platin'],elmas:['Elmas derece','Elmas','Elmas'],efsanevi:['Efsanevi derece','Efsanevi','Efsanevi']};
+const BKN={boy:['Boy','Boy Kartı','Boy Kartı'],ocak:['Ocak','Kızıl Kırağı','Ayaz Ata\'nın Diyarı'],subat:['Şubat','Ateş Kanatları','Göksel Kanatlar'],mart:['Mart','Demirci Ocağı','Demir Dağ'],nisan:['Nisan','Kızıl Bahar','Gök Bahçesi'],mayis:['Mayıs','Yaratılışın Kökleri','Sonsuz Gök Ağacı'],haziran:['Haziran','Derinliklerin Canavarı','Suların Sarayı'],temmuz:['Temmuz','Kızıl Güneş','Göksel Işık'],agustos:['Ağustos','Göksel Kale','Ülgen\'in Sarayı'],eylul:['Eylül','Hasat Ateşi','Bereket Bahçesi'],ekim:['Ekim','Erlik\'in Tahtı','Yeraltı Geçidi'],kasim:['Kasım','Bozkurtun Çağrısı','Geyik Ana'],aralik:['Aralık','Kızıl Yıldız','Kutup Yıldızı'],platin:['Platin derece','Platin','Platin'],elmas:['Elmas derece','Elmas','Elmas'],efsanevi:['Efsanevi derece','Efsanevi','Efsanevi']};
 const BKSZ={agustos_red:29,elmas_red:25,elmas_blue:29,platin_red:30,platin_blue:27,efsanevi_red:25,efsanevi_blue:34}; // simge genişliği (%), yazılmayan: 36
 const bkKey=(m,side)=>'arka_'+m+'_'+side,bkM=k=>k.split('_')[1],bkSd=k=>k.split('_')[2];
 const bkName=k=>k?BKN[bkM(k)][bkSd(k)==='red'?1:2]:'Standart',bkSub=k=>k?BKN[bkM(k)][0]:'';
 const bkArt=(side,k)=>ART[k&&ART[k]?k:side+'_back'];
 const EMC={erlik:[0,1],ulgen:[0,1.5],karsit:[-1,-4],karakus:[0,7],katay:[0,4],ayata:[3.1,.8],mergen:[6,0],kizagan:[0,3],temir:[1,4],yabas:[1.5,-7.3],komur:[0,-4],kistey:[0,-4],singay:[3.8,0],matir:[0,1],karas:[0,-2],erlik_m:[0,1],ulgen_m:[0,1.5]}; // simge çiziminin merkezden kayması
-const bkEmb=(side,k,ch)=>{const c=CHARS[ch];if(!c||!c.emb)return '';const m=k&&ART[k]?k.slice(5):'';return `<div class="bkem ${side} ${m}" style="width:${BKSZ[m]||36}%${m==='elmas_red'?';top:48.3%':''}"><svg viewBox="${(EMC[ch]||[0,0]).join(' ')} 100 100" style="overflow:visible" fill="#f3d58a" stroke="#f3d58a">${EMB[c.emb]}</svg></div>`};
+const bkEmb=(side,k,ch)=>{const c=CHARS[ch];if(!c||!c.emb||k&&bkM(k)==='boy'&&ART[k])return '';const m=k&&ART[k]?k.slice(5):'';return `<div class="bkem ${side} ${m}" style="width:${BKSZ[m]||36}%${m==='elmas_red'?';top:48.3%':''}"><svg viewBox="${(EMC[ch]||[0,0]).join(' ')} 100 100" style="overflow:visible" fill="#f3d58a" stroke="#f3d58a">${EMB[c.emb]}</svg></div>`};
 const bkFace=(side,k,ch,cls='')=>`<div class="bkf ${cls}"><img src="${bkArt(side,k)}" alt="">${lvHTML(side,k)}${bkEmb(side,k,ch||(side==='red'?'erlik':'ulgen'))}</div>`;
 // kullanılan kart arkası: Yeraltı ve Gök için ayrı ayrı seçilir (evu_tamga: selR, selB); null = standart
 let BACK_SEL=null;const bkReset=()=>{BACK_SEL=null};
@@ -4749,7 +4749,7 @@ const backSel=side=>{if(!BACK_SEL){const t=tmgGet(),ok=(k,sd)=>k&&ART[k]&&t.bk.i
 const backUse=(side,k)=>{const t=tmgGet();t[side==='red'?'selR':'selB']=k&&t.bk.includes(k)?k:null;lsSet('evu_tamga',t);bkReset()};
 const backAdd=L=>{const t=tmgGet(),n=L.filter(k=>ART[k]&&!t.bk.includes(k));if(n.length){t.bk.push(...n);lsSet('evu_tamga',t);bkReset()}return n};
 const sideBack=side=>{if(!G||!G.players||G.mode==='hot'||FAST)return null;const i=G.players.findIndex(p=>p.side===side),p=G.players[i];if(!p)return null;const F=p.fac||p.side;
- if(i===G.me)return G.cfg.kind==='tut'?null:backSel(F);
+ if(i===G.me)return G.cfg.kind==='tut'?null:G.cfg.boy&&ART[BYBK]&&boyBkAc()?BYBK:backSel(F);
  const o=((G.cfg.online||G.cfg.boy||{}).pp||{})[side];return o&&o.bk?bkKey(o.bk,F):null};
 // ---- çevrimiçi ek yetenekler: maç öncesi seçilir (en fazla 5 farklı), maçta kendi hakkı kadar kullanılır; ilk kullanımda satın alınan biter ----
 const oxGet=h=>tmgGet().ab[h]||[];
@@ -6854,6 +6854,7 @@ function kismetAuto(){if(!PROFS||!tutDone())return;const st=kState();if(st.done)
 /* ================= YENİ SÜRÜM PENCERESİ VE DEĞİŞİKLİK GÜNLÜĞÜ ================= */
 // En yeni sürüm en üstte. Her güncellemede buraya yeni sürümün maddeleri eklenir; oyun açılışta bu sürümün maddelerini bir kez gösterir.
 const CHANGELOG=[
+ ['1.37.0-beta',['Boyunun artık kendi kart arkası var! Boy savaşlarında kartların boyunun renkleri ve tamgasıyla görünür.','Kart arkası otağla gelişir: 4. seviyede boy kalkanı, 5. seviyede tuğlu kalkan, 6. seviyede kağan kalkanı.','Kullanmak istemezsen Çevrimiçi › Profil › Kart arkası bölümünde “Kendi seçimim”e dokun.']],
  ['1.36.1-beta',['Bozkır Haritası: senin boyunun şehirleri hemen belli olsun diye altlarındaki çember artık solup parlıyor.']],
  ['1.36.0-beta',['Otağ ekranı sadeleşti: altta dört düğme var. Boyun, Savaşlar, Çarşı ve Otağ Sandığı. Dokununca yukarı açılır.','Bozkır Haritası artık 360 derece döner! Tek parmakla döndür, iki parmakla yakınlaş. Pusula seni kuzeye geri getirir.','Her şehrin altında, sahibi olan boyun renginde bir çember var. Sınırlar inceldi, harita daha kolay okunuyor.','Nehir artık akıyor. Çatılardaki siyah noktalar kalktı.','Haritadaki Kurallar, Sıralama ve Olaylar sağ üstteki tek menüde toplandı.','Bir boya yeni katılınca Toy Kazanı, Kam Çadırı, Demirci Ocağı, Kervan ve savaş ödülleri 24 saat sonra açılır. Yarmak toplamak ve savaşmak hemen serbest.']],
  ['1.35.0-beta',['Bozkır Haritası artık üç boyutlu bir savaş masası! Dağlar, nehirler ve 15 şehir masanın üstünde. Sürükleyerek gez, iki parmakla yaklaştır.','Her boyun toprağı kendi renginde boyanır, sınırlar net görünür. Şehir çatıları ve bayraklar da boyunun rengini alır.','Akın çıkınca atlı sancaktar yolda ilerler, kalan süre üstünde yazar. Henüz açılmayan şehirler hafif sisin altında durur.','Bir şehre dokununca bilgisi yandan açılır. Sıralama ve Olaylar için de birer düğme var.','Otağının çevresi yenilendi: karlı dağlar, ormanlar ve yeşil bozkır.']],
@@ -7532,6 +7533,9 @@ function champSeeds(){const P=champPool();if(!Array.isArray(P.s)||P.s.length!==P
 function boardRows(){const P=champSeeds(),R=rkGet(),me=divOf(R.elo)>=RANK_MAXDIV,myR=me?1+P.e.filter(x=>x>R.elo).length:null,rows=[];let ai=0;
  for(let r=1;r<=50;r++){if(me&&r===myR){rows.push({me:true,r});continue}const i=ai++;if(i>=P.e.length)break;rows.push({i,r,e:P.e[i],s:P.s[i]})}
  return {rows,myR,me}}
+// profilde boy kart arkası: seviyeyi oyun seçer, oyuncu yalnız açar ya da kapatır
+const pfBoy=()=>{boyHarita();const lv=boyBkLv(),ac=boyBkAc(),b=boyE().b;return `<div class="onbk boy"><em>Boy</em><div>${lv?`<div class="obk ${ac?'on':''}" data-act="m-on-pf-by-1">${ART[BYBK]?bkFace('red',BYBK):'<div class="bkf"></div>'}<span>Boy kartı</span></div><div class="obk ${ac?'':'on'}" data-act="m-on-pf-by-0"><div class="bk2">${bkFace('red',backSel('red'))}${bkFace('blue',backSel('blue'))}</div><span>Kendi seçimim</span></div>`:`<p class="onnote">${b?'Otağ 4. seviyeye gelince boyun kart arkası açılır.':'Bir boya katıl. Boyun kart arkası 4. seviye otağda açılır.'}</p>`}</div></div>`};
+const pfYen=()=>{const o=$('.onpr2'),sc=o?o.scrollTop:0,xs=[...document.querySelectorAll('.onbk>div')].map(e=>e.scrollLeft);showMenu('onprof',false);if($('.onpr2'))$('.onpr2').scrollTop=sc;document.querySelectorAll('.onbk>div').forEach((e,i)=>e.scrollLeft=xs[i]||0)};
 const MENU_ON2={
  onprof:()=>{const R=rkGet(),P=myProf(),L=unlockedChars().filter(id=>CHARS[id]&&!CHARS[id].master),pic=P.pic,T=onTitles(),MF=myFrame(R),fid=MF?MF.s:'none';
   return `<div class="scr onp"><h2 class="gold">Profil</h2><div class="onpw">
@@ -7539,7 +7543,7 @@ const MENU_ON2={
    <div class="onpr2">
     <div class="onsec"><b>Portre</b><small>açık karakterlerin</small></div><div class="onpics">${L.map(id=>`<div class="opc ${id===pic?'on':''}" data-act="m-on-pf-pic-${id}" style="background-image:url(&quot;${charPic(id)}&quot;)" title="${CHARS[id].name}"></div>`).join('')}</div>
     <div class="onsec"><b>Çerçeve</b><small>sezon sonunda kazanılır</small></div><div class="onfrs"><div class="ofr ${fid==='none'?'on':''}" data-act="m-on-pf-fr-none">${fpic(pic,null,84)}<span>Yok</span></div>${R.frames.slice().reverse().map(f=>`<div class="ofr ${MF&&f.s===MF.s&&f.t===MF.t&&(f.c||0)===(MF.c||0)?'on':''}" data-act="m-on-pf-fr-${f.s}_${f.t}_${f.c||0}">${fpic(pic,f,84)}<span>${seasonShort(f.s)} · ${FR_NAME[f.t]}${f.c?' #'+f.c:''}</span></div>`).join('')||''}${R.frames.length?'':'<div class="onnote">Henüz çerçeven yok. Bir sezonda dereceli oyna; sezon bitince o derecenin çerçevesi senin olur.</div>'}</div>
-    <div class="onsec"><b>Kart arkası</b><small>Yeraltı ve Gök ayrı seçilir</small></div><div class="onbks">${['red','blue'].map(sd=>{const LB=[null,...tmgGet().bk.filter(k=>ART[k]&&bkSd(k)===sd)],C=CHARS[pic].side===sd?pic:null;return `<div class="onbk ${sd}"><em>${sd==='red'?'Yeraltı':'Gök'}</em><div>${LB.map(k=>`<div class="obk ${backSel(sd)===k?'on':''}" data-act="m-on-pf-bk-${sd}-${k||0}">${bkFace(sd,k,C)}<span>${bkName(k)}</span></div>`).join('')}</div></div>`}).join('')}</div><div class="onnote">Sezonda o tarafla en az 1 çevrimiçi maç kazan; sezon bitince ayın kart arkası senin olur.</div>
+    <div class="onsec"><b>Kart arkası</b><small>Yeraltı ve Gök ayrı seçilir · Boy kartı yalnız boy savaşlarında görünür</small></div><div class="onbks">${['red','blue'].map(sd=>{const LB=[null,...tmgGet().bk.filter(k=>ART[k]&&bkSd(k)===sd)],C=CHARS[pic].side===sd?pic:null;return `<div class="onbk ${sd}"><em>${sd==='red'?'Yeraltı':'Gök'}</em><div>${LB.map(k=>`<div class="obk ${backSel(sd)===k?'on':''}" data-act="m-on-pf-bk-${sd}-${k||0}">${bkFace(sd,k,C)}<span>${bkName(k)}</span></div>`).join('')}</div></div>`}).join('')}${pfBoy()}</div><div class="onnote">Sezonda o tarafla en az 1 çevrimiçi maç kazan; sezon bitince ayın kart arkası senin olur.</div>
     <div class="onsec"><b>Büyük rozet (unvan)</b><small>son kazanılan otomatik takılır</small></div><div class="onttl">${T.map(a=>ACHS[a.id]?`<span class="ott ${a.id===P.ttl?'on':''}" data-act="m-on-pf-tt-${a.id}" title="${esc(a.desc)}">${esc(a.name)}</span>`:`<span class="ott lock" title="${esc(a.desc)}">🔒 ${esc(a.name)}</span>`).join('')}</div>
     <div class="onsec"><b>Küçük rozetler</b><small>otomatik, seçilmez · ${P.sb.length} rozet</small></div><div class="pcall">${P.sb.map(sbPill).join('')||'<span class="onnote">Görevleri tamamla, tanrı ustalığı kazan ya da başarımların tüm seviyelerini bitir.</span>'}</div>
    </div></div><div class="vbtns"><button class="btn ghost" data-act="m-back">Geri</button></div></div>`},
@@ -7578,7 +7582,8 @@ function onlineAct2(a){const R=rkGet();
  if(a==='prof'||a==='rank'||a==='hist'||a==='quest'){showMenu('on'+a);return true}
  if(a.startsWith('pf-pic-')){R.pic=a.slice(7);rkSave(R);sfx.click();showMenu('onprof',false);return true}
  if(a.startsWith('pf-fr-')){const v=a.slice(6);if(v==='none')R.fr='none';else{const [ss,tt,cc]=v.split('_').map(Number);R.fr=ss;R.frt=tt;R.frc=cc||0}rkSave(R);sfx.click();showMenu('onprof',false);return true}
- if(a.startsWith('pf-bk-')){const m=/^pf-bk-(red|blue)-(.+)$/.exec(a),o=$('.onpr2'),sc=o?o.scrollTop:0,xs=[...document.querySelectorAll('.onbk>div')].map(e=>e.scrollLeft);if(m)backUse(m[1],m[2]);sfx.flip();showMenu('onprof',false);if($('.onpr2'))$('.onpr2').scrollTop=sc;document.querySelectorAll('.onbk>div').forEach((e,i)=>e.scrollLeft=xs[i]||0);return true}
+ if(a.startsWith('pf-bk-')){const m=/^pf-bk-(red|blue)-(.+)$/.exec(a);if(m)backUse(m[1],m[2]);sfx.flip();pfYen();return true}
+ if(a.startsWith('pf-by-')){const t=tmgGet();t.byo=a==='pf-by-0'?1:0;lsSet('evu_tamga',t);sfx.flip();pfYen();return true}
  if(a.startsWith('pf-tt-')){R.ttl=a.slice(6);R.ttlT=Date.now();rkSave(R);sfx.click();showMenu('onprof',false);return true}
  if(a==='pc-me'){showProf(myProf());return true}
  if(a==='pp'){const e=$('.onhead2');clearTimeout(MS.ppT);if(e&&e.classList.toggle('ac'))MS.ppT=setTimeout(()=>e.classList.remove('ac'),6000);return true}
@@ -7602,7 +7607,7 @@ const BOY_SIMN={alkaevli:'Alkaevli',alayuntlu:'Ala Yuntlu',avsar:'Avşar',bayat:
  SIM_ESKI={kurt:'kayi',koc:'doger',horns:'salur',wings:'cavuldur',sun:'eymur',moon:'cavuldur',bow:'kinik',swords:'cepni',anvil:'bugduz',flame:'avsar',bird:'yiva',mountain:'dodurga',eye:'eymur',snake:'igdir',axe:'kinik',crown:'bayat',star:'pecenek',claw:'yazir',bat:'begdili'},simK=k=>BOY_SIMN[k]?k:SIM_ESKI[k]||'kayi'; // 1.33 öncesi sancaklar
 const BOY_Z=['#9c1f1a','#1d4f9a','#1f6a3c','#5a2f8a','#1b1714','#d98a1c','#e9dfc6','#2a8a8f','#7a4a2a','#c9c9d2'],BOY_C=['#e8b84a',...BOY_Z],BOY_R=['#fff3d0','#ffd56a','#1b1714','#9c1f1a','#1d4f9a','#c9c9d2'];
 const OTAG=[{n:'Çadır',u:10,m:0,hz:2,y:['Ortak Efendi savaşı']},{n:'Ocak',u:15,m:1000,hz:3,y:['Toy Kazanı: günün ilk galibiyeti +20 Yarmak']},{n:'Otağ',u:20,m:3000,hz:4,y:['Dokuz Kat Kuşatması','At Ağılı: Efendi\'ye günde 1 saldırı daha']},
- {n:'Büyük Otağ',u:25,m:8000,hz:5,y:['Kam Çadırı: Günlük Kısmet\'i bir kez daha çek']},{n:'Han Otağı',u:30,m:18000,hz:6,y:['Demirci Ocağı: ayda 1 tanrı parçası','Boy sandığı Destansı olur']},{n:'Ulu Otağ',u:30,m:40000,hz:8,y:['Kervan: her hafta 40 Tamga','Boy sandığı Efsanevi olur','Boya özel kart arkası']}];
+ {n:'Büyük Otağ',u:25,m:8000,hz:5,y:['Kam Çadırı: Günlük Kısmet\'i bir kez daha çek','Boya özel kart arkası']},{n:'Han Otağı',u:30,m:18000,hz:6,y:['Demirci Ocağı: ayda 1 tanrı parçası','Boy sandığı Destansı olur','Kart arkası gelişir: tuğlu kalkan']},{n:'Ulu Otağ',u:30,m:40000,hz:8,y:['Kervan: her hafta 40 Tamga','Boy sandığı Efsanevi olur','Kart arkası gelişir: kağan kalkanı']}];
 const BOY_AD=['Gökbörü','Karahan','Alaca Doğan','Ulu Kağanlar','Kızıl Yele','Demir Ok','Ak Turna','Bozkır Yeli','Kara Kartal','Altın Temren','Üç Ok','Boz Ok','Yedi Yıldız','Ay Tamga','Sarı Kula','Tan Yıldızı','Kök Börü','Taş Baba','Yel Atlıları','Kam Ateşi','Kut Dağı','Çelik Yay','Boz Kuzgun','Ulu Kayın'];
 const BOY_BAG=25; // bir boydaşın günlük ortalama bağışı
 const EF_CAN=[4500,6500,8000,10000,12000,14000],EF_ZOR=['hard','hard','mix','legend','legend','myth'],EF_EV=['cloud','eclipse','bloodmoon','dome','forge','kut','boran','toy','terazi'];
@@ -7650,7 +7655,13 @@ function sncRast(R=Math.random){for(let i=0;i<60;i++){const s={z:bPick(R,BOY_Z),
 // adın yanında boy arması: oyuncunun kendi boyu; yapay zekânın adından hep aynı arma çıkar (dörtte biri boysuz)
 const armaBen=(sz,c='ay')=>{const q=boyE().b;return q?arma(q.s,sz,c):''};
 const armaYz=(ad,sz,cl='ay')=>{let h=7;for(const c of ad)h=(h*31+c.charCodeAt(0))>>>0;if(h%4===0)return '';const R=()=>{h=(Math.imul(h,1664525)+1013904223)>>>0;return h/4294967296};return arma(sncRast(R),sz,cl)};
-function boyArka(){const b=boyE().b;['red','blue'].forEach(sd=>{const k='arka_boy_'+sd;delete ART[k];if(!b||b.lv<5||!BOYR.arma)return;const i=new Image();i.onload=()=>{const c=document.createElement('canvas');c.width=400;c.height=600;const x=c.getContext('2d');x.drawImage(i,0,0,400,600);x.shadowColor='#000';x.shadowBlur=26;x.drawImage(boyBoya('arma',b.s),50,150,300,300);ART[k]=c.toDataURL('image/webp',.9);const t=tmgGet();if(!t.bk.includes(k)){t.bk.push(k);lsSet('evu_tamga',t)}bkReset()};i.src=ART[sd+'_back']})}
+// boyun kart arkası (yalnız boy savaşlarında): art/boy_arka4|5|6.webp otağ seviyesine göre gelir. kırmızı → zemin, turkuaz → çerçeve rengi, gri kalır; ortaya zemin ve tamga konur
+const BYBK='arka_boy_x',boyBkLv=()=>{const b=boyE().b;return b&&b.lv>=3?Math.min(6,b.lv+1):0},boyBkAc=()=>!tmgGet().byo;let BYBN='';
+function boyArka(){const b=boyE().b,lv=boyBkLv(),an=lv&&BOYR.arma&&BOYR.simge?lv+Object.values(b.s).join():'';if(an===BYBN&&(!an||ART[BYBK]))return;BYBN=an;const son=u=>{const e=ART[BYBK];if(u)ART[BYBK]=u;else delete ART[BYBK];if(e)setTimeout(()=>URL.revokeObjectURL(e),4000);if(CUR_SCR==='onprof'&&!$('#menu').classList.contains('hidden'))pfYen()};
+ if(!an)return ART[BYBK]?son(null):0;const im=new Image();im.onload=()=>{if(BYBN!==an)return;try{const c=document.createElement('canvas');c.width=400;c.height=600;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0,400,600);const o=x.getImageData(0,0,400,600),d=o.data,Z=hxR(b.s.z),C=hxR(b.s.c);
+  for(let i=0;i<d.length;i+=4){const r=d[i],g=d[i+1],q=d[i+2],m=Math.max(r,g,q),n=Math.min(r,g,q);if(m<6)continue;const w=Math.min(1,Math.max(0,((m-n)/m-.14)/.2)),K=r>(g+q)/2,k=m/(K?150:158),U=K?Z:C,ek=Math.max(0,k-1)*70;if(w>0)for(let j=0;j<3;j++)d[i+j]=d[i+j]*(1-w)+(U[j]*Math.min(1.25,k)+ek)*w}
+  x.putImageData(o,0,0);x.save();x.beginPath();x.arc(199.8,299,108.6,0,7);x.clip();x.imageSmoothingQuality='high';x.drawImage(boyBoya('arma',b.s),199.8-162,299-162,324,324);const g=x.createRadialGradient(199.8,295,78,199.8,299,109);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.6)');x.fillStyle=g;x.fillRect(80,180,240,240);x.restore();
+  c.toBlob(B=>{if(B&&BYBN===an)son(URL.createObjectURL(B))},'image/webp',.92)}catch(e){console.warn('boy arka',e)}};im.src=ART['boy_arka'+lv]}
 /* ---- boydaşlar ---- */
 const UAD={},uAd=s=>s==='me'?profName():!s?'Otağ Nöbetçisi':UAD[s]||(UAD[s]=seedNick(rng(s))),TNRS=sd=>Object.keys(CHARS).filter(i=>CHARS[i].side===sd&&!CHARS[i].master);
 const uTanri=(s,sd)=>bPick(rng(s+(sd==='red'?11:23)),TNRS(sd));
@@ -7681,7 +7692,7 @@ function boyTik(){const E=boyE(),b=E.b,now=bSimdi();if(!b)return E;if(b.mac&&!bo
  if(b.uye.length+b.bv.length>=o.u-1||b.bv.length>=6)b.kt=now;
  if(!b.own&&b.lv<5&&b.kese>=OTAG[b.lv+1].m)boyBuyut(b); // Bey yapay zekâysa kendisi büyütür
  efTik(E,b,now);kuTik(E,b,now);bzTik(E,b,now);boyKay(E);return E}
-function boyBuyut(b){b.lv++;b.kese=0;b.yeni=b.lv;const d=kuDur(bSimdi());if(b.lv===2&&d.faz==='savas')b.kuAtla=d.id;if(b.lv===5)setTimeout(boyArka,50)}
+function boyBuyut(b){b.lv++;b.kese=0;b.yeni=b.lv;const d=kuDur(bSimdi());if(b.lv===2&&d.faz==='savas')b.kuAtla=d.id;setTimeout(boyArka,50)}
 /* ---- Ortak Efendi ---- */
 const efVurus=(u,t0,t1)=>Array.from({length:Math.max(0,Math.round(u.a*(t1-t0)/DAY_MS))},()=>({t:t0+Math.random()*(t1-t0),u:u.s,d:16+Math.round(Math.random()*28)}));
 function efYeni(b,now){const w=hBas(now),t0=b.own?Math.max(w,b.kur):w,o=Math.max(1/7,(w+HFT-t0)/HFT),max=Math.round(EF_CAN[b.lv]*o/50)*50,R=rng(Math.round(w/36e5));return{w,lv:b.lv,yan:Math.round(w/HFT)%2?'red':'blue',ev:bPick(R,EF_EV),max,hp:max,H:b.uye.flatMap(u=>efVurus(u,t0,w+HFT)).sort((x,y)=>x.t-y.t),V:{},me:{d:0,n:0,g:{}},al:{},L:[],ol:null}}
@@ -8439,7 +8450,7 @@ document.addEventListener('pointerup',()=>{if(MOBIL)tiltOff()},{passive:true});
 function foilShow(){if(ANK())return 0;const L=[...document.querySelectorAll('#rtop .playzone .card.uq,#rbot .playzone .card.uq')];
  L.forEach((c,i)=>{const ci=c.querySelector('.ci');if(!ci)return;ci.classList.add('fsh');ci.animate([{transform:'perspective(520px) rotateY(0)'},{transform:'perspective(520px) rotateY(-26deg) rotateX(9deg) scale(1.14)',offset:.35},{transform:'perspective(520px) rotateY(20deg) rotateX(-6deg) scale(1.1)',offset:.7},{transform:'perspective(520px) rotateY(0)'}],{duration:950,easing:'ease-in-out'}).onfinish=()=>ci.classList.remove('fsh')});return L.length}
 /* ---- canlı kart arkaları ---- */
-const LVB={ocak:'kar',subat:['kor','yildiz'],mart:'kor',nisan:'yaprak',mayis:'yaprak',haziran:'su',temmuz:['kor','altin'],agustos:'altin',eylul:['kor','yaprak'],ekim:'kor',kasim:'yildiz',aralik:'yildiz',platin:'altin',elmas:'yildiz',efsanevi:'altin'};
+const LVB={ocak:'kar',subat:['kor','yildiz'],mart:'kor',nisan:'yaprak',mayis:'yaprak',haziran:'su',temmuz:['kor','altin'],agustos:'altin',eylul:['kor','yaprak'],ekim:'kor',kasim:'yildiz',aralik:'yildiz',platin:'altin',elmas:'yildiz',efsanevi:'altin',boy:'altin'};
 let LVT=false;
 function lvTex(){if(LVT)return;LVT=true;try{const mk=(n,sd,f)=>{const c=document.createElement('canvas'),x=c.getContext('2d'),R=gRnd(sd);c.width=160;c.height=240;for(let i=0;i<n;i++)f(x,8+R()*144,12+R()*216,R);return `url(${c.toDataURL()})`},
   glow=(x,a,b,r,c)=>{const g=x.createRadialGradient(a,b,0,a,b,r);g.addColorStop(0,c);g.addColorStop(.45,c);g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(a-r,b-r,2*r,2*r)},S=document.documentElement.style;
@@ -8449,7 +8460,7 @@ function lvTex(){if(LVT)return;LVT=true;try{const mk=(n,sd,f)=>{const c=document
   S.setProperty('--lvaltin',mk(9,6,(x,a,b,R)=>{const s=3+R()*6;glow(x,a,b,s,'rgba(255,225,140,.95)');x.fillStyle='#fffbe6';x.fillRect(a-s,b-.5,2*s,1);x.fillRect(a-.5,b-s,1,2*s)}));
   S.setProperty('--lvyaprak',mk(15,7,(x,a,b,R)=>{x.save();x.translate(a,b);x.rotate(R()*6);x.globalAlpha=.85;x.fillStyle=['#ffd0de','#ffe9a8','#ffb0a0'][R()*3|0];x.beginPath();x.ellipse(0,0,6.5,3,0,0,7);x.fill();x.restore()}));
   S.setProperty('--lvsu',mk(18,8,(x,a,b,R)=>{x.strokeStyle='rgba(190,240,255,.85)';x.lineWidth=1.5;x.beginPath();x.arc(a,b,3+R()*5,0,7);x.stroke()}))}catch(e){}}
-const lvHTML=(side,k)=>{if(!k||!OPT.bgAnim||!ART[k])return'';lvTex();let t=LVB[bkM(k)];if(Array.isArray(t))t=t[side==='red'?0:1];return `<lv-b class="${t}" style="--d:-${(performance.now()/1000).toFixed(2)}s"><lv-a></lv-a><lv-z></lv-z></lv-b>`};
+const lvHTML=(side,k)=>{if(!k||!OPT.bgAnim||!ART[k]||k===BYBK&&boyBkLv()<6)return'';lvTex();let t=LVB[bkM(k)];if(Array.isArray(t))t=t[side==='red'?0:1];return `<lv-b class="${t}" style="--d:-${(performance.now()/1000).toFixed(2)}s"><lv-a></lv-a><lv-z></lv-z></lv-b>`};
 
 /* ---- maç sonu: büyük zafer / mağlubiyet ekranı ---- */
 function endView(on){const E=$('#end'),B=$('#endbtns');if(!E||!B)return;E.classList.toggle('vmode',on);const h=on&&$('#endv .vzb');if(on&&!h)return;(h||$('#end .box')).appendChild(B);
