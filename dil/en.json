@@ -3351,5 +3351,18 @@
 ". kat":"",
 "{0} karakterleri":"{0} characters",
 "yenilenme: {0}":"renews in {0}",
-"Düzeltme: deste ekranında üst üste binen kart sayıları ve “Deste hazır” yazısı düzeldi.":"Fix: the overlapping card counts and the “Deck ready” note on the deck screen are back in place."
+"Düzeltme: deste ekranında üst üste binen kart sayıları ve “Deste hazır” yazısı düzeldi.":"Fix: the overlapping card counts and the “Deck ready” note on the deck screen are back in place.",
+"Her gün herkese aynı karakterler, aynı deste sırası ve aynı olaylar. Tek deneme hakkın var; ne kadar az günde kazanırsan o kadar iyi. Kazanana 40 Yarmak.":"The same characters, the same deck order and the same events for everyone each day. You have one try; the fewer days you need to win, the better. The winner gets 40 Yarmak.",
+"20 sağlıkla başlanır, olay yok. Satranç saati: iki tarafın da 5 dakikası var, süresi biten kaybeder. Günün ilk 3 galibiyeti Yarmak verir.":"Start with 20 health, no events. Chess clock: each side has 5 minutes, and whoever runs out loses. The first 3 wins of the day pay Yarmak.",
+"İki tarafın oynadığı kartlar tek destede karıştırılır ve rastgele sırayla çözülür. Kalkan önce mi gelir, kılıç mı? Kurultay karar verir. Günün ilk 3 galibiyeti Yarmak verir.":"The cards both sides play are shuffled into one deck and resolved in random order. Shield first, or sword? The Kurultay decides. The first 3 wins of the day pay Yarmak.",
+"Dört çağın her birinde Kolay, Normal ve Zor rakipleri yen; geçtiğin çağ Gün Olayları'nda seçilebilir olur. Her sınav bir kez Yarmak verir.":"Defeat the Easy, Normal and Hard opponents in each of the four ages; an age you pass can be chosen in Day Events. Each trial pays Yarmak once.",
+"Yalın Kılıç ve Kurultay artık Yarmak kazandırır: Kolay 10, Normal 15, Zor 20, Efsanevi 25. Her modda günün ilk 3 galibiyeti öder.":"Bare Sword and Kurultay now pay Yarmak: Easy 10, Normal 15, Hard 20, Legendary 25. The first 3 wins of the day pay in each mode.",
+"Tengri'nin Günü sınavını geçen 40 Yarmak alır. Üst üste her 7. galibiyet gününde 100 Yarmak daha gelir.":"Passing the Tengri's Day trial pays 40 Yarmak. Every 7th win day in a row adds 100 more.",
+"Çağlar Seferi'nde her sınavın ilk galibiyeti öder: Kolay 20, Normal 35, Zor 60 Yarmak.":"In the March of Ages the first win of each trial pays: Easy 20, Normal 35, Hard 60 Yarmak.",
+"Ödül: <b>+{0}</b> {1} · bugün {2} hak":"Reward: <b>+{0}</b> {1} · {2} left today",
+"Bugünün ödülleri alındı":"Today's rewards claimed",
+"Bugün {0} ödül hakkın kaldı.":"Rewards left today: {0}.",
+"Bugünün son ödülüydü.":"That was today's last reward.",
+"Bugünün {0} ödülünü aldın; yarın yenilenir.":"You have claimed today's {0} rewards; they renew tomorrow.",
+"Ödül: <b>+{0}</b> {1} · üst üste her 7. galibiyet günü <b>+{2}</b> {3}":"Reward: <b>+{0}</b> {1} · every 7th win day in a row <b>+{2}</b> {3}"
 }

@@ -123,6 +123,7 @@ python3 build.py --apk      # Erlik vs Ulgen.apk  (Java + Android SDK /opt/asdk)
 - Savaş videosu: `video/savas_<rakip>.mp4`, Efendiler dahil (`scnFight`).
 - Maç sonu: `endHero` (büyük ekran, `#endv`) ve `endView(true|false)` (sonuç / Detay). `#endbtns` iki görünüm arasında taşınır, kopyalanmaz.
 - Yarmak ödülleri (ortak kasaya, `kasaAdd`): Ak Kayın `twPay/twPot` (yalnız "Tırmanışı bırak" ile), Büyük Toy `CUP_PAY`.
+  Öteki modlar (1.42, `xmOde`, yalnız tek oyunculu): Yalın Kılıç ve Kurultay `XM_PAY` 10/15/20/25, mod başına günde ilk `XM_HAK`=3 galibiyet (`evu_xmod`); Tengri'nin Günü 40, üst üste her 7. galibiyet günü +100; Çağlar Seferi sınav başına bir kez 20/35/60.
 - Büyük Toy (özel mod turnuvası; 1.25'e kadar adı Boy Savaşı'ydı) girişi: `MS.cupSt` = `ask` (yarım turnuva, devam mı yeni mi), `new` (yiğit seçimi; eski turnuva yenisi başlayana dek saklanır), boş (tablo). Yiğit elendiyse (`cupAlive`) girişte turnuva kapanır.
 - Çevrimiçi deste ekranı: `MENU.mdeck`, durum `MDU`, hata açıklamaları `mdIssues()`, değiştirme kuralı `mdSwapOk()`.
   Kart öner (1.24): `mdOneri()` en fazla 3 kart döner; `mdDol()` (değer → tür en büyük akış) sayesinde desteyi tamamlanamaz hale getiren kart önerilmez. Puan `onDeg` − değer + tür eksikliği. Ölçüm (400 maç, tanrı kartsız): Erlik asıl deste %37 → öneri %46, Ülgen %63 → %65.

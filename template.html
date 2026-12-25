@@ -2524,7 +2524,7 @@ const ICON={
  banner:'<svg class="ti" viewBox="0 0 24 24"><path d="M11.1 8.5h1.8V23h-1.8zM7.6 1.2a4.5 4.5 0 0 0 8.8 0 4.6 4.6 0 0 1-3.5 3.1V8h-1.8V4.3a4.6 4.6 0 0 1-3.5-3.1zM10.4 9C6.6 9.4 4 12 4.2 15.6c.1 1.7.8 3 .4 5 2.8-1.5 4.4-3.7 4.5-6.2.1-2 .5-3.3 1.3-4zM13.6 9c3.8.4 6.4 3 6.2 6.6-.1 1.7-.8 3-.4 5-2.8-1.5-4.4-3.7-4.5-6.2-.1-2-.5-3.3-1.3-4z"/></svg>'};
 
 /* ---------------- ses ---------------- */
-const VERSION='1.41.0-beta';
+const VERSION='1.42.0-beta';
 const OPT_DEF={music:.3,sfx:.8,speed:'normal',bgAnim:true,hand:'row',fsStart:true,talk:true,voice:.9,fit:'contain',tab:'genel',defDiff:'ask',defEv:'ask',evFix:null,confirmPlay:false,autoDef:'ask',vol:1,vfx:true,fsz:'normal',logShow:true,shake:true,vib:true,notif:true,graph:true,subs:true,dil:'oto'};
 let OPT=Object.assign(JSON.parse(JSON.stringify(OPT_DEF)),(()=>{try{return JSON.parse(localStorage.getItem('evu_opt')||'{}')}catch(e){return{}}})());
 if(OPT.defDiff==='easy')OPT.defDiff='normal';
@@ -5050,6 +5050,7 @@ const MENU={
   <div class="aev row">${D.ev.map(k=>{const e=EVENTS.find(x=>x.key===k);return `<span>${ART['olay_'+e.key]?evIc(e):`<i style="background:${e.col}"></i>`}${e.name}</span>`}).join('')}</div>
   ${st?`<div class="dlyres ${st.won?'ok':''}">${st.won?`✓ Bugünkü sınavı <b>${st.turns} günde</b> kazandın!`:st.fin?'Bugünkü sınavı kaybettin.':'Bugünkü denemeni kullandın.'} Yeni sınava ${left} kaldı.</div>`:''}
   <div class="vbtns">${st?'':'<button class="btn red" data-act="m-dly-go">Sınava Başla</button>'}<button class="btn ghost" data-act="m-back">Geri</button></div>
+  <div class="twpot" style="font-size:16px">Ödül: <b>+${DLY_PAY}</b> ${coin(22)} · üst üste her 7. galibiyet günü <b>+${DLY_SERI}</b> ${coin(22)}</div>
   <div style="font-size:13px;opacity:.7">Kazanılan Tengri'nin Günü: ${STATS.dailyWins||0}</div></div>`},
  tower:()=>{const T=towerData(),run=T.run;
   if(!run){const L=heroList();if(!L.includes(MS.twHero))MS.twHero=L[0];return `<div class="scr"><h2 class="gold">Ak Kayın</h2><div class="lead">Kahramanını seç ve göğe uzanan Ak Kayın'a tırman. Sağlığın daldan dala taşınır (her daldan sonra +5). Her 10. dalda bir efendi bekler. Her dal Yarmak biriktirir: "Tırmanışı bırak" dersen ortak kasana geçer, kaybedersen yanar.</div>${(g=>{if(!g)return '';MS.twGot=null;return `<div class="twgot">${coin(30)} +${g.y} ${CUR} ortak kasana kondu.</div>`})(MS.twGot)}
@@ -5077,7 +5078,7 @@ const MENU={
   <div class="campgrid">${AGES.filter(a=>a.ev).map(A=>{const n=P[A.key]||0;return `<div class="campcard ${n>=3?'done':''}" style="--c:${A.col}" ${n<3?`data-act="m-camp-${A.key}"`:''}><div class="cgr" style="background-image:url(&quot;${ART['cag_'+A.key]}&quot;)"></div>
    <b>${A.name}</b><span>${A.desc}</span><div class="aev">${A.ev.map(k=>{const e=EVENTS.find(x=>x.key===k);return `<span>${ART['olay_'+e.key]?evIc(e):`<i style="background:${e.col}"></i>`}${e.name}</span>`}).join('')}</div>
    <div class="cpips">${['normal','hard','legend'].map((d,i)=>`<em class="${i<n?'on':i===n?'nx':''}">${DIFFNAME[d]}</em>`).join('')}</div>
-   <div class="cst">${n>=3?'✓ Çağ açıldı':`Sıradaki: ${DIFFNAME[['normal','hard','legend'][n]]} rakip`}</div></div>`}).join('')}</div>
+   <div class="cst">${n>=3?'✓ Çağ açıldı':`Sıradaki: ${DIFFNAME[['normal','hard','legend'][n]]} rakip <span class="twpot" style="display:inline-block;white-space:nowrap"><b style="color:#ffd56a">+${CAMP_PAY[n]}</b> ${coin(20)}</span>`}</div></div>`}).join('')}</div>
   <div class="vbtns"><button class="btn ghost" data-act="m-back">Geri</button></div></div>`},
  xmodes:()=>{const L=MS.kind==='2p'?XM_2P:XM_1P;return `<div class="scr"><h2 class="gold">Özel Modlar</h2>
   <div class="xmgrid ${L.length<4?'few':''}">${L.map(k=>`<div class="xmcard" data-act="m-xm-${k}"><div class="pi">${MI[XM[k].ic]}</div><b>${XM[k].name}</b><span>${XM[k].desc}</span></div>`).join('')}</div>
@@ -5179,7 +5180,7 @@ const MENU={
      ${asym||CHARS[MS.chars.red].master||CHARS[MS.chars.blue].master?`<div><label>Karakter yetenekleri</label><div class="seg"><button class="${MS.abil?'on':''}" data-act="m-ab-on">Açık</button><button class="${MS.abil?'':'on'}" data-act="m-ab-off">Kapalı</button></div></div>`:''}
      <div class="vbtns" style="width:240px"><button class="btn red" data-act="m-start">Savaşa Başla</button><button class="btn ghost" data-act="m-back">Geri</button></div>
      ${asym?'':`<div class="stdnote">ⓘ Standart modda karakter seçimi yalnızca görünümü değiştirir${CHARS[MS.chars.red].master||CHARS[MS.chars.blue].master?' (efendiler hariç)':''}: iki taraf da aynı desteyle oynar. Farklı bir deneyim için <b>Asimetrik modu</b> seç.</div>`}
-     <div style="font-size:13px;opacity:.75;text-align:center">${MS.xm&&XM[MS.xm]?`<b style="color:#ffd56a">${XM[MS.xm].name}${MS.xm==='camp'?' · '+ageOf(MS.campAge).name:''}</b> · `:''}${MS.mode==='asym'?'Asimetrik':'Standart'} mod${(OPT.defEv==='ask'?MS.events:OPT.defEv==='on')?' · gün olayları':''}</div>
+     <div style="font-size:13px;opacity:.75;text-align:center">${MS.xm&&XM[MS.xm]?`<b style="color:#ffd56a">${XM[MS.xm].name}${MS.xm==='camp'?' · '+ageOf(MS.campAge).name:''}</b> · `:''}${xmOdul()?`<span class="twpot">${xmOdul()}</span>`:`${MS.mode==='asym'?'Asimetrik':'Standart'} mod${(OPT.defEv==='ask'?MS.events:OPT.defEv==='on')?' · gün olayları':''}`}</div>
      ${MS.kind==='1p'?(MS.xm==='camp'?`<div class="diffsel fixed"><label>Zorluk</label><div class="dsr"><b>${DIFFNAME[MS.diff]}</b></div></div><div class="dsd out">Çağ sınavı: zorluk sırayla Kolay, Normal, Zor.</div>`:`<div class="diffsel"><label>Zorluk</label><div class="dsr"><button class="aar" data-act="m-dfs-prev">‹</button><b>${DIFFNAME[MS.diff]}</b><button class="aar" data-act="m-dfs-next">›</button></div></div><div class="dsd out">${DIFFDESC[MS.diff]}</div>`):''}
     </div>${panel('blue')}</div>${MOBIL&&MS.rosOpen?(()=>{const s=MS.rosOpen;return `<div class="cgrid ${s}"><div class="cgin"><div class="cgh gold">${s==='red'?'Yeraltı':'Gök'} karakterleri</div><div class="cgl">${rosterOf(s).map(r=>`<div class="cgc ${canPick(s,r)?'':'lock'} ${r===MS.chars[s]?'on':''}" data-act="m-ch-${s}-${r}"><div class="cgp" style="background-image:url(&quot;${charPic(r,true)}&quot;)">${canPick(s,r)?'':'<i></i>'}</div><b>${CHARS[r].name}</b></div>`).join('')}</div><button class="btn ghost cgx" data-act="m-ros-x">Kapat</button></div></div>`})():''}</div>`;
  },
@@ -6874,6 +6875,7 @@ function kismetAuto(){if(!PROFS||!tutDone())return;const st=kState();if(st.done)
 /* ================= YENİ SÜRÜM PENCERESİ VE DEĞİŞİKLİK GÜNLÜĞÜ ================= */
 // En yeni sürüm en üstte. Her güncellemede buraya yeni sürümün maddeleri eklenir; oyun açılışta bu sürümün maddelerini bir kez gösterir.
 const CHANGELOG=[
+ ['1.42.0-beta',['Yalın Kılıç ve Kurultay artık Yarmak kazandırır: Kolay 10, Normal 15, Zor 20, Efsanevi 25. Her modda günün ilk 3 galibiyeti öder.','Tengri\'nin Günü sınavını geçen 40 Yarmak alır. Üst üste her 7. galibiyet gününde 100 Yarmak daha gelir.','Çağlar Seferi\'nde her sınavın ilk galibiyeti öder: Kolay 20, Normal 35, Zor 60 Yarmak.']],
  ['1.41.0-beta',['Oyuna İngilizce eklendi. Ayarlar › Erişilebilirlik ve dil bölümünden Türkçe ya da English seçebilirsin.','İlk açılışta oyun, telefonunun ya da bilgisayarının dilinde gelir.','Konuşmalar Türkçe kalır; İngilizcede sözlerin çevirisi ekranda yazar.','Düzeltme: deste ekranında üst üste binen kart sayıları ve “Deste hazır” yazısı düzeldi.']],
  ['1.40.0-beta',['Boy adları yenilendi: 2500 birleşik ad ve 50 gerçek ad. Kayı, Göktürk, Tomris gibi boylarla karşılaşacaksın.','Her boyun ve her oyuncunun artık bir ID numarası var. Numaraları sıralamada ve profilde görürsün.','Boya Katıl ekranında numarayı yazarak boy arayabilirsin. Sıralamadaki otağlar da aramada çıkar.']],
  ['1.39.0-beta',['Otağ ve Bozkır Haritası yeni ışıkla çizilir: yumuşak gölgeler, dokulu keçe ve taş, ışık geçiren yapraklar, göllerde parlayan su, orman önünde ve dağ dibinde sis.','Telefonun yavaş kalırsa oyun bu iki ekranda kendiliğinden hafif görünüme geçer.']],
@@ -8597,12 +8599,12 @@ MENU.onab=()=>{const h=MS.onChar,sd=CHARS[h].side,base=abKeys(h),own=oxOwn(h),S=
 
 
 /* ================= ÖZEL MODLAR ================= */
-const XM={daily:{name:'Tengri\'nin Günü',ic:'daily',desc:'Her gün herkese aynı karakterler, aynı deste sırası ve aynı olaylar. Tek deneme hakkın var; ne kadar az günde kazanırsan o kadar iyi.'},
- duel:{name:'Yalın Kılıç',ic:'duel',desc:'20 sağlıkla başlanır, olay yok. Satranç saati: iki tarafın da 5 dakikası var, süresi biten kaybeder.'},
- kurultay:{name:'Kurultay',ic:'kurul',desc:'İki tarafın oynadığı kartlar tek destede karıştırılır ve rastgele sırayla çözülür. Kalkan önce mi gelir, kılıç mı? Kurultay karar verir.'},
+const XM={daily:{name:'Tengri\'nin Günü',ic:'daily',desc:'Her gün herkese aynı karakterler, aynı deste sırası ve aynı olaylar. Tek deneme hakkın var; ne kadar az günde kazanırsan o kadar iyi. Kazanana 40 Yarmak.'},
+ duel:{name:'Yalın Kılıç',ic:'duel',desc:'20 sağlıkla başlanır, olay yok. Satranç saati: iki tarafın da 5 dakikası var, süresi biten kaybeder. Günün ilk 3 galibiyeti Yarmak verir.'},
+ kurultay:{name:'Kurultay',ic:'kurul',desc:'İki tarafın oynadığı kartlar tek destede karıştırılır ve rastgele sırayla çözülür. Kalkan önce mi gelir, kılıç mı? Kurultay karar verir. Günün ilk 3 galibiyeti Yarmak verir.'},
  tower:{name:'Ak Kayın',ic:'tower',desc:'Ak Kayın\'a tırman: arka arkaya gelen rakipler, daldan dala taşınan sağlık, her 10. dalda bir efendi. Kayın bitmez; en yüksek dalın kaydedilir.'},
  cup:{name:'Büyük Toy',ic:'cup',desc:'Sekiz yiğitlik eleme turnuvası. Çeyrek final, yarı final, final: kupayı kaldıran toyun yiğidi olur.'},
- camp:{name:'Çağlar Seferi',ic:'camp',desc:'Dört çağın her birinde Kolay, Normal ve Zor rakipleri yen; geçtiğin çağ Gün Olayları\'nda seçilebilir olur.'}};
+ camp:{name:'Çağlar Seferi',ic:'camp',desc:'Dört çağın her birinde Kolay, Normal ve Zor rakipleri yen; geçtiğin çağ Gün Olayları\'nda seçilebilir olur. Her sınav bir kez Yarmak verir.'}};
 const XM_1P=['daily','duel','kurultay','tower','cup','camp'],XM_2P=['duel','kurultay','cup'];
 const heroList=()=>Object.keys(CHARS).filter(id=>isUnlocked(id)&&!CHARS[id].master);
 const rng32=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
@@ -8713,6 +8715,14 @@ async function resolveKurultay(){
 const towerData=()=>Object.assign({run:null,best:0,runs:0},lsGet('evu_tower',{}));
 // her dal Yarmak biriktirir; yalnız "Tırmanışı bırak" deyince ortak kasaya geçer, kaybedince yanar
 const twPay=f=>10+2*f+(f%10===0?30:0),twPot=n=>{let s=0;for(let i=1;i<=n;i++)s+=twPay(i);return s};
+// Özel mod ödülleri (ortak kasaya, yalnız tek oyunculu): Yalın Kılıç ve Kurultay günde ilk XM_HAK galibiyet, Tengri'nin Günü günde bir, Çağlar Seferi sınav başına bir kez
+const XM_PAY={normal:10,hard:15,legend:20,myth:25},XM_HAK=3,DLY_PAY=40,DLY_SERI=100,CAMP_PAY=[20,35,60];
+const xmGun=()=>{const q=lsGet('evu_xmod',null);return q&&q.g===kDay()?q:{g:kDay()}},xmKal=k=>Math.max(0,XM_HAK-(xmGun()[k]||0));
+const xmOde=(out,n)=>{kasaAdd(n);out.gain=(out.gain||0)+n;out.gm=` +${out.gain} ${CUR} ortak kasanda (toplam ${kasa()}).`};
+// karakter seçiminde ödül satırı
+const xmOdul=()=>{const k=MS.xm;if(MS.kind!=='1p')return '';
+ if(k==='camp')return `Ödül: <b>+${CAMP_PAY[campData()[MS.campAge]||0]||0}</b> ${coin(22)}`;
+ if(k!=='duel'&&k!=='kurultay')return '';const r=xmKal(k);return r?`Ödül: <b>+${XM_PAY[MS.diff]||0}</b> ${coin(22)} · bugün ${r} hak`:'Bugünün ödülleri alındı'};
 const CUP_PAY=[25,40,70]; // Büyük Toy: çeyrek, yarı, final galibiyeti
 const towerDiff=f=>f<=7?'normal':'hard';
 const towerFoeTxt=f=>f%10===0?'<b style="color:#ff8adf">Efendi dalı!</b>':`${DIFFNAME[towerDiff(f)]} rakip${f>8?` (+${Math.min(20,(f-8)*2)} sağlık)`:''}`;
@@ -8870,15 +8880,16 @@ function xmCfg(cfg){const k=MS.xm;cfg.xm=k;cfg.mode='asym';cfg.abFor={red:!!MS.a
  if(k==='duel'){cfg.events=false;cfg.age=null;cfg.hp={red:20,blue:20};cfg.clock=300;cfg.clockInc=5;cfg.think=[15000,25000]}
  if(k==='camp'){const A=ageOf(MS.campAge);cfg.events=[...A.ev];cfg.age=A.key;const me=cfg.human,opp=me==='red'?'blue':'red';cfg.diff={[opp]:MS.diff,[me]:'normal'};cfg.camp=A.key}}
 function xmResult(won,draw,winner){const cfg=G.cfg,k=cfg.xm,out={msg:'',btns:null};const back=(t)=>`<button class="btn red" data-act="e-xm">${t}</button><button class="btn ghost" data-act="e-menu">Ana menü</button>`;
- if(k==='daily'){const all=lsGet('evu_daily',{});all[cfg.daily]={won,turns:G.turn,fin:true};lsSet('evu_daily',all);if(won){STATS.dailyWins=(STATS.dailyWins||0)+1}
-  if(won){const sr=dailyStreak();if(sr===3||sr===7){DST_QUIET=true;korkSay('korkut_seri_'+sr,4500)}}
+ if(k==='daily'){const all=lsGet('evu_daily',{}),ilk=!(all[cfg.daily]&&all[cfg.daily].won);all[cfg.daily]={won,turns:G.turn,fin:true};lsSet('evu_daily',all);if(won){STATS.dailyWins=(STATS.dailyWins||0)+1}
+  if(won){const sr=dailyStreak(cfg.daily);if(ilk)xmOde(out,DLY_PAY+(sr%7===0&&sr?DLY_SERI:0));if(sr===3||sr===7){DST_QUIET=true;korkSay('korkut_seri_'+sr,4500)}}
   if(won){const me=G.players[G.me];destanAdd(`Tengri'nin sınavına ${ekIle(CHARS[me.charId].name)} çıktı; ${ek(CHARS[other(me).charId].name,'i')} ${sayi(G.turn)} günde yere serdi.`)}
   DST_QUIET=false;
-  out.msg=won?`Tengri'nin Günü sınavını ${G.turn} günde geçtin!`:'Tengri\'nin sınavı bu sefer olmadı. Yarın Tengri yeni bir sınav kuracak.';out.btns=back('Tengri\'nin Günü')}
+  out.msg=won?`Tengri'nin Günü sınavını ${G.turn} günde geçtin!`:'Tengri\'nin sınavı bu sefer olmadı. Yarın Tengri yeni bir sınav kuracak.';if(out.gm)out.msg+=out.gm;out.btns=back('Tengri\'nin Günü')}
  if(k==='duel'){if(won&&G.mode!=='hot'){const me=G.players[G.me];destanAdd(`Yalın Kılıç meydanında ${ekIle(CHARS[me.charId].name)} ${ek(CHARS[other(me).charId].name,'i')} yendi; kum saatinde ${sureYazi(G.clk?G.clk.t[me.idx]:0)} kalmıştı.`)}
   if(won){grant('duel_win');const me=G.players[G.me];if(G.clk&&G.clk.t[me.idx]<10000)grant('duel_clutch');if(G.flag&&G.flag!==me&&G.mode!=='hot')grant('duel_flag')}
   if(G.mode==='hot'&&winner){grant('duel_win');if(G.flag)grant('duel_flag')}
   if(G.flag)out.msg=`${G.flag.name} için süre doldu.`}
+ if((k==='duel'||k==='kurultay')&&won&&cfg.kind==='1p'){if(xmKal(k)){const q=xmGun();q[k]=(q[k]||0)+1;lsSet('evu_xmod',q);xmOde(out,XM_PAY[diffKey(other(G.players[G.me]))]||0);const r=xmKal(k);out.msg+=out.gm+(r?` Bugün ${r} ödül hakkın kaldı.`:' Bugünün son ödülüydü.')}else out.msg+=` Bugünün ${XM_HAK} ödülünü aldın; yarın yenilenir.`}
  if(k==='kurultay'&&(won||G.mode==='hot'&&winner)){STATS.kurWins=(STATS.kurWins||0)+1}
  if(k==='kurultay'&&won&&G.mode!=='hot'){const me=G.players[G.me];destanAdd(`kurultayda kader zarını ${ekIle(CHARS[me.charId].name)} attı; ${ek(CHARS[other(me).charId].name,'i')} ${sayi(G.turn)} günde alt etti.`)}
  if(k==='tower'){const T=towerData(),run=T.run,f=cfg.tower.floor;if(run){
@@ -8893,9 +8904,9 @@ function xmResult(won,draw,winner){const cfg=G.cfg,k=cfg.xm,out={msg:'',btns:nul
    lsSet('evu_cup',C);out.msg=n.r===2?(cupHum(C,wid)>=0?`${CHARS[wid].name} Büyük Toy'un kupasını kaldırdı!`:`Kupa ${CHARS[wid].name}'e gitti.`):`${CUP_RN[n.r]} tamamlandı.${alive.length?'':' Turnuvada yiğidin kalmadı.'}`}
   if(out.gm)out.msg+=out.gm;out.btns=back('Turnuvaya dön')}
  if(k==='camp'){const P=campData(),a=cfg.camp,ix=['normal','hard','legend'].indexOf(diffKey(other(G.players[G.me])));
-  if(won&&ix===(P[a]||0)){P[a]=(P[a]||0)+1;lsSet('evu_camp',P);if(P[a]>=3){POST_VID={v:'cag_'+a,t:ageOf(a).name+' açıldı'};destanAdd(`${ek(ageOf(a).name,'in')} üç sınavını geçti; o günden sonra ${ageOf(a).name} ona açıldı.`);grant('camp_'+a);out.msg=`${ageOf(a).name} aşıldı! Artık Gün Olayları'nda bu çağı seçebilirsin.`;setTimeout(()=>voicePlay('korkut_cag_'+a,'korkut'),2600);if(['kara','demir','ak','goc'].every(x=>(P[x]||0)>=3))grant('camp_all')}
+  if(won&&ix===(P[a]||0)){xmOde(out,CAMP_PAY[ix]||0);P[a]=(P[a]||0)+1;lsSet('evu_camp',P);if(P[a]>=3){POST_VID={v:'cag_'+a,t:ageOf(a).name+' açıldı'};destanAdd(`${ek(ageOf(a).name,'in')} üç sınavını geçti; o günden sonra ${ageOf(a).name} ona açıldı.`);grant('camp_'+a);out.msg=`${ageOf(a).name} aşıldı! Artık Gün Olayları'nda bu çağı seçebilirsin.`;setTimeout(()=>voicePlay('korkut_cag_'+a,'korkut'),2600);if(['kara','demir','ak','goc'].every(x=>(P[x]||0)>=3))grant('camp_all')}
    else out.msg=`${ageOf(a).name}: ${DIFFNAME[['normal','hard','legend'][P[a]-1]]} rakip yenildi. Sıradaki: ${DIFFNAME[['normal','hard','legend'][P[a]]]}.`}
-  out.btns=back('Çağlar Seferi')}
+  if(out.gm)out.msg+=out.gm;out.btns=back('Çağlar Seferi')}
  return out}
 function dailyCal(){const all=lsGet('evu_daily',{}),n=new Date(),y=n.getFullYear(),m=n.getMonth(),days=new Date(y,m+1,0).getDate(),off=(new Date(y,m,1).getDay()+6)%7;
  let h=['Pt','Sa','Ça','Pe','Cu','Ct','Pz'].map(d=>`<i>${d}</i>`).join('')+'<u></u>'.repeat(off);
@@ -8928,7 +8939,7 @@ function korkSay(k,delay=0){if(FAST||!KSAY[k])return;setTimeout(()=>{const o=doc
  Promise.resolve(voicePlay(k,'korkut')).then(du=>{clearTimeout(KTST);KTST=setTimeout(()=>{d.classList.add('out');setTimeout(()=>d.remove(),300)},Math.max(5500,(du||0)*1000+1200))})},delay)}
 const korkPick=(base,n)=>base+'_'+(1+(Math.random()*n|0));
 function towerDestan(run){if(run.b0!=null&&run.floor>run.b0)destanAdd(`${ekIle(CHARS[run.hero].name)} Ak Kayın'ın ${sira(run.floor)} dalına kadar tırmandı; daha önce hiç bu kadar yükseğe çıkmamıştı.`)}
-function dailyStreak(){const all=lsGet('evu_daily',{});let n=0;const d=new Date();for(;;){const k=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;if(all[k]&&all[k].won){n++;d.setDate(d.getDate()-1)}else break}return n}
+function dailyStreak(gun){const all=lsGet('evu_daily',{});let n=0;const d=gun?new Date(gun+'T12:00:00'):new Date();for(;;){const k=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;if(all[k]&&all[k].won){n++;d.setDate(d.getDate()-1)}else break}return n}
 /* ================= DESTAN: profilin bitigi ================= */
 const AY_ADLARI=['Aram ay','İkinci ay','Üçüncü ay','Törtünç ay','Beşinç ay','Altınç ay','Yitinç ay','Sekizinç ay','Dokuzunç ay','Onunç ay','Bir yirminç ay','Çakşaput ay'];
 const S_BIR=['','bir','iki','üç','dört','beş','altı','yedi','sekiz','dokuz'],S_ON=['','on','yirmi','otuz','kırk','elli','altmış','yetmiş','seksen','doksan'];
