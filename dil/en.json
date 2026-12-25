@@ -3411,5 +3411,6 @@
 "Telefonda oyunu kaldırınca cihazdaki kayıt da silinir. Gönderdiğin bir mesajın silinmesini aynı formdan isteyebilirsin.":"On a phone, uninstalling the game also deletes the save on the device. You can use the same form to ask for a message you sent to be deleted.",
 "Son güncelleme: 25 Aralık 2026":"Last updated: 25 December 2026",
 "Yeni özel mod açıldı: {0}!":"New special mode unlocked: {0}!",
-"Erlik vs Ülgen":null
+"Erlik vs Ülgen":null,
+"Sıralama ilk açıldığında boy armaları artık boş kalmıyor.":"Clan crests no longer stay blank when the leaderboard is first opened."
 }

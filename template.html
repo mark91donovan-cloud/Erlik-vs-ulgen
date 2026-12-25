@@ -5127,7 +5127,7 @@ const MENU={
    <div class="pcard" data-act="m-online"><div class="pi">${MI.net}</div><b>Çevrimiçi</b><span>Hızlı maç ya da dereceli oyna, sıralamada yüksel. Rakipler şimdilik yapay zekâ.</span></div>
   </div>
   <div class="vbtns"><button class="btn ghost" data-act="m-back">Geri</button></div></div>`,
- online:()=>{seasonCheck();const RK=rkGet(),d=divOf(RK.elo),P=myProf();questData();setTimeout(pendRun,700);
+ online:()=>{boyHarita();seasonCheck();const RK=rkGet(),d=divOf(RK.elo),P=myProf();questData();setTimeout(pendRun,700);
   return `<div class="onhead2" data-act="m-on-pp"><div class="ohl">${fpic(P.pic,P.fr,MOBIL?98:118)}<b>${armaBen(MOBIL?25:28)}<span>${esc(P.nick)}</span></b><small>ELO ${RK.elo}</small></div><div class="ohx">${ttlHTML(P.ttl)}${sbRow(P.sb,3)}<span style="color:${divCol(d)}">${divName(d)}${d>=RANK_MAXDIV?` #${champRank(RK.elo).r}`:''}</span><small>Dereceli ${fmtH(RK.w)}G ${fmtH(RK.g-RK.w)}M</small></div></div>
   <div class="onsz"><small>${seasonName(seasonId())}</small><b>${seasonLeft()}</b></div>
   <div class="scr onmain"><h2 class="gold">Çevrimiçi</h2>
@@ -6914,7 +6914,7 @@ function kismetAuto(){if(!PROFS||!tutDone())return;const st=kState();if(st.done)
 /* ================= YENİ SÜRÜM PENCERESİ VE DEĞİŞİKLİK GÜNLÜĞÜ ================= */
 // En yeni sürüm en üstte. Her güncellemede buraya yeni sürümün maddeleri eklenir; oyun açılışta bu sürümün maddelerini bir kez gösterir.
 const CHANGELOG=[
- ['1.44.0-beta',['Yapay zekâ rakiplerin adının yanında artık AI rozeti var.','Özel Modlar sırayla açılıyor: Tengri\'nin Günü açık başlar, her modda 1 galibiyet sıradakini açar.','Ayarlar › Kayıt bölümüne Gizlilik sayfası eklendi.','Android 16 desteği eklendi.']],
+ ['1.44.0-beta',['Yapay zekâ rakiplerin adının yanında artık AI rozeti var.','Özel Modlar sırayla açılıyor: Tengri\'nin Günü açık başlar, her modda 1 galibiyet sıradakini açar.','Ayarlar › Kayıt bölümüne Gizlilik sayfası eklendi.','Android 16 desteği eklendi.','Sıralama ilk açıldığında boy armaları artık boş kalmıyor.']],
  ['1.43.2-beta',['Profilde artık yalnız seçili kart arkaların görünür. Karta dokununca sahip olduğun bütün kart arkaları tek sayfada açılır.']],
  ['1.43.1-beta',['Ayarlarda dil artık açılır listeden seçilir; daha az yer kaplar.']],
  ['1.43.0-beta',['Oyuna Rusça, İspanyolca ve Almanca eklendi. Dili Ayarlar › Erişilebilirlik ve dil bölümünden seçebilirsin.','Rün yazısına bu dillerin eksik harfleri çizildi. Konuşmalar Türkçe kalır; çevirisi ekranda yazar.','Asimetrik karakter ekranında artık her tanrının özel kartını anlatan kendi sözü var.']],
@@ -7725,7 +7725,7 @@ const esV=(k,E)=>((E||boyE()).es||{})[k]||0,hzDk=E=>60-10*esV('hali',E),hzSa=E=>
 const evAd=k=>EVENTS.find(e=>e.key===k),bPick=(R,L)=>L[Math.floor(R()*L.length)%L.length];
 /* ---- sancak ve arma: art/boy_*.webp ışık haritaları seçilen renklerle boyanır ---- */
 const BOYR={},BOYC=new Map();let BOYP=null;
-const boyHarita=()=>BOYP||(BOYP=Promise.all(['sancak','arma','simge','direk'].map(k=>new Promise(r=>{const i=new Image();i.onerror=r;i.onload=()=>{try{if(k==='direk')BOYR[k]=i;else{const c=document.createElement('canvas'),w=c.width=i.naturalWidth,h=c.height=i.naturalHeight,x=c.getContext('2d',{willReadFrequently:true});x.drawImage(i,0,0);BOYR[k]={w,h,d:x.getImageData(0,0,w,h).data}}}catch(e){console.warn('sancak',e)}r()};i.src=ART['boy_'+k]}))).then(()=>{boyArka();if(/^(boy|online)/.test(CUR_SCR)&&!$('#menu').classList.contains('hidden')&&!$('#byad:focus'))showMenu(CUR_SCR,false)}));
+const boyHarita=()=>BOYP||(BOYP=Promise.all(['sancak','arma','simge','direk'].map(k=>new Promise(r=>{const i=new Image();i.onerror=r;i.onload=()=>{try{if(k==='direk')BOYR[k]=i;else{const c=document.createElement('canvas'),w=c.width=i.naturalWidth,h=c.height=i.naturalHeight,x=c.getContext('2d',{willReadFrequently:true});x.drawImage(i,0,0);BOYR[k]={w,h,d:x.getImageData(0,0,w,h).data}}}catch(e){console.warn('sancak',e)}r()};i.src=ART['boy_'+k]}))).then(()=>{boyArka();if(/^(boy|on)/.test(CUR_SCR)&&!$('#menu').classList.contains('hidden')&&!$('#byad:focus'))showMenu(CUR_SCR,false)}));
 const hxR=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));
 function boyBoya(k,s){const M=BOYR[k],S=BOYR.simge;if(!M||!S)return null;const an=k+s.z+s.c+s.k+s.r;if(BOYC.has(an))return BOYC.get(an);
  const W=M.w,H=M.h/4,d=M.d,n=W*H*4,z=hxR(s.z),c=hxR(s.c),r=hxR(s.r),yap=(w,h,f)=>{const cv=document.createElement('canvas');cv.width=w;cv.height=h;const x=cv.getContext('2d'),o=x.createImageData(w,h);f(o.data);x.putImageData(o,0,0);return[cv,x]};
