@@ -2811,8 +2811,9 @@ const KRH=new WeakMap();
 function kurH(el,h){let k=KRH.get(el);if(k&&k.h===h&&!k.d&&!k.o.takeRecords().length&&!el.getAnimations({subtree:true}).some(a=>!a.animationName))return;
  if(!k){k={};k.o=new MutationObserver(()=>{k.d=1});k.o.observe(el,{childList:true,subtree:true,attributes:true,characterData:true});KRH.set(el,k)}
  el.innerHTML=h;k.o.takeRecords();k.d=0;k.h=h}
-function render(){setTimeout(lowCheck,0);if(MOBIL)setTimeout(defZoomSync,0);
- if(!G||FAST) return;recFrame();
+function render(){if(FAST)return; // FAST'ta iş kurulmaz: yapay zekânın denemeleri maç başına binlerce boş iş bırakıyordu
+ setTimeout(lowCheck,0);if(MOBIL)setTimeout(defZoomSync,0);
+ if(!G) return;recFrame();
  const bot=G.players[G.me], top=other(bot);
  kurH($('#ptop'),playerHTML(top,'top'));kurH($('#pbot'),playerHTML(bot,'bot'));
  const rt=$('#rtop'),rb=$('#rbot'); for(const [e,p] of [[rt,top],[rb,bot]]){const k='area row '+(p.fac||p.side);if(e.className!==k)e.className=k}
