@@ -2516,7 +2516,7 @@ const ICON={
  banner:'<svg class="ti" viewBox="0 0 24 24"><path d="M11.1 8.5h1.8V23h-1.8zM7.6 1.2a4.5 4.5 0 0 0 8.8 0 4.6 4.6 0 0 1-3.5 3.1V8h-1.8V4.3a4.6 4.6 0 0 1-3.5-3.1zM10.4 9C6.6 9.4 4 12 4.2 15.6c.1 1.7.8 3 .4 5 2.8-1.5 4.4-3.7 4.5-6.2.1-2 .5-3.3 1.3-4zM13.6 9c3.8.4 6.4 3 6.2 6.6-.1 1.7-.8 3-.4 5-2.8-1.5-4.4-3.7-4.5-6.2-.1-2-.5-3.3-1.3-4z"/></svg>'};
 
 /* ---------------- ses ---------------- */
-const VERSION='1.38.0-beta';
+const VERSION='1.38.1-beta';
 const OPT_DEF={music:.3,sfx:.8,speed:'normal',bgAnim:true,hand:'row',fsStart:true,talk:true,voice:.9,fit:'contain',tab:'genel',defDiff:'ask',defEv:'ask',evFix:null,confirmPlay:false,autoDef:'ask',vol:1,vfx:true,fsz:'normal',logShow:true,shake:true,vib:true,notif:true,graph:true,subs:true,lang:'tr'};
 let OPT=Object.assign(JSON.parse(JSON.stringify(OPT_DEF)),(()=>{try{return JSON.parse(localStorage.getItem('evu_opt')||'{}')}catch(e){return{}}})());
 if(OPT.defDiff==='easy')OPT.defDiff='normal';
@@ -6866,6 +6866,7 @@ function kismetAuto(){if(!PROFS||!tutDone())return;const st=kState();if(st.done)
 /* ================= YENİ SÜRÜM PENCERESİ VE DEĞİŞİKLİK GÜNLÜĞÜ ================= */
 // En yeni sürüm en üstte. Her güncellemede buraya yeni sürümün maddeleri eklenir; oyun açılışta bu sürümün maddelerini bir kez gösterir.
 const CHANGELOG=[
+ ['1.38.1-beta',['Boydaşların artık daha güçlü: ELO’su yüksek boydaş kuşatmada ve Ortak Efendi’de daha sert vurur, akınlarda öne geçer. Rakip boylar için de aynısı geçerli.','Boydaşların Bozkır akınlarına daha kalabalık çıkar ve sen olmadan da şehir alabilir.','Sezon ortasında bir boya katılırsan o boyun haritadaki yeri hazır gelir: bir, iki, üç ya da daha çok şehri olabilir.','Kaybedilen her akın otağ puanını düşürür, sen katılmasan bile.']],
  ['1.38.0-beta',['Otağların artık bir puanı var! Kuşatma, Ortak Efendi ve Bozkır akınları otağ puanını artırır ya da düşürür. Güçlü otağı yenmek daha çok kazandırır.','Otağ menüsüne Sıralama geldi: en iyi 50 otağı ve kendi boyunun yerini gör.','Kuşatmada ve Bozkır Haritası’nda karşına puanı seninkine yakın otağlar çıkar. Puanın yükseldikçe rakipler de güçlenir.']],
  ['1.37.1-beta',['Market’te kart arkaları artık kaydırmadan ekrana sığıyor. Yeraltı ve Gök arasında üstteki düğmelerle geçilir.','5. seviye boy kart arkasına gümüş parıltı geldi.']],
  ['1.37.0-beta',['Boyunun artık kendi kart arkası var! Boy savaşlarında kartların boyunun renkleri ve tamgasıyla görünür.','Kart arkası otağla gelişir: 4. seviyede boy kalkanı, 5. seviyede tuğlu kalkan, 6. seviyede kağan kalkanı.','Kullanmak istemezsen Çevrimiçi › Profil › Kart arkası bölümünde “Kendi seçimim”e dokun.']],
@@ -7702,14 +7703,14 @@ function otKoy(L){const P=otHavuz();for(const x of L){const q=P.L.find(o=>o.ad==
 const otSil=ad=>{const P=otHavuz(),n=P.L.length;P.L=P.L.filter(o=>o.ad!==ad);if(P.L.length<n)lsSet('evu_otag',P)};
 // puanı bize en yakın otağlardan n rakip; yük = en az otağ seviyesi
 function otRakip(b,n,yk,gen,yok=[]){const P=otHavuz(),L=P.L.filter(o=>o.ad!==b.ad&&!yok.includes(o.ad)).sort((x,y)=>Math.abs(x.p-b.p)-Math.abs(y.p-b.p)).slice(0,gen),S=shuffle(L).slice(0,n);let y=0;for(const o of S)if(o.lv<yk){o.lv=yk;y=1}if(y)lsSet('evu_otag',P);return S.map(o=>({ad:o.ad,s:{...o.s},lv:o.lv,p:o.p}))}
-const otGuc=p=>Math.max(-25,Math.min(150,(p-1200)*.12)),otVurus=p=>Math.max(.98,Math.min(1.12,1+(p-1200)/9000)); // puanı yüksek otağın boydaşları daha güçlü
+const otGuc=p=>Math.max(-25,Math.min(150,(p-1200)*.12)),eloVur=e=>Math.max(1,Math.min(1.5,1+(e-1000)/2000)); // puanı yüksek otağın boydaşlarının ELO'su da yüksek; ELO arttıkça vuruş büyür (kuşatma, Efendi)
 const otTmm=b=>{if(b.p==null){b.p=b.own?OT_BAS:OT_BAS+130*b.lv;b.pl=[]}if(b.ku&&b.ku.r.p==null)b.ku.r.p=b.p;if(b.bz)b.bz.K.forEach((k,c)=>{if(c&&k.op==null)k.op=Math.max(OT_BAS,b.p+(c-4)*25)});return b}; // 1.38 öncesi kayıt
 function otSira(b){const L=otTik(bSimdi()).L.filter(o=>o.ad!==b.ad).map(o=>({...o})),me={ad:b.ad,s:b.s,lv:b.lv,p:b.p,d:b.pl&&b.pl[0]?b.pl[0].d:0,me:1};L.push(me);L.sort((x,y)=>y.p-x.p||(x.me?-1:y.me?1:0));return{L:L.slice(0,50),me,n:L.indexOf(me)+1}}
 const otSat=(x,n)=>`<div class="sirr ${x.me?'me':''}" ${x.me?'data-act="m-by-otp"':''}><b class="n">${n}</b><span class="ar" data-s="${[x.s.z,x.s.c,simK(x.s.k),x.s.r].join()}"></span><b class="ad">${esc(x.ad)}</b><span class="sv">${OTAG[x.lv].n}<small> · ${x.lv+1}. seviye</small></span><b class="p">${x.p}</b><em class="${x.d>0?'u':x.d<0?'d':''}">${x.d>0?'▲ '+x.d:x.d<0?'▼ '+-x.d:'–'}</em></div>`;
 // armalar sırayla boyanır: 50'si birden telefonu bekletirdi
 function otArma(){const q=[...document.querySelectorAll('.sirr.me .ar:empty'),...document.querySelectorAll('.sirr:not(.me) .ar:empty')];if(!q.length)return;if(!BOYR.arma||!BOYR.simge){boyHarita();return}const t=performance.now();for(const e of q){const [z,c,k,r]=e.dataset.s.split(',');e.innerHTML=arma({z,c,k,r},MOBIL?76:58);if(performance.now()-t>9)break}requestAnimationFrame(otArma)}
 function otKural(){const b=boyE().b;if(!b)return;const T=(h,L)=>`<table><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${L.map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</table>`;
- boyPen(`<h3>Otağ Puanı: ${b.p}</h3><div class="otkr"><div><h4>Son değişimler</h4>${(b.pl||[]).slice(0,6).map(x=>`<div class="byr s"><span>${esc(x.x)}<small>${zamT(x.t)}</small></span><b class="${x.d>0?'u':x.d<0?'d':''}">${otYaz(x.d)}</b></div>`).join('')||'<p>Henüz savaş sonucu yok.</p>'}</div><div><h4>Nasıl değişir?</h4><p>Güçlü otağı yenmek çok, zayıfı yenmek az kazandırır. Puan ${OT_BAS}'in altına düşmez. Oyuncu ELO'larından bağımsızdır.</p>${T(['Eşit rakibe karşı','Zafer','Yenilgi'],[['Kuşatma','+20','−20'],['Akın (saldıran)','+18','−6'],['Akın (savunan)','+6','−18']])}${T(['Sahipsiz şehir','Alırsan','Alamazsan'],[1,2,3,4].map(i=>[i+'. halka',otYaz(OT_NOB[i][0]),otYaz(OT_NOB[i][1])]))}<p>Senin hiç katılmadığın akın kaybedilirse puan düşmez.</p><p><b>Ortak Efendi</b> ${b.ef?`Bu haftaki Efendi'nin puanı ${OT_EF(b.ef.lv)}. `:''}Ne kadar çok hasar verirseniz o kadar çok puan alırsınız; az hasar puan düşürür.</p></div></div><button class="btn" data-k="x">Tamam</button>`)}
+ boyPen(`<h3>Otağ Puanı: ${b.p}</h3><div class="otkr"><div><h4>Son değişimler</h4>${(b.pl||[]).slice(0,6).map(x=>`<div class="byr s"><span>${esc(x.x)}<small>${zamT(x.t)}</small></span><b class="${x.d>0?'u':x.d<0?'d':''}">${otYaz(x.d)}</b></div>`).join('')||'<p>Henüz savaş sonucu yok.</p>'}</div><div><h4>Nasıl değişir?</h4><p>Güçlü otağı yenmek çok, zayıfı yenmek az kazandırır. Puan ${OT_BAS}'in altına düşmez. Oyuncu ELO'larından bağımsızdır.</p>${T(['Eşit rakibe karşı','Zafer','Yenilgi'],[['Kuşatma','+20','−20'],['Akın (saldıran)','+18','−6'],['Akın (savunan)','+6','−18']])}${T(['Sahipsiz şehir','Alırsan','Alamazsan'],[1,2,3,4].map(i=>[i+'. halka',otYaz(OT_NOB[i][0]),otYaz(OT_NOB[i][1])]))}<p><b>Ortak Efendi</b> ${b.ef?`Bu haftaki Efendi'nin puanı ${OT_EF(b.ef.lv)}. `:''}Ne kadar çok hasar verirseniz o kadar çok puan alırsınız; az hasar puan düşürür.</p></div></div><button class="btn" data-k="x">Tamam</button>`)}
 /* ---- zaman ---- */
 // rütbeler: 1 Bey, en çok 4 Alp, gerisi Er. Kendi boyunda Bey sensin ve Alpleri sen seçersin; yapay zekâ boyunda en yüksek ELO'lu Bey, sonraki dördü Alp
 const boyBey=b=>b.own?'me':[...b.uye].sort((x,y)=>y.e-x.e)[0].s,boyAlp=b=>b.own?(b.alp=(b.alp||[]).filter(s=>b.uye.some(u=>u.s===s))):[...b.uye].sort((x,y)=>y.e-x.e).slice(1,5).map(u=>u.s);
@@ -7732,7 +7733,7 @@ function boyTik(){const E=boyE(),b=E.b,now=bSimdi();if(!b)return E;if(b.mac&&!bo
  efTik(E,b,now);kuTik(E,b,now);bzTik(E,b,now);boyKay(E);return E}
 function boyBuyut(b){b.lv++;b.kese=0;b.yeni=b.lv;const d=kuDur(bSimdi());if(b.lv===2&&d.faz==='savas')b.kuAtla=d.id;setTimeout(boyArka,50)}
 /* ---- Ortak Efendi ---- */
-const efVurus=(u,t0,t1)=>Array.from({length:Math.max(0,Math.round(u.a*(t1-t0)/DAY_MS))},()=>({t:t0+Math.random()*(t1-t0),u:u.s,d:16+Math.round(Math.random()*28)}));
+const efVurus=(u,t0,t1)=>Array.from({length:Math.max(0,Math.round(u.a*(t1-t0)/DAY_MS))},()=>({t:t0+Math.random()*(t1-t0),u:u.s,d:Math.round((16+Math.random()*28)*eloVur(u.e))}));
 function efYeni(b,now){const w=hBas(now),t0=b.own?Math.max(w,b.kur):w,o=Math.max(1/7,(w+HFT-t0)/HFT),max=Math.round(EF_CAN[b.lv]*o/50)*50,R=rng(Math.round(w/36e5));return{w,lv:b.lv,yan:Math.round(w/HFT)%2?'red':'blue',ev:bPick(R,EF_EV),max,hp:max,H:b.uye.flatMap(u=>efVurus(u,t0,w+HFT)).sort((x,y)=>x.t-y.t),V:{},me:{d:0,n:0,g:{}},al:{},L:[],ol:null}}
 function efVur(f,u,d,t){d=Math.min(d,f.hp);if(!(d>0))return;f.hp-=d;if(u==='me')f.me.d+=d;else f.V[u]=(f.V[u]||0)+d;f.L.unshift({u,d,t});f.L.length=Math.min(12,f.L.length);if(f.hp<=0){f.hp=0;f.ol={u,t};f.H=[]}}
 const efIsle=(f,s)=>{while(f.H.length&&f.hp>0&&f.H[0].t<=s){const h=f.H.shift();efVur(f,h.u,h.d,h.t)}};
@@ -7751,8 +7752,8 @@ function kuDiz(P){P=[...P].sort((a,b)=>b.e-a.e);const Y=[[],[],[]],koy=(p,g)=>{f
   L.sort((a,b)=>a.e-b.e);while(L.length<3)L.unshift({u:0,e:RANK_BASE,g:['pura','temir','temir']});return L.map((p,f)=>({u:p.u,g:p.g[y],e:p.e,hp:KU_CAN[f],max:KU_CAN[f]}))})}
 const kuAday=L=>L.map(u=>({u:u.s,e:u.e,g:[uTanri(u.s,'blue'),uTanri(u.s,u.s%2?'red':'blue'),uTanri(u.s,'red')]}));
 const kuDus=K=>K.flat().filter(f=>f.hp<=0).length,kuHas=K=>K.flat().reduce((a,f)=>a+f.max-f.hp,0),kuAcik=(K,y)=>K[y].findIndex(f=>f.hp>0);
-function kuKur(b){const k=b.ku,P=kuAday(b.uye);if(k.kon.some(x=>x))P.push({u:'me',e:rkGet().elo,g:k.kon});k.K=[kuDiz(kuAday(k.r.uye)),kuDiz(P)];const t0=k.id+DAY_MS,vur=(L,w,g=1)=>L.flatMap(u=>Array.from({length:3+Math.round(Math.random()*4)},()=>({t:t0+KU_SUR+Math.random()*(2*DAY_MS-KU_SUR),w,u:u.s,d:Math.round((11+Math.random()*16)*g),p:shuffle([0,1,2])})));
- k.H=[...vur(b.uye,0),...vur(k.r.uye,1,otVurus(k.r.p))].sort((x,y)=>x.t-y.t)}
+function kuKur(b){const k=b.ku,P=kuAday(b.uye);if(k.kon.some(x=>x))P.push({u:'me',e:rkGet().elo,g:k.kon});k.K=[kuDiz(kuAday(k.r.uye)),kuDiz(P)];const t0=k.id+DAY_MS,vur=(L,w)=>L.flatMap(u=>Array.from({length:3+Math.round(Math.random()*4)},()=>({t:t0+KU_SUR+Math.random()*(2*DAY_MS-KU_SUR),w,u:u.s,d:Math.round((11+Math.random()*16)*eloVur(u.e)),p:shuffle([0,1,2])})));
+ k.H=[...vur(b.uye,0),...vur(k.r.uye,1)].sort((x,y)=>x.t-y.t)}
 const kuMesgul=(k,w,y,f)=>k.H.find(h=>h.w===w&&h.y===y&&h.f===f);
 // iyileşme: son maçtan sonra 10 dakikada 1 can (bizim kalede Kartal Tüneği'yle daha sık); düşen kat dirilmez, saldırı sürerken durur
 function kuIyi(E,k,w,y,f,s){const q=k.K[w][y][f],a=kuDk(E,w)*6e4;if(!q.t||q.hp<=0||q.hp>=q.max)return;const n=Math.floor((s-q.t)/a);if(n>0){q.hp=Math.min(q.max,q.hp+n);q.t+=n*a}}
@@ -7786,16 +7787,22 @@ function bzSancak(b){const z=b.bz,u=[b.s.z];z.rk=b.s.z;z.K.forEach((k,c)=>{if(!c
 const bzBoy=(b,c)=>c===0?b:(b.bz.rk!==b.s.z&&bzSancak(b),b.bz.K[c]),bzPu=(z,c)=>z.K[c].p,bzSeh=(z,c)=>BZ_AD.filter(n=>z.S[n].o===c),bzNob=(b,n)=>b.el+BZ_ELO[bzP(n)];
 function bzYeni(b,now){const t0=bzBas(now),z={id:seasonId(new Date(now)),t0,r:Math.random()*2**31|0,K:[],S:{},A:[],P:[],w:bzPen(t0).bas,me:{},din:0,L:[],oy:0,no:0},gec=now-t0>DAY_MS,L=otRakip(b,7,3,14);
  for(let c=0;c<8;c++)z.K.push(c?((k,q)=>({ad:q.ad,s:q.s,lv:q.lv,op:q.p,uye:k.uye.map(u=>({s:u.s,e:u.e})),p:0}))(boyUret(Math.random,L[c-1].lv,b.el+otGuc(L[c-1].p)+(Math.random()-.5)*120,0,22+(Math.random()*8|0),L[c-1].ad),L[c-1]):{p:0});
- const D=shuffle([...BZ_DIS]);BZ_AD.forEach(n=>z.S[n]={o:-1,k:0,pt:0});D.forEach((n,c)=>Object.assign(z.S[n],{o:c,k:0,pt:t0+DAY_MS}));b.bz=z;
+ const D=shuffle([...BZ_DIS]);BZ_AD.forEach(n=>z.S[n]={o:-1,k:0,pt:0});D.forEach((n,c)=>Object.assign(z.S[n],{o:c,k:0,pt:t0+DAY_MS}));b.bz=z;const p0=b.p,l0=b.pl,o0=z.K.map(k=>k.op);
  // sezona geç katılan boy: ötekilerin geçmişi hızlıca işlenir, bizim şehir o ana dek dokunulmaz; puanımız bugünden başlar
- if(gec){const n=D[0];z.S[n]={o:-1,k:now,pt:0};z.gec=now;bzIler(b,now);z.S[n]={o:0,k:now+BZ_KUB,pt:now+DAY_MS};delete z.gec;z.L=[];bzLog(z,now,0,`${n} şehrine yerleştiniz`)}return z}
+ // hazır boya katıldıysan boy sezonu sensiz de oynamıştır (kaç şehir aldıysa o); kendi kurduğun boy bugün bir şehirle başlar
+ if(gec){const n=D[0],hz=!b.own;if(!hz)z.S[n]={o:-1,k:now,pt:0};z.gec=now;bzIler(b,now);z.L=[];
+  // geçmişte şehirsiz kalmış olabilir: yerimiz, şehri olan boylardan rastgele birinin yeriyle değişir
+  if(hz){const J=z.K.map((x,c)=>c).filter(c=>bzSeh(z,c).length),j=J[bzR(z)*J.length|0];if(j){const sw=o=>o===0?j:o===j?0:o;BZ_AD.forEach(n=>{z.S[n].o=sw(z.S[n].o)});[z.K[0].p,z.K[j].p]=[z.K[j].p,z.K[0].p];z.A=z.A.filter(a=>sw(a.c)===a.c&&sw(a.o)===a.o)}
+   bzLog(z,now,0,`Boyunuzun bu sezon ${bzSeh(z,0).length} şehri var`)}
+  else{z.S[n]={o:0,k:now+BZ_KUB,pt:now+DAY_MS};bzLog(z,now,0,`${n} şehrine yerleştiniz`)}
+  delete z.gec;delete z.haber;b.p=p0;b.pl=l0;z.K.forEach((k,c)=>{if(c)k.op=o0[c]})}return z}
 const bzLog=(z,t,c,x)=>{z.L.unshift({t,c,x});z.L.length=Math.min(20,z.L.length)};
 // c boyunun n şehrine akın açmasına engel var mı? Boş dönerse açabilir
 function bzNeden(b,c,n,t){const z=b.bz,q=z.S[n],P=bzPen(t);if(q.o===c)return 'Bu şehir zaten sizin';if(!bzAcik(z,n,t))return `${bzP(n)}. haftada açılır`;if(!P.a)return `Akın vakti ${pad2(new Date(P.bit).getHours())}:00'da başlar`;if(P.bit-t<BZ_YUR+20*DK)return 'Bu vakit bitmek üzere';
  if(z.A.some(a=>a.c===c)||z.K[c].w===P.bas)return 'Bu vakitte akınınızı açtınız';if(q.k>t)return 'Şehir kubbeyle korunuyor';const S=bzSeh(z,c);if(S.length?!bzKom(n).some(x=>z.S[x].o===c):bzP(n)>1)return S.length?'Yalnız komşu şehre akın açılır':'Şehri olmayan boy önce dış halkadan alır';
  if(q.o>=0&&z.A.some(a=>a.h===n))return 'tore';return ''}
 function bzAc(b,c,n,t){const z=b.bz,P=bzPen(t),y=bzKom(n).find(x=>z.S[x].o===c)||null,N=BZ_LIM[bzP(n)];z.K[c].w=P.bas;const a={id:++z.no,c,o:z.S[n].o,h:n,y,t,b:t+BZ_YUR,s:P.bit,n:N,D:null,P:[],R:{}};z.A.push(a);
- const k=Math.round(N*(c?.82+bzR(z)*.18:.6+bzR(z)*.18)),g=a.s-a.b-15*DK;for(let i=0;i<k;i++)a.P.push(a.b+DK+(bzR(z)**1.2)*g);a.P.sort((x,y)=>x-y);
+ const k=Math.round(N*(.82+bzR(z)*.18)),g=a.s-a.b-15*DK;for(let i=0;i<k;i++)a.P.push(a.b+DK+(bzR(z)**1.2)*g);a.P.sort((x,y)=>x-y);
  if(a.o===0||c===0){bzLog(z,t,a.o===0?1:0,c?`${z.K[c].ad}, ${n} şehrinize yürüyor`:`Boyunuz ${n} üstüne yürüyor`)}bzHab(z,{t,k:a.o===0?'sal':c?'':'ak',n,c,b:a.b});return a}
 const bzHab=(z,o)=>{if(BZF&&o.k)BZF.push(o)};let BZF=null;
 // savunma: çevrimiçi üyelerin bu şehre koyduğu tanrılar, ELO sırasıyla; eksik yerleri nöbetçiler tutar
@@ -7808,20 +7815,20 @@ const bzSirada=a=>{if(!a.D)return -1;const V=new Set(Object.keys(CHARS).filter(i
 function bzMacBit(b,a,d,r,t){const m=d.m;d.m=null;d.r=r;d.rk=m&&m.u;if(m&&r&&m.u!=='me')a.R[m.u]=t+BZ_DIN}
 function bzKapan(b,a,t){const z=b.bz,[w,l]=bzSay(a),q=z.S[a.h];z.A=z.A.filter(x=>x!==a);const ad=c=>c===0?b.ad:z.K[c].ad;
  // otağ puanı: boydan şehirde ELO (savunan OT_SAV puan güçlü sayılır), sahipsiz şehirde standart puan
- const pu=c=>c===0?b.p:z.K[c].op,yz=(c,d,x)=>{if(c===0)return otVer(b,d,x,t);const e=z.K[c].op;z.K[c].op=otEk(e,d);return 0},g=w>l,df=a.o<0?OT_NOB[bzP(a.h)][g?0:1]:otFark(pu(a.c),pu(a.o)+OT_SAV,g?1:0,OT_KB),/* boydaşlar akını tek başına alamaz (ölçüm %4): oyuncu katılmadıysa kayıp yazılmaz */yok=a.c===0&&!g&&!a.D.some(d=>d.rk==='me');let bd=yz(a.c,yok?0:df,`${a.h} akını: ${g?'şehir alındı':'alınamadı'}`);if(a.o>=0){const e=yz(a.o,-df,`${a.h} savunması: ${g?'şehir düştü':'tutuldu'}`);if(a.o===0)bd=e}
+ const pu=c=>c===0?b.p:z.K[c].op,yz=(c,d,x)=>{if(c===0)return otVer(b,d,x,t);const e=z.K[c].op;z.K[c].op=otEk(e,d);return 0},g=w>l,df=a.o<0?OT_NOB[bzP(a.h)][g?0:1]:otFark(pu(a.c),pu(a.o)+OT_SAV,g?1:0,OT_KB);let bd=yz(a.c,df,`${a.h} akını: ${g?'şehir alındı':'alınamadı'}`);if(a.o>=0){const e=yz(a.o,-df,`${a.h} savunması: ${g?'şehir düştü':'tutuldu'}`);if(a.o===0)bd=e}
  const pt=a.c===0||a.o===0?` · Otağ puanı ${otYaz(bd)}`:'';z.sb={id:a.id,d:bd};
  if(w>l){const es=q.o;q.o=a.c;q.k=t+BZ_KUB;q.pt=t+DAY_MS;delete z.me[a.h];z.A.filter(x=>x.h===a.h).forEach(x=>{if(x.c===0)bzLog(z,t,1,`${ad(a.c)}, ${a.h} şehrini sizden önce aldı`)});z.A=z.A.filter(x=>x.h!==a.h);
   bzLog(z,t,a.c===0?2:es===0?1:0,`${ad(a.c)}, ${a.h} şehrini ${es<0?'nöbetçilerden':es===0?'sizden':`${ad(es)} boyundan`} aldı (${w}–${l})${pt}`);if(a.c===0||es===0)bzHab(z,{t,k:a.c===0?'aldik':'kayip',n:a.h,c:a.c});if(a.c===0)z.haber={n:a.h,w,l,ok:1,d:bd};else if(es===0)z.haber={n:a.h,w,l,c:a.c,ok:0,d:bd}}
  else{if(a.o>=0)q.k=t+BZ_KUB;bzLog(z,t,a.o===0?2:a.c===0?1:0,`${a.h} düşmedi: ${a.o<0?'nöbetçiler':ad(a.o)} ${ad(a.c)} akınını durdurdu (${l}–${w})${pt}`);if(a.o===0||a.c===0)bzHab(z,{t,k:a.o===0?'tuttuk':'olmadi',n:a.h,c:a.c})}}
 function bzHedef(b,c,t){const z=b.bz,S=bzSeh(z,c),A=(S.length?[...new Set(S.flatMap(bzKom))]:BZ_DIS).filter(n=>!bzNeden(b,c,n,t));if(!A.length)return null;const W=A.map(n=>bzP(n)*2+(z.S[n].o<0?3:0));let r=bzR(z)*W.reduce((x,y)=>x+y,0);return A.find((n,i)=>(r-=W[i])<0)||A[0]}
-function bzIler(b,now){const z=b.bz;for(let gv=0;gv<60000;gv++){let t=z.w,f=()=>{const P=bzPen(z.w);z.w=P.bit;if(P.a){for(let c=1;c<8;c++)if(bzR(z)<.6)z.P.push({t:P.bas+DK+bzR(z)*70*DK,c});if(!z.gec){if(!b.own&&bzR(z)<.9)z.P.push({t:P.bas+DK+bzR(z)*20*DK,c:0});else if(b.own&&boyAlp(b).length)z.P.push({t:P.bas+90*DK,c:0})}}};
+function bzIler(b,now){const z=b.bz;for(let gv=0;gv<60000;gv++){let t=z.w,f=()=>{const P=bzPen(z.w);z.w=P.bit;if(P.a){for(let c=1;c<8;c++)if(bzR(z)<.6)z.P.push({t:P.bas+DK+bzR(z)*70*DK,c});if(!z.gec||!b.own){if(!b.own&&bzR(z)<.9)z.P.push({t:P.bas+DK+bzR(z)*20*DK,c:0});else if(b.own&&boyAlp(b).length)z.P.push({t:P.bas+90*DK,c:0})}}};
   const s=(x,g)=>{if(x<t){t=x;f=g}};
   z.P.forEach((p,i)=>s(p.t,()=>{z.P.splice(i,1);const n=bzHedef(b,p.c,p.t);if(n)bzAc(b,p.c,n,p.t)}));
   for(const n of BZ_AD){const q=z.S[n];if(q.o>=0&&q.pt)s(q.pt,()=>{z.K[q.o].p+=bzP(n);q.pt+=DAY_MS})}
   for(const a of z.A){if(!a.D){s(a.b,()=>bzDiz(b,a));continue}
    if(a.D.every(d=>d.r!=null)){s(Math.max(a.b,a.sn||0),()=>bzKapan(b,a,t));continue}
    if(!a.kp)s(a.s,()=>{a.kp=1;a.P=[];a.sn=a.s;a.D.forEach(d=>{if(d.r==null&&!d.m)d.r=0})});
-   if(a.P.length)s(a.P[0],()=>{const pt=a.P.shift(),i=bzBos(a);if(i<0)return;const d=a.D[i],U=bzBoy(b,a.c).uye.filter(u=>!(a.R[u.s]>pt)&&!a.D.some(x=>x.m&&x.m.u===u.s)),u=U[bzR(z)*U.length|0];if(!u){a.P.push(pt+5*DK);a.P.sort((x,y)=>x-y);return}
+   if(a.P.length)s(a.P[0],()=>{const pt=a.P.shift(),i=bzBos(a);if(i<0)return;const d=a.D[i],U=bzBoy(b,a.c).uye.filter(u=>!(a.R[u.s]>pt)&&!a.D.some(x=>x.m&&x.m.u===u.s)),u=[1,2,3].map(()=>U[bzR(z)*U.length|0]).sort((x,y)=>y&&x?y.e-x.e:0)[0];if(!u){a.P.push(pt+5*DK);a.P.sort((x,y)=>x-y);return}
     d.m={u:u.s,e:u.e,g:uTanri(u.s+a.id*17+i*7,CHARS[d.g].side==='red'?'blue':'red'),t:pt+(6+bzR(z)*6)*DK,b:pt};if(d.u==='me'){d.m.bek=1;d.m.t=pt+BZ_BEK}});
    for(const d of a.D)if(d.m){const m=d.m;s(m.t,()=>{a.sn=m.t;if(m.u==='me')return bzMacBit(b,a,d,0,m.t);if(m.oyn)return bzMacBit(b,a,d,1,m.t);if(m.bek){m.bek=0;m.yz=1;m.t+=8*DK;return}bzMacBit(b,a,d,bzR(z)<bzOlas(m.e,d.e)?1:0,m.t)})}}
   if(t>now)break;f()}}
