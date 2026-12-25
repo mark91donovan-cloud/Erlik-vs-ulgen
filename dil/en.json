@@ -3383,5 +3383,6 @@
 "Rün yazısına bu dillerin eksik harfleri çizildi. Konuşmalar Türkçe kalır; çevirisi ekranda yazar.":"The missing letters of these languages were drawn for the rune font. Voices stay Turkish; the translation is shown on screen.",
 "Asimetrik karakter ekranında artık her tanrının özel kartını anlatan kendi sözü var.":"On the asymmetric character screen each god now has its own words about its special card.",
 "<b>Özel kartı yoktur, gerek de duymaz:</b> yeraltının bütün kılıçları onun buyruğundadır.":"<b>He has no special card and needs none:</b> every sword of the underworld obeys him.",
-"<b>Özel kartı yoktur, gerek de duymaz:</b> göğün bütün kalkanları onun önünde dizilir.":"<b>He has no special card and needs none:</b> every shield of the sky lines up before him."
+"<b>Özel kartı yoktur, gerek de duymaz:</b> göğün bütün kalkanları onun önünde dizilir.":"<b>He has no special card and needs none:</b> every shield of the sky lines up before him.",
+"Ayarlarda dil artık açılır listeden seçilir; daha az yer kaplar.":"The language in Settings is now picked from a drop-down list that takes less space."
 }

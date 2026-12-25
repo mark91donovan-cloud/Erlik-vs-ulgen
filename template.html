@@ -790,6 +790,12 @@ body.fs-large #log{font-size:16px}body.fs-large #info{font-size:19px}body.fs-lar
 .opanel{width:1100px;height:600px;overflow-y:auto;padding:16px;border:2px solid #6d5430;border-top:0;border-radius:0 0 16px 16px;background:linear-gradient(180deg,rgba(30,20,14,.95),rgba(18,12,10,.92))}
 .ogrid.three{grid-template-columns:1fr 1fr 1fr;align-content:start}
 .otile.wide{grid-column:span 3}
+.otile .dsel{position:relative}.otile .osb{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 14px;border:2px solid #7a6440;border-radius:10px;background:#0b0908;color:#ffe2a0;font-weight:bold;font-size:16px;font-family:inherit;cursor:pointer}
+.otile .osb span{font-size:inherit;opacity:1}.osb svg{width:1.2em;height:1.2em;flex:none;transition:transform .18s}.dsel.on .osb{border-color:#e8c06a}.dsel.on .osb svg{transform:rotate(180deg)}
+.osl{display:none;position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:30;border:2px solid #e8c06a;border-radius:10px;overflow:hidden;background:#14100c;box-shadow:0 12px 28px rgba(0,0,0,.7)}.dsel.on .osl{display:block}
+.osl button{display:block;width:100%;padding:9px 14px;border:0;border-top:1px solid rgba(217,164,65,.22);background:none;color:#f3e6c8;font-family:inherit;font-size:16px;text-align:left;cursor:pointer}.osl button:first-child{border-top:0}.osl button:hover,.osl button:active{background:rgba(217,164,65,.28)}
+.opanel.acik{overflow:visible}
+.mob .otile .osb,.mob .osl button{font-size:28px;min-height:76px;padding:6px 20px}
 .evchips{display:flex;flex-wrap:wrap;gap:6px}
 .evchips button{font:inherit;font-size:14px;padding:6px 12px;border-radius:16px;border:1px solid #6d5430;background:rgba(0,0,0,.3);color:#b9a37a;cursor:pointer}
 .evchips button.on{background:linear-gradient(180deg,#f1d79a,#c99a45);color:#2a1a0c;border-color:#e8c26a;font-weight:bold}
@@ -2528,7 +2534,7 @@ const ICON={
  banner:'<svg class="ti" viewBox="0 0 24 24"><path d="M11.1 8.5h1.8V23h-1.8zM7.6 1.2a4.5 4.5 0 0 0 8.8 0 4.6 4.6 0 0 1-3.5 3.1V8h-1.8V4.3a4.6 4.6 0 0 1-3.5-3.1zM10.4 9C6.6 9.4 4 12 4.2 15.6c.1 1.7.8 3 .4 5 2.8-1.5 4.4-3.7 4.5-6.2.1-2 .5-3.3 1.3-4zM13.6 9c3.8.4 6.4 3 6.2 6.6-.1 1.7-.8 3-.4 5-2.8-1.5-4.4-3.7-4.5-6.2-.1-2-.5-3.3-1.3-4z"/></svg>'};
 
 /* ---------------- ses ---------------- */
-const VERSION='1.43.0-beta';
+const VERSION='1.43.1-beta';
 const OPT_DEF={music:.3,sfx:.8,speed:'normal',bgAnim:true,hand:'row',fsStart:true,talk:true,voice:.9,fit:'contain',tab:'genel',defDiff:'ask',defEv:'ask',evFix:null,confirmPlay:false,autoDef:'ask',vol:1,vfx:true,fsz:'normal',logShow:true,shake:true,vib:true,notif:true,graph:true,subs:true,dil:'oto'};
 let OPT=Object.assign(JSON.parse(JSON.stringify(OPT_DEF)),(()=>{try{return JSON.parse(localStorage.getItem('evu_opt')||'{}')}catch(e){return{}}})());
 if(OPT.defDiff==='easy')OPT.defDiff='normal';
@@ -4939,6 +4945,8 @@ function bindGuide(){
 }
 // telefonda menüler boş yere sığdığı kadar büyür; yazılar en az 12 piksel (26 birim) olur. Sığmazsa bir adım küçüğü denenir
 const TEL_YOK=new Set(['main','map','market','shop','mdeck','mm']); // Boy Savaşları ekranları da eklenir
+const oselAc=a=>{const e=$('.dsel');if(!e)return;e.classList.toggle('on',a);e.closest('.opanel').classList.toggle('acik',a);e.firstChild.setAttribute('aria-expanded',a)};
+document.addEventListener('click',e=>{if($('.dsel.on')&&!e.target.closest('.dsel'))oselAc(false)},true);
 function telSig(scr){const m=$('#mscreen'),S=m.querySelector('.scr');if(!S||TEL_YOK.has(scr)||S.classList.contains('tw3s'))return;
  const yan=[...m.children].flatMap(e=>e.matches('.mcorn')?[...e.children]:[e]).filter(e=>e!==S&&!e.contains(S)&&e.offsetWidth&&e.offsetWidth<STW*.7&&!e.matches('.mbk,canvas')),geri=m.querySelector('.mbk');
  const Y=[...m.querySelectorAll('*')].filter(e=>!e.closest('.card,svg,.rbook,.bpg,.book,.cname,h1,h2,.runik,.mbk')&&[...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim())).map(e=>[e,parseFloat(getComputedStyle(e).fontSize),e.style.fontSize]);
@@ -6898,6 +6906,7 @@ function kismetAuto(){if(!PROFS||!tutDone())return;const st=kState();if(st.done)
 /* ================= YENİ SÜRÜM PENCERESİ VE DEĞİŞİKLİK GÜNLÜĞÜ ================= */
 // En yeni sürüm en üstte. Her güncellemede buraya yeni sürümün maddeleri eklenir; oyun açılışta bu sürümün maddelerini bir kez gösterir.
 const CHANGELOG=[
+ ['1.43.1-beta',['Ayarlarda dil artık açılır listeden seçilir; daha az yer kaplar.']],
  ['1.43.0-beta',['Oyuna Rusça, İspanyolca ve Almanca eklendi. Dili Ayarlar › Erişilebilirlik ve dil bölümünden seçebilirsin.','Rün yazısına bu dillerin eksik harfleri çizildi. Konuşmalar Türkçe kalır; çevirisi ekranda yazar.','Asimetrik karakter ekranında artık her tanrının özel kartını anlatan kendi sözü var.']],
  ['1.42.0-beta',['Yalın Kılıç ve Kurultay artık Yarmak kazandırır: Kolay 10, Normal 15, Zor 20, Efsanevi 25. Her modda günün ilk 3 galibiyeti öder.','Tengri\'nin Günü sınavını geçen 40 Yarmak alır. Üst üste her 7. galibiyet gününde 100 Yarmak daha gelir.','Çağlar Seferi\'nde her sınavın ilk galibiyeti öder: Kolay 20, Normal 35, Zor 60 Yarmak.']],
  ['1.41.0-beta',['Oyuna İngilizce eklendi. Ayarlar › Erişilebilirlik ve dil bölümünden Türkçe ya da English seçebilirsin.','İlk açılışta oyun, telefonunun ya da bilgisayarının dilinde gelir.','Konuşmalar Türkçe kalır; İngilizcede sözlerin çevirisi ekranda yazar.','Düzeltme: deste ekranında üst üste binen kart sayıları ve “Deste hazır” yazısı düzeldi.']],
@@ -7035,6 +7044,8 @@ function optsHTML(){
  const seg=(k,vals)=>`<div class="seg">${vals.map(([v,l])=>`<button class="${OPT[k]===v?'on':''}" data-act="o-${k}-${v}">${l}</button>`).join('')}</div>`;
  const tile=(l,c,d='',wide)=>`<div class="otile${wide?' wide':''}"><b>${l}</b>${d?`<span>${d}</span>`:''}<div class="oc">${c}</div></div>`;
  const sb='min-width:0;padding:7px 14px;font-size:14px';
+ // açılır liste: seçili olan düğmede yazar, listede ötekiler durur
+ const sel=(k,vals)=>`<div class="dsel"><button class="osb" data-act="o-sel" aria-haspopup="listbox" aria-expanded="false"><span>${(vals.find(v=>v[0]===OPT[k])||vals[0])[1]}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5l6 6 6-6"/></svg></button><div class="osl">${vals.filter(v=>v[0]!==OPT[k]).map(([v,l])=>`<button data-act="o-${k}-${v}">${l}</button>`).join('')}</div></div>`;
  const rng=k=>`<input type="range" min="0" max="1" step=".05" value="${OPT[k]}" data-opt="${k}">`;
  const I=d=>`<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
  const TABS=[['genel','Genel',I('<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/>')],
@@ -7074,7 +7085,7 @@ function optsHTML(){
   tile('Animasyon hızı',seg('speed',[['normal','Normal'],['fast','Hızlı'],['off','Kapalı']]),'Hızlı, beklemeleri kısaltır. Kapalı, kart, yetenek ve vuruş animasyonlarını hiç göstermez; telefonun kasıyorsa bunu seç.');
  if(tab==='erisim') body=
   tile('Film altyazıları',seg('subs',[[true,'Açık'],[false,'Kapalı']]),'Intro ve Efendi filmlerinde Dede Korkut\'un sözleri ekranın altında yazılır.')+
-  tile('Dil',seg('dil',[['oto','Otomatik'],['tr','Türkçe'],['en','English'],['ru','Русский'],['es','Español'],['de','Deutsch']]),'Otomatik: telefonun ya da bilgisayarın dili. Oyun yeni dille yeniden açılır.');
+  tile('Dil',sel('dil',[['oto','Otomatik'],['tr','Türkçe'],['en','English'],['ru','Русский'],['es','Español'],['de','Deutsch']]),'Otomatik: telefonun ya da bilgisayarın dili. Oyun yeni dille yeniden açılır.');
  if(tab==='kayit') body=
   tile('Kayıt dosyası',`<div class="obtns"><button class="btn ghost" data-act="m-export" style="${sb}">Dışa aktar</button><button class="btn ghost" data-act="m-import" style="${sb}">İçe aktar</button></div>`,'İlerlemeni dosyaya yedekle ya da geri yükle.')+
   tile('Sıfırlama',`<div class="obtns"><button class="btn ghost" data-act="rs-ach" style="${sb}">Başarımlar</button><button class="btn ghost" data-act="rs-prog" style="${sb}">Senaryo</button></div>`,'Onay istenir; geri alınamaz.');
@@ -7096,6 +7107,7 @@ function optAct(act){
  if(act==='o-save'){saveOpt();optClose();dilBak();return}
  if(act==='o-cancel'){if(OPT_SNAP){const tab=OPT.tab;Object.keys(OPT).forEach(k=>delete OPT[k]);Object.assign(OPT,OPT_SNAP);OPT.tab=tab;applyAllOpts()}optClose();return}
  if(act==='o-reset'){const tab=OPT.tab;Object.keys(OPT).forEach(k=>delete OPT[k]);Object.assign(OPT,JSON.parse(JSON.stringify(OPT_DEF)));OPT.tab=tab;applyAllOpts();if(!$('#rules').classList.contains('hidden'))showOpts();else showMenu('settings',false);return}
+ if(act==='o-sel'){oselAc(!$('.dsel.on'));return}
  if(act==='o-bug'){bugForm();return}
  if(act==='o-ntdene'){if(!window.EVUAndroid||!EVUAndroid.bildirimDene)return;if(OPT.notif===false){OPT.notif=true;saveOpt()}if(notifIzin()){EVUAndroid.bildirimDene();notifSync();boySor('Deneme gönderildi','İlk bildirim şimdi geldi. İkincisi 1 dakika sonra gelecek; oyunu kapatıp bekleyebilirsin.<br><small>İkincisi gelmezse telefon ayarlarında bu oyun için pil kısıtlamasını kapat.</small>','Tamam',null)}return}
  if(act==='o-fs'){try{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}return}
@@ -9051,6 +9063,7 @@ document.addEventListener('keydown',e=>{
  if(vis('#rules')&&$('#rulesbody').classList.contains('rbook')&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){e.preventDefault();showRules((RB.sp||0)+(e.key==='ArrowRight'?1:-1));return}
  if((e.key==='l'||e.key==='L')&&G&&!vis('#menu')&&!vis('#rules')){e.preventDefault();OPT.logShow=!OPT.logShow;saveOpt();applyLook();return}
  if(e.key==='Escape'){
+  if($('.dsel.on')){e.preventDefault();oselAc(false);return}
   if(vis('#rules')&&$('#rulesbody').classList.contains('optmodal')){e.preventDefault();optAct('o-cancel');return}
   if(vis('#rules')){e.preventDefault();$('#rules').classList.add('hidden');$('#rulesbody').classList.remove('rbook');return}
   if(vis('#menu')&&CUR_SCR==='settings'){e.preventDefault();optAct('o-cancel');return}
