@@ -148,11 +148,9 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0d0a12;font-family:
 /* fx */
 .float{position:absolute;font-size:46px;font-weight:bold;pointer-events:none;z-index:999;text-shadow:0 3px 0 #000,0 0 14px #000;animation:floatup 1.3s ease-out forwards}
 .cac{position:absolute;z-index:998;pointer-events:none;border-radius:50%}.cac svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.cac b{position:absolute;left:255%;top:50%;font:900 64px Georgia,serif;color:#7dffa0;-webkit-text-stroke:9px #04240f;paint-order:stroke fill;white-space:nowrap;animation:cacS 1.9s ease-out both}.cac.az b{color:#ff6a4a;-webkit-text-stroke-color:#2a0505}
-.cac.az path{fill:#b30f0f;stroke:#ffd9c0;stroke-width:1.1;stroke-linejoin:round;transform-origin:85% 10%;animation:cacC 1.8s ease-out both}
-.cac.ar circle{fill:#39e07a;transform-origin:50% 50%;animation:cacI 1.6s ease-out both}.cac.ar path{stroke:#d8ffe4;stroke-width:5;stroke-linecap:round;fill:none;animation:cacA 1.5s ease-out both}
+.cac b{position:absolute;left:255%;top:50%;font:900 64px Georgia,serif;color:#7dffa0;-webkit-text-stroke:9px #04240f;paint-order:stroke fill;white-space:nowrap;animation:cacS 1.9s ease-out both}
+.cac circle{fill:#39e07a;transform-origin:50% 50%;animation:cacI 1.6s ease-out both}.cac path{stroke:#d8ffe4;stroke-width:5;stroke-linecap:round;fill:none;animation:cacA 1.5s ease-out both}
 @keyframes cacS{0%{transform:translate(-50%,-50%) scale(2.1);opacity:0}14%{transform:translate(-50%,-50%) scale(1);opacity:1}72%{transform:translate(-50%,-50%);opacity:1}100%{transform:translate(-50%,-85%);opacity:0}}
-@keyframes cacC{0%{transform:scale(0);opacity:1}12%{transform:scale(1);opacity:1}70%{transform:scale(1);opacity:.9}100%{transform:scale(1);opacity:0}}
 @keyframes cacI{0%{transform:scale(.3);opacity:0}25%{transform:scale(1);opacity:.55}100%{transform:scale(1.18);opacity:0}}
 @keyframes cacA{0%{transform:translateY(16px);opacity:0}30%{opacity:1}100%{transform:translateY(-48px);opacity:0}}
 .float.dmg{color:#ff5544}.float.heal{color:#5dff8c}.float.info{color:#ffe08a;font-size:30px}
@@ -5758,12 +5756,13 @@ document.addEventListener('mouseover',e=>{
  const rr=rectOf(r);let x=rr.x-314;if(x<10)x=rr.x+rr.w+12;t.style.left=x+'px';t.style.top=Math.max(10,Math.min(rr.y,900-t.offsetHeight-10))+'px';t.classList.add('on');
 });
 /* ================= SENARYO GİRİŞİ ================= */
-// Senaryo açılışı: iki taraf 30'dan başlar, farkı portrede görünür (azalan çizik yer, artan şifa ışığı alır)
+// Senaryo açılışı: iki taraf 30'dan başlar, farkı portrede görünür (azalan kesik yer, artan şifa ışığı alır)
 async function canAcilis(H){for(const p of G.players){const d=H[p.idx]-p.hp;if(!d)continue;
  const el=portraitEl(p);p.hp=H[p.idx];if(!el||ANK()){DISP[p.idx]=p.hp;render();continue}
- const r=rectOf(el),x=document.createElement('div');x.className='cac '+(d<0?'az':'ar');x.style.cssText=`left:${r.x}px;top:${r.y}px;width:${r.w}px;height:${r.h}px`;
- x.innerHTML=(OPT.vfx===false?'':`<svg viewBox="0 0 100 100">${d<0?[[62,4,20,70],[82,14,36,90],[98,34,58,98]].map(([a,b,c,e],i)=>`<path style="animation-delay:${i*70}ms" pathLength="1" d="M${a} ${b}Q${(a+c)/2-6} ${(b+e)/2-8} ${c} ${e}Q${(a+c)/2+3} ${(b+e)/2+1} ${a} ${b}Z"/>`).join(''):`<circle cx="50" cy="50" r="46"/>`+[[26,78,9],[50,86,13],[73,76,9],[38,60,7],[63,58,8]].map(([a,b,c],i)=>`<path style="animation-delay:${i*110}ms" d="M${a} ${b-c}V${b+c}M${a-c} ${b}H${a+c}"/>`).join('')}</svg>`)+`<b>${d<0?'−':'+'}${Math.abs(d)}</b>`;
- $('#fx').appendChild(x);d<0?sfx.slash():sfx.heal();if(d<0&&OPT.vfx!==false)el.animate([{transform:'none',filter:'none'},{transform:'translate(-7px,4px) rotate(-4deg)',filter:'brightness(1.8)',offset:.2},{transform:'translate(5px,-2px) rotate(3deg)',offset:.5},{transform:'none',filter:'none'}],{duration:420});
+ if(d<0){sfx.slash();hitFx(el,{dmg:-d});hpTick();await sleep(1500);continue} // azalan: oyundaki büyük kesik
+ const r=rectOf(el),x=document.createElement('div');x.className='cac';x.style.cssText=`left:${r.x}px;top:${r.y}px;width:${r.w}px;height:${r.h}px`;
+ x.innerHTML=(OPT.vfx===false?'':`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46"/>${[[26,78,9],[50,86,13],[73,76,9],[38,60,7],[63,58,8]].map(([a,b,c],i)=>`<path style="animation-delay:${i*110}ms" d="M${a} ${b-c}V${b+c}M${a-c} ${b}H${a+c}"/>`).join('')}</svg>`)+`<b>+${d}</b>`;
+ $('#fx').appendChild(x);sfx.heal();
  hpTick();setTimeout(()=>x.remove(),2000);await sleep(1500)}}
 async function floorIntro(cfg){
  const {path,floor}=cfg.scn,F=FLOORS[path][floor],foe=PATHS[path].foes[floor];
@@ -6975,7 +6974,7 @@ function kismetAuto(){if(!PROFS||!tutDone())return;const st=kState();if(st.done)
 /* ================= YENİ SÜRÜM PENCERESİ VE DEĞİŞİKLİK GÜNLÜĞÜ ================= */
 // En yeni sürüm en üstte. Her güncellemede buraya yeni sürümün maddeleri eklenir; oyun açılışta bu sürümün maddelerini bir kez gösterir.
 const CHANGELOG=[
- ['1.46.0-beta',['Senaryoda rakipler artık her katta biraz daha derin düşünür: ilk katta yalnız o güne bakan rakip, yukarı çıktıkça daha çok hamle dener ve daha uzağı görür.','Senaryoda rakip, tanrının yalnız ilk destesini bilir. Satıg\'da eklediğin ya da çıkardığın kartlardan haberi olmaz.','Senaryo maçlarına iki taraf da 30 sağlıkla gelir; katın farkı maç başında portrede görünür: azalan sağlık çizik, artan sağlık şifa ışığıyla.','Senaryoda rakiplerin başlangıç sağlığı yeniden ayarlandı. En zor yollar kolaylaştı, hiçbir rakip 25\'ten az sağlıkla başlamaz.']],
+ ['1.46.0-beta',['Senaryoda rakipler artık her katta biraz daha derin düşünür: ilk katta yalnız o güne bakan rakip, yukarı çıktıkça daha çok hamle dener ve daha uzağı görür.','Senaryoda rakip, tanrının yalnız ilk destesini bilir. Satıg\'da eklediğin ya da çıkardığın kartlardan haberi olmaz.','Senaryo maçlarına iki taraf da 30 sağlıkla gelir; katın farkı maç başında portrede görünür: azalan sağlık kesikle, artan sağlık şifa ışığıyla.','Senaryoda rakiplerin başlangıç sağlığı yeniden ayarlandı. En zor yollar kolaylaştı, hiçbir rakip 25\'ten az sağlıkla başlamaz.']],
  ['1.45.1-beta',['Bir maç artık en çok 15 gün sürer. Süre dolunca sağlığı fazla olan yarım galibiyet, öteki yarım yenilgi alır.','Kural kitabının ilk sayfasına Gün sınırı bölümü eklendi.','Uzun Savaş, Yorulmaz ve Sonsuz Sabır başarımları artık 12 gün süren maçları sayar.']],
  ['1.45.0-beta',['Bir maç artık en çok 20 gün sürer. Süre dolunca sağlığı fazla olan yarım galibiyet alır, öteki yarım yenilgi; ELO\'nun da yarısı işler.','Çevrimiçi menüde Serbest Maç var: içinde Hızlı Maç ve her sezon değişen bir özel mod bulunur. Sırayla Yalın Kılıç, Kurultay ve Büyük Toy.','Çevrimiçi Büyük Toy: sekiz oyuncu, üç gün, her gün seçtiğin saatte bir maç. Giremezsen yapay zekâ senin destenle oynar.','Market kartları artık sezon sezon açılıyor: her sezon bir kartın iki değeri gelir, eskiler satışta kalır. Yapay zekâ rakipler de yalnız açılmış kartları kullanır.','Yarmak kazandıran özel modlar için internet gerekiyor. Senaryo internetsiz oynanır; ortak kasadan çekmek ve kasaya koymak internet ister.']],
  ['1.44.1-beta',['Yapay zekâ rakiplerin adının yanında artık AI rozeti var.','Özel Modlar sırayla açılıyor: Tengri\'nin Günü\'nü bir kez oynamak Yalın Kılıç\'ı açar, sonraki her modda 1 galibiyet sıradakini açar.','Ayarlar › Kayıt bölümüne Gizlilik sayfası eklendi.','Android 16 desteği eklendi.','Sıralama ilk açıldığında boy armaları artık boş kalmıyor.']],
