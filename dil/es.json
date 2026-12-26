@@ -3490,5 +3490,6 @@
 "Senaryo maçlarına iki taraf da 30 sağlıkla gelir; katın farkı maç başında portrede görünür: azalan sağlık kesikle, artan sağlık şifa ışığıyla.":"Ambos bandos llegan a las partidas de Escenario con 30 de salud; la diferencia del piso se ve en el retrato al empezar: la pérdida como un tajo de espada y la ganancia como luz curativa.",
 "Senaryoda rakiplerin başlangıç sağlığı yeniden ayarlandı. En zor yollar kolaylaştı, hiçbir rakip 25'ten az sağlıkla başlamaz.":"Se reajustó la salud inicial de los rivales en Escenario. Los caminos más difíciles son más fáciles y ningún rival empieza con menos de 25 de salud.",
 "Maç başındaki sağlık canlandırması artık Boy Savaşları dışında her modda var: 30'dan farklı başlayan taraf bunu portresinde görür.":"La animación de salud al empezar la partida ahora aparece en todos los modos salvo la Guerra de clanes: si un bando no empieza con 30, se ve en su retrato.",
-"Hiçbir rakip artık 55'ten fazla sağlıkla başlamaz. Ortak Efendi ve kuşatma katları bunun dışındadır.":"Ningún rival empieza ya con más de 55 de salud. Quedan fuera el Señor común y los pisos de asedio."
+"Hiçbir rakip artık 55'ten fazla sağlıkla başlamaz. Ortak Efendi ve kuşatma katları bunun dışındadır.":"Ningún rival empieza ya con más de 55 de salud. Quedan fuera el Señor común y los pisos de asedio.",
+"Asimetrik maçlarda dört tanrının başlangıç sağlığı dengelendi: Erlik 21, Kömür 30, Matır 31, Temir 35.":"Se ajustó la salud inicial de cuatro dioses en las partidas asimétricas: Erlik 21, Kömür 30, Matır 31, Temir 35."
 }

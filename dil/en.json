@@ -3490,5 +3490,6 @@
 "Senaryo maçlarına iki taraf da 30 sağlıkla gelir; katın farkı maç başında portrede görünür: azalan sağlık kesikle, artan sağlık şifa ışığıyla.":"Both sides enter Scenario matches with 30 health; the floor's difference shows on the portrait at the start: lost health as a sword slash, gained health as healing light.",
 "Senaryoda rakiplerin başlangıç sağlığı yeniden ayarlandı. En zor yollar kolaylaştı, hiçbir rakip 25'ten az sağlıkla başlamaz.":"Opponents' starting health in Scenario was rebalanced. The hardest roads are easier, and no opponent starts below 25 health.",
 "Maç başındaki sağlık canlandırması artık Boy Savaşları dışında her modda var: 30'dan farklı başlayan taraf bunu portresinde görür.":"The health animation at the start of a match now appears in every mode except Clan Wars: a side that doesn't start at 30 sees it on its portrait.",
-"Hiçbir rakip artık 55'ten fazla sağlıkla başlamaz. Ortak Efendi ve kuşatma katları bunun dışındadır.":"No opponent starts with more than 55 health any more. The Common Lord and siege floors are the exception."
+"Hiçbir rakip artık 55'ten fazla sağlıkla başlamaz. Ortak Efendi ve kuşatma katları bunun dışındadır.":"No opponent starts with more than 55 health any more. The Common Lord and siege floors are the exception.",
+"Asimetrik maçlarda dört tanrının başlangıç sağlığı dengelendi: Erlik 21, Kömür 30, Matır 31, Temir 35.":"Four gods' starting health was rebalanced in asymmetric matches: Erlik 21, Kömür 30, Matır 31, Temir 35."
 }

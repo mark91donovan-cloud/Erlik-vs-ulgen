@@ -2555,7 +2555,7 @@ const ICON={
  banner:'<svg class="ti" viewBox="0 0 24 24"><path d="M11.1 8.5h1.8V23h-1.8zM7.6 1.2a4.5 4.5 0 0 0 8.8 0 4.6 4.6 0 0 1-3.5 3.1V8h-1.8V4.3a4.6 4.6 0 0 1-3.5-3.1zM10.4 9C6.6 9.4 4 12 4.2 15.6c.1 1.7.8 3 .4 5 2.8-1.5 4.4-3.7 4.5-6.2.1-2 .5-3.3 1.3-4zM13.6 9c3.8.4 6.4 3 6.2 6.6-.1 1.7-.8 3-.4 5-2.8-1.5-4.4-3.7-4.5-6.2-.1-2-.5-3.3-1.3-4z"/></svg>'};
 
 /* ---------------- ses ---------------- */
-const VERSION='1.46.1-beta';
+const VERSION='1.46.2-beta';
 const OPT_DEF={music:.3,sfx:.8,speed:'normal',bgAnim:true,hand:'row',fsStart:true,talk:true,voice:.9,fit:'contain',tab:'genel',defDiff:'ask',defEv:'ask',evFix:null,confirmPlay:false,autoDef:'ask',vol:1,vfx:true,fsz:'normal',logShow:true,shake:true,vib:true,notif:true,graph:true,subs:true,dil:'oto'};
 let OPT=Object.assign(JSON.parse(JSON.stringify(OPT_DEF)),(()=>{try{return JSON.parse(localStorage.getItem('evu_opt')||'{}')}catch(e){return{}}})());
 if(OPT.defDiff==='easy')OPT.defDiff='normal';
@@ -3042,7 +3042,7 @@ async function startGame(cfg){{const kb=document.querySelector('.kbub');if(kb)kb
 //       abFor:{red,blue}, diff:{red,blue}, mods:{red,blue}, hp:{red,blue}, decks:{red,blue}, scn:{path,floor}}
 // Asimetrik mod başlangıç sağlıkları (dengeleme için; senaryo ve Efendiler hariç). Sağlık yine en fazla MAX_HP'ye kadar çıkar.
 const GUN_SON=15; // maç en çok bu kadar gün sürer; sonra sağlığı fazla olan kazanır (½ galibiyet, ½ yenilgi)
-const ASYM_HP={erlik:23,temir:34,yabas:33,badis:35,komur:32,kistey:35,singay:33,matir:29,karas:30,ulgen:29,pura:30,karsit:23,karakus:27,katay:36,ayata:33,gunana:29,mergen:29,kizagan:33}; // 1.18.0: Zor–Zor, yetenekler açık 8.100 maçta herkes %45–54 kazanıyor
+const ASYM_HP={erlik:21,temir:35,yabas:33,badis:35,komur:30,kistey:35,singay:33,matir:31,karas:30,ulgen:29,pura:30,karsit:23,karakus:27,katay:36,ayata:33,gunana:29,mergen:29,kizagan:33}; // 1.46.2: Zor–Zor, yetenekler açık 14.040 maçta herkes %47–52 kazanıyor
 const asymHp=(cfg,id)=>cfg.mode==='asym'&&cfg.kind!=='scn'&&id&&CHARS[id]&&!CHARS[id].master&&ASYM_HP[id]?ASYM_HP[id]:undefined;
 // başlangıç sağlığı en fazla BAS_MAX; Ortak Efendi ve kuşatma katının sağlığı (hpTav) maçtan maça taşındığı için dışarıda
 const BAS_MAX=55,basCan=(cfg,sd,h)=>cfg.hpTav&&cfg.hpTav[sd]?h:Math.min(BAS_MAX,h);
@@ -6978,6 +6978,7 @@ function kismetAuto(){if(!PROFS||!tutDone())return;const st=kState();if(st.done)
 /* ================= YENİ SÜRÜM PENCERESİ VE DEĞİŞİKLİK GÜNLÜĞÜ ================= */
 // En yeni sürüm en üstte. Her güncellemede buraya yeni sürümün maddeleri eklenir; oyun açılışta bu sürümün maddelerini bir kez gösterir.
 const CHANGELOG=[
+ ['1.46.2-beta',['Asimetrik maçlarda dört tanrının başlangıç sağlığı dengelendi: Erlik 21, Kömür 30, Matır 31, Temir 35.']],
  ['1.46.1-beta',['Maç başındaki sağlık canlandırması artık Boy Savaşları dışında her modda var: 30\'dan farklı başlayan taraf bunu portresinde görür.','Hiçbir rakip artık 55\'ten fazla sağlıkla başlamaz. Ortak Efendi ve kuşatma katları bunun dışındadır.']],
  ['1.46.0-beta',['Senaryoda rakipler artık her katta biraz daha derin düşünür: ilk katta yalnız o güne bakan rakip, yukarı çıktıkça daha çok hamle dener ve daha uzağı görür.','Senaryoda rakip, tanrının yalnız ilk destesini bilir. Satıg\'da eklediğin ya da çıkardığın kartlardan haberi olmaz.','Senaryo maçlarına iki taraf da 30 sağlıkla gelir; katın farkı maç başında portrede görünür: azalan sağlık kesikle, artan sağlık şifa ışığıyla.','Senaryoda rakiplerin başlangıç sağlığı yeniden ayarlandı. En zor yollar kolaylaştı, hiçbir rakip 25\'ten az sağlıkla başlamaz.']],
  ['1.45.1-beta',['Bir maç artık en çok 15 gün sürer. Süre dolunca sağlığı fazla olan yarım galibiyet, öteki yarım yenilgi alır.','Kural kitabının ilk sayfasına Gün sınırı bölümü eklendi.','Uzun Savaş, Yorulmaz ve Sonsuz Sabır başarımları artık 12 gün süren maçları sayar.']],

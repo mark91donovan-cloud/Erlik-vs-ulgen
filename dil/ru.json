@@ -3491,5 +3491,6 @@
 "Senaryo maçlarına iki taraf da 30 sağlıkla gelir; katın farkı maç başında portrede görünür: azalan sağlık kesikle, artan sağlık şifa ışığıyla.":"В матчах Сценария обе стороны начинают с 30 здоровья; разница этажа видна на портрете в начале: потеря — удар клинка, прибавка — свет исцеления.",
 "Senaryoda rakiplerin başlangıç sağlığı yeniden ayarlandı. En zor yollar kolaylaştı, hiçbir rakip 25'ten az sağlıkla başlamaz.":"Начальное здоровье соперников в Сценарии перенастроено. Самые трудные пути стали легче, и ни один соперник не начинает меньше чем с 25 здоровья.",
 "Maç başındaki sağlık canlandırması artık Boy Savaşları dışında her modda var: 30'dan farklı başlayan taraf bunu portresinde görür.":"Анимация здоровья в начале матча теперь есть во всех режимах, кроме Войн кланов: если сторона начинает не с 30, это видно на портрете.",
-"Hiçbir rakip artık 55'ten fazla sağlıkla başlamaz. Ortak Efendi ve kuşatma katları bunun dışındadır.":"Ни один соперник больше не начинает с более чем 55 здоровья. Исключение — Общий Владыка и этажи осады."
+"Hiçbir rakip artık 55'ten fazla sağlıkla başlamaz. Ortak Efendi ve kuşatma katları bunun dışındadır.":"Ни один соперник больше не начинает с более чем 55 здоровья. Исключение — Общий Владыка и этажи осады.",
+"Asimetrik maçlarda dört tanrının başlangıç sağlığı dengelendi: Erlik 21, Kömür 30, Matır 31, Temir 35.":"В асимметричных матчах перенастроено начальное здоровье четырёх богов: Эрлик 21, Кёмюр 30, Матыр 31, Темир 35."
 }
