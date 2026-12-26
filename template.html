@@ -2555,7 +2555,7 @@ const ICON={
  banner:'<svg class="ti" viewBox="0 0 24 24"><path d="M11.1 8.5h1.8V23h-1.8zM7.6 1.2a4.5 4.5 0 0 0 8.8 0 4.6 4.6 0 0 1-3.5 3.1V8h-1.8V4.3a4.6 4.6 0 0 1-3.5-3.1zM10.4 9C6.6 9.4 4 12 4.2 15.6c.1 1.7.8 3 .4 5 2.8-1.5 4.4-3.7 4.5-6.2.1-2 .5-3.3 1.3-4zM13.6 9c3.8.4 6.4 3 6.2 6.6-.1 1.7-.8 3-.4 5-2.8-1.5-4.4-3.7-4.5-6.2-.1-2-.5-3.3-1.3-4z"/></svg>'};
 
 /* ---------------- ses ---------------- */
-const VERSION='1.46.0-beta';
+const VERSION='1.46.1-beta';
 const OPT_DEF={music:.3,sfx:.8,speed:'normal',bgAnim:true,hand:'row',fsStart:true,talk:true,voice:.9,fit:'contain',tab:'genel',defDiff:'ask',defEv:'ask',evFix:null,confirmPlay:false,autoDef:'ask',vol:1,vfx:true,fsz:'normal',logShow:true,shake:true,vib:true,notif:true,graph:true,subs:true,dil:'oto'};
 let OPT=Object.assign(JSON.parse(JSON.stringify(OPT_DEF)),(()=>{try{return JSON.parse(localStorage.getItem('evu_opt')||'{}')}catch(e){return{}}})());
 if(OPT.defDiff==='easy')OPT.defDiff='normal';
@@ -3044,6 +3044,8 @@ async function startGame(cfg){{const kb=document.querySelector('.kbub');if(kb)kb
 const GUN_SON=15; // maç en çok bu kadar gün sürer; sonra sağlığı fazla olan kazanır (½ galibiyet, ½ yenilgi)
 const ASYM_HP={erlik:23,temir:34,yabas:33,badis:35,komur:32,kistey:35,singay:33,matir:29,karas:30,ulgen:29,pura:30,karsit:23,karakus:27,katay:36,ayata:33,gunana:29,mergen:29,kizagan:33}; // 1.18.0: Zor–Zor, yetenekler açık 8.100 maçta herkes %45–54 kazanıyor
 const asymHp=(cfg,id)=>cfg.mode==='asym'&&cfg.kind!=='scn'&&id&&CHARS[id]&&!CHARS[id].master&&ASYM_HP[id]?ASYM_HP[id]:undefined;
+// başlangıç sağlığı en fazla BAS_MAX; Ortak Efendi ve kuşatma katının sağlığı (hpTav) maçtan maça taşındığı için dışarıda
+const BAS_MAX=55,basCan=(cfg,sd,h)=>cfg.hpTav&&cfg.hpTav[sd]?h:Math.min(BAS_MAX,h);
 function newG(cfg){
  G={turn:0,cfg,mode:cfg.human==='both'?'hot':cfg.kind,players:[],viewer:null,revealed:false,log:[],me:cfg.human==='blue'?1:0,
    asym:cfg.mode==='asym',lastDmg:[0,0],tdmg:[0,0],ev:null,st:newStats()};
@@ -3059,7 +3061,7 @@ function newG(cfg){
    if(SCALE_MIX[od]){const [lo,hi,q]=SCALE_MIX[od][S.lvl-1];cfg.mix=Object.assign({},cfg.mix,{[o]:{lo,hi,q}})}
    else{const H=SCALE_HARD[o];cfg.mods=Object.assign({red:{},blue:{}},cfg.mods);cfg.mods[o]=Object.assign({},cfg.mods[o]);cfg.mods[o].startShield=Math.max(cfg.mods[o].startShield||0,H.ss[S.lvl-1]);
     cfg.hp=Object.assign({},cfg.hp);cfg.hp[o]=(cfg.hp[o]||START_HP)+H.hp[S.lvl-1];}}}
- G.players=['red','blue'].map(sd=>mk(sd,cfg.chars[sd],{abil:cfg.abFor&&cfg.abFor[sd],abl:cfg.abl&&cfg.abl[sd],abUses:cfg.abUses&&cfg.abUses[sd],diff:cfg.diff&&cfg.diff[sd],mix:cfg.mix&&cfg.mix[sd],kat:cfg.kat&&cfg.kat[sd],mod:cfg.mods&&cfg.mods[sd],hp:(cfg.hp&&cfg.hp[sd])||asymHp(cfg,cfg.chars[sd])}));
+ G.players=['red','blue'].map(sd=>mk(sd,cfg.chars[sd],{abil:cfg.abFor&&cfg.abFor[sd],abl:cfg.abl&&cfg.abl[sd],abUses:cfg.abUses&&cfg.abUses[sd],diff:cfg.diff&&cfg.diff[sd],mix:cfg.mix&&cfg.mix[sd],kat:cfg.kat&&cfg.kat[sd],mod:cfg.mods&&cfg.mods[sd],hp:basCan(cfg,sd,(cfg.hp&&cfg.hp[sd])||asymHp(cfg,cfg.chars[sd])||START_HP)}));
  if(cfg.hpTav)for(const p of G.players){const h=cfg.hpTav[p.side];if(h){p.maxHp=h.m;p.hpTop=h.t}} // Efendi ve kuşatma katı: şifa, maça başlanan sağlığı geçemez
  for(const p of G.players){
   p.ctrl=(cfg.human===p.side||cfg.human==='both')?'human':'ai';
@@ -3507,13 +3509,13 @@ async function runGame(cfg){
  for(const k in DISP)delete DISP[k];
  setMusic(battleTheme(cfg));renderBg();
  PANEL.title='';
- const CA=cfg.kind==='scn'&&!FAST?G.players.map(p=>p.hp):null;if(CA)G.players.forEach(p=>p.hp=START_HP);
+ const CA=!tut&&!cfg.boy&&!FAST?G.players.map(p=>p.hp):null;if(CA)G.players.forEach(p=>{if(!(cfg.tower&&p.idx===G.me))p.hp=START_HP}); // boy savaşında ve Ak Kayın'da taşınan sağlık olduğu gibi başlar
  render(); renderLog();
  const desc=cfg.kind==='scn'?`${PATHS[cfg.scn.path].name} · ${KAT(cfg.scn.path,cfg.scn.floor)} kat — ${FLOORS[cfg.scn.path][cfg.scn.floor].rule}: ${FLOORS[cfg.scn.path][cfg.scn.floor].desc}`
   :`${G.asym?'Asimetrik':'Standart'} mod${G.players.some(p=>p.hasAb)?', yetenekler açık':''}${cfg.events?', gün olayları açık':''}${cfg.kind==='1p'?', zorluk: '+DIFFNAME[G.players[1-G.me].diff]:''}`;
  log(tut?'Öğretici başladı.':`Oyun başladı: ${desc}.`);
  if(G.scaleL)log(`⚖ <b>Terazi baskısı ${G.scaleL}/5</b>: terazi senin tarafına ağır basıyor, rakibin daha zorlu.`);
- if(cfg.kind==='scn'){await floorIntro(cfg);if(CA)await canAcilis(CA)}
+ if(cfg.kind==='scn')await floorIntro(cfg);if(CA)await canAcilis(CA);
  setPanel('Kurulum','Desteler karıştırıldı. Herkes 3 kart çekiyor.');
  if(tut) await tutSay('intro');
  if(!tut){const pr=G.players.find(x=>x.side==='red'),pb=G.players.find(x=>x.side==='blue');await talk(pr,'b');await talk(pb,'b')}
@@ -5756,14 +5758,16 @@ document.addEventListener('mouseover',e=>{
  const rr=rectOf(r);let x=rr.x-314;if(x<10)x=rr.x+rr.w+12;t.style.left=x+'px';t.style.top=Math.max(10,Math.min(rr.y,900-t.offsetHeight-10))+'px';t.classList.add('on');
 });
 /* ================= SENARYO GİRİŞİ ================= */
-// Senaryo açılışı: iki taraf 30'dan başlar, farkı portrede görünür (azalan kesik yer, artan şifa ışığı alır)
-async function canAcilis(H){for(const p of G.players){const d=H[p.idx]-p.hp;if(!d)continue;
+// Maç açılışı: iki taraf 30'dan başlar, farkı portrede görünür (azalan kesik yer, artan şifa ışığı alır)
+async function canAcilis(H){let n=0;for(const p of G.players){const d=H[p.idx]-p.hp;if(!d)continue;
+ if(n)await sleep(650);
  const el=portraitEl(p);p.hp=H[p.idx];if(!el||ANK()){DISP[p.idx]=p.hp;render();continue}
- if(d<0){sfx.slash();hitFx(el,{dmg:-d});hpTick();await sleep(1500);continue} // azalan: oyundaki büyük kesik
+ n++;if(d<0){sfx.slash();sfx.hit();hitFx(el,{dmg:-d,up:p.idx===G.me});hpTick();continue} // azalan: oyundaki büyük kesik
  const r=rectOf(el),x=document.createElement('div');x.className='cac';x.style.cssText=`left:${r.x}px;top:${r.y}px;width:${r.w}px;height:${r.h}px`;
  x.innerHTML=(OPT.vfx===false?'':`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46"/>${[[26,78,9],[50,86,13],[73,76,9],[38,60,7],[63,58,8]].map(([a,b,c],i)=>`<path style="animation-delay:${i*110}ms" d="M${a} ${b-c}V${b+c}M${a-c} ${b}H${a+c}"/>`).join('')}</svg>`)+`<b>+${d}</b>`;
  $('#fx').appendChild(x);sfx.heal();
- hpTick();setTimeout(()=>x.remove(),2000);await sleep(1500)}}
+ hpTick();setTimeout(()=>x.remove(),2000)}
+ if(n)await sleep(1500)}
 async function floorIntro(cfg){
  const {path,floor}=cfg.scn,F=FLOORS[path][floor],foe=PATHS[path].foes[floor];
  $('#banner').innerHTML=`<div class="bx ${CHARS[foe].side}"><div class="pic" style="background-image:url(&quot;${charPic(foe)}&quot;)"></div><div><div style="font-size:14px;letter-spacing:2px;opacity:.85">${PATHS[path].name.toUpperCase()} · ${KAT(path,floor)} KAT</div><h2 class="gold">${CHARS[foe].name}</h2><p><b>${F.rule}:</b> ${F.desc}</p></div></div>`;
@@ -6974,6 +6978,7 @@ function kismetAuto(){if(!PROFS||!tutDone())return;const st=kState();if(st.done)
 /* ================= YENİ SÜRÜM PENCERESİ VE DEĞİŞİKLİK GÜNLÜĞÜ ================= */
 // En yeni sürüm en üstte. Her güncellemede buraya yeni sürümün maddeleri eklenir; oyun açılışta bu sürümün maddelerini bir kez gösterir.
 const CHANGELOG=[
+ ['1.46.1-beta',['Maç başındaki sağlık canlandırması artık Boy Savaşları dışında her modda var: 30\'dan farklı başlayan taraf bunu portresinde görür.','Hiçbir rakip artık 55\'ten fazla sağlıkla başlamaz. Ortak Efendi ve kuşatma katları bunun dışındadır.']],
  ['1.46.0-beta',['Senaryoda rakipler artık her katta biraz daha derin düşünür: ilk katta yalnız o güne bakan rakip, yukarı çıktıkça daha çok hamle dener ve daha uzağı görür.','Senaryoda rakip, tanrının yalnız ilk destesini bilir. Satıg\'da eklediğin ya da çıkardığın kartlardan haberi olmaz.','Senaryo maçlarına iki taraf da 30 sağlıkla gelir; katın farkı maç başında portrede görünür: azalan sağlık kesikle, artan sağlık şifa ışığıyla.','Senaryoda rakiplerin başlangıç sağlığı yeniden ayarlandı. En zor yollar kolaylaştı, hiçbir rakip 25\'ten az sağlıkla başlamaz.']],
  ['1.45.1-beta',['Bir maç artık en çok 15 gün sürer. Süre dolunca sağlığı fazla olan yarım galibiyet, öteki yarım yenilgi alır.','Kural kitabının ilk sayfasına Gün sınırı bölümü eklendi.','Uzun Savaş, Yorulmaz ve Sonsuz Sabır başarımları artık 12 gün süren maçları sayar.']],
  ['1.45.0-beta',['Bir maç artık en çok 20 gün sürer. Süre dolunca sağlığı fazla olan yarım galibiyet alır, öteki yarım yenilgi; ELO\'nun da yarısı işler.','Çevrimiçi menüde Serbest Maç var: içinde Hızlı Maç ve her sezon değişen bir özel mod bulunur. Sırayla Yalın Kılıç, Kurultay ve Büyük Toy.','Çevrimiçi Büyük Toy: sekiz oyuncu, üç gün, her gün seçtiğin saatte bir maç. Giremezsen yapay zekâ senin destenle oynar.','Market kartları artık sezon sezon açılıyor: her sezon bir kartın iki değeri gelir, eskiler satışta kalır. Yapay zekâ rakipler de yalnız açılmış kartları kullanır.','Yarmak kazandıran özel modlar için internet gerekiyor. Senaryo internetsiz oynanır; ortak kasadan çekmek ve kasaya koymak internet ister.']],
