@@ -3498,5 +3498,6 @@
 "Düzeltme: Terazi baskısı rakibe eklenen sağlığı artık doğru hesaplıyor.":"Исправлено: «Вес весов» теперь правильно рассчитывает добавленное сопернику здоровье.",
 "Boy maçlarında başlangıç sağlığın ve şifa sınırın artar.":"Повышает начальное здоровье и предел лечения в партиях клана.",
 "Boy Savaşları'nda da başlangıç sağlığın artık rakip tanrıya göre değişiyor (25 ile 39 arası). Kuşatma katlarının ve Ortak Efendi'nin sağlığı aynı kaldı.":"В войнах кланов твоё начальное здоровье теперь тоже зависит от бога соперника (от 25 до 39). Здоровье ярусов осады и Общего Владыки не изменилось.",
-"Ulu Ateş artık şifa sınırını da yükseltiyor: üçüncü seviyede 42 sağlığa kadar iyileşebilirsin.":"Великий огонь теперь повышает и предел лечения: на третьем уровне можно лечиться до 42 здоровья."
+"Ulu Ateş artık şifa sınırını da yükseltiyor: üçüncü seviyede 42 sağlığa kadar iyileşebilirsin.":"Великий огонь теперь повышает и предел лечения: на третьем уровне можно лечиться до 42 здоровья.",
+"Maç başındaki sağlık canlandırması artık Boy Savaşları'nda da var. Kuşatma katı ve Ortak Efendi kendi sağlığıyla başlar.":"Анимация здоровья в начале матча теперь есть и в войнах кланов. Ярус осады и Общий Владыка начинают со своим здоровьем."
 }

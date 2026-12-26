@@ -3497,5 +3497,6 @@
 "Düzeltme: Terazi baskısı rakibe eklenen sağlığı artık doğru hesaplıyor.":"Fix: Weight of the scales now calculates the health added to your opponent correctly.",
 "Boy maçlarında başlangıç sağlığın ve şifa sınırın artar.":"Raises your starting health and healing limit in clan matches.",
 "Boy Savaşları'nda da başlangıç sağlığın artık rakip tanrıya göre değişiyor (25 ile 39 arası). Kuşatma katlarının ve Ortak Efendi'nin sağlığı aynı kaldı.":"In Clan Wars, your starting health now also depends on the opposing god (between 25 and 39). The health of siege floors and the Common Lord is unchanged.",
-"Ulu Ateş artık şifa sınırını da yükseltiyor: üçüncü seviyede 42 sağlığa kadar iyileşebilirsin.":"Great Fire now also raises your healing limit: at level three you can heal up to 42 health."
+"Ulu Ateş artık şifa sınırını da yükseltiyor: üçüncü seviyede 42 sağlığa kadar iyileşebilirsin.":"Great Fire now also raises your healing limit: at level three you can heal up to 42 health.",
+"Maç başındaki sağlık canlandırması artık Boy Savaşları'nda da var. Kuşatma katı ve Ortak Efendi kendi sağlığıyla başlar.":"The health animation at the start of a match now plays in Clan Wars too. The siege floor and the Common Lord start with their own health."
 }

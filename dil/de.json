@@ -3497,5 +3497,6 @@
 "Düzeltme: Terazi baskısı rakibe eklenen sağlığı artık doğru hesaplıyor.":"Fehlerbehebung: Das Gewicht der Waage berechnet das zusätzliche Leben des Gegners jetzt richtig.",
 "Boy maçlarında başlangıç sağlığın ve şifa sınırın artar.":"Erhöht dein Startleben und deine Heilgrenze in Clanpartien.",
 "Boy Savaşları'nda da başlangıç sağlığın artık rakip tanrıya göre değişiyor (25 ile 39 arası). Kuşatma katlarının ve Ortak Efendi'nin sağlığı aynı kaldı.":"Auch in den Clankriegen hängt dein Startleben jetzt von der gegnerischen Gottheit ab (zwischen 25 und 39). Das Leben der Belagerungsebenen und des Gemeinsamen Herrschers bleibt gleich.",
-"Ulu Ateş artık şifa sınırını da yükseltiyor: üçüncü seviyede 42 sağlığa kadar iyileşebilirsin.":"Das Große Feuer erhöht jetzt auch deine Heilgrenze: Auf Stufe drei kannst du dich bis 42 Leben heilen."
+"Ulu Ateş artık şifa sınırını da yükseltiyor: üçüncü seviyede 42 sağlığa kadar iyileşebilirsin.":"Das Große Feuer erhöht jetzt auch deine Heilgrenze: Auf Stufe drei kannst du dich bis 42 Leben heilen.",
+"Maç başındaki sağlık canlandırması artık Boy Savaşları'nda da var. Kuşatma katı ve Ortak Efendi kendi sağlığıyla başlar.":"Die Lebensanimation zu Partiebeginn gibt es jetzt auch in den Clankriegen. Die Belagerungsebene und der Gemeinsame Herrscher starten mit ihrem eigenen Leben."
 }

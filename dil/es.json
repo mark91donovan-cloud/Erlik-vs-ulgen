@@ -3497,5 +3497,6 @@
 "Düzeltme: Terazi baskısı rakibe eklenen sağlığı artık doğru hesaplıyor.":"Corrección: el Peso de la balanza ahora calcula bien la salud que se añade al rival.",
 "Boy maçlarında başlangıç sağlığın ve şifa sınırın artar.":"Aumenta tu salud inicial y tu límite de curación en las partidas de clan.",
 "Boy Savaşları'nda da başlangıç sağlığın artık rakip tanrıya göre değişiyor (25 ile 39 arası). Kuşatma katlarının ve Ortak Efendi'nin sağlığı aynı kaldı.":"En las guerras de clanes, tu salud inicial ahora también depende del dios rival (entre 25 y 39). La salud de los pisos del asedio y del Señor común no cambia.",
-"Ulu Ateş artık şifa sınırını da yükseltiyor: üçüncü seviyede 42 sağlığa kadar iyileşebilirsin.":"El Gran Fuego ahora también aumenta tu límite de curación: en el nivel tres puedes curarte hasta 42 de salud."
+"Ulu Ateş artık şifa sınırını da yükseltiyor: üçüncü seviyede 42 sağlığa kadar iyileşebilirsin.":"El Gran Fuego ahora también aumenta tu límite de curación: en el nivel tres puedes curarte hasta 42 de salud.",
+"Maç başındaki sağlık canlandırması artık Boy Savaşları'nda da var. Kuşatma katı ve Ortak Efendi kendi sağlığıyla başlar.":"La animación de salud al empezar la partida ahora también aparece en la Guerra de clanes. El piso del asedio y el Señor común empiezan con su propia salud."
 }

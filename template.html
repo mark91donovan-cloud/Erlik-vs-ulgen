@@ -2555,7 +2555,7 @@ const ICON={
  banner:'<svg class="ti" viewBox="0 0 24 24"><path d="M11.1 8.5h1.8V23h-1.8zM7.6 1.2a4.5 4.5 0 0 0 8.8 0 4.6 4.6 0 0 1-3.5 3.1V8h-1.8V4.3a4.6 4.6 0 0 1-3.5-3.1zM10.4 9C6.6 9.4 4 12 4.2 15.6c.1 1.7.8 3 .4 5 2.8-1.5 4.4-3.7 4.5-6.2.1-2 .5-3.3 1.3-4zM13.6 9c3.8.4 6.4 3 6.2 6.6-.1 1.7-.8 3-.4 5-2.8-1.5-4.4-3.7-4.5-6.2-.1-2-.5-3.3-1.3-4z"/></svg>'};
 
 /* ---------------- ses ---------------- */
-const VERSION='1.47.1-beta';
+const VERSION='1.47.2-beta';
 const OPT_DEF={music:.3,sfx:.8,speed:'normal',bgAnim:true,hand:'row',fsStart:true,talk:true,voice:.9,fit:'contain',tab:'genel',defDiff:'ask',defEv:'ask',evFix:null,confirmPlay:false,autoDef:'ask',vol:1,vfx:true,fsz:'normal',logShow:true,shake:true,vib:true,notif:true,graph:true,subs:true,dil:'oto'};
 let OPT=Object.assign(JSON.parse(JSON.stringify(OPT_DEF)),(()=>{try{return JSON.parse(localStorage.getItem('evu_opt')||'{}')}catch(e){return{}}})());
 if(OPT.defDiff==='easy')OPT.defDiff='normal';
@@ -3521,7 +3521,7 @@ async function runGame(cfg){
  for(const k in DISP)delete DISP[k];
  setMusic(battleTheme(cfg));renderBg();
  PANEL.title='';
- const CA=!tut&&!cfg.boy&&!FAST?G.players.map(p=>p.hp):null;if(CA)G.players.forEach(p=>{if(!(cfg.tower&&p.idx===G.me))p.hp=START_HP}); // boy savaşında ve Ak Kayın'da taşınan sağlık olduğu gibi başlar
+ const CA=!tut&&!FAST?G.players.map(p=>p.hp):null;if(CA)G.players.forEach(p=>{if(!(cfg.tower&&p.idx===G.me)&&!(cfg.boy&&cfg.boy.k!=='bz'&&p.idx!==G.me))p.hp=START_HP}); // Ak Kayın'da taşınan sağlık, kuşatma katı ve Ortak Efendi'nin ortak canı olduğu gibi başlar
  render(); renderLog();
  const desc=cfg.kind==='scn'?`${PATHS[cfg.scn.path].name} · ${KAT(cfg.scn.path,cfg.scn.floor)} kat — ${FLOORS[cfg.scn.path][cfg.scn.floor].rule}: ${FLOORS[cfg.scn.path][cfg.scn.floor].desc}`
   :`${G.asym?'Asimetrik':'Standart'} mod${G.players.some(p=>p.hasAb)?', yetenekler açık':''}${cfg.events?', gün olayları açık':''}${cfg.kind==='1p'?', zorluk: '+DIFFNAME[G.players[1-G.me].diff]:''}`;
@@ -6990,6 +6990,7 @@ function kismetAuto(){if(!PROFS||!tutDone())return;const st=kState();if(st.done)
 /* ================= YENİ SÜRÜM PENCERESİ VE DEĞİŞİKLİK GÜNLÜĞÜ ================= */
 // En yeni sürüm en üstte. Her güncellemede buraya yeni sürümün maddeleri eklenir; oyun açılışta bu sürümün maddelerini bir kez gösterir.
 const CHANGELOG=[
+ ['1.47.2-beta',['Maç başındaki sağlık canlandırması artık Boy Savaşları\'nda da var. Kuşatma katı ve Ortak Efendi kendi sağlığıyla başlar.']],
  ['1.47.1-beta',['Boy Savaşları\'nda da başlangıç sağlığın artık rakip tanrıya göre değişiyor (25 ile 39 arası). Kuşatma katlarının ve Ortak Efendi\'nin sağlığı aynı kaldı.','Ulu Ateş artık şifa sınırını da yükseltiyor: üçüncü seviyede 42 sağlığa kadar iyileşebilirsin.']],
  ['1.47.0-beta',['Asimetrik maçlarda tanrıların başlangıç sağlığı artık rakibe göre değişiyor. Her eşleşme binlerce denemeyle ayrı ayrı dengelendi; sağlık hep 25 ile 39 arasında.','Kurultay\'ın ve Büyük Toy\'da aynı taraftan iki tanrının karşılaştığı maçların kendi sağlık ayarı var.','Karakter ekranında yazan başlangıç sağlığı, seçtiğin rakibe göre değişir.','Düzeltme: Terazi baskısı rakibe eklenen sağlığı artık doğru hesaplıyor.']],
  ['1.46.2-beta',['Asimetrik maçlarda dört tanrının başlangıç sağlığı dengelendi: Erlik 21, Kömür 30, Matır 31, Temir 35.']],
