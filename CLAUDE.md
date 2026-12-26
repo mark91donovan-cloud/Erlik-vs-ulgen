@@ -66,7 +66,7 @@ python3 build.py --apk --aab # ikisi birden; .aab yalnız Google Play Console'a 
   `p.diff==='hard'` + `p.legend` (+ `p.myth`).
 - Ölçümler (asimetrik, Erlik–Ülgen): Zor, Normal'e karşı %93 (Yeraltı) / %90 (Gök). Efsanevi, Zor'a karşı %75 / %50;
   Zor-Zor tabanı %58 / %42 (bu seviyede Yeraltı biraz güçlü).
-- Denge sabitleri: `ASYM_HP` (asimetrik başlangıç sağlığı), `SCN_OPP_HP` (senaryo kat başına rakip sağlığı),
+- Denge sabitleri: `CAN_M` (rakibe göre başlangıç sağlığı, aşağıda), `ASYM_HP` (yalnız Boy Savaşları ve Efendiye karşı), `SCN_OPP_HP` (senaryo kat başına rakip sağlığı),
   `SCN_HERO_HP` (kahramana göre rakip ek sağlığı), `FLOOR_RED` (kart gücü; eksi = güçlü, Efendilere de uygulanır),
   `RANK_DIFF` (dereceli lig başına zorluk dağılımı).
 - **Kat zorluğu** (1.46): senaryo rakibi `p.kat` taşır; düşünme gücü `KATZ[kat]` (denenen hamle 2+2i, ileri bakılan gün i, sınama 4+3i; i=4 yani 5. kat = `MYTH`). `kat` doluyken `legRun` oyuncunun gerçek destesini kullanmaz: `tahminDeste` tanrının ilk destesinden açıkta görülenleri düşer; hazırlanan gizli yetenek de görülmez.
@@ -81,6 +81,9 @@ python3 build.py --apk --aab # ikisi birden; .aab yalnız Google Play Console'a 
 - 1.19.0 ölçümü (şifa düzeltmesi sonrası, 72 yolculuk): ortalama 6,25 (±0,6). Yolu bitirmiş kahraman (`BITMIS=1`, 36 yolculuk): 9,7 (±1,3).
 - 1.18.0 ölçümü (Zor yapay zekâ oynar, `araclar/sim/yolculuk.js`, 180 yolculuk): senaryo ortalama 6,6 denemede biter, karakterler 5,9–8,3 (en zor Kızagan). Hedef: 6–7. Asimetrikte herkes %45–54 (`asim.js`).
 - 1.45–1.46 ölçümleri (`yolculuk.js`, her yolculuk **ayrı node süreci**: `xargs -P4`): eski ayar 7,28 (±0,47; 216 yolculuk), sağlık düşünce 5,60 (±0,28; 216), kat zorluğuyla 6,65 (±0,47; 144; 2. kat %76 ile fazla zordu, −8 sağlık bunun için). Rakibe her yerde ±1 sağlık ≈ ±0,34 deneme. Kahraman başına 8–12 yolculuk ±1–3 deneme oynar, tek kahramana buna bakıp ayar yapma. 1.46.1 (kat 2 −8, tavan 55): 6,23 (±0,59; 108).
+- **Rakibe göre başlangıç sağlığı** (1.47): `asymHp(cfg,id)` → `canHam(a,b,xm)` (ölçülen çift, `CAN_M`: `n` Yeraltı–Gök, `k` Kurultay, `r`/`b` Büyük Toy'da aynı taraf) → `canSig` (25–39 sınırı: biri taşarsa ikisi birlikte kayar, fark 14'ten büyükse 25–39). Yalın Kılıç, Ak Kayın, Senaryo ve Boy Savaşları dışında. `cfg.chars` dolu olmalı, yoksa `ASYM_HP`'ye düşer.
+  Ölçüm (Zor–Zor, ~97.000 maç): sınırsız matrisle Yeraltı–Gök'te ölçülebilen sapma kalmadı, Kurultay ve aynı tarafta ±4 puan. 1 can ≈ 1,9 (Yeraltı–Gök) / 2,6 (Kurultay) / 3,0 (Yeraltı içi) / 1,7 (Gök içi) puan. Sınır sonrası **ölçülmedi** (Ozan istemedi): sığmayan 22 eşleşmede hesapça en çok ~%68 (Kurultay Erlik–Katay).
+  Betikler: `matris.js` (oynatır), `matris_model.py` (öneri), `canlar.js` (tutarlılık sınaması; tanrı ya da tablo değişince çalıştır). Yeni tanrı eklenince dört tabloya da satır gerekir.
 - 1.46.2 asimetrik ölçümü (`asim.js`, Zor–Zor, eşleşme başına 120 maç): herkes %47–52, taraflar %50/%50. Tek tanrıda ±1 sağlık ≈ ±2,2 puan; tek eşleşme 120 maçta ±9 puan oynar.
 - Senaryo haritasında rakibin sağlık/zorluk/kart bilgisi **bilerek** yazılmaz; Satıg'da özellik yalnız kılıca eklenir.
 - Oyunda "tur" yerine **"gün"** denir (seslendirmeler "tur" der, bu kabul edildi).

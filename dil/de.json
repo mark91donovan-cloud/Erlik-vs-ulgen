@@ -3292,7 +3292,6 @@
 "🎓 Öğreticiyi başlat":"🎓 Tutorial starten",
 "Geç ⏭":"Überspringen ⏭",
 "Günlüğü gizle / göster (L)":"Protokoll aus / ein (L)",
-"Asimetrik modda başlangıç sağlığı (en fazla {0}'a kadar iyileşir)":"Startleben im asymmetrischen Modus (Heilung bis {0})",
 "{0}. hafta":"Woche {0}",
 "{0}. hafta{1}":"Woche {0}{1}",
 "{0} mod{1}{2}{3}":"Modus {0}{1}{2}{3}",
@@ -3491,5 +3490,10 @@
 "Senaryoda rakiplerin başlangıç sağlığı yeniden ayarlandı. En zor yollar kolaylaştı, hiçbir rakip 25'ten az sağlıkla başlamaz.":"Das Startleben der Gegner im Szenario wurde neu eingestellt. Die schwersten Wege sind leichter, und kein Gegner startet mit weniger als 25 Leben.",
 "Maç başındaki sağlık canlandırması artık Boy Savaşları dışında her modda var: 30'dan farklı başlayan taraf bunu portresinde görür.":"Die Lebensanimation zu Beginn gibt es jetzt in jedem Modus außer den Clankriegen: Startet eine Seite nicht mit 30, zeigt es ihr Porträt.",
 "Hiçbir rakip artık 55'ten fazla sağlıkla başlamaz. Ortak Efendi ve kuşatma katları bunun dışındadır.":"Kein Gegner startet mehr mit über 55 Leben. Ausgenommen sind der Gemeinsame Herrscher und die Belagerungsebenen.",
-"Asimetrik maçlarda dört tanrının başlangıç sağlığı dengelendi: Erlik 21, Kömür 30, Matır 31, Temir 35.":"Das Startleben von vier Gottheiten wurde in asymmetrischen Partien angepasst: Erlik 21, Kömür 30, Matır 31, Temir 35."
+"Asimetrik maçlarda dört tanrının başlangıç sağlığı dengelendi: Erlik 21, Kömür 30, Matır 31, Temir 35.":"Das Startleben von vier Gottheiten wurde in asymmetrischen Partien angepasst: Erlik 21, Kömür 30, Matır 31, Temir 35.",
+"Başlangıç sağlığı rakibe göre değişir (en fazla {0}'a kadar iyileşir)":"Das Startleben hängt vom Gegner ab (Heilung bis {0})",
+"Asimetrik maçlarda tanrıların başlangıç sağlığı artık rakibe göre değişiyor. Her eşleşme binlerce denemeyle ayrı ayrı dengelendi; sağlık hep 25 ile 39 arasında.":"In asymmetrischen Partien hängt das Startleben der Gottheiten jetzt vom Gegner ab. Jede Paarung wurde mit Tausenden Testspielen einzeln ausbalanciert; das Leben liegt immer zwischen 25 und 39.",
+"Kurultay'ın ve Büyük Toy'da aynı taraftan iki tanrının karşılaştığı maçların kendi sağlık ayarı var.":"Das Kurultay und Partien des Großen Fests zwischen zwei Gottheiten derselben Seite haben eigene Lebenswerte.",
+"Karakter ekranında yazan başlangıç sağlığı, seçtiğin rakibe göre değişir.":"Das Startleben im Charakterbildschirm ändert sich mit dem gewählten Gegner.",
+"Düzeltme: Terazi baskısı rakibe eklenen sağlığı artık doğru hesaplıyor.":"Fehlerbehebung: Das Gewicht der Waage berechnet das zusätzliche Leben des Gegners jetzt richtig."
 }

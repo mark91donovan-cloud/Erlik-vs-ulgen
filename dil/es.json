@@ -3292,7 +3292,6 @@
 "🎓 Öğreticiyi başlat":"🎓 Empezar tutorial",
 "Geç ⏭":"Saltar ⏭",
 "Günlüğü gizle / göster (L)":"Ocultar / mostrar registro (L)",
-"Asimetrik modda başlangıç sağlığı (en fazla {0}'a kadar iyileşir)":"Salud inicial en modo asimétrico (se cura hasta {0})",
 "{0}. hafta":"Semana {0}",
 "{0}. hafta{1}":"Semana {0}{1}",
 "{0} mod{1}{2}{3}":"Modo {0}{1}{2}{3}",
@@ -3491,5 +3490,10 @@
 "Senaryoda rakiplerin başlangıç sağlığı yeniden ayarlandı. En zor yollar kolaylaştı, hiçbir rakip 25'ten az sağlıkla başlamaz.":"Se reajustó la salud inicial de los rivales en Escenario. Los caminos más difíciles son más fáciles y ningún rival empieza con menos de 25 de salud.",
 "Maç başındaki sağlık canlandırması artık Boy Savaşları dışında her modda var: 30'dan farklı başlayan taraf bunu portresinde görür.":"La animación de salud al empezar la partida ahora aparece en todos los modos salvo la Guerra de clanes: si un bando no empieza con 30, se ve en su retrato.",
 "Hiçbir rakip artık 55'ten fazla sağlıkla başlamaz. Ortak Efendi ve kuşatma katları bunun dışındadır.":"Ningún rival empieza ya con más de 55 de salud. Quedan fuera el Señor común y los pisos de asedio.",
-"Asimetrik maçlarda dört tanrının başlangıç sağlığı dengelendi: Erlik 21, Kömür 30, Matır 31, Temir 35.":"Se ajustó la salud inicial de cuatro dioses en las partidas asimétricas: Erlik 21, Kömür 30, Matır 31, Temir 35."
+"Asimetrik maçlarda dört tanrının başlangıç sağlığı dengelendi: Erlik 21, Kömür 30, Matır 31, Temir 35.":"Se ajustó la salud inicial de cuatro dioses en las partidas asimétricas: Erlik 21, Kömür 30, Matır 31, Temir 35.",
+"Başlangıç sağlığı rakibe göre değişir (en fazla {0}'a kadar iyileşir)":"La salud inicial depende del rival (se cura hasta {0})",
+"Asimetrik maçlarda tanrıların başlangıç sağlığı artık rakibe göre değişiyor. Her eşleşme binlerce denemeyle ayrı ayrı dengelendi; sağlık hep 25 ile 39 arasında.":"En las partidas asimétricas, la salud inicial de los dioses ahora depende del rival. Cada enfrentamiento se equilibró por separado con miles de pruebas; la salud siempre está entre 25 y 39.",
+"Kurultay'ın ve Büyük Toy'da aynı taraftan iki tanrının karşılaştığı maçların kendi sağlık ayarı var.":"El Kurultay y las partidas del Gran Festín entre dos dioses del mismo bando tienen sus propios valores de salud.",
+"Karakter ekranında yazan başlangıç sağlığı, seçtiğin rakibe göre değişir.":"La salud inicial que aparece en la pantalla de personajes cambia según el rival elegido.",
+"Düzeltme: Terazi baskısı rakibe eklenen sağlığı artık doğru hesaplıyor.":"Corrección: el Peso de la balanza ahora calcula bien la salud que se añade al rival."
 }

@@ -2555,7 +2555,7 @@ const ICON={
  banner:'<svg class="ti" viewBox="0 0 24 24"><path d="M11.1 8.5h1.8V23h-1.8zM7.6 1.2a4.5 4.5 0 0 0 8.8 0 4.6 4.6 0 0 1-3.5 3.1V8h-1.8V4.3a4.6 4.6 0 0 1-3.5-3.1zM10.4 9C6.6 9.4 4 12 4.2 15.6c.1 1.7.8 3 .4 5 2.8-1.5 4.4-3.7 4.5-6.2.1-2 .5-3.3 1.3-4zM13.6 9c3.8.4 6.4 3 6.2 6.6-.1 1.7-.8 3-.4 5-2.8-1.5-4.4-3.7-4.5-6.2-.1-2-.5-3.3-1.3-4z"/></svg>'};
 
 /* ---------------- ses ---------------- */
-const VERSION='1.46.2-beta';
+const VERSION='1.47.0-beta';
 const OPT_DEF={music:.3,sfx:.8,speed:'normal',bgAnim:true,hand:'row',fsStart:true,talk:true,voice:.9,fit:'contain',tab:'genel',defDiff:'ask',defEv:'ask',evFix:null,confirmPlay:false,autoDef:'ask',vol:1,vfx:true,fsz:'normal',logShow:true,shake:true,vib:true,notif:true,graph:true,subs:true,dil:'oto'};
 let OPT=Object.assign(JSON.parse(JSON.stringify(OPT_DEF)),(()=>{try{return JSON.parse(localStorage.getItem('evu_opt')||'{}')}catch(e){return{}}})());
 if(OPT.defDiff==='easy')OPT.defDiff='normal';
@@ -3043,7 +3043,19 @@ async function startGame(cfg){{const kb=document.querySelector('.kbub');if(kb)kb
 // Asimetrik mod başlangıç sağlıkları (dengeleme için; senaryo ve Efendiler hariç). Sağlık yine en fazla MAX_HP'ye kadar çıkar.
 const GUN_SON=15; // maç en çok bu kadar gün sürer; sonra sağlığı fazla olan kazanır (½ galibiyet, ½ yenilgi)
 const ASYM_HP={erlik:21,temir:35,yabas:33,badis:35,komur:30,kistey:35,singay:33,matir:31,karas:30,ulgen:29,pura:30,karsit:23,karakus:27,katay:36,ayata:33,gunana:29,mergen:29,kizagan:33}; // 1.46.2: Zor–Zor, yetenekler açık 14.040 maçta herkes %47–52 kazanıyor
-const asymHp=(cfg,id)=>cfg.mode==='asym'&&cfg.kind!=='scn'&&id&&CHARS[id]&&!CHARS[id].master&&ASYM_HP[id]?ASYM_HP[id]:undefined;
+// Rakibe göre başlangıç sağlığı (1.47): kutu başına satırdaki + sütundaki tanrının ölçülen canı, ikişer hane (sıra CAN_R, CAN_B; araclar/sim/matris_model.py). r ve b = Büyük Toy'da aynı taraf (yalnız üst üçgen)
+const CAN_R='erlik temir yabas badis komur kistey singay matir karas'.split(' '),CAN_B='ulgen pura karsit karakus katay ayata gunana mergen kizagan'.split(' ');
+const CAN_M={n:'222921302321202921372034203021292233 353036303524362735373534352936283435 332932323422332733373234332934293433 353035313524362635363533352935293533 312930302925292831353033312930293132 352935313524352835363533343035303534 333032313324342733373234333033293433 322832303024312730383134312931293233 312831303123302831363033303029313133',k:'193218341430153318391638163415351836 303429372533273532392940293629363039 313230332729303133373036303329343234 323231352831313133383039313430343236 312929312529273032342934293027333133 303431352632303234383038303429363336 293428362433273430392839283527363037 322929332530273130372936283227333034 273226342231243429372637253525352836',r:'20361836183819322037203420322428 3435343734323436353435323629 333533303435363035293826 34323535373236303926 3234323132293526 363337303926 33313627 3427',b:'31292726372034312934273134243033 2627372134332935273234252934 341731292631242831212730 24391941183925322041 3139303637293238 323139243432 36223131 2538'};
+for(const t in CAN_M)CAN_M[t]=CAN_M[t].split(' ').map(q=>q.match(/..../g).map(z=>[+z.slice(0,2),+z.slice(2)]));
+// iki can CAN_EN–CAN_COK arasında kalır: biri taşarsa ikisi birlikte kayar, aradaki fark korunur; fark sınıra sığmıyorsa iki uca oturur
+const CAN_EN=25,CAN_COK=39,canSig=(a,b)=>{const lo=Math.min(a,b),hi=Math.max(a,b);if(hi-lo>CAN_COK-CAN_EN)return a<b?[CAN_EN,CAN_COK]:[CAN_COK,CAN_EN];const d=lo<CAN_EN?CAN_EN-lo:hi>CAN_COK?CAN_COK-hi:0;return[a+d,b+d]};
+const canHam=(a,b,xm)=>{const ra=CAN_R.indexOf(a),rb=CAN_R.indexOf(b),ba=CAN_B.indexOf(a),bb=CAN_B.indexOf(b),ters=()=>canHam(b,a,xm).reverse();
+ if(ra>=0&&bb>=0)return CAN_M[xm==='kurultay'?'k':'n'][ra][bb].slice();if(ba>=0&&rb>=0)return ters();
+ if(ra>=0&&rb>=0&&ra!==rb)return ra<rb?CAN_M.r[ra][rb-ra-1].slice():ters();if(ba>=0&&bb>=0&&ba!==bb)return ba<bb?CAN_M.b[ba][bb-ba-1].slice():ters();
+ return[ASYM_HP[a]||START_HP,ASYM_HP[b]||START_HP]}; // Efendiye karşı ya da aynı tanrı
+// Boy Savaşları eski, rakipten bağımsız canla kalır
+const asymHp=(cfg,id)=>{if(cfg.mode!=='asym'||cfg.kind==='scn'||!id||!CHARS[id])return undefined;if(cfg.boy)return CHARS[id].master?undefined:ASYM_HP[id];
+ const c=cfg.chars||{},o=c.red===id?c.blue:c.red;return o?canSig(...canHam(id,o,cfg.xm))[0]:ASYM_HP[id]};
 // başlangıç sağlığı en fazla BAS_MAX; Ortak Efendi ve kuşatma katının sağlığı (hpTav) maçtan maça taşındığı için dışarıda
 const BAS_MAX=55,basCan=(cfg,sd,h)=>cfg.hpTav&&cfg.hpTav[sd]?h:Math.min(BAS_MAX,h);
 function newG(cfg){
@@ -3060,7 +3072,7 @@ function newG(cfg){
    const od=(cfg.diff&&cfg.diff[o])||'normal';
    if(SCALE_MIX[od]){const [lo,hi,q]=SCALE_MIX[od][S.lvl-1];cfg.mix=Object.assign({},cfg.mix,{[o]:{lo,hi,q}})}
    else{const H=SCALE_HARD[o];cfg.mods=Object.assign({red:{},blue:{}},cfg.mods);cfg.mods[o]=Object.assign({},cfg.mods[o]);cfg.mods[o].startShield=Math.max(cfg.mods[o].startShield||0,H.ss[S.lvl-1]);
-    cfg.hp=Object.assign({},cfg.hp);cfg.hp[o]=(cfg.hp[o]||START_HP)+H.hp[S.lvl-1];}}}
+    cfg.hp=Object.assign({},cfg.hp);cfg.hp[o]=(cfg.hp[o]||asymHp(cfg,cfg.chars[o])||START_HP)+H.hp[S.lvl-1];}}}
  G.players=['red','blue'].map(sd=>mk(sd,cfg.chars[sd],{abil:cfg.abFor&&cfg.abFor[sd],abl:cfg.abl&&cfg.abl[sd],abUses:cfg.abUses&&cfg.abUses[sd],diff:cfg.diff&&cfg.diff[sd],mix:cfg.mix&&cfg.mix[sd],kat:cfg.kat&&cfg.kat[sd],mod:cfg.mods&&cfg.mods[sd],hp:basCan(cfg,sd,(cfg.hp&&cfg.hp[sd])||asymHp(cfg,cfg.chars[sd])||START_HP)}));
  if(cfg.hpTav)for(const p of G.players){const h=cfg.hpTav[p.side];if(h){p.maxHp=h.m;p.hpTop=h.t}} // Efendi ve kuşatma katı: şifa, maça başlanan sağlığı geçemez
  for(const p of G.players){
@@ -5258,7 +5270,7 @@ const MENU={
    return `<div class="cside ${side}"><div class="who ${!two&&MS.side!==side?'opp':''}">${who}</div>
     ${MOBIL?`<div class="charr l" data-act="m-chn-${side}-p">‹</div><div class="charr r" data-act="m-chn-${side}-n">›</div>`:''}<div class="cport ${two?'':'pick'}${MOBIL&&(two||MS.side===side)?' mine':''}" ${two?'':`data-act="m-side-${side}"`} title="${two?'':'Bu tarafı seç'}" style="background-image:url(&quot;${charPic(id,true)}&quot;)"></div>
     <div class="deckbtn" ${c.master&&!two&&MS.side!==side?'style="display:none"':''} data-act="m-deck-${side}" style="left:392px;background-image:url(&quot;${bkArt(side,two?null:backSel(side))}&quot;)">${bkEmb(side,two?null:backSel(side),MS.chars[side])}<span>Desteyi gör</span></div>
-    <div class="cname gold">${c.name}</div><div class="ctitle">${side==='red'?'Yeraltı tarafı':'Gök tarafı'} · ${c.title}</div>${MS.mode==='asym'&&ASYM_HP[id]?`<div class="chp" title="Asimetrik modda başlangıç sağlığı (en fazla ${MAX_HP}'a kadar iyileşir)">❤ Başlangıç sağlığı <b>${ASYM_HP[id]}</b></div>`:''}
+    <div class="cname gold">${c.name}</div><div class="ctitle">${side==='red'?'Yeraltı tarafı':'Gök tarafı'} · ${c.title}</div>${MS.mode==='asym'?`<div class="chp" title="Başlangıç sağlığı rakibe göre değişir (en fazla ${MAX_HP}'a kadar iyileşir)">❤ Başlangıç sağlığı <b>${MS.xm==='duel'?20:asymHp({mode:'asym',xm:MS.xm,chars:MS.chars},id)}</b></div>`:''}
     ${c.master&&!two&&MS.side!==side?`<div class="mbox"><div class="cfocus">Efendi: bilgisayar destesini ve 2 yeteneğini zorluğa göre kendisi seçer.</div></div>`:c.master?`<div class="mbox"><div class="cfocus">Efendi: destesini ve 2 yeteneğini kendisi seçer.</div><div class="mrow"><div class="cabs ${MS.abil?'':'off'}" style="margin:0">${fixMab(side).map(k=>ABALL.find(a=>a.key===k)).filter(Boolean).map(a=>`<div class="ab ${side} sel" data-ab="${side}:${a.key}">${AB_SVG[a.key]}<span class="n">${a.uses}</span></div>`).join('')}</div><div class="mbtns"><button class="mbtn" data-act="m-abp-${side}">Yetenek seç</button><button class="mbtn" data-act="m-mdeck-${side}">Desteyi düzenle <i>${masterTotal(side)} kart</i></button></div></div></div>`:asym?`<div class="cfocus">${GODFOCUS[id]||''}</div><div class="cabs ${MS.abil?'':'off'}">${abKeys(id).map(k=>ABALL.find(a=>a.key===k)).map(a=>`<div class="ab ${side}" data-ab="${side}:${a.key}">${AB_SVG[a.key]}<span class="n">${a.uses}</span></div>`).join('')}</div>`:`<div class="cfocus">Standart deste: tüm kart türleri dengeli.</div>`}
     ${MOBIL?`<button class="btn ghost rosbtn" data-act="m-ros-${side}">Tüm karakterler · ${rosterOf(side).filter(r=>canPick(side,r)).length}/${rosterOf(side).length}</button>`:''}<div class="roster">${rosterOf(side).map(r=>`<div class="rc ${canPick(side,r)?'':'lock'} ${!isUnlocked(r)&&canPick(side,r)?'oppl':''} ${r===id?'on':''} ${CHARS[r].master?'mst':''}" data-act="m-ch-${side}-${r}" data-chtip="${r}" data-chside="${side}" style="background-image:url(&quot;${charPic(r)}&quot;)">${canPick(side,r)?'':'<i></i>'}</div>`).join('')}</div></div>`};
   return `<div class="scr">${steps()}<h2 class="gold">Karakter Seçimi</h2>
@@ -6978,6 +6990,7 @@ function kismetAuto(){if(!PROFS||!tutDone())return;const st=kState();if(st.done)
 /* ================= YENİ SÜRÜM PENCERESİ VE DEĞİŞİKLİK GÜNLÜĞÜ ================= */
 // En yeni sürüm en üstte. Her güncellemede buraya yeni sürümün maddeleri eklenir; oyun açılışta bu sürümün maddelerini bir kez gösterir.
 const CHANGELOG=[
+ ['1.47.0-beta',['Asimetrik maçlarda tanrıların başlangıç sağlığı artık rakibe göre değişiyor. Her eşleşme binlerce denemeyle ayrı ayrı dengelendi; sağlık hep 25 ile 39 arasında.','Kurultay\'ın ve Büyük Toy\'da aynı taraftan iki tanrının karşılaştığı maçların kendi sağlık ayarı var.','Karakter ekranında yazan başlangıç sağlığı, seçtiğin rakibe göre değişir.','Düzeltme: Terazi baskısı rakibe eklenen sağlığı artık doğru hesaplıyor.']],
  ['1.46.2-beta',['Asimetrik maçlarda dört tanrının başlangıç sağlığı dengelendi: Erlik 21, Kömür 30, Matır 31, Temir 35.']],
  ['1.46.1-beta',['Maç başındaki sağlık canlandırması artık Boy Savaşları dışında her modda var: 30\'dan farklı başlayan taraf bunu portresinde görür.','Hiçbir rakip artık 55\'ten fazla sağlıkla başlamaz. Ortak Efendi ve kuşatma katları bunun dışındadır.']],
  ['1.46.0-beta',['Senaryoda rakipler artık her katta biraz daha derin düşünür: ilk katta yalnız o güne bakan rakip, yukarı çıktıkça daha çok hamle dener ve daha uzağı görür.','Senaryoda rakip, tanrının yalnız ilk destesini bilir. Satıg\'da eklediğin ya da çıkardığın kartlardan haberi olmaz.','Senaryo maçlarına iki taraf da 30 sağlıkla gelir; katın farkı maç başında portrede görünür: azalan sağlık kesikle, artan sağlık şifa ışığıyla.','Senaryoda rakiplerin başlangıç sağlığı yeniden ayarlandı. En zor yollar kolaylaştı, hiçbir rakip 25\'ten az sağlıkla başlamaz.']],

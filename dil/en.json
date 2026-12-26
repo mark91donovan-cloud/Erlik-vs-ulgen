@@ -3292,7 +3292,6 @@
 "🎓 Öğreticiyi başlat":"🎓 Start tutorial",
 "Geç ⏭":"Skip ⏭",
 "Günlüğü gizle / göster (L)":"Hide / show log (L)",
-"Asimetrik modda başlangıç sağlığı (en fazla {0}'a kadar iyileşir)":"Starting health in asymmetric mode (heals up to {0})",
 "{0}. hafta":"Week {0}",
 "{0}. hafta{1}":"Week {0}{1}",
 "{0} mod{1}{2}{3}":"{0} mode{1}{2}{3}",
@@ -3491,5 +3490,10 @@
 "Senaryoda rakiplerin başlangıç sağlığı yeniden ayarlandı. En zor yollar kolaylaştı, hiçbir rakip 25'ten az sağlıkla başlamaz.":"Opponents' starting health in Scenario was rebalanced. The hardest roads are easier, and no opponent starts below 25 health.",
 "Maç başındaki sağlık canlandırması artık Boy Savaşları dışında her modda var: 30'dan farklı başlayan taraf bunu portresinde görür.":"The health animation at the start of a match now appears in every mode except Clan Wars: a side that doesn't start at 30 sees it on its portrait.",
 "Hiçbir rakip artık 55'ten fazla sağlıkla başlamaz. Ortak Efendi ve kuşatma katları bunun dışındadır.":"No opponent starts with more than 55 health any more. The Common Lord and siege floors are the exception.",
-"Asimetrik maçlarda dört tanrının başlangıç sağlığı dengelendi: Erlik 21, Kömür 30, Matır 31, Temir 35.":"Four gods' starting health was rebalanced in asymmetric matches: Erlik 21, Kömür 30, Matır 31, Temir 35."
+"Asimetrik maçlarda dört tanrının başlangıç sağlığı dengelendi: Erlik 21, Kömür 30, Matır 31, Temir 35.":"Four gods' starting health was rebalanced in asymmetric matches: Erlik 21, Kömür 30, Matır 31, Temir 35.",
+"Başlangıç sağlığı rakibe göre değişir (en fazla {0}'a kadar iyileşir)":"Starting health depends on the opponent (heals up to {0})",
+"Asimetrik maçlarda tanrıların başlangıç sağlığı artık rakibe göre değişiyor. Her eşleşme binlerce denemeyle ayrı ayrı dengelendi; sağlık hep 25 ile 39 arasında.":"In asymmetric matches, a god's starting health now depends on the opponent. Every matchup was balanced separately over thousands of test games; health always stays between 25 and 39.",
+"Kurultay'ın ve Büyük Toy'da aynı taraftan iki tanrının karşılaştığı maçların kendi sağlık ayarı var.":"Kurultay, and Great Feast matches between two gods of the same side, have their own health values.",
+"Karakter ekranında yazan başlangıç sağlığı, seçtiğin rakibe göre değişir.":"The starting health shown on the character screen changes with the opponent you pick.",
+"Düzeltme: Terazi baskısı rakibe eklenen sağlığı artık doğru hesaplıyor.":"Fix: Weight of the scales now calculates the health added to your opponent correctly."
 }
