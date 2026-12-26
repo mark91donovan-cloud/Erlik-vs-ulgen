@@ -2633,7 +2633,6 @@
 "Hazine Sandığı":"Сундук казны",
 "Hazine daha uzun süre birikir.":"Казна копится дольше.",
 "Ulu Ateş":"Великий огонь",
-"Boy maçlarına daha sağlıklı başlarsın.":"В партиях клана ты начинаешь с большим здоровьем.",
 "+1 sağlık":"+1 здоровье",
 "+2 sağlık":"+2 здоровья",
 "+3 sağlık":"+3 здоровья",
@@ -3496,5 +3495,8 @@
 "Asimetrik maçlarda tanrıların başlangıç sağlığı artık rakibe göre değişiyor. Her eşleşme binlerce denemeyle ayrı ayrı dengelendi; sağlık hep 25 ile 39 arasında.":"В асимметричных матчах начальное здоровье богов теперь зависит от соперника. Каждая пара настроена отдельно на тысячах пробных игр; здоровье всегда от 25 до 39.",
 "Kurultay'ın ve Büyük Toy'da aynı taraftan iki tanrının karşılaştığı maçların kendi sağlık ayarı var.":"У Курултая и у матчей Великого пира между двумя богами одной стороны свои значения здоровья.",
 "Karakter ekranında yazan başlangıç sağlığı, seçtiğin rakibe göre değişir.":"Начальное здоровье на экране персонажа меняется в зависимости от выбранного соперника.",
-"Düzeltme: Terazi baskısı rakibe eklenen sağlığı artık doğru hesaplıyor.":"Исправлено: «Вес весов» теперь правильно рассчитывает добавленное сопернику здоровье."
+"Düzeltme: Terazi baskısı rakibe eklenen sağlığı artık doğru hesaplıyor.":"Исправлено: «Вес весов» теперь правильно рассчитывает добавленное сопернику здоровье.",
+"Boy maçlarında başlangıç sağlığın ve şifa sınırın artar.":"Повышает начальное здоровье и предел лечения в партиях клана.",
+"Boy Savaşları'nda da başlangıç sağlığın artık rakip tanrıya göre değişiyor (25 ile 39 arası). Kuşatma katlarının ve Ortak Efendi'nin sağlığı aynı kaldı.":"В войнах кланов твоё начальное здоровье теперь тоже зависит от бога соперника (от 25 до 39). Здоровье ярусов осады и Общего Владыки не изменилось.",
+"Ulu Ateş artık şifa sınırını da yükseltiyor: üçüncü seviyede 42 sağlığa kadar iyileşebilirsin.":"Великий огонь теперь повышает и предел лечения: на третьем уровне можно лечиться до 42 здоровья."
 }

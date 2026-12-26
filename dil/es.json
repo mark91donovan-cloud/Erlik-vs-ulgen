@@ -2633,7 +2633,6 @@
 "Hazine Sandığı":"Cofre del tesoro",
 "Hazine daha uzun süre birikir.":"El tesoro se llena durante más tiempo.",
 "Ulu Ateş":"Gran Fuego",
-"Boy maçlarına daha sağlıklı başlarsın.":"Empiezas las partidas de clan con más salud.",
 "+1 sağlık":"+1 de salud",
 "+2 sağlık":"+2 de salud",
 "+3 sağlık":"+3 de salud",
@@ -3495,5 +3494,8 @@
 "Asimetrik maçlarda tanrıların başlangıç sağlığı artık rakibe göre değişiyor. Her eşleşme binlerce denemeyle ayrı ayrı dengelendi; sağlık hep 25 ile 39 arasında.":"En las partidas asimétricas, la salud inicial de los dioses ahora depende del rival. Cada enfrentamiento se equilibró por separado con miles de pruebas; la salud siempre está entre 25 y 39.",
 "Kurultay'ın ve Büyük Toy'da aynı taraftan iki tanrının karşılaştığı maçların kendi sağlık ayarı var.":"El Kurultay y las partidas del Gran Festín entre dos dioses del mismo bando tienen sus propios valores de salud.",
 "Karakter ekranında yazan başlangıç sağlığı, seçtiğin rakibe göre değişir.":"La salud inicial que aparece en la pantalla de personajes cambia según el rival elegido.",
-"Düzeltme: Terazi baskısı rakibe eklenen sağlığı artık doğru hesaplıyor.":"Corrección: el Peso de la balanza ahora calcula bien la salud que se añade al rival."
+"Düzeltme: Terazi baskısı rakibe eklenen sağlığı artık doğru hesaplıyor.":"Corrección: el Peso de la balanza ahora calcula bien la salud que se añade al rival.",
+"Boy maçlarında başlangıç sağlığın ve şifa sınırın artar.":"Aumenta tu salud inicial y tu límite de curación en las partidas de clan.",
+"Boy Savaşları'nda da başlangıç sağlığın artık rakip tanrıya göre değişiyor (25 ile 39 arası). Kuşatma katlarının ve Ortak Efendi'nin sağlığı aynı kaldı.":"En las guerras de clanes, tu salud inicial ahora también depende del dios rival (entre 25 y 39). La salud de los pisos del asedio y del Señor común no cambia.",
+"Ulu Ateş artık şifa sınırını da yükseltiyor: üçüncü seviyede 42 sağlığa kadar iyileşebilirsin.":"El Gran Fuego ahora también aumenta tu límite de curación: en el nivel tres puedes curarte hasta 42 de salud."
 }

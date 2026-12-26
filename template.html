@@ -2555,7 +2555,7 @@ const ICON={
  banner:'<svg class="ti" viewBox="0 0 24 24"><path d="M11.1 8.5h1.8V23h-1.8zM7.6 1.2a4.5 4.5 0 0 0 8.8 0 4.6 4.6 0 0 1-3.5 3.1V8h-1.8V4.3a4.6 4.6 0 0 1-3.5-3.1zM10.4 9C6.6 9.4 4 12 4.2 15.6c.1 1.7.8 3 .4 5 2.8-1.5 4.4-3.7 4.5-6.2.1-2 .5-3.3 1.3-4zM13.6 9c3.8.4 6.4 3 6.2 6.6-.1 1.7-.8 3-.4 5-2.8-1.5-4.4-3.7-4.5-6.2-.1-2-.5-3.3-1.3-4z"/></svg>'};
 
 /* ---------------- ses ---------------- */
-const VERSION='1.47.0-beta';
+const VERSION='1.47.1-beta';
 const OPT_DEF={music:.3,sfx:.8,speed:'normal',bgAnim:true,hand:'row',fsStart:true,talk:true,voice:.9,fit:'contain',tab:'genel',defDiff:'ask',defEv:'ask',evFix:null,confirmPlay:false,autoDef:'ask',vol:1,vfx:true,fsz:'normal',logShow:true,shake:true,vib:true,notif:true,graph:true,subs:true,dil:'oto'};
 let OPT=Object.assign(JSON.parse(JSON.stringify(OPT_DEF)),(()=>{try{return JSON.parse(localStorage.getItem('evu_opt')||'{}')}catch(e){return{}}})());
 if(OPT.defDiff==='easy')OPT.defDiff='normal';
@@ -3042,7 +3042,7 @@ async function startGame(cfg){{const kb=document.querySelector('.kbub');if(kb)kb
 //       abFor:{red,blue}, diff:{red,blue}, mods:{red,blue}, hp:{red,blue}, decks:{red,blue}, scn:{path,floor}}
 // Asimetrik mod başlangıç sağlıkları (dengeleme için; senaryo ve Efendiler hariç). Sağlık yine en fazla MAX_HP'ye kadar çıkar.
 const GUN_SON=15; // maç en çok bu kadar gün sürer; sonra sağlığı fazla olan kazanır (½ galibiyet, ½ yenilgi)
-const ASYM_HP={erlik:21,temir:35,yabas:33,badis:35,komur:30,kistey:35,singay:33,matir:31,karas:30,ulgen:29,pura:30,karsit:23,karakus:27,katay:36,ayata:33,gunana:29,mergen:29,kizagan:33}; // 1.46.2: Zor–Zor, yetenekler açık 14.040 maçta herkes %47–52 kazanıyor
+const ASYM_HP={erlik:21,temir:35,yabas:33,badis:35,komur:30,kistey:35,singay:33,matir:31,karas:30,ulgen:29,pura:30,karsit:23,karakus:27,katay:36,ayata:33,gunana:29,mergen:29,kizagan:33}; // yalnız eşleşme tablosunda olmayan rakibe karşı (ör. asimetrikte Efendi)
 // Rakibe göre başlangıç sağlığı (1.47): kutu başına satırdaki + sütundaki tanrının ölçülen canı, ikişer hane (sıra CAN_R, CAN_B; araclar/sim/matris_model.py). r ve b = Büyük Toy'da aynı taraf (yalnız üst üçgen)
 const CAN_R='erlik temir yabas badis komur kistey singay matir karas'.split(' '),CAN_B='ulgen pura karsit karakus katay ayata gunana mergen kizagan'.split(' ');
 const CAN_M={n:'222921302321202921372034203021292233 353036303524362735373534352936283435 332932323422332733373234332934293433 353035313524362635363533352935293533 312930302925292831353033312930293132 352935313524352835363533343035303534 333032313324342733373234333033293433 322832303024312730383134312931293233 312831303123302831363033303029313133',k:'193218341430153318391638163415351836 303429372533273532392940293629363039 313230332729303133373036303329343234 323231352831313133383039313430343236 312929312529273032342934293027333133 303431352632303234383038303429363336 293428362433273430392839283527363037 322929332530273130372936283227333034 273226342231243429372637253525352836',r:'20361836183819322037203420322428 3435343734323436353435323629 333533303435363035293826 34323535373236303926 3234323132293526 363337303926 33313627 3427',b:'31292726372034312934273134243033 2627372134332935273234252934 341731292631242831212730 24391941183925322041 3139303637293238 323139243432 36223131 2538'};
@@ -3053,9 +3053,9 @@ const canHam=(a,b,xm)=>{const ra=CAN_R.indexOf(a),rb=CAN_R.indexOf(b),ba=CAN_B.i
  if(ra>=0&&bb>=0)return CAN_M[xm==='kurultay'?'k':'n'][ra][bb].slice();if(ba>=0&&rb>=0)return ters();
  if(ra>=0&&rb>=0&&ra!==rb)return ra<rb?CAN_M.r[ra][rb-ra-1].slice():ters();if(ba>=0&&bb>=0&&ba!==bb)return ba<bb?CAN_M.b[ba][bb-ba-1].slice():ters();
  return[ASYM_HP[a]||START_HP,ASYM_HP[b]||START_HP]}; // Efendiye karşı ya da aynı tanrı
-// Boy Savaşları eski, rakipten bağımsız canla kalır
-const asymHp=(cfg,id)=>{if(cfg.mode!=='asym'||cfg.kind==='scn'||!id||!CHARS[id])return undefined;if(cfg.boy)return CHARS[id].master?undefined:ASYM_HP[id];
- const c=cfg.chars||{},o=c.red===id?c.blue:c.red;return o?canSig(...canHam(id,o,cfg.xm))[0]:ASYM_HP[id]};
+// Boy Savaşları'nda da geçerli: Ortak Efendi (erlik_m, ulgen_m) kendi tanrısının satırıyla sayılır, ortak canlar (cfg.hp) değişmez
+const asymHp=(cfg,id)=>{if(cfg.mode!=='asym'||cfg.kind==='scn'||!id||!CHARS[id])return undefined;if(cfg.boy&&CHARS[id].master)return undefined;
+ const c=cfg.chars||{},o0=c.red===id?c.blue:c.red,o=cfg.boy&&o0?o0.replace(/_m$/,''):o0;return o?canSig(...canHam(id,o,cfg.xm))[0]:ASYM_HP[id]};
 // başlangıç sağlığı en fazla BAS_MAX; Ortak Efendi ve kuşatma katının sağlığı (hpTav) maçtan maça taşındığı için dışarıda
 const BAS_MAX=55,basCan=(cfg,sd,h)=>cfg.hpTav&&cfg.hpTav[sd]?h:Math.min(BAS_MAX,h);
 function newG(cfg){
@@ -6990,6 +6990,7 @@ function kismetAuto(){if(!PROFS||!tutDone())return;const st=kState();if(st.done)
 /* ================= YENİ SÜRÜM PENCERESİ VE DEĞİŞİKLİK GÜNLÜĞÜ ================= */
 // En yeni sürüm en üstte. Her güncellemede buraya yeni sürümün maddeleri eklenir; oyun açılışta bu sürümün maddelerini bir kez gösterir.
 const CHANGELOG=[
+ ['1.47.1-beta',['Boy Savaşları\'nda da başlangıç sağlığın artık rakip tanrıya göre değişiyor (25 ile 39 arası). Kuşatma katlarının ve Ortak Efendi\'nin sağlığı aynı kaldı.','Ulu Ateş artık şifa sınırını da yükseltiyor: üçüncü seviyede 42 sağlığa kadar iyileşebilirsin.']],
  ['1.47.0-beta',['Asimetrik maçlarda tanrıların başlangıç sağlığı artık rakibe göre değişiyor. Her eşleşme binlerce denemeyle ayrı ayrı dengelendi; sağlık hep 25 ile 39 arasında.','Kurultay\'ın ve Büyük Toy\'da aynı taraftan iki tanrının karşılaştığı maçların kendi sağlık ayarı var.','Karakter ekranında yazan başlangıç sağlığı, seçtiğin rakibe göre değişir.','Düzeltme: Terazi baskısı rakibe eklenen sağlığı artık doğru hesaplıyor.']],
  ['1.46.2-beta',['Asimetrik maçlarda dört tanrının başlangıç sağlığı dengelendi: Erlik 21, Kömür 30, Matır 31, Temir 35.']],
  ['1.46.1-beta',['Maç başındaki sağlık canlandırması artık Boy Savaşları dışında her modda var: 30\'dan farklı başlayan taraf bunu portresinde görür.','Hiçbir rakip artık 55\'ten fazla sağlıkla başlamaz. Ortak Efendi ve kuşatma katları bunun dışındadır.']],
@@ -7818,7 +7819,7 @@ let BOY_KAY=0;const bSimdi=()=>Date.now()+BOY_KAY; // sınamada zaman ileri alı
 const boyE=()=>{const E=Object.assign({b:null,od:[],es:{}},lsGet('evu_boy',{}));if(E.b&&E.b.s)E.b.s.k=simK(E.b.s.k);return E},boyKay=E=>lsSet('evu_boy',E);
 /* ---- Otağ Çarşısı: eşyalar oyuncunundur (E.es = {anahtar: seviye}), boydan ayrılınca da durur ---- */
 const ESYA_F=[150,350,750],ESYA_L=[0,2,3], // seviye fiyatı (Yarmak) ve gereken otağ
- ESYA={hali:{n:'Halı',a:'Hazineye Yarmak daha sık gelir.',s:['50 dakikada bir','40 dakikada bir','30 dakikada bir']},sandik:{n:'Hazine Sandığı',a:'Hazine daha uzun süre birikir.',s:['10 saat','12 saat','14 saat']},ates:{n:'Ulu Ateş',a:'Boy maçlarına daha sağlıklı başlarsın.',s:['+1 sağlık','+2 sağlık','+3 sağlık']},balbal:{n:'Balbal',a:'Ortak Efendi\'ye ek hasar verirsin.',s:['+%10 hasar','+%20 hasar','+%30 hasar']},
+ ESYA={hali:{n:'Halı',a:'Hazineye Yarmak daha sık gelir.',s:['50 dakikada bir','40 dakikada bir','30 dakikada bir']},sandik:{n:'Hazine Sandığı',a:'Hazine daha uzun süre birikir.',s:['10 saat','12 saat','14 saat']},ates:{n:'Ulu Ateş',a:'Boy maçlarında başlangıç sağlığın ve şifa sınırın artar.',s:['+1 sağlık','+2 sağlık','+3 sağlık']},balbal:{n:'Balbal',a:'Ortak Efendi\'ye ek hasar verirsin.',s:['+%10 hasar','+%20 hasar','+%30 hasar']},
  davul:{n:'Savaş Davulu',a:'Kuşatmada yenildiğin kata daha erken dönersin.',s:['50 dakika','40 dakika','30 dakika']},kimiz:{n:'Kımız Tulumu',a:'Ortak Efendi\'den daha çok Yarmak alırsın.',s:['+%10 Yarmak','+%20 Yarmak','+%30 Yarmak']},tunek:{n:'Kartal Tüneği',a:'Kuşatmada kalenizin katları daha hızlı iyileşir.',s:['9 dk\'da 1 can','8 dk\'da 1 can','7 dk\'da 1 can']},agac:{n:'Dilek Ağacı',a:'Her hafta Tamga verir.',s:['5 Tamga','10 Tamga','15 Tamga']}};
 const esV=(k,E)=>((E||boyE()).es||{})[k]||0,hzDk=E=>60-10*esV('hali',E),hzSa=E=>8+(esV('sandik',E)?2*esV('sandik',E):0),hzTop=(E,b)=>Math.round(hzSa(E)*60/hzDk(E)*OTAG[b.lv].hz),kuBek=E=>(60-10*esV('davul',E))*6e4,kuDk=(E,w)=>w?10-esV('tunek',E):10,efYr=(E,y)=>Math.round((y||0)*(1+.1*esV('kimiz',E)));
 const evAd=k=>EVENTS.find(e=>e.key===k),bPick=(R,L)=>L[Math.floor(R()*L.length)%L.length];
@@ -8039,7 +8040,7 @@ function bzBasla(id,i,h){if(!netOk())return netErr();const E=boyTik(),b=E.b,z=b&
  if(sv){if(!d.m||d.m.yz||d.m.oyn)return showMenu('bozak',false);h=d.g;op=d.m.g;e=d.m.e;d.m.oyn=1;d.m.bek=0}else{if(a.c!==0||d.m||a.kp||z.din>now||(a.L||{})[h]||CHARS[h].side===CHARS[d.g].side)return showMenu('bozak',false);op=d.g;e=d.e;d.m={u:'me',e:rkGet().elo,g:h,b:now,oyn:1}}
  d.m.t=now+60*DK;z.oy++;const me=CHARS[h].side,os=CHARS[op].side,u=sv?d.m.u:d.u,v=divOf(e),dz=u?divDiff(v):BZ_ZOR[bzP(a.h)],dk=botDeste(os,op,tierOf(v),dz)||0,mp=myProf(),A=u&&aiProf(u,e),R=bzBoy(b,sv?a.c:a.o),
   cfg={kind:'1p',mode:'asym',events:false,human:me,abFor:{red:true,blue:true},nick:{[me]:profName(),[os]:uAd(u)},think:null,chars:{[me]:h,[os]:op},diff:{[os]:dz,[me]:'normal'},boy:{k:'bz',id,i,sv,h:a.h,a:b.s,ad:b.ad,r:R?R.s:null,rad:R?R.ad:'Nöbetçiler',d:BZ_BG[bzP(a.h)],bas:0,max:0,pp:{[me]:{fr:mp.fr,sb:[]},[os]:{fr:A?A.fr:null,bk:A?A.bk:null,sb:[]}}}};
- const md=onDeck(h);cfg.decks={...(dk?{[os]:dk}:{}),...(md?{[me]:md}:{})};if(esV('ates',E))cfg.hp={[me]:(asymHp(cfg,h)||START_HP)+esV('ates',E)};(MS.byH=MS.byH||{})[me]=h;b.mac={k:'bz',sz:z.id,id,i,sv,h};boyKay(E);saveAll();boyVS(cfg,me,os).then(()=>startGame(cfg))}
+ const md=onDeck(h);cfg.decks={...(dk?{[os]:dk}:{}),...(md?{[me]:md}:{})};boyAtes(cfg,me,h,E);(MS.byH=MS.byH||{})[me]=h;b.mac={k:'bz',sz:z.id,id,i,sv,h};boyKay(E);saveAll();boyVS(cfg,me,os).then(()=>startGame(cfg))}
 function bzSonuc(b,m,won){const z=b.bz,a=z&&z.id===m.sz&&bzBul(z,m.id),d=a&&a.D&&a.D[m.i],now=bSimdi();if(won&&z)z.din=now+BZ_DIN;if(!d||d.r!=null||!d.m||!d.m.oyn)return{gec:1,won};if(!won&&!m.sv)(a.L=a.L||{})[m.h]=1;bzMacBit(b,a,d,m.sv?(won?0:1):(won?1:0),now);a.sn=now;const [w,l]=bzSay(a);bzIler(b,now);return{won,w,l,bit:!z.A.includes(a),n:a.h,op:!z.A.includes(a)&&z.sb&&z.sb.id===a.id?z.sb.d:null}}
 // savunma çağrısı ve haberler: maçta da menüde de ekranın üstünden iner
 let BZT=0;
@@ -8074,6 +8075,8 @@ function boyMacYaz(E){const b=E.b,m=b&&b.mac,now=bSimdi();if(!m)return null;b.ma
  const k=b.ku;if(!k||k.id!==m.id||k.son)return{gec:1,d:0};const d=kuVur(k,0,m.y,m.f,'me',m.d,now),q=k.K[0][m.y][m.f];if(q.hp>0)k.cd[m.y*3+m.f]=now+kuBek(E);if(k.bit)kuBitir(E,b);return{d,hp:q.hp,max:q.max}}
 const bRak=()=>G.players[1-G.me],bHasar=()=>{const c=G.cfg.boy;return Math.max(0,c.bas-(G.boyDis||0)-Math.max(0,bRak().hp))};
 function boyGun(){if(FAST||!G.cfg.boy||G.boySon)return;const E=boyE();if(E.b&&E.b.mac){E.b.mac.d=bHasar();boyKay(E)}}
+// Ulu Ateş: başlangıç sağlığını ve şifa sınırını birlikte artırır, ikisi de 39'u aşabilir
+function boyAtes(cfg,me,h,E){const n=+esV('ates',E)||0;if(!n)return;cfg.hp=Object.assign({},cfg.hp,{[me]:(asymHp(cfg,h)||START_HP)+n});cfg.hpTav=Object.assign({},cfg.hpTav,{[me]:{m:MAX_HP+n,t:MAX_HP+n}})}
 function boyBasla(k,h,y,f){if(!netOk())return netErr();const E=boyTik(),b=E.b,me=CHARS[h].side,op=me==='red'?'blue':'red',cfg={kind:'1p',mode:'asym',events:false,human:me,abFor:{red:true,blue:true},nick:{[me]:profName()},think:null};
  if(k==='ef'){const e=b.ef,n=efYet(e),z=EF_ZOR[e.lv],dz=z==='mix'?'legend':z;if(e.hp<=0||!efHak(b)||op!==e.yan)return showMenu('boyef',false);
   const ab=[...aiMasterAb(op,dz)],P=shuffle(ABALL.filter(a=>a.god&&CHARS[a.god].side===op&&!ab.includes(a.key)).map(a=>a.key));while(ab.length<n)ab.push(P.pop());
@@ -8082,7 +8085,7 @@ function boyBasla(k,h,y,f){if(!netOk())return netErr();const E=boyTik(),b=E.b,me
  else{const u=b.ku,q=u&&u.K&&!u.son&&u.K[0][y][f];if(!q||q.hp<=0||kuAcik(u.K[0],y)!==f||CHARS[q.g].side!==op||kuMesgul(u,0,y,f)||(u.cd[y*3+f]||0)>bSimdi())return showMenu('boyku',false);
   const v=divOf(q.e),dz=q.u?divDiff(v):'normal';if(!q.dk){q.dk=botDeste(op,q.g,tierOf(v),dz)||0;q.dz=dz}
   Object.assign(cfg,{chars:{[me]:h,[op]:q.g},diff:{[op]:q.dz,[me]:'normal'},boy:{k,y,f,bas:q.hp,max:q.max,a:b.s,ad:b.ad,r:u.r.s,rad:u.r.ad,d:KU_YOL[y].bg,son:Date.now()+KU_MAC+2600},hep:u.ev[y]});if(q.dk)cfg.decks={[op]:q.dk};cfg.nick[op]=uAd(q.u);const mp=myProf(),A=q.u&&aiProf(q.u,q.e);cfg.boy.pp={[me]:{fr:mp.fr,sb:[]},[op]:{fr:A?A.fr:null,bk:A?A.bk:null,sb:[]}};u.me.n++;b.mac={k,id:u.id,y,f,d:0}}
- cfg.hp={[op]:cfg.boy.bas};if(esV('ates',E))cfg.hp[me]=(asymHp(cfg,h)||START_HP)+esV('ates',E);cfg.hpTav={[op]:{m:cfg.boy.bas,t:cfg.boy.max}};const md=onDeck(h);if(md)(cfg.decks=cfg.decks||{})[me]=md;(MS.byH=MS.byH||{})[me]=h;boyKay(E);saveAll();
+ cfg.hp={[op]:cfg.boy.bas};cfg.hpTav={[op]:{m:cfg.boy.bas,t:cfg.boy.max}};boyAtes(cfg,me,h,E);const md=onDeck(h);if(md)(cfg.decks=cfg.decks||{})[me]=md;(MS.byH=MS.byH||{})[me]=h;boyKay(E);saveAll();
  boyVS(cfg,me,op).then(()=>startGame(cfg))}
 function boyVS(cfg,me,op){return new Promise(r=>{const o=document.createElement('div'),c=cfg.boy;o.className='byvs';o.innerHTML=`<div class="yn">${sancakIm(c.a,420)}<div class="p">${fpic(cfg.chars[me],c.pp&&c.pp[me].fr,190)}<b>${esc(profName())}</b><span>${esc(c.ad)}</span></div></div><div class="vs gold">VS<small>${c.k==='ef'?'Ortak Efendi':`${c.h?`${c.h}<br>${c.sv?'Savunma':'Akın'}`:`${KU_YOL[c.y].n} · ${c.f+1}. kat`}`}</small></div><div class="yn sg"><div class="p">${fpic(cfg.chars[op],c.pp&&c.pp[op].fr,190)}<b>${esc(c.k==='ef'?CHARS[cfg.chars[op]].name:cfg.nick[op])}${c.k==='ef'?'':AIB}</b><span>${c.rad?esc(c.rad):fmtN(c.bas)+' sağlık'}</span></div>${c.r?sancakIm(c.r,420):''}</div>`;
  document.querySelectorAll('.flask').forEach(e=>e.remove());$('#stage').appendChild(o);sfx.reveal();setTimeout(()=>{r();setTimeout(()=>{o.classList.add('out');setTimeout(()=>o.remove(),450)},250)},2400)})}

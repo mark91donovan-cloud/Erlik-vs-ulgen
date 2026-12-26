@@ -2633,7 +2633,6 @@
 "Hazine Sandığı":"Treasury Chest",
 "Hazine daha uzun süre birikir.":"The treasury fills for longer.",
 "Ulu Ateş":"Great Fire",
-"Boy maçlarına daha sağlıklı başlarsın.":"You start clan matches with more health.",
 "+1 sağlık":"+1 health",
 "+2 sağlık":"+2 health",
 "+3 sağlık":"+3 health",
@@ -3495,5 +3494,8 @@
 "Asimetrik maçlarda tanrıların başlangıç sağlığı artık rakibe göre değişiyor. Her eşleşme binlerce denemeyle ayrı ayrı dengelendi; sağlık hep 25 ile 39 arasında.":"In asymmetric matches, a god's starting health now depends on the opponent. Every matchup was balanced separately over thousands of test games; health always stays between 25 and 39.",
 "Kurultay'ın ve Büyük Toy'da aynı taraftan iki tanrının karşılaştığı maçların kendi sağlık ayarı var.":"Kurultay, and Great Feast matches between two gods of the same side, have their own health values.",
 "Karakter ekranında yazan başlangıç sağlığı, seçtiğin rakibe göre değişir.":"The starting health shown on the character screen changes with the opponent you pick.",
-"Düzeltme: Terazi baskısı rakibe eklenen sağlığı artık doğru hesaplıyor.":"Fix: Weight of the scales now calculates the health added to your opponent correctly."
+"Düzeltme: Terazi baskısı rakibe eklenen sağlığı artık doğru hesaplıyor.":"Fix: Weight of the scales now calculates the health added to your opponent correctly.",
+"Boy maçlarında başlangıç sağlığın ve şifa sınırın artar.":"Raises your starting health and healing limit in clan matches.",
+"Boy Savaşları'nda da başlangıç sağlığın artık rakip tanrıya göre değişiyor (25 ile 39 arası). Kuşatma katlarının ve Ortak Efendi'nin sağlığı aynı kaldı.":"In Clan Wars, your starting health now also depends on the opposing god (between 25 and 39). The health of siege floors and the Common Lord is unchanged.",
+"Ulu Ateş artık şifa sınırını da yükseltiyor: üçüncü seviyede 42 sağlığa kadar iyileşebilirsin.":"Great Fire now also raises your healing limit: at level three you can heal up to 42 health."
 }
