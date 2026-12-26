@@ -67,15 +67,20 @@ python3 build.py --apk --aab # ikisi birden; .aab yalnız Google Play Console'a 
 - Ölçümler (asimetrik, Erlik–Ülgen): Zor, Normal'e karşı %93 (Yeraltı) / %90 (Gök). Efsanevi, Zor'a karşı %75 / %50;
   Zor-Zor tabanı %58 / %42 (bu seviyede Yeraltı biraz güçlü).
 - Denge sabitleri: `ASYM_HP` (asimetrik başlangıç sağlığı), `SCN_OPP_HP` (senaryo kat başına rakip sağlığı),
-  `SCN_HERO_HP` (kahramana göre rakip ek sağlığı), `FLOOR_DIFF` (kat zorlukları: 1–2 Normal, 3–4 Zor, 5–9 Efsanevi; rakibin yetenekleri her katta açık), `FLOOR_RED` (kart gücü; eksi = güçlü, Efendilere de uygulanır),
+  `SCN_HERO_HP` (kahramana göre rakip ek sağlığı), `FLOOR_RED` (kart gücü; eksi = güçlü, Efendilere de uygulanır),
   `RANK_DIFF` (dereceli lig başına zorluk dağılımı).
-- **Kolaylaşma kuralı** (senaryo): ölünen katta her ölüm rakibin kararlarının %20'sini daha düşük seviyeye indirir (`SCN_KOL`, `SCN_ALT`, sayaç `runOf(h).kol`), kat geçilince sıfırlanır; can ve kart değişmez.
-  Efsanevi doğrudan Normal'e iner, çünkü senaryoda Efsanevi = Zor ölçüldü. `mix.her` her kararda `zar(p)` atar; ileri oynatmada (`legRun`) `q.mix=null` şart, yoksa iç içe oynatma kilitlenir. Sınama: `node araclar/sim/kolaylasma.js`.
-- **Bitirince +1 zorluk**: `RUN[h].win` = kahramanın yolu kaç kez bitirdiği (`newRun` sonrası taşınır). `win` varsa `katZor(h,f)` her katı bir üst zorluğa çıkarır (Efsanevi kalır); `zorUyar` ilk açılışta bir kez uyarır (`R.uyar`). Eski kayıtlarda sayı destandan okunur (`eskiBitirenler`).
+- **Kat zorluğu** (1.46): senaryo rakibi `p.kat` taşır; düşünme gücü `KATZ[kat]` (denenen hamle 2+2i, ileri bakılan gün i, sınama 4+3i; i=4 yani 5. kat = `MYTH`). `kat` doluyken `legRun` oyuncunun gerçek destesini kullanmaz: `tahminDeste` tanrının ilk destesinden açıkta görülenleri düşer; hazırlanan gizli yetenek de görülmez.
+  Rakip sağlığı en az 25 (daha azı şanslı elle 2 günde bitiyordu). Asıl güç sıçraması ileri bakmanın ilk gününde (2. kat); 5. kattan sonra düşünmeyi artırmak ölçümde zorlaştırmadı.
+- **Stil öğrenme** (1.46, 5. kattan sonra; oyuncuya bilerek yazılmaz, ölçülmedi): `stilOgren` her insan kararında `evu_stil`'i günceller, `STIL` maç başında okunur. Pay `stilPay`: 5. kat %50, her kat +%10, ölünen katta kolaylaşma kadar azalır; `p.ogr` günlük zar. Etkisi yalnız `legRun` içindeki oyuncu kopyasında (`op.stil`, `hardPlay`). Simülasyonda (FAST) kapalı.
+- **Kolaylaşma kuralı** (senaryo): ölünen katta her ölüm rakibin kararlarının %20'sini Normal'e (ileri bakmadan) indirir (`SCN_KOL`, sayaç `runOf(h).kol`), kat geçilince sıfırlanır; can ve kart değişmez.
+  `mix.her` her kararda `zar(p)` atar; ileri oynatmada (`legRun`) `q.mix=null` şart, yoksa iç içe oynatma kilitlenir. Sınama: `node araclar/sim/kolaylasma.js`.
+- **Senaryo açılışı** (1.46): iki taraf 30'dan başlar, `canAcilis` farkı portrede gösterir (çizik / şifa ışığı); 3B efekt bilerek yok.
+- **Bitirince daha zor**: `RUN[h].win` = kahramanın yolu kaç kez bitirdiği (`newRun` sonrası taşınır). `win` varsa rakipler iki kat yukarıdaki gibi düşünür; `zorUyar` ilk açılışta bir kez uyarır (`R.uyar`). Eski kayıtlarda sayı destandan okunur (`eskiBitirenler`).
 - **Azami sağlık**: şifa en fazla `maxHp` (39) yapar, ama her iyileşme `canEk(p,n)` ile yazılmalı; doğrudan `Math.min(maxHp,…)` 39'dan yüksek başlayan senaryo rakibinin canını düşürüyordu (1.18 hatası). Çubukta görünen tavan `p.hpTop`.
 - **Son vuruş**: `sonVurus` (yakınlaşma `translate/scale`, `YAV` = efekt süre çarpanı) ve `sonBitir`; `applyHit` sarmalar. **Kart öner**: `oneriler(h)`, ağırlıklar `ONW` = simülasyondaki `w0`. **Ölüm ekranı**: `olumYol`. **Yazı boyutu**: maçta CSS (`fs-*`, telefon için ayrı satır), menüde `yaziOlc`.
 - 1.19.0 ölçümü (şifa düzeltmesi sonrası, 72 yolculuk): ortalama 6,25 (±0,6). Yolu bitirmiş kahraman (`BITMIS=1`, 36 yolculuk): 9,7 (±1,3).
 - 1.18.0 ölçümü (Zor yapay zekâ oynar, `araclar/sim/yolculuk.js`, 180 yolculuk): senaryo ortalama 6,6 denemede biter, karakterler 5,9–8,3 (en zor Kızagan). Hedef: 6–7. Asimetrikte herkes %45–54 (`asim.js`).
+- 1.45–1.46 ölçümleri (`yolculuk.js`, her yolculuk **ayrı node süreci**: `xargs -P4`): eski ayar 7,28 (±0,47; 216 yolculuk), sağlık düşünce 5,60 (±0,28; 216), kat zorluğuyla 6,65 (±0,47; 144; 2. kat %76 ile fazla zordu, −8 sağlık bunun için). Rakibe her yerde ±1 sağlık ≈ ±0,34 deneme. Kahraman başına 8–12 yolculuk ±1–3 deneme oynar, tek kahramana buna bakıp ayar yapma.
 - Senaryo haritasında rakibin sağlık/zorluk/kart bilgisi **bilerek** yazılmaz; Satıg'da özellik yalnız kılıca eklenir.
 - Oyunda "tur" yerine **"gün"** denir (seslendirmeler "tur" der, bu kabul edildi).
 - **Tamga** (premium para, `evu_tamga`: `tmgGet/tmgAdd`): Günlük Kısmet'ten gelir, Market'te (`MENU.market`, fiyatlar `MKT`) harcanır.

@@ -147,6 +147,14 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0d0a12;font-family:
 
 /* fx */
 .float{position:absolute;font-size:46px;font-weight:bold;pointer-events:none;z-index:999;text-shadow:0 3px 0 #000,0 0 14px #000;animation:floatup 1.3s ease-out forwards}
+.cac{position:absolute;z-index:998;pointer-events:none;border-radius:50%}.cac svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.cac b{position:absolute;left:255%;top:50%;font:900 64px Georgia,serif;color:#7dffa0;-webkit-text-stroke:9px #04240f;paint-order:stroke fill;white-space:nowrap;animation:cacS 1.9s ease-out both}.cac.az b{color:#ff6a4a;-webkit-text-stroke-color:#2a0505}
+.cac.az path{fill:#b30f0f;stroke:#ffd9c0;stroke-width:1.1;stroke-linejoin:round;transform-origin:85% 10%;animation:cacC 1.8s ease-out both}
+.cac.ar circle{fill:#39e07a;transform-origin:50% 50%;animation:cacI 1.6s ease-out both}.cac.ar path{stroke:#d8ffe4;stroke-width:5;stroke-linecap:round;fill:none;animation:cacA 1.5s ease-out both}
+@keyframes cacS{0%{transform:translate(-50%,-50%) scale(2.1);opacity:0}14%{transform:translate(-50%,-50%) scale(1);opacity:1}72%{transform:translate(-50%,-50%);opacity:1}100%{transform:translate(-50%,-85%);opacity:0}}
+@keyframes cacC{0%{transform:scale(0);opacity:1}12%{transform:scale(1);opacity:1}70%{transform:scale(1);opacity:.9}100%{transform:scale(1);opacity:0}}
+@keyframes cacI{0%{transform:scale(.3);opacity:0}25%{transform:scale(1);opacity:.55}100%{transform:scale(1.18);opacity:0}}
+@keyframes cacA{0%{transform:translateY(16px);opacity:0}30%{opacity:1}100%{transform:translateY(-48px);opacity:0}}
 .float.dmg{color:#ff5544}.float.heal{color:#5dff8c}.float.info{color:#ffe08a;font-size:30px}
 @keyframes floatup{0%{transform:translate(-50%,0) scale(.6);opacity:0}15%{transform:translate(-50%,-10px) scale(1.25);opacity:1}100%{transform:translate(-50%,-90px) scale(1);opacity:0}}
 .shard{position:absolute;width:14px;height:14px;z-index:998;pointer-events:none;background:linear-gradient(135deg,#ffe08a,#8a5a1a);clip-path:polygon(50% 0,100% 60%,30% 100%,0 40%)}
@@ -2482,9 +2490,8 @@ const FLOORS={
   {rule:'Kara Ordu',desc:'Karaş iki günde bir (çift günlerde) 4 kart oynayabilir.',opp:{altPlay:1}},
   {rule:'Yeraltının Efendisi',desc:'Efendi Erlik kendi kurduğu destesi ve seçtiği iki yetenekle Efsanevi seviyede bekliyor: her hamlesini ileriyi hesaplayarak yapar. Ama Ülgen\'in inişi onu yıprattı.',opp:{hp:25}},
  ]};
-const FLOOR_DIFF={sky:['hard','hard','legend','legend','myth','myth','myth','myth','myth'],under:['hard','hard','legend','legend','myth','myth','myth','myth','myth']}; // 1.18.0: 1–2 Normal, 3–4 Zor, 5–9 Efsanevi
 const FLOOR_RED={sky:[0,0,1,0,0,0,0,-1,-1],under:[0,0,0,0,0,0,0,0,0]}; // kart değerleri bu kadar düşük; eksi = daha güçlü (son rakibe de uygulanır)
-const SCN_OPP_HP={sky:[-6,-1,8,15,5,20,9,19,12],under:[-3,-2,-11,-2,3,0,8,15,20]}; // katlara göre rakibe ek sağlık (senaryo dengesi)
+const SCN_OPP_HP={sky:[-6,-9,8,15,5,20,9,19,12],under:[-3,-10,-11,-2,3,0,8,15,20]}; // katlara göre rakibe ek sağlık (senaryo dengesi)
 function scaledDeck(spec,r){return spec.map(([t,v,sp,n,u])=>[t,Math.min(t==='hammer'?4:10,Math.max(1,v-r)),(sp==='lethal'&&r>=2&&!u)?null:sp,n,u,...(r<0?[Math.min(t==='hammer'?4:10,v-r)-v]:[])])} // 6. öğe: kartta gizlenen artış, kartlar açılınca görünür
 // Gün olayları (her 3 günde bir, o gün boyunca iki tarafı etkiler)
 const EVENTS=[
@@ -2550,7 +2557,7 @@ const ICON={
  banner:'<svg class="ti" viewBox="0 0 24 24"><path d="M11.1 8.5h1.8V23h-1.8zM7.6 1.2a4.5 4.5 0 0 0 8.8 0 4.6 4.6 0 0 1-3.5 3.1V8h-1.8V4.3a4.6 4.6 0 0 1-3.5-3.1zM10.4 9C6.6 9.4 4 12 4.2 15.6c.1 1.7.8 3 .4 5 2.8-1.5 4.4-3.7 4.5-6.2.1-2 .5-3.3 1.3-4zM13.6 9c3.8.4 6.4 3 6.2 6.6-.1 1.7-.8 3-.4 5-2.8-1.5-4.4-3.7-4.5-6.2-.1-2-.5-3.3-1.3-4z"/></svg>'};
 
 /* ---------------- ses ---------------- */
-const VERSION='1.45.1-beta';
+const VERSION='1.46.0-beta';
 const OPT_DEF={music:.3,sfx:.8,speed:'normal',bgAnim:true,hand:'row',fsStart:true,talk:true,voice:.9,fit:'contain',tab:'genel',defDiff:'ask',defEv:'ask',evFix:null,confirmPlay:false,autoDef:'ask',vol:1,vfx:true,fsz:'normal',logShow:true,shake:true,vib:true,notif:true,graph:true,subs:true,dil:'oto'};
 let OPT=Object.assign(JSON.parse(JSON.stringify(OPT_DEF)),(()=>{try{return JSON.parse(localStorage.getItem('evu_opt')||'{}')}catch(e){return{}}})());
 if(OPT.defDiff==='easy')OPT.defDiff='normal';
@@ -2738,7 +2745,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 function mk(side,charId,o={}){const ab={};const hasAb=!!o.abil;const abl=o.abl||GODAB[charId]||null;if(hasAb)(abl?abl.map(k=>ABALL.find(a=>a.key===k)):ABIL[facOf(side)]).forEach(a=>ab[a.key]=o.abUses&&o.abUses[a.key]!=null?o.abUses[a.key]:a.uses);
  const mod=Object.assign({swordBonus:0,fastBonus:0,shieldBonus:0,hammerBonus:0,drawBonus:0,healMult:1,playMax:MAX_PLAY,regen:0,burn:0,startShield:0},o.mod||{});
  const hp=o.hp||START_HP;
- return{side,fac:facOf(side),idx:side==='red'?0:1,charId,abl,name:CHARS[charId].name,hp,maxHp:MAX_HP,hpTop:Math.max(MAX_HP,hp),deck:buildDeck(side),discard:[],out:[],hand:[],reserve:[],shield:null,trap:null,tug:null,played:[],ctrl:'ai',diff:o.diff==='legend'||o.diff==='myth'?'hard':o.diff==='easy'?'normal':(o.diff||'normal'),myth:o.diff==='myth',legend:o.diff==='legend'||o.diff==='myth',mix:o.mix||null,ab,hasAb,armed:null,mod}}
+ return{side,fac:facOf(side),idx:side==='red'?0:1,charId,abl,name:CHARS[charId].name,hp,maxHp:MAX_HP,hpTop:Math.max(MAX_HP,hp),deck:buildDeck(side),discard:[],out:[],hand:[],reserve:[],shield:null,trap:null,tug:null,played:[],ctrl:'ai',diff:o.diff==='legend'||o.diff==='myth'?'hard':o.diff==='easy'?'normal':(o.diff||'normal'),myth:o.diff==='myth',legend:o.diff==='legend'||o.diff==='myth',mix:o.mix||null,kat:o.kat==null?null:o.kat,ab,hasAb,armed:null,mod}}
 function M(p,k){const e=G.ev&&G.ev.mod?G.ev.mod[k]:undefined;if(k==='healMult')return p.mod.healMult*(e||1);return (p.mod[k]||0)+(e||0)}
 const drawN=p=>Math.max(1,HAND_DRAW+M(p,'drawBonus')+(G&&G.ev&&G.ev.key==='terazi'&&p.hp<other(p).hp?1:0)-(p.drawPen||0)+(p.mod.firstDraw&&G.turn<=1?p.mod.firstDraw:0));
 const resMax=p=>MAX_RESERVE+(p.mod.resBonus||0);
@@ -3054,7 +3061,7 @@ function newG(cfg){
    if(SCALE_MIX[od]){const [lo,hi,q]=SCALE_MIX[od][S.lvl-1];cfg.mix=Object.assign({},cfg.mix,{[o]:{lo,hi,q}})}
    else{const H=SCALE_HARD[o];cfg.mods=Object.assign({red:{},blue:{}},cfg.mods);cfg.mods[o]=Object.assign({},cfg.mods[o]);cfg.mods[o].startShield=Math.max(cfg.mods[o].startShield||0,H.ss[S.lvl-1]);
     cfg.hp=Object.assign({},cfg.hp);cfg.hp[o]=(cfg.hp[o]||START_HP)+H.hp[S.lvl-1];}}}
- G.players=['red','blue'].map(sd=>mk(sd,cfg.chars[sd],{abil:cfg.abFor&&cfg.abFor[sd],abl:cfg.abl&&cfg.abl[sd],abUses:cfg.abUses&&cfg.abUses[sd],diff:cfg.diff&&cfg.diff[sd],mix:cfg.mix&&cfg.mix[sd],mod:cfg.mods&&cfg.mods[sd],hp:(cfg.hp&&cfg.hp[sd])||asymHp(cfg,cfg.chars[sd])}));
+ G.players=['red','blue'].map(sd=>mk(sd,cfg.chars[sd],{abil:cfg.abFor&&cfg.abFor[sd],abl:cfg.abl&&cfg.abl[sd],abUses:cfg.abUses&&cfg.abUses[sd],diff:cfg.diff&&cfg.diff[sd],mix:cfg.mix&&cfg.mix[sd],kat:cfg.kat&&cfg.kat[sd],mod:cfg.mods&&cfg.mods[sd],hp:(cfg.hp&&cfg.hp[sd])||asymHp(cfg,cfg.chars[sd])}));
  if(cfg.hpTav)for(const p of G.players){const h=cfg.hpTav[p.side];if(h){p.maxHp=h.m;p.hpTop=h.t}} // Efendi ve kuşatma katı: şifa, maça başlanan sağlığı geçemez
  for(const p of G.players){
   p.ctrl=(cfg.human===p.side||cfg.human==='both')?'human':'ai';
@@ -3074,7 +3081,7 @@ const scnHeroes=()=>['erlik','ulgen',...unlockedChars().filter(id=>!['erlik','ul
 // senaryoya özel lütuf: simülasyonda zor kalan tanrıların kendi yeteneklerine her maç fazladan hak (1v1 dengesini bozmaz)
 const TAL_EVERY=3; // ölünce tılsım teklifi her 3. ölümde gelir
 // senaryoda çok hızlı biten kahramanlara rakip ek sağlığı (simülasyonla)
-const SCN_HERO_HP={erlik:16,temir:4,yabas:0,badis:10,komur:11,kistey:7,singay:6,matir:15,karas:19,ulgen:4,pura:2,karsit:19,karakus:-1,katay:13,ayata:7,gunana:4,mergen:2,kizagan:-1}; // 1.29.0: ortak kasadan 100 Yarmak çekilen yolculuk 5,4 denemeye inmişti; ortalama yeniden 6–7 olsun diye artırıldı. 1.18.0: rakibe ek sağlık; Zor yapay zekânın oynadığı yolculuklarla her kahraman ortalama 6–7 denemede bitirecek biçimde ayarlandı
+const SCN_HERO_HP={erlik:16,temir:4,yabas:0,badis:10,komur:11,kistey:7,singay:6,matir:15,karas:19,ulgen:4,pura:2,karsit:19,karakus:-1,katay:13,ayata:7,gunana:4,mergen:2,kizagan:-1}; // 1.46.0: en uzun süren dokuz kahramanda düşürüldü. 1.29.0: ortak kasadan 100 Yarmak çekilen yolculuk 5,4 denemeye inmişti; ortalama yeniden 6–7 olsun diye artırıldı. 1.18.0: rakibe ek sağlık; Zor yapay zekânın oynadığı yolculuklarla her kahraman ortalama 6–7 denemede bitirecek biçimde ayarlandı
 const SCN_LUTUF={pura:{yolu:1},karsit:{savur:3,ters:2},kizagan:{nara:2,duvar:1},ayata:{dolunay:1},karas:{harac:1},matir:{solen:1},badis:{kemgoz:1},komur:{kul:1},karakus:{dalis:1},kistey:{kanemme:1}};
 const baseUses=(h,k)=>{const a=ABALL.find(x=>x.key===k);return abKeys(h).includes(k)?a.uses+((SCN_LUTUF[h]||{})[k]||0):0};
 // Türkçe ek: isimden sonra ünlü uyumuna göre 'in (ilgi), 'i (belirtme), 'e (yönelme) ekleri
@@ -3227,10 +3234,8 @@ function shopBuy(h,kind,item){const r=runOf(h);
  if(kind==='ab') r.ab[item.key]=(r.ab[item.key]||0)+1; else runAddCard(r,item);
  return true}
 // Ölünen kat kolaylaşır: o katta her ölüm, rakibin kararlarının %20'sini daha düşük seviyeye indirir; kat geçilince sıfırlanır (R.kol).
-// Efsanevi doğrudan Normal'e iner: senaryoda Efsanevi ile Zor eşit güçte ölçüldü, Zor'a inmek hiç kolaylaştırmıyordu.
-const SCN_KOL=.2,SCN_ALT={myth:'hard',legend:'hard',hard:'normal'};
-// Kahraman yolu bir kez bitirdiyse (R.win) bütün rakipler bir üst zorlukta oynar; Efsanevi olan öyle kalır
-const katZor=(h,f)=>{const d=FLOOR_DIFF[pathOf(h)][f];return runOf(h).win?{normal:'hard',hard:'legend',legend:'myth'}[d]||d:d};
+const SCN_KOL=.2;
+// Rakibin düşünme gücü katla artar (KATZ). Kahraman yolu bir kez bitirdiyse (R.win) her rakip iki kat yukarıdaki gibi düşünür.
 function scnCfg(hero,floor){
  const path=pathOf(hero),P=PATHS[path],F=FLOORS[path][floor],heroSide=CHARS[hero].side,oppSide=heroSide==='red'?'blue':'red',foe=P.foes[floor],ra=runAbl(hero);
  const mods={red:{},blue:{}};Object.assign(mods[oppSide],F.opp||{});
@@ -3241,14 +3246,14 @@ function scnCfg(hero,floor){
  if(T){addMod(T.mod);if(T.hp)addMod({hp:T.hp});if(T.oppHp)hp[oppSide]=(hp[oppSide]||START_HP)+T.oppHp}
  if(SCN_OPP_HP[path][floor])hp[oppSide]=(hp[oppSide]||START_HP)+SCN_OPP_HP[path][floor];
  if(SCN_HERO_HP[hero])hp[oppSide]=(hp[oppSide]||START_HP)+SCN_HERO_HP[hero];
- if(hp[oppSide])hp[oppSide]=Math.max(16,hp[oppSide]); // rakip çok düşük sağlıkla başlamasın
+ if(hp[oppSide])hp[oppSide]=Math.max(25,hp[oppSide]); // daha azı şanslı bir elle iki günde bitiyordu
  const nm=Object.assign({},R0.nextMod||{});const hpAdd=nm.hpAdd||0;delete nm.hpAdd;addMod(nm);
  if(hpAdd)hp[heroSide]=(hp[heroSide]||START_HP)+hpAdd;
  if(R0.wolf>0)addMod({drawBonus:1});
  if(R0.caravan){addMod({startShield:2});hp[oppSide]=(hp[oppSide]||START_HP)+3}
- const fd=katZor(hero,floor),kq=Math.min(1,SCN_KOL*((R0.kol||{})[floor]||0));
- return{kind:'scn',mode:'asym',events:false,chars:{[heroSide]:hero,[oppSide]:foe},human:heroSide,...(kq?{mix:{[oppSide]:{lo:fd,hi:SCN_ALT[fd],q:kq,her:1}}}:{}),
-  abFor:{[heroSide]:true,[oppSide]:true},diff:{[oppSide]:fd,[heroSide]:'normal'},mods,hp,
+ const kq=Math.min(1,SCN_KOL*((R0.kol||{})[floor]||0));
+ return{kind:'scn',mode:'asym',events:false,chars:{[heroSide]:hero,[oppSide]:foe},human:heroSide,...(kq?{mix:{[oppSide]:{lo:'myth',hi:'hard',q:kq,her:1}}}:{}),
+  kat:{[oppSide]:floor+(R0.win?2:0)},abFor:{[heroSide]:true,[oppSide]:true},diff:{[oppSide]:'myth',[heroSide]:'normal'},mods,hp,
   decks:{[heroSide]:runOf(hero).deck.map(e=>[...e]),[oppSide]:scaledDeck(CHARS[foe].master?aiMasterDeck(oppSide,BOSS_DECK):godDeck(oppSide,foe),FLOOR_RED[path][floor])},
   abl:{[heroSide]:ra.keys,...(CHARS[foe].master?{[oppSide]:aiMasterAb(oppSide,BOSS_DECK)}:{})},abUses:{[heroSide]:ra.uses},scn:{path,floor,hero}};
 }
@@ -3484,7 +3489,7 @@ async function talk(p,k){
 document.addEventListener('pointerdown',()=>{if(TALKSKIP)TALKSKIP()},true);
 function talkClear(){ENDV++;quipClear();voiceStop();if(TALKSKIP)TALKSKIP();document.querySelectorAll('.talk').forEach(e=>e.remove());document.body.classList.remove('talking')}
 async function runGame(cfg){
- CID=0;talkClear();
+ CID=0;talkClear();STIL=lsGet('evu_stil',null);
  if(cfg&&cfg.resume){ // kayıttan devam
   const sv=cfg.resume;G=sv.G;CID=sv.CID;LASTCFG=G.cfg;UI={};TUT=null;coachOff();
   for(const k in DISP)delete DISP[k];
@@ -3504,14 +3509,15 @@ async function runGame(cfg){
  for(const k in DISP)delete DISP[k];
  setMusic(battleTheme(cfg));renderBg();
  PANEL.title='';
+ const CA=cfg.kind==='scn'&&!FAST?G.players.map(p=>p.hp):null;if(CA)G.players.forEach(p=>p.hp=START_HP);
  render(); renderLog();
  const desc=cfg.kind==='scn'?`${PATHS[cfg.scn.path].name} · ${KAT(cfg.scn.path,cfg.scn.floor)} kat — ${FLOORS[cfg.scn.path][cfg.scn.floor].rule}: ${FLOORS[cfg.scn.path][cfg.scn.floor].desc}`
   :`${G.asym?'Asimetrik':'Standart'} mod${G.players.some(p=>p.hasAb)?', yetenekler açık':''}${cfg.events?', gün olayları açık':''}${cfg.kind==='1p'?', zorluk: '+DIFFNAME[G.players[1-G.me].diff]:''}`;
  log(tut?'Öğretici başladı.':`Oyun başladı: ${desc}.`);
  if(G.scaleL)log(`⚖ <b>Terazi baskısı ${G.scaleL}/5</b>: terazi senin tarafına ağır basıyor, rakibin daha zorlu.`);
+ if(cfg.kind==='scn'){await floorIntro(cfg);if(CA)await canAcilis(CA)}
  setPanel('Kurulum','Desteler karıştırıldı. Herkes 3 kart çekiyor.');
  if(tut) await tutSay('intro');
- if(cfg.kind==='scn') await floorIntro(cfg);
  if(!tut){const pr=G.players.find(x=>x.side==='red'),pb=G.players.find(x=>x.side==='blue');await talk(pr,'b');await talk(pb,'b')}
  sfx.shuffle(); await sleep(500);
  for(let i=0;i<3;i++) for(const p of G.players){ await drawOne(p); await update(220); }
@@ -3717,7 +3723,7 @@ async function humanPlay(p){
    if(!tutOK('play-sel',r.cid))continue;
    const i=UI.playSel.indexOf(r.cid);if(i>=0)UI.playSel.splice(i,1);else if(k<playMax(p))UI.playSel.push(r.cid);sfx.card();await update(220)}
  }
- const sel=UI.playSel;UI={};{const an=anKay('play',p);if(an){an.ids=[...sel];an.arm=p.armed||null;an.ok=1}}
+ const sel=UI.playSel;if(!TUT&&!FAST&&!RP&&G.mode!=='hot')stilOgren(p,sel);UI={};{const an=anKay('play',p);if(an){an.ids=[...sel];an.arm=p.armed||null;an.ok=1}}
  for(const id of sel){const c=p.hand.find(x=>x.id===id);removeFrom(p.hand,c);p.played.push(c)}
  if(!TUT&&!FAST){if(!sel.length)G.st.zeroPlay[p.idx]=true;
   if(p.played.filter(c=>c.fromRes===G.turn).length>=3)grant('res3');
@@ -3742,6 +3748,7 @@ const zar=p=>{if(!p.mix||!p.mix.her)return;const k=Math.random()<p.mix.q?p.mix.h
 async function aiTurn(p){
  // terazi baskısı (akıl): bu günün kararları bir üst seviyenin aklıyla verilebilir
  if(p.mix){if(p.mix.her)zar(p);else p.diff=Math.random()<p.mix.q?p.mix.hi:p.mix.lo}
+ if(p.kat!=null&&!FAST)p.ogr=Math.random()<stilPay(p);
  if(!G.par)setPanel('Rakip düşünüyor…',`${pname(p)} kartlarını seçiyor.`);
  // çek
  for(let i=0;i<drawN(p);i++){await aiDrawOne(p);await update(200)}
@@ -3917,7 +3924,27 @@ function evalPlay(p,set){
    defalarca oynatır ve ortalama sonucu en iyi olan hamleyi seçer. Gerçek oyun durumuna dokunmaz. */
 const LEG={K:6,depth:3,minR:4,budget:()=>MOBIL?1100:700,simR:10,mS:12,iR:6,arms:3,iB:()=>MOBIL?700:400};
 const MYTH={K:10,depth:4,minR:6,budget:()=>MOBIL?2200:1500,simR:16,mS:24,iR:10,arms:4,iB:()=>MOBIL?1300:800}; // ölçüm: Zor'a karşı Yeraltı'da %75 (taban %58), Gök'te %50 (taban %42)
-const legP=p=>p.myth?MYTH:LEG;
+/* Senaryo katları: i = kat (0'dan). 5. kat (i=4) Efsanevi'nin değerleri; her kat biraz daha geniş ve uzun düşünür. */
+const KATZ=Array.from({length:11},(_,i)=>({K:2+2*i,depth:i,minR:2+i,simR:4+3*i,mS:4+5*i,iR:2+2*i,arms:Math.min(6,1+(i*3>>2)),budget:()=>(MOBIL?2200:1500)*(.4+.15*i),iB:()=>(MOBIL?1300:800)*(.4+.15*i)}));
+const legP=p=>p.kat!=null?KATZ[Math.min(p.kat,KATZ.length-1)]:p.myth?MYTH:LEG;
+/* Senaryo rakibi, kahramanın yalnız ilk destesini bilir: eklenen, çıkarılan, güçlendirilen kartlardan haberi yoktur. Açıkta görülenler düşülür, kalanı tahmindir. */
+const kimK=c=>c.type+'|'+c.v+'|'+(c.sp||'')+'|'+(c.plus?1:0)+'|'+(c.u||''),BIL={};
+function tahminDeste(me,op,n){const k=op.side+op.charId,D=BIL[k]||(BIL[k]=godDeck(op.side,op.charId).flatMap(([t,v,sp,m,u])=>Array.from({length:m},()=>({side:op.side,fac:op.fac,type:t,v,sp:sp==='plus'?null:sp,plus:sp==='plus',u:u||null}))));
+ const g={};[...op.discard,...op.out,...(op.shield?op.shield.cards:[]),...(op.tug?[op.tug]:[]),...(me.shield?me.shield.swords:[])].forEach(c=>{const x=kimK(c);g[x]=(g[x]||0)+1});
+ const L=shuffle(D.filter(c=>{const x=kimK(c);if(g[x]){g[x]--;return false}return true}));while(L.length<n)L.push(D[Math.random()*D.length|0]);
+ return L.slice(0,n).map((c,i)=>({...c,id:'t'+i}))}
+/* Rakip oyuncunun alışkanlığını öğrenir (senaryo, 5. kattan sonra). evu_stil: W = kart seçme eğilimleri, A = gizli yetenekleri ne sıklıkla hazırladığı, n = karar sayısı.
+   W her insan kararında güncellenir (en iyi görünen hamle ile seçilen hamlenin farkı kadar); STIL maç başında okunur, yani o günkü el asla sızmaz. */
+let STIL=null;
+function stilOz(p,set){const o=other(p),n=t=>set.reduce((a,c)=>a+(c.type===t),0),sw=n('sword'),sh=n('shield'),he=n('heal');
+ return[sw,set.filter(c=>c.sp==='fast').length,!p.shield&&sh?1:0,p.shield&&sh?1:0,n('hammer'),p.hp<=12?he:0,p.hp>12?he:0,n('trap'),n('banner'),set.length,set.filter(c=>c.type==='sword'&&c.v>=7).length,p.hp<=12?sw:0,G.turn<=2?sw:0,o.shield?sw:0]}
+const stilPuan=(p,set)=>stilOz(p,set).reduce((a,x,i)=>a+x*(p.stil[i]||0),0);
+function stilOgren(p,ids){try{const S=lsGet('evu_stil',null)||{W:[],A:{},n:0},sec=ids.map(id=>p.hand.find(c=>c.id===id)).filter(Boolean);
+ let en=[],eb=-1e9;for(const set of subsets(p.hand,playMax(p))){const v=evalPlay(p,set)+stilPuan({...p,stil:S.W},set);if(v>eb){eb=v;en=set}}
+ const a=stilOz(p,sec),b=stilOz(p,en);S.W=a.map((x,i)=>+Math.max(-10,Math.min(10,(S.W[i]||0)*.995+.35*(x-b[i]))).toFixed(3));
+ if(p.hasAb)abList(p).filter(x=>x.kind==='reveal'&&p.ab[x.key]>0).forEach(x=>{const e=S.A[x.key]=S.A[x.key]||[0,0];e[1]++;if(p.armed===x.key)e[0]++});
+ S.n++;lsSet('evu_stil',S)}catch(e){}}
+const stilPay=p=>!G.cfg.scn||G.cfg.scn.floor<4||FAST?0:Math.min(.9,.5+.1*(G.cfg.scn.floor-4))*(1-(p.mix&&p.mix.her?p.mix.q:0));
 function legClone(){const c=JSON.parse(JSON.stringify(G,(k,v)=>k==='par'||k==='rec'||k==='an'||k==='log'||k==='clk'||k==='hist'?undefined:v));c.log=[];c.par=null;c.rec=null;c.hist=null;c.clk=null;return c}
 // ortak ileri oynatma: prep(me,op) bu günün hamlesini kurar; dönen puan bizim açımızdan
 let LRD=null; // son ileri oynatmada günün sonu: canlar, kalkanlar, el
@@ -3928,8 +3955,12 @@ async function legRun(base,meIdx,seed,prep,depth){const real=G,realF=FAST,R0=Mat
   if(op.played&&op.played.length){op.hand.push(...op.played);op.played=[]}
   if(op.trap)op.trap.v=MUQ.tuzak.vals[Math.random()*4|0]; // kapalı tuzağın değeri bilinmez
   const need=G.hs&&(op.hand.length+op.reserve.length)<=G.hs[op.idx]?drawN(op):0;
-  const pool=shuffle([...op.hand,...op.deck]),hn=Math.min(pool.length,op.hand.length+need);op.hand=pool.slice(0,hn);op.deck=pool.slice(hn);shuffle(me.deck);
+  const rz=me.kat!=null?op.reserve.length:0,pool=me.kat!=null?tahminDeste(me,op,op.hand.length+op.deck.length+rz):shuffle([...op.hand,...op.deck]);
+  for(let i=0;i<rz;i++)op.reserve[i]={...pool.pop(),resTurn:op.reserve[i].resTurn};
+  const hn=Math.min(pool.length,op.hand.length+need);op.hand=pool.slice(0,hn);op.deck=pool.slice(hn);shuffle(me.deck);
   if(me.played&&me.played.length){me.hand.push(...me.played);me.played=[]}
+  if(me.kat!=null){op.armed=null; // hazırlanan gizli yetenek görülmez
+   if(me.ogr&&STIL){const g=Math.min(1,STIL.n/25);op.stil=STIL.W.map(x=>x*g);for(const k in STIL.A){const [a,b]=STIL.A[k];if(op.ab[k]>0&&Math.random()<g*a/(b+2)){op.armed=k;break}}}}
   await prep(me,op);
   if(!op.played.length){op.played=hardPlay(op);op.played.forEach(c=>removeFrom(op.hand,c))}
   G.cut=G.turn+depth;
@@ -3992,7 +4023,7 @@ function legendManage(p,ilk){/* ilk: en iyi `ilk` planın hepsi (maç analizi) *
  return ilk?hep.sort((a,b)=>b[0]-a[0]).slice(0,ilk).map(x=>x[1]):best}
 function hardPlay(p){
  let best=[],bs=-1e9;
- for(const set of subsets(p.hand,playMax(p))){const v=evalPlay(p,set);if(v>bs){bs=v;best=set}}
+ for(const set of subsets(p.hand,playMax(p))){const v=evalPlay(p,set)+(p.stil?stilPuan(p,set):0);if(v>bs){bs=v;best=set}}
  return best;
 }
 /* ---- yetenekler ---- */
@@ -5727,6 +5758,13 @@ document.addEventListener('mouseover',e=>{
  const rr=rectOf(r);let x=rr.x-314;if(x<10)x=rr.x+rr.w+12;t.style.left=x+'px';t.style.top=Math.max(10,Math.min(rr.y,900-t.offsetHeight-10))+'px';t.classList.add('on');
 });
 /* ================= SENARYO GİRİŞİ ================= */
+// Senaryo açılışı: iki taraf 30'dan başlar, farkı portrede görünür (azalan çizik yer, artan şifa ışığı alır)
+async function canAcilis(H){for(const p of G.players){const d=H[p.idx]-p.hp;if(!d)continue;
+ const el=portraitEl(p);p.hp=H[p.idx];if(!el||ANK()){DISP[p.idx]=p.hp;render();continue}
+ const r=rectOf(el),x=document.createElement('div');x.className='cac '+(d<0?'az':'ar');x.style.cssText=`left:${r.x}px;top:${r.y}px;width:${r.w}px;height:${r.h}px`;
+ x.innerHTML=(OPT.vfx===false?'':`<svg viewBox="0 0 100 100">${d<0?[[62,4,20,70],[82,14,36,90],[98,34,58,98]].map(([a,b,c,e],i)=>`<path style="animation-delay:${i*70}ms" pathLength="1" d="M${a} ${b}Q${(a+c)/2-6} ${(b+e)/2-8} ${c} ${e}Q${(a+c)/2+3} ${(b+e)/2+1} ${a} ${b}Z"/>`).join(''):`<circle cx="50" cy="50" r="46"/>`+[[26,78,9],[50,86,13],[73,76,9],[38,60,7],[63,58,8]].map(([a,b,c],i)=>`<path style="animation-delay:${i*110}ms" d="M${a} ${b-c}V${b+c}M${a-c} ${b}H${a+c}"/>`).join('')}</svg>`)+`<b>${d<0?'−':'+'}${Math.abs(d)}</b>`;
+ $('#fx').appendChild(x);d<0?sfx.slash():sfx.heal();if(d<0&&OPT.vfx!==false)el.animate([{transform:'none',filter:'none'},{transform:'translate(-7px,4px) rotate(-4deg)',filter:'brightness(1.8)',offset:.2},{transform:'translate(5px,-2px) rotate(3deg)',offset:.5},{transform:'none',filter:'none'}],{duration:420});
+ hpTick();setTimeout(()=>x.remove(),2000);await sleep(1500)}}
 async function floorIntro(cfg){
  const {path,floor}=cfg.scn,F=FLOORS[path][floor],foe=PATHS[path].foes[floor];
  $('#banner').innerHTML=`<div class="bx ${CHARS[foe].side}"><div class="pic" style="background-image:url(&quot;${charPic(foe)}&quot;)"></div><div><div style="font-size:14px;letter-spacing:2px;opacity:.85">${PATHS[path].name.toUpperCase()} · ${KAT(path,floor)} KAT</div><h2 class="gold">${CHARS[foe].name}</h2><p><b>${F.rule}:</b> ${F.desc}</p></div></div>`;
@@ -6205,7 +6243,7 @@ function hpTick(){
   let busy=false;
   for(const p of G.players){
    const tg=Math.max(0,p.hp),d=DISP[p.idx];if(d==null||d===tg)continue;busy=true;
-   DISP[p.idx]=d+(tg>d?1:-1);
+   DISP[p.idx]=d+Math.sign(tg-d)*Math.ceil(Math.abs(tg-d)/20); // büyük farklar hızlı sayılır
    const el=hpEl(p);if(el){el.textContent=DISP[p.idx];el.animate([{transform:'scale(1.18)'},{transform:'none'}],{duration:110});
     const bar=el.parentElement.querySelector('.hpx .hpt i');if(bar)bar.style.width=(DISP[p.idx]/(p.hpTop||p.maxHp)*100)+'%';const lb=el.parentElement.querySelector('.hpx span');if(lb)lb.textContent=DISP[p.idx]+' / '+(p.hpTop||p.maxHp);
     el.parentElement.classList.toggle('low',DISP[p.idx]<10&&DISP[p.idx]>0);lowCheck()}
@@ -6937,6 +6975,7 @@ function kismetAuto(){if(!PROFS||!tutDone())return;const st=kState();if(st.done)
 /* ================= YENİ SÜRÜM PENCERESİ VE DEĞİŞİKLİK GÜNLÜĞÜ ================= */
 // En yeni sürüm en üstte. Her güncellemede buraya yeni sürümün maddeleri eklenir; oyun açılışta bu sürümün maddelerini bir kez gösterir.
 const CHANGELOG=[
+ ['1.46.0-beta',['Senaryoda rakipler artık her katta biraz daha derin düşünür: ilk katta yalnız o güne bakan rakip, yukarı çıktıkça daha çok hamle dener ve daha uzağı görür.','Senaryoda rakip, tanrının yalnız ilk destesini bilir. Satıg\'da eklediğin ya da çıkardığın kartlardan haberi olmaz.','Senaryo maçlarına iki taraf da 30 sağlıkla gelir; katın farkı maç başında portrede görünür: azalan sağlık çizik, artan sağlık şifa ışığıyla.','Senaryoda rakiplerin başlangıç sağlığı yeniden ayarlandı. En zor yollar kolaylaştı, hiçbir rakip 25\'ten az sağlıkla başlamaz.']],
  ['1.45.1-beta',['Bir maç artık en çok 15 gün sürer. Süre dolunca sağlığı fazla olan yarım galibiyet, öteki yarım yenilgi alır.','Kural kitabının ilk sayfasına Gün sınırı bölümü eklendi.','Uzun Savaş, Yorulmaz ve Sonsuz Sabır başarımları artık 12 gün süren maçları sayar.']],
  ['1.45.0-beta',['Bir maç artık en çok 20 gün sürer. Süre dolunca sağlığı fazla olan yarım galibiyet alır, öteki yarım yenilgi; ELO\'nun da yarısı işler.','Çevrimiçi menüde Serbest Maç var: içinde Hızlı Maç ve her sezon değişen bir özel mod bulunur. Sırayla Yalın Kılıç, Kurultay ve Büyük Toy.','Çevrimiçi Büyük Toy: sekiz oyuncu, üç gün, her gün seçtiğin saatte bir maç. Giremezsen yapay zekâ senin destenle oynar.','Market kartları artık sezon sezon açılıyor: her sezon bir kartın iki değeri gelir, eskiler satışta kalır. Yapay zekâ rakipler de yalnız açılmış kartları kullanır.','Yarmak kazandıran özel modlar için internet gerekiyor. Senaryo internetsiz oynanır; ortak kasadan çekmek ve kasaya koymak internet ister.']],
  ['1.44.1-beta',['Yapay zekâ rakiplerin adının yanında artık AI rozeti var.','Özel Modlar sırayla açılıyor: Tengri\'nin Günü\'nü bir kez oynamak Yalın Kılıç\'ı açar, sonraki her modda 1 galibiyet sıradakini açar.','Ayarlar › Kayıt bölümüne Gizlilik sayfası eklendi.','Android 16 desteği eklendi.','Sıralama ilk açıldığında boy armaları artık boş kalmıyor.']],

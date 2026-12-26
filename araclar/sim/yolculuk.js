@@ -1,10 +1,10 @@
 // Senaryo yolculuğu: kahraman 9 katı kaç denemede bitirir? Kahramanı ZEKA (varsayılan legend = Zor) oynar, Satıg alışverişini ALIS stratejisi yapar.
 // Kullanım: node yolculuk.js <kahraman,…> <yolculuk> <çıktı.jsonl>
-// Ortam: ZEKA=legend|hard, HIZLI=1 (bütün katlar Normal; strateji karşılaştırması), ALIS=rehber|deger, DENGE='{"SCN_HERO_HP":{…},…}' (yalnız bu koşuda), MAXT, BITMIS=1 (yolu bitirmiş kahraman: rakipler bir üst zorlukta), CEK=100 (yola çıkarken kasadan alınan Yarmak)
+// Ortam: ZEKA=legend|hard, HIZLI=1 (bütün katlar 2. kat gibi düşünür; strateji karşılaştırması), ALIS=rehber|deger, DENGE='{"SCN_HERO_HP":{…},…}' (yalnız bu koşuda), MAXT, BITMIS=1 (yolu bitirmiş kahraman: rakipler iki kat yukarıdaki gibi düşünür), CEK=100 (yola çıkarken kasadan alınan Yarmak)
 const {A,shop:rehber,autoEv,TPRI,setHero}=require('./guide.js'),fs=require('fs');
 const [,,hs,ns,out]=process.argv,N=+ns,ZEKA=process.env.ZEKA||'legend',HIZ=!!process.env.HIZLI,ALIS=process.env.ALIS||'deger',MAXT=+process.env.MAXT||40,CEK=+(process.env.CEK??100);
 if(process.env.DENGE)for(const [k,v] of Object.entries(JSON.parse(process.env.DENGE)))for(const [a,b] of Object.entries(v))if(typeof b==='object'&&A[k][a]&&!Array.isArray(b))Object.assign(A[k][a],b);else A[k][a]=b;
-if(HIZ)for(const k in A.FLOOR_DIFF)A.FLOOR_DIFF[k]=Array(9).fill('hard');
+if(HIZ)A.KATZ.fill(A.KATZ[1]);
 /* Ağırlıklar 1.16.0'da 6'şar seçenek × 280 yolculukla seçildi (Kalkan ve Şifa ucuz, özellik ve tanrı kartı pahalı kalıyor).
    kilic / cekic: destede kalması gereken en az Kılıç payı ve Çekiç sayısı (yoksa bütün Kılıçlar satılıp deste kilitleniyordu).
    kart değeri (Kılıç değeri cinsinden); alışveriş her adımda "destenin ortalamasına katkı / fiyat" oranı en yüksek işi yapar */
